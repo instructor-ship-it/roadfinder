@@ -24,6 +24,33 @@ export const CLAUDE_MODELS = {
 export type ClaudeModel = keyof typeof CLAUDE_MODELS;
 
 export const DEFAULT_CLAUDE_MODEL: ClaudeModel = 'claude-opus-5-5';
+
+/**
+ * List prices in US dollars per million tokens (input, output), from
+ * https://platform.claude.com/docs/en/about-claude/pricing (Dec 2026).
+ * Haiku 5.5 prices are for prompts up to 100,000 tokens, which covers this app.
+ * Update these if Anthropic changes its prices.
+ */
+export const CLAUDE_PRICES_USD: Record<ClaudeModel, { input: number; output: number }> = {
+  'claude-opus-5-5': { input: 4, output: 20 },
+  'claude-sonnet-5-5': { input: 2, output: 10 },
+  'claude-haiku-5-5': { input: 0.1, output: 0.5 },
+};
+
+export interface ClaudeUsage {
+  input_tokens?: number;
+  output_tokens?: number;
+}
+
+/** Estimated cost in US dollars of one request */
+export function estimateCostUsd(model: string, usage?: ClaudeUsage): number {
+  const price = CLAUDE_PRICES_USD[model as ClaudeModel];
+  if (!price || !usage) return 0;
+  return (
+    ((usage.input_tokens || 0) * price.input + (usage.output_tokens || 0) * price.output) /
+    1_000_000
+  );
+}
 /** Used for quick helper steps (search terms, key test) */
 export const FAST_CLAUDE_MODEL: ClaudeModel = 'claude-haiku-5-5';
 
@@ -84,7 +111,7 @@ export interface ClaudeResult {
   error?: string;
   needsCredits?: boolean;
   invalidKey?: boolean;
-  usage?: { input_tokens?: number; output_tokens?: number };
+  usage?: ClaudeUsage;
   model?: string;
 }
 

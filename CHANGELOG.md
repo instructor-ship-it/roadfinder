@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.38.0] - 2026-12-10
+
+### Added
+
+- **Claude cost tracking** on the Ask screen
+  - Under each answer: tokens used and estimated cost in US dollars (includes the search-term step), plus today's total
+  - Under More options: today / this month / all-time totals for this phone, with a reset button
+  - Costs are estimates from Claude's token counts and list prices (`CLAUDE_PRICES_USD` in `src/lib/claude.ts`); the exact balance remains on platform.claude.com → Settings → Billing
+
+---
+
 ## [1.37.2] - 2026-12-10
 
 ### Fixed

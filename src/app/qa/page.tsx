@@ -23,6 +23,15 @@ import {
 import { usePromptDialog } from '@/components/ui/prompt-dialog';
 import { ClaudeAiSettings } from '@/components/ClaudeAiSettings';
 import { fetchAiServerStatus, getClaudeKey, getClaudeModel } from '@/lib/ai-settings';
+import {
+  addAiUsage,
+  getAiUsage,
+  resetAiUsage,
+  formatUsd,
+  formatTokens,
+  type AiUsageTotals,
+  type QuestionCost,
+} from '@/lib/ai-usage';
 
 interface AiSource {
   n: number;
@@ -64,6 +73,8 @@ export default function QaPage() {
   const [aiAnswer, setAiAnswer] = useState<string | null>(null);
   const [aiSources, setAiSources] = useState<AiSource[]>([]);
   const [aiModelUsed, setAiModelUsed] = useState<string | null>(null);
+  const [aiCost, setAiCost] = useState<QuestionCost | null>(null);
+  const [usage, setUsage] = useState<AiUsageTotals | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
 
@@ -119,6 +130,7 @@ export default function QaPage() {
 
     // Claude can be used if the server has a key or this phone has one
     fetchAiServerStatus().then((st) => setAiReady(st.serverKey || Boolean(getClaudeKey())));
+    setUsage(getAiUsage());
   }, []);
 
   // Toggle document selection
@@ -195,6 +207,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
     setAiAnswer(null);
     setAiSources([]);
     setAiModelUsed(null);
+    setAiCost(null);
 
     try {
       const response = await fetch('/api/ai/chat', {
@@ -214,6 +227,10 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
         setAiAnswer(data.answer);
         setAiSources(data.sources || []);
         setAiModelUsed(data.model || null);
+        if (data.cost) {
+          setAiCost(data.cost);
+          setUsage(addAiUsage(data.cost));
+        }
       } else {
         setAiError(data.error || 'Failed to get answer');
       }
@@ -679,6 +696,13 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                         {aiModelUsed ? `Answered by ${aiModelUsed}. ` : ''}Check the source pages
                         before relying on an answer.
                       </p>
+                      {aiCost && (
+                        <p className="text-[11px] text-gray-400 mt-1">
+                          This answer: {formatTokens(aiCost.inputTokens + aiCost.outputTokens)}{' '}
+                          tokens · about {formatUsd(aiCost.usd)}
+                          {usage ? ` · today ${formatUsd(usage.today.usd)}` : ''}
+                        </p>
+                      )}
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 mt-4">
@@ -774,6 +798,39 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                     </div>
                   )}
                 </div>
+
+                {/* Usage on this phone */}
+                {usage && (
+                  <div>
+                    <h3 className="font-semibold text-white text-sm mb-2">💲 Claude usage on this phone</h3>
+                    <div className="grid grid-cols-3 gap-2 text-center">
+                      {[
+                        { label: 'Today', p: usage.today },
+                        { label: 'This month', p: usage.month },
+                        { label: 'All time', p: usage.allTime },
+                      ].map(({ label, p }) => (
+                        <div key={label} className="bg-gray-900 rounded p-2">
+                          <div className="text-[11px] text-gray-400">{label}</div>
+                          <div className="text-sm font-semibold text-white">{formatUsd(p.usd)}</div>
+                          <div className="text-[11px] text-gray-500">
+                            {p.questions} question{p.questions !== 1 ? 's' : ''}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-[11px] text-gray-500 mt-2">
+                      Estimates in US dollars from Claude’s token counts. Questions asked on other
+                      phones aren’t included. Your exact spend and remaining credit are at
+                      platform.claude.com → Settings → Billing.
+                    </p>
+                    <button
+                      onClick={() => setUsage(resetAiUsage())}
+                      className="text-[11px] text-gray-500 underline mt-1"
+                    >
+                      Reset these totals
+                    </button>
+                  </div>
+                )}
 
                 {/* Claude settings */}
                 {aiReady && (

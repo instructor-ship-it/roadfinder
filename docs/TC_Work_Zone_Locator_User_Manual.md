@@ -1279,6 +1279,8 @@ Navigate to `/qa` from the Settings menu or Library page.
 4. Read the answer – each fact is followed by a reference such as [S1]
 5. Under **Sources**, tap a reference to open that document at that page and check it
 
+Under each answer the app shows how many tokens it used and roughly what it cost (in US dollars). **More options → Claude usage on this phone** shows today's, this month's and all-time totals. These are estimates for this phone only – the exact balance is at platform.claude.com → Settings → Billing.
+
 If the documents don't cover the question, Claude says so instead of guessing. Answers are guidance from the documents – always follow the approved TGS/TMP and check the source page for anything safety-critical.
 
 Without Claude set up, the button reads **Generate Prompt** and creates a prompt you can paste into any AI assistant.

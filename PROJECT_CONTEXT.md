@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.37.2
+> **Current Version:** 1.38.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,13 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.37.2 (Current) - API key clean-up
+### 1.38.0 (Current) - Claude cost tracking
+
+- `/api/ai/chat` returns `cost: { inputTokens, outputTokens, usd }` for each question (search-term step + answer), using list prices in `CLAUDE_PRICES_USD` (`src/lib/claude.ts`) – update these if Anthropic changes prices
+- Ask screen shows tokens and estimated cost under each answer; More options shows today / this month / all-time totals for the phone (`src/lib/ai-usage.ts`, localStorage `claude_usage`)
+- Exact balance is only on the Claude Console (platform.claude.com/settings/billing)
+
+### 1.37.2 - API key clean-up
 
 - Stray characters (emoji, spaces, quotes, line breaks) are stripped from Claude keys on the phone and in `ANTHROPIC_API_KEY`; keys that don't start with `sk-ant-` get a clear message naming where the bad key is saved
 

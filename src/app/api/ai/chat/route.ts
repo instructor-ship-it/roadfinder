@@ -5,6 +5,8 @@ import {
   resolveApiKey,
   malformedKeyMessage,
   FAST_CLAUDE_MODEL,
+  estimateCostUsd,
+  type ClaudeUsage,
   type ClaudeMessage,
 } from '@/lib/claude';
 import { searchLibrary, libraryAvailable, type LibraryPage } from '@/lib/library-search';
@@ -43,7 +45,10 @@ function describeDoc(p: LibraryPage): string {
   return `${p.title}${bits ? ` (${bits})` : ''}`;
 }
 
-async function suggestSearchTerms(apiKey: string, question: string): Promise<string[]> {
+async function suggestSearchTerms(
+  apiKey: string,
+  question: string
+): Promise<{ terms: string[]; usage?: ClaudeUsage }> {
   const result = await callClaude({
     apiKey,
     model: FAST_CLAUDE_MODEL,
@@ -60,14 +65,17 @@ Reply with only a JSON array of strings.`,
       },
     ],
   });
-  if (!result.ok) return [];
+  if (!result.ok) return { terms: [] };
   const match = result.text.match(/\[[\s\S]*\]/);
-  if (!match) return [];
+  if (!match) return { terms: [], usage: result.usage };
   try {
     const arr = JSON.parse(match[0]);
-    return Array.isArray(arr) ? arr.filter((t) => typeof t === 'string').slice(0, 15) : [];
+    const terms = Array.isArray(arr)
+      ? arr.filter((t: unknown) => typeof t === 'string').slice(0, 15)
+      : [];
+    return { terms, usage: result.usage };
   } catch {
-    return [];
+    return { terms: [], usage: result.usage };
   }
 }
 
@@ -113,9 +121,11 @@ export async function POST(request: Request) {
 
     // Find the pages that matter
     let pages: LibraryPage[] = [];
+    let searchUsage: ClaudeUsage | undefined;
     if (libraryAvailable()) {
-      const terms = await suggestSearchTerms(key, question);
-      pages = searchLibrary(question, terms, Array.isArray(docIds) ? docIds : []);
+      const suggested = await suggestSearchTerms(key, question);
+      searchUsage = suggested.usage;
+      pages = searchLibrary(question, suggested.terms, Array.isArray(docIds) ? docIds : []);
     }
 
     const excerpts = pages.length
@@ -164,9 +174,16 @@ export async function POST(request: Request) {
       }))
       .filter((s) => cited.has(s.n));
 
+    // Tokens and estimated cost for this question (search-term step + answer)
+    const inputTokens = (searchUsage?.input_tokens || 0) + (result.usage?.input_tokens || 0);
+    const outputTokens = (searchUsage?.output_tokens || 0) + (result.usage?.output_tokens || 0);
+    const costUsd =
+      estimateCostUsd(FAST_CLAUDE_MODEL, searchUsage) + estimateCostUsd(model, result.usage);
+
     return NextResponse.json({
       success: true,
       answer: result.text,
+      cost: { inputTokens, outputTokens, usd: Math.round(costUsd * 10000) / 10000 },
       sources,
       pagesSearched: pages.length,
       model: result.model || model,

@@ -1,4 +1,4 @@
-# TC Work Zone Locator - v1.37.2 Test Checklist
+# TC Work Zone Locator - v1.38.0 Test Checklist
 
 ## Pre-Test Setup
 
@@ -352,6 +352,7 @@
 - [ ] Ticking documents limits sources to those documents
 - [ ] A question the library can't answer gets a clear "not covered" reply
 - [ ] Save to Answers and Copy include the sources list
+- [ ] Each answer shows tokens and estimated cost; More options shows today / month / all-time totals that survive a reload
 - [ ] With no key anywhere, Generate Prompt mode still works
 
 ---

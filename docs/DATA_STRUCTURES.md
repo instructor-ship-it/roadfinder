@@ -838,6 +838,7 @@ For both-ways mode, the worst case (higher queue) direction is used.
 | trafficEventLogger   | TrafficEventState     | Traffic event logger state |
 | claude_api_key       | string                | Claude API key (device)    |
 | claude_model         | string                | Chosen Claude model        |
+| claude_usage         | AiUsageTotals         | Claude cost totals (phone) |
 
 ### 13.2 OfflineToggles
 
