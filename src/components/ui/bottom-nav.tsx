@@ -16,6 +16,7 @@ const LIBRARY_ITEMS = [
 
 // Tools menu items
 const TOOLS_ITEMS = [
+  { id: 'mark-slk', icon: '📌', label: 'Mark SLK', href: '/mark-slk' },
   { id: 'aftercare', icon: '🚧', label: 'AfterCare Signs', href: '/aftercare' },
   { id: 'event-logger', icon: '📝', label: 'Event Logger', href: '/event-logger' },
   { id: 'traffic-counter', icon: '📊', label: 'Traffic Counter', href: '/traffic-counter' },
@@ -138,6 +139,7 @@ export function BottomNav() {
     '/contacts',
     '/calibrate',
     '/event-logger',
+    '/mark-slk',
   ].some((p) => pathname.startsWith(p));
 
   const isDriveActive = pathname.startsWith('/drive');

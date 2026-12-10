@@ -374,6 +374,7 @@ export function SettingsDrawer({
                     onClick={onExportReport}
                   />
                 )}
+                <MenuItem icon="📌" label="Mark SLK" href="/mark-slk" />
                 <MenuItem icon="🚧" label="AfterCare Signs" href="/aftercare" />
                 <MenuItem icon="📊" label="Traffic Counter" href="/traffic-counter" />
                 <MenuItem icon="⏱️" label="Cycle Timer" href="/cycle-timer" />

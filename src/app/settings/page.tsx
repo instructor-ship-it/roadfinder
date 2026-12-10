@@ -217,6 +217,7 @@ export default function SettingsPage() {
       {/* TC TOOLS Section */}
       <Section icon="🛠️" title="TC Tools">
         <div className="py-1">
+          <MenuItem icon="📌" label="Mark SLK" href="/mark-slk" />
           <MenuItem icon="🚧" label="AfterCare Signs" href="/aftercare" />
           <MenuItem icon="📊" label="Traffic Counter" href="/traffic-counter" />
           <MenuItem icon="⏱️" label="Cycle Timer" href="/cycle-timer" />
