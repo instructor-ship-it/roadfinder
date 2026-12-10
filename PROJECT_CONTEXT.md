@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.39.0
+> **Current Version:** 1.40.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.39.0 (Current) - Claude credit estimate
+### 1.40.0 (Current) - A$ amounts
+
+- Costs and credit can be shown in A$ (default) or US$; totals are still kept in US$ (Claude's prices) and converted at a user-editable rate (default 1 US$ = 1.43 A$, `DEFAULT_AUD_PER_USD` in `src/lib/ai-usage.ts`); stored in localStorage `claude_currency`
+- A balance typed in A$ is converted to US$ for storage, so the % left doesn't depend on the rate
+
+### 1.39.0 - Claude credit estimate
 
 - User types the Console balance into Claude settings; `setCreditBalance()` stores it with the all-time spend at that moment; `getCreditEstimate()` = balance − spend since (this phone only)
 - Shown as a bar (green / amber ≤40% / red ≤15%) in Claude settings, as "about N% credit left" under each answer, and as a warning at the top of the Ask screen at 15% or less

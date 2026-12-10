@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.40.0] - 2026-12-10
+
+### Added
+
+- **Australian dollars** – Claude costs and the credit estimate can be shown in A$ (now the default) or US$, chosen in the Claude settings
+  - Claude's prices are in US$, so amounts are converted at an exchange rate you can edit (starts at 1 US$ = 1.43 A$)
+  - The credit balance is typed in the chosen currency
+
+---
+
 ## [1.39.0] - 2026-12-10
 
 ### Added

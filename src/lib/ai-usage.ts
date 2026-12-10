@@ -137,10 +137,60 @@ export function resetAiUsage(): AiUsageTotals {
   return save(fresh);
 }
 
-export function formatUsd(usd: number): string {
-  if (usd > 0 && usd < 0.01) return 'under 1¢';
-  return `US$${usd.toFixed(2)}`;
+// ─── Display currency ─────────────────────────────────────────────────────────
+// Claude prices are in US dollars, so all totals are kept in US dollars and
+// converted for display. An Australian account is billed in A$, so A$ is the default.
+
+const CURRENCY_KEY = 'claude_currency';
+export type DisplayCurrency = 'AUD' | 'USD';
+export const DEFAULT_AUD_PER_USD = 1.43; // approx. mid-market rate, Dec 2026 – user can change it
+
+export interface CurrencyPrefs {
+  currency: DisplayCurrency;
+  audPerUsd: number;
 }
+
+export function getCurrencyPrefs(): CurrencyPrefs {
+  const fallback: CurrencyPrefs = { currency: 'AUD', audPerUsd: DEFAULT_AUD_PER_USD };
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const saved = JSON.parse(localStorage.getItem(CURRENCY_KEY) || 'null');
+    if (!saved) return fallback;
+    return {
+      currency: saved.currency === 'USD' ? 'USD' : 'AUD',
+      audPerUsd: saved.audPerUsd > 0 ? saved.audPerUsd : DEFAULT_AUD_PER_USD,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+export function setCurrencyPrefs(prefs: CurrencyPrefs): void {
+  try {
+    localStorage.setItem(CURRENCY_KEY, JSON.stringify(prefs));
+  } catch {
+    // ignore
+  }
+}
+
+export function currencySymbol(prefs: CurrencyPrefs = getCurrencyPrefs()): string {
+  return prefs.currency === 'AUD' ? 'A$' : 'US$';
+}
+
+/** Convert an amount typed in the display currency to US dollars */
+export function toUsd(amount: number, prefs: CurrencyPrefs = getCurrencyPrefs()): number {
+  return prefs.currency === 'AUD' ? amount / prefs.audPerUsd : amount;
+}
+
+/** Format a US-dollar amount in the user's display currency */
+export function formatMoney(usd: number, prefs: CurrencyPrefs = getCurrencyPrefs()): string {
+  const amount = prefs.currency === 'AUD' ? usd * prefs.audPerUsd : usd;
+  if (amount > 0 && amount < 0.01) return 'under 1¢';
+  return `${currencySymbol(prefs)}${amount.toFixed(2)}`;
+}
+
+/** @deprecated use formatMoney */
+export const formatUsd = formatMoney;
 
 export function formatTokens(n: number): string {
   return n.toLocaleString('en-AU');

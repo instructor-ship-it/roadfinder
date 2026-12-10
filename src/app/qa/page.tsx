@@ -27,8 +27,9 @@ import {
   addAiUsage,
   getAiUsage,
   getCreditEstimate,
+  getCurrencyPrefs,
   resetAiUsage,
-  formatUsd,
+  formatMoney,
   formatTokens,
   type AiUsageTotals,
   type QuestionCost,
@@ -601,7 +602,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
             {usage && getCreditEstimate(usage) && getCreditEstimate(usage)!.percentLeft <= 15 && (
               <div className="rounded-lg p-3 border border-red-700 bg-red-900/30 text-sm text-red-200">
                 ⚠️ Claude credit is low – about {getCreditEstimate(usage)!.percentLeft}% (
-                {formatUsd(getCreditEstimate(usage)!.remainingUsd)}) left. Top up at
+                {formatMoney(getCreditEstimate(usage)!.remainingUsd)}) left. Top up at
                 platform.claude.com → Settings → Billing, then update the balance under More
                 options.
               </div>
@@ -719,8 +720,8 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                       {aiCost && (
                         <p className="text-[11px] text-gray-400 mt-1">
                           This answer: {formatTokens(aiCost.inputTokens + aiCost.outputTokens)}{' '}
-                          tokens · about {formatUsd(aiCost.usd)}
-                          {usage ? ` · today ${formatUsd(usage.today.usd)}` : ''}
+                          tokens · about {formatMoney(aiCost.usd)}
+                          {usage ? ` · today ${formatMoney(usage.today.usd)}` : ''}
                           {usage && getCreditEstimate(usage)
                             ? ` · about ${getCreditEstimate(usage)!.percentLeft}% credit left`
                             : ''}
@@ -836,7 +837,9 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                       ].map(({ label, p }) => (
                         <div key={label} className="bg-gray-900 rounded p-2">
                           <div className="text-[11px] text-gray-400">{label}</div>
-                          <div className="text-sm font-semibold text-white">{formatUsd(p.usd)}</div>
+                          <div className="text-sm font-semibold text-white">
+                            {formatMoney(p.usd)}
+                          </div>
                           <div className="text-[11px] text-gray-500">
                             {p.questions} question{p.questions !== 1 ? 's' : ''}
                           </div>
@@ -844,9 +847,12 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                       ))}
                     </div>
                     <p className="text-[11px] text-gray-500 mt-2">
-                      Estimates in US dollars from Claude’s token counts. Questions asked on other
-                      phones aren’t included. Your exact spend and remaining credit are at
-                      platform.claude.com → Settings → Billing.
+                      Estimates from Claude’s token counts
+                      {getCurrencyPrefs().currency === 'AUD'
+                        ? ` (converted at 1 US$ = ${getCurrencyPrefs().audPerUsd} A$)`
+                        : ''}
+                      . Questions asked on other phones aren’t included. Your exact spend and
+                      remaining credit are at platform.claude.com → Settings → Billing.
                     </p>
                     <button
                       onClick={() => setUsage(resetAiUsage())}

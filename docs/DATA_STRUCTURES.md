@@ -839,6 +839,7 @@ For both-ways mode, the worst case (higher queue) direction is used.
 | claude_api_key       | string                | Claude API key (device)    |
 | claude_model         | string                | Chosen Claude model        |
 | claude_usage         | AiUsageTotals         | Claude cost totals (phone) |
+| claude_currency      | CurrencyPrefs         | A$/US$ choice and rate     |
 
 ### 13.2 OfflineToggles
 

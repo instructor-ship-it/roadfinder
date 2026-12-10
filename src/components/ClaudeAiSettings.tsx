@@ -14,8 +14,14 @@ import {
 import {
   getCreditEstimate,
   setCreditBalance,
-  formatUsd,
+  formatMoney,
+  getCurrencyPrefs,
+  setCurrencyPrefs,
+  currencySymbol,
+  toUsd,
+  DEFAULT_AUD_PER_USD,
   type CreditEstimate,
+  type CurrencyPrefs,
 } from '@/lib/ai-usage';
 
 interface Props {
@@ -27,16 +33,16 @@ interface Props {
   onCreditChange?: () => void;
 }
 
-function CreditBar({ est }: { est: CreditEstimate }) {
+function CreditBar({ est, prefs }: { est: CreditEstimate; prefs: CurrencyPrefs }) {
   const colour =
     est.percentLeft <= 15 ? 'bg-red-500' : est.percentLeft <= 40 ? 'bg-amber-500' : 'bg-green-500';
   return (
     <div>
       <div className="flex justify-between text-xs mb-1">
         <span className="text-white font-semibold">
-          About {formatUsd(est.remainingUsd)} left ({est.percentLeft}%)
+          About {formatMoney(est.remainingUsd, prefs)} left ({est.percentLeft}%)
         </span>
-        <span className="text-gray-400">of {formatUsd(est.balanceUsd)}</span>
+        <span className="text-gray-400">of {formatMoney(est.balanceUsd, prefs)}</span>
       </div>
       <div className="h-2 rounded bg-gray-700 overflow-hidden">
         <div className={`h-full ${colour}`} style={{ width: `${est.percentLeft}%` }} />
@@ -44,7 +50,7 @@ function CreditBar({ est }: { est: CreditEstimate }) {
       <p className="text-[11px] text-gray-500 mt-1">
         Balance entered{' '}
         {new Date(est.setAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })}; about{' '}
-        {formatUsd(est.spentSinceUsd)} used on this phone since.
+        {formatMoney(est.spentSinceUsd, prefs)} used on this phone since.
       </p>
     </div>
   );
@@ -64,6 +70,23 @@ export function ClaudeAiSettings({ onChange, usageVersion = 0, onCreditChange }:
   const [credit, setCredit] = useState<CreditEstimate | null>(null);
   const [balanceInput, setBalanceInput] = useState('');
   const [editingBalance, setEditingBalance] = useState(false);
+  const [prefs, setPrefs] = useState<CurrencyPrefs>({
+    currency: 'AUD',
+    audPerUsd: DEFAULT_AUD_PER_USD,
+  });
+  const [rateInput, setRateInput] = useState(String(DEFAULT_AUD_PER_USD));
+
+  useEffect(() => {
+    const p = getCurrencyPrefs();
+    setPrefs(p);
+    setRateInput(String(p.audPerUsd));
+  }, []);
+
+  const changeCurrency = (next: CurrencyPrefs) => {
+    setPrefs(next);
+    setCurrencyPrefs(next);
+    onCreditChange?.();
+  };
 
   useEffect(() => {
     setCredit(getCreditEstimate());
@@ -72,7 +95,7 @@ export function ClaudeAiSettings({ onChange, usageVersion = 0, onCreditChange }:
   const saveBalance = () => {
     const value = parseFloat(balanceInput.replace(/[^0-9.]/g, ''));
     if (!(value > 0)) return;
-    setCreditBalance(value);
+    setCreditBalance(toUsd(value, prefs));
     setCredit(getCreditEstimate());
     setBalanceInput('');
     setEditingBalance(false);
@@ -217,9 +240,53 @@ export function ClaudeAiSettings({ onChange, usageVersion = 0, onCreditChange }:
       {/* Credit balance */}
       <div className="pt-3 border-t border-gray-700 space-y-2">
         <label className="block text-xs text-gray-400">Claude credit left (estimate)</label>
+
+        {/* Currency */}
+        <div className="flex items-center gap-2 text-xs">
+          <span className="text-gray-400">Show amounts in</span>
+          {(['AUD', 'USD'] as const).map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => changeCurrency({ ...prefs, currency: c })}
+              className={`px-2 py-1 rounded border ${
+                prefs.currency === c
+                  ? 'bg-cyan-900/40 border-cyan-600 text-white'
+                  : 'bg-gray-800 border-gray-700 text-gray-300'
+              }`}
+            >
+              {c === 'AUD' ? 'A$ (AUD)' : 'US$ (USD)'}
+            </button>
+          ))}
+        </div>
+        {prefs.currency === 'AUD' && (
+          <div className="text-xs text-gray-400">
+            <div className="flex items-center gap-2 whitespace-nowrap">
+              <span>Exchange rate: 1 US$ =</span>
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.01"
+                min="0.5"
+                value={rateInput}
+                onChange={(e) => setRateInput(e.target.value)}
+                onBlur={() => {
+                  const r = parseFloat(rateInput);
+                  if (r > 0.5 && r < 5) changeCurrency({ ...prefs, audPerUsd: r });
+                  else setRateInput(String(prefs.audPerUsd));
+                }}
+                className="w-16 px-2 py-1 rounded bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500"
+              />
+              <span>A$</span>
+            </div>
+            <p className="text-[11px] text-gray-500 mt-1">
+              Claude’s prices are set in US$, so costs are converted at this rate.
+            </p>
+          </div>
+        )}
         {credit && !editingBalance ? (
           <>
-            <CreditBar est={credit} />
+            <CreditBar est={credit} prefs={prefs} />
             <button
               type="button"
               onClick={() => setEditingBalance(true)}
@@ -236,7 +303,7 @@ export function ClaudeAiSettings({ onChange, usageVersion = 0, onCreditChange }:
             </p>
             <div className="flex gap-2">
               <div className="flex-1 flex items-center rounded bg-gray-800 border border-gray-700 focus-within:ring-2 focus-within:ring-cyan-500">
-                <span className="pl-3 text-sm text-gray-400">US$</span>
+                <span className="pl-3 text-sm text-gray-400">{currencySymbol(prefs)}</span>
                 <input
                   type="number"
                   inputMode="decimal"
