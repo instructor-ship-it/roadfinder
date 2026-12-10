@@ -2,7 +2,7 @@
 
 ## File Structure Documentation
 
-**Version 1.36.0**
+**Version 1.37.0**
 
 ---
 
@@ -122,6 +122,9 @@ The TC Work Zone Locator is a Next.js 16 application built with the App Router a
 | `saved-locations-db.ts`      | Saved locations IndexedDB storage                                   |
 | `cycle-timer-storage.ts`     | Cycle timer storage                                                 |
 | `slk-marks-storage.ts`       | Mark SLK list storage and share text                                |
+| `claude.ts`                  | Claude API helper (server)                                          |
+| `library-search.ts`          | Library page search for AI Q&A (server)                             |
+| `ai-settings.ts`             | Claude key and model saved on the device                            |
 | `traffic-event-logger.ts`    | Traffic event logger                                                |
 | `summaries-storage.ts`       | Document summaries storage                                          |
 | `fire-stations.ts`           | Fire station data                                                   |
@@ -453,6 +456,7 @@ The offline database is split into 12 modular files for maintainability:
 
 | Version   | Date       | Key Changes                                                                                                 |
 | --------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 1.37.0    | Dec 2026   | AI Q&A moved to Claude with library page search and page citations                                          |
 | 1.36.0    | Dec 2026   | Mark SLK tool (record SLKs, True Left/Right, send by text/email)                                            |
 | 1.35.0    | May 2026   | Turbo Mode, Traffic Event Logger components, WHS Library, onboarding, saved locations map, API health check |
 | 1.34.1    | April 2026 | Phase 3 refactoring, component extraction, mrwaStatus type fix                                              |

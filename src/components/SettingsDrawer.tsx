@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { ClaudeAiSettings } from '@/components/ClaudeAiSettings';
 import {
   Drawer,
   DrawerClose,
@@ -20,7 +21,7 @@ import {
 } from '@/components/ui/select';
 
 // App version constant - single source of truth
-export const APP_VERSION = '1.36.0';
+export const APP_VERSION = '1.37.0';
 
 // Offline toggles type - shared with page.tsx
 export interface OfflineToggles {
@@ -282,51 +283,9 @@ export function SettingsDrawer({
   // Section expansion state
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  // AI settings state
-  const [aiApiKey, setAiApiKey] = useState('');
-  const [aiTestingKey, setAiTestingKey] = useState(false);
-
-  // Load AI settings from localStorage
-  useEffect(() => {
-    const savedKey = localStorage.getItem('ai_api_key') || '';
-    setAiApiKey(savedKey);
-  }, []);
-
   // Toggle section
   const toggleSection = (section: string) => {
     setExpanded(expanded === section ? null : section);
-  };
-
-  // Save AI API key
-  const saveAiApiKey = () => {
-    localStorage.setItem('ai_api_key', aiApiKey);
-    alert('✓ API key saved!');
-  };
-
-  // Test AI connection
-  const testAiConnection = async () => {
-    if (!aiApiKey) {
-      alert('Please enter an API key first');
-      return;
-    }
-    setAiTestingKey(true);
-    try {
-      const response = await fetch('/api/ai/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ apiKey: aiApiKey }),
-      });
-      const data = await response.json();
-      if (data.success) {
-        alert('✓ Connection successful!');
-      } else {
-        alert('✗ ' + (data.error || 'Connection failed'));
-      }
-    } catch (err) {
-      alert('✗ Connection failed: Network error');
-    } finally {
-      setAiTestingKey(false);
-    }
   };
 
   return (
@@ -750,37 +709,13 @@ export function SettingsDrawer({
           <div className="border-b border-gray-800">
             <SectionHeader
               icon="🤖"
-              title="AI Assistant"
+              title="AI Assistant (Claude)"
               expanded={expanded === 'ai'}
               onClick={() => toggleSection('ai')}
             />
             {expanded === 'ai' && (
-              <div className="px-3 pb-3 space-y-2">
-                <input
-                  type="password"
-                  value={aiApiKey}
-                  onChange={(e) => setAiApiKey(e.target.value)}
-                  placeholder="Enter API key"
-                  className="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                />
-                <div className="flex gap-2">
-                  <Button
-                    onClick={saveAiApiKey}
-                    className="flex-1 bg-cyan-600 hover:bg-cyan-700 h-9"
-                  >
-                    Save Key
-                  </Button>
-                  <Button
-                    onClick={testAiConnection}
-                    disabled={aiTestingKey}
-                    className="bg-gray-700 hover:bg-gray-600 h-9"
-                  >
-                    {aiTestingKey ? 'Testing...' : 'Test'}
-                  </Button>
-                </div>
-                <p className="text-xs text-amber-500/80 mt-1">
-                  ⚠️ Key stored locally. Only use on trusted devices.
-                </p>
+              <div className="px-3 pb-3">
+                <ClaudeAiSettings />
               </div>
             )}
           </div>

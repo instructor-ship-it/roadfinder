@@ -2,7 +2,7 @@
 
 ## Program Logic Documentation
 
-**Version 1.35.0**
+**Version 1.37.0**
 
 **Western Australia Traffic Controllers**
 
@@ -1170,16 +1170,21 @@ The AI Assistant (Q&A) feature provides intelligent document search and question
 
 The AI chat functionality is implemented through two API routes:
 
-- **`/api/ai/chat`** (POST): Accepts a question and optional document context, returns AI-generated responses with source citations. Uses the z-ai-web-dev-sdk for LLM completions.
-- **`/api/ai/verify`** (POST): Validates the AI API key before allowing access to chat features.
+- **`/api/ai/chat`** (POST): Answers a question from the library documents using Claude and returns the answer with the cited pages.
+- **`/api/ai/verify`** (GET): Reports whether a Claude key is set on the server (`ANTHROPIC_API_KEY`). (POST): Tests a key with a tiny Claude request.
 
 The chat flow follows this sequence:
 
-1. User enters a question in the Q&A page (`/qa`)
-2. Optional document selection filters the AI context to specific documents
-3. The API sends the question with document context to the LLM
-4. The response includes source citations and relevant section references
-5. Users can save, copy, or favorite Q&A entries for later reference
+1. User enters a question in the Q&A page (`/qa`); ticked documents limit the search
+2. Claude Haiku 5.5 suggests extra search terms (technical words and synonyms)
+3. `searchLibrary()` ranks every PDF page in `data/library-text/` with BM25 and picks about 16 pages (max 4 per document, ~11,000 words). Project TMPs, drafts, superseded and VicRoads documents are weighted lower
+4. The selected model (Opus 5.5 default, Sonnet 5.5 or Haiku 5.5) answers from those pages only, citing [S1], [S2]…; it must quote figures exactly, put MRWA requirements first and say when the pages don't answer the question
+5. The response lists only the pages Claude cited, each with a viewer link
+6. Users can save, copy, or favorite Q&A entries (sources are included)
+
+**Key resolution:** the server key (`ANTHROPIC_API_KEY`) is used if set; otherwise the key saved on the phone (`claude_api_key`) is sent with the request.
+
+**Library text:** `scripts/build-library-text.py` extracts each PDF page with `pdftotext` into `data/library-text/<docId>.json`. Re-run it after adding or replacing library PDFs. `next.config.mjs` (`outputFileTracingIncludes`) bundles these files with the chat route.
 
 ### 19.2 Document Summarization
 

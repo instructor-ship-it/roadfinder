@@ -393,7 +393,7 @@ export default function UserManualPage() {
         <p class="mb-2"><strong>Two Modes Available:</strong></p>
         <ul class="list-disc list-inside space-y-1 mb-3">
           <li><strong>Prompt Generation Mode:</strong> No API key required. Generate a formatted prompt you can copy and paste into ChatGPT, Claude, or any AI assistant.</li>
-          <li><strong>Direct AI Chat Mode:</strong> Configure your z.ai API key in the Ask tab to get real-time answers directly in the app.</li>
+          <li><strong>Ask Claude Mode:</strong> When Claude is set up (on the server, or with a Claude API key saved in Settings → AI Assistant), Claude searches every page of the library documents and answers from the most relevant pages. Each fact is followed by a reference like [S1]; tap a source to open that page. Choose Opus 5.5 (most accurate), Sonnet 5.5 or Haiku 5.5 in Settings.</li>
         </ul>
         <p class="mb-2"><strong>The AI assistant can help with:</strong></p>
         <ul class="list-disc list-inside space-y-1 mb-3">

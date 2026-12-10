@@ -1,95 +1,59 @@
 import { NextResponse } from 'next/server';
+import { callClaude, resolveApiKey, FAST_CLAUDE_MODEL, CLAUDE_MODELS, pickModel } from '@/lib/claude';
 
 /**
- * Test z.ai API connection
- * POST /api/ai/verify
- * Body: { apiKey: string }
+ * Claude connection status and key test
  *
- * Tests z.ai public API: https://api.z.ai/api/paas/v4/chat/completions
+ * GET  /api/ai/verify → { serverKey: boolean, defaultModel, models }
+ *      Tells the app whether a key is set on the server (ANTHROPIC_API_KEY),
+ *      so phones don't need their own key.
+ *
+ * POST /api/ai/verify  Body: { apiKey?: string }
+ *      Sends a tiny request to Claude to check the key works.
  */
+
+export async function GET() {
+  return NextResponse.json({
+    serverKey: Boolean(process.env.ANTHROPIC_API_KEY?.trim()),
+    defaultModel: pickModel(null),
+    models: CLAUDE_MODELS,
+  });
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => ({}));
-    const { apiKey } = body;
+    const { key, source } = resolveApiKey(body?.apiKey);
 
-    if (!apiKey) {
-      return NextResponse.json({
-        success: false,
-        error: 'API key is required',
-      });
+    if (!key) {
+      return NextResponse.json({ success: false, error: 'API key is required' });
     }
 
-    // z.ai API endpoint (from docs.z.ai)
-    const apiUrl = 'https://api.z.ai/api/paas/v4/chat/completions';
-
-    // Test by making a simple chat request
-    const response = await fetch(apiUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'glm-4-plus',
-        messages: [
-          {
-            role: 'user',
-            content: 'Say "Connection successful" in exactly those words.',
-          },
-        ],
-        max_tokens: 10,
-      }),
+    const result = await callClaude({
+      apiKey: key,
+      model: FAST_CLAUDE_MODEL,
+      maxTokens: 200,
+      timeoutMs: 30_000,
+      messages: [{ role: 'user', content: 'Reply with the words: Connection successful' }],
     });
 
-    const responseText = await response.text();
-    console.log('AI API test response:', response.status, responseText);
-
-    if (!response.ok) {
-      // Parse error for better messages
-      try {
-        const errorJson = JSON.parse(responseText);
-        const errorCode = errorJson.error?.code;
-        const errorMsg = errorJson.error?.message || errorJson.error?.code;
-
-        if (errorCode === '1113' || errorMsg?.includes('Insufficient balance')) {
-          return NextResponse.json({
-            success: false,
-            error:
-              'API key is valid but account has insufficient balance. Add credits at z.ai/manage-apikey/billing',
-            needsCredits: true,
-            validKey: true,
-          });
-        }
-
-        if (errorCode === '1211' || errorMsg?.includes('Unknown Model')) {
-          return NextResponse.json({
-            success: false,
-            error: 'API key may be invalid or not have access to this model.',
-          });
-        }
-
-        return NextResponse.json({
-          success: false,
-          error: errorMsg || `API error: ${response.status}`,
-        });
-      } catch {
-        return NextResponse.json({
-          success: false,
-          error: `API returned ${response.status}: ${responseText.slice(0, 200)}`,
-        });
-      }
+    if (!result.ok) {
+      return NextResponse.json({
+        success: false,
+        error: result.error,
+        needsCredits: result.needsCredits,
+        validKey: result.needsCredits ? true : undefined,
+        keySource: source,
+      });
     }
-
-    const data = JSON.parse(responseText);
 
     return NextResponse.json({
       success: true,
       message: 'Connection successful',
-      response: data.choices?.[0]?.message?.content || '',
-      model: data.model || 'glm-4-plus',
+      model: result.model,
+      keySource: source,
     });
   } catch (error) {
-    console.error('AI test error:', error);
     return NextResponse.json({
       success: false,
       error: error instanceof Error ? error.message : 'Unknown error',

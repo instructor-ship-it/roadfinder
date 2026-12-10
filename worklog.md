@@ -1,7 +1,28 @@
 # TC Work Zone Locator - Work Log
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.36.0
+> **Current Version:** 1.37.0
+
+---
+
+## Task ID: 2026-12-10-002
+
+**Agent:** Claude
+**Task:** Replace z.ai with Claude in the AI Q&A Assistant (v1.37.0)
+
+### Work Log:
+
+- Reviewed AI integration: direct chat sent only document titles (not content) to z.ai GLM-4-Plus; summarize/diagram routes unused by the UI; diagram route used `z-ai-web-dev-sdk` which only works in the z.ai sandbox
+- Built page text for 36 library PDFs (~1M words, 6.4 MB) with `scripts/build-library-text.py`
+- Added BM25 page search with document weighting and Claude Haiku search-term suggestions
+- Rewrote `/api/ai/chat` and `/api/ai/verify` for Claude; moved summarize and analyze-diagrams to Claude
+- Shared `ClaudeAiSettings` component (server-key status, model choice, device key save/test)
+- Q&A page: Ask Claude, cited sources with page links, sources included when saving/copying
+- Tested with a mock Claude API: key test, bad key, server key, model choice, document filter, answer + sources, source link opens viewer page
+
+### Stage Summary:
+
+- Version check: all files at 1.37.0
 
 ---
 

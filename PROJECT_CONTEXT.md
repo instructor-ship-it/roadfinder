@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.36.0
+> **Current Version:** 1.37.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,20 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.36.0 (Current) - Mark SLK Tool
+### 1.37.0 (Current) - Claude AI Q&A
+
+- **AI provider:** Claude (Anthropic) replaces z.ai for `/api/ai/chat`, `/api/ai/verify`, `/api/documents/summarize`, `/api/documents/analyze-diagrams`
+- **How answers are built (`/api/ai/chat`):**
+  1. Claude Haiku 5.5 suggests extra search terms for the question
+  2. `searchLibrary()` (BM25 over every PDF page in `data/library-text/`) picks ~16 pages (max 4 per document, ~11,000 words); project TMPs, drafts, superseded and VicRoads documents are ranked lower
+  3. The chosen model answers from those pages only, citing [S#]; the route returns the cited pages as sources with viewer links
+- **Keys:** `ANTHROPIC_API_KEY` env var (server, used by everyone) wins over a key saved on the phone (`claude_api_key` in localStorage). Old `ai_api_key` (z.ai) is ignored
+- **Models:** `claude-opus-5-5` (default), `claude-sonnet-5-5`, `claude-haiku-5-5`; device choice in `claude_model`, server default `CLAUDE_MODEL`
+- **API:** fetch to `/v1/messages`, `anthropic-version: 2026-10-21` (no temperature/top_p – removed in that version); `ANTHROPIC_BASE_URL` can point at a test server
+- **Library text:** run `python3 scripts/build-library-text.py` after adding or replacing library PDFs (needs `pdftotext`); `next.config.mjs` bundles `data/library-text/` with the chat route
+- **Files Added:** `src/lib/claude.ts`, `src/lib/library-search.ts`, `src/lib/ai-settings.ts`, `src/components/ClaudeAiSettings.tsx`, `scripts/build-library-text.py`, `data/library-text/`
+
+### 1.36.0 - Mark SLK Tool
 
 - **Mark SLK** (`/mark-slk`) — record several SLKs and send them by text, email or share sheet
   - GPS marking: `/api/gps` (MRWA Layer 17) first, `findRoadNearGps()` offline data as fallback

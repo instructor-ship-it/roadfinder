@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.36.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.37.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -88,14 +88,16 @@ A mobile-friendly web application for Traffic Controller (TC) work zone planning
 - **CSV export** — Download event history as spreadsheet
 - **User-configurable sync** — Each user sets up their own Google Sheet for privacy
 
-### 🤖 AI Q&A Assistant (v1.27+)
+### 🤖 AI Q&A Assistant – powered by Claude (v1.37+)
 
 - Ask questions about traffic management, WHS, and road work documents
 - **Two modes**:
-  - **Prompt Generation** — create prompts for external AI (ChatGPT, Claude, etc.)
-  - **Direct AI Chat** — in-app AI responses with API key configuration
-- Document-based context — AI searches relevant documents for answers
-- Source citations — see which documents informed each answer
+  - **Prompt Generation** — create prompts for any external AI
+  - **Ask Claude** — in-app answers from the library documents
+- Searches every page of the library PDFs and sends the most relevant pages to Claude
+- Answers cite document and page ([S1], [S2]…) with links to open each page
+- Model choice: Opus 5.5 (most accurate), Sonnet 5.5, Haiku 5.5
+- Key set once on the server (`ANTHROPIC_API_KEY`) or saved per phone
 - **Q&A History** — save, favorite, search, and organize Q&A entries
 - Export/Import Q&A history as JSON backup
 
@@ -457,6 +459,9 @@ src/
 │   ├── traffic-event-logger.ts # Traffic event logging storage
 │   ├── cycle-timer-storage.ts  # Cycle timer data storage
 │   ├── contacts-storage.ts     # Contact directory storage
+│   ├── claude.ts               # Claude API helper (server)
+│   ├── library-search.ts       # Library page search for AI Q&A (server)
+│   ├── ai-settings.ts          # Claude key/model saved on the device
 │   ├── slk-marks-storage.ts    # Mark SLK storage and message text
 │   ├── toilet-map.ts     # National Public Toilet Map data
 │   ├── fire-stations.ts  # Fire station data utilities
@@ -581,7 +586,14 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.36.0 (Current) - Mark SLK Tool
+### 1.37.0 (Current) - Claude AI Q&A
+
+- **AI Q&A Assistant now uses Claude** — answers from the library pages with page references and links
+- Page search over all library PDFs (`data/library-text/`, built by `scripts/build-library-text.py`)
+- Model choice (Opus 5.5 / Sonnet 5.5 / Haiku 5.5); key on the server or per phone
+- Document summary and diagram analysis routes moved to Claude
+
+### 1.36.0 - Mark SLK Tool
 
 - **Mark SLK** (`/mark-slk`) — new tool under Tools to record several SLKs and send them by text or email
   - GPS marking with online MRWA lookup and offline fallback, or manual entry

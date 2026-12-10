@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import ZAI from 'z-ai-web-dev-sdk';
+import { callClaude, pickModel, resolveApiKey } from '@/lib/claude';
 
 /**
  * Diagram Analysis API
@@ -7,12 +7,13 @@ import ZAI from 'z-ai-web-dev-sdk';
  *
  * Body: {
  *   documentId: string,
- *   apiKey: string,
+ *   apiKey?: string (not needed when ANTHROPIC_API_KEY is set on the server),
+ *   model?: string,
  *   pageNumbers?: number[],  // Specific pages to analyze (optional)
  *   maxDiagrams?: number     // Max diagrams to analyze (default: 5)
  * }
  *
- * Extracts and analyzes TGS diagrams from PDFs using VLM
+ * Extracts and analyzes TGS diagrams from PDFs using Claude's image understanding
  */
 
 // VLM prompt for diagram analysis
@@ -151,7 +152,8 @@ function extractImagesFromPdf(
 
 // Analyze a single diagram using VLM
 async function analyzeDiagram(
-  zai: Awaited<ReturnType<typeof ZAI.create>>,
+  apiKey: string,
+  model: ReturnType<typeof pickModel>,
   imageData: string,
   pageNumber: number
 ): Promise<{
@@ -162,28 +164,35 @@ async function analyzeDiagram(
   confidence: number;
 } | null> {
   try {
-    const response = await zai.chat.completions.createVision({
-      model: 'glm-4v-flash',
+    const match = imageData.match(/^data:(image\/(?:jpeg|png));base64,(.+)$/);
+    if (!match) return null;
+    const response = await callClaude({
+      apiKey,
+      model,
+      maxTokens: 4000,
       messages: [
         {
           role: 'user',
           content: [
             {
-              type: 'text',
-              text: DIAGRAM_ANALYSIS_PROMPT,
-            },
-            {
-              type: 'image_url',
-              image_url: {
-                url: imageData,
+              type: 'image',
+              source: {
+                type: 'base64',
+                media_type: match[1] as 'image/jpeg' | 'image/png',
+                data: match[2],
               },
             },
+            { type: 'text', text: DIAGRAM_ANALYSIS_PROMPT },
           ],
         },
       ],
     });
+    if (!response.ok) {
+      console.error('Diagram analysis error:', response.error);
+      return null;
+    }
 
-    const content = response.choices?.[0]?.message?.content || '';
+    const content = response.text;
 
     // Try to parse JSON from response
     try {
@@ -236,9 +245,10 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!apiKey) {
+    const { key } = resolveApiKey(apiKey);
+    if (!key) {
       return NextResponse.json(
-        { success: false, error: 'API key is required. Configure it in Settings.' },
+        { success: false, error: 'Claude API key is required. Configure it in Settings.' },
         { status: 400 }
       );
     }
@@ -286,8 +296,7 @@ export async function POST(request: Request) {
     // Get PDF buffer
     const pdfBuffer = Buffer.from(await pdfResponse.arrayBuffer());
 
-    // Initialize ZAI for VLM
-    const zai = await ZAI.create();
+    const model = pickModel(body.model);
 
     // Extract images from PDF
     const extractedImages = extractImagesFromPdf(pdfBuffer, pageNumbers);
@@ -319,7 +328,7 @@ export async function POST(request: Request) {
     const imagesToAnalyze = extractedImages.slice(0, maxDiagrams);
 
     for (const image of imagesToAnalyze) {
-      const analysis = await analyzeDiagram(zai, image.imageData, image.pageNumber);
+      const analysis = await analyzeDiagram(key, model, image.imageData, image.pageNumber);
 
       if (analysis && analysis.diagramType !== 'other') {
         diagramAnalyses.push({

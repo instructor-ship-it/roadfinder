@@ -2,7 +2,7 @@
 
 **User Manual**
 
-Version 1.36.0
+Version 1.37.0
 
 December 2026
 
@@ -59,7 +59,7 @@ TC Work Zone Locator is a mobile-first web application designed specifically for
 - **Mark SLK** - Record several SLKs and send them by text or email
 - **Cycle Timer** - Monitor truck travel times with lap times
 - **Traffic Event Logger** - Log TC events with timestamps, GPS, and Google Sheets sync
-- **Q&A Assistant** - AI-powered help with questions (prompt generation or direct chat)
+- **Q&A Assistant** - Ask Claude questions answered from the library documents, with page references
 - **Speeding Alert** - Warning with WA fine information
 - **Saved Locations** - Save work zones for quick recall with unlimited storage via IndexedDB
 - **WHS Library** - Access WHS Codes of Practice and guidance material offline with AI summaries
@@ -1259,7 +1259,13 @@ History shows:
 
 ### 13.1 Overview
 
-The Q&A Assistant uses AI to help answer questions about the application and traffic control procedures. It searches through uploaded documents to find relevant information.
+The Q&A Assistant uses Claude (Anthropic's AI) to answer questions from the documents in the library – AGTTM, the MRWA Code of Practice, WHS laws and codes, and the other library PDFs. It searches every page of those documents, sends the most relevant pages to Claude, and Claude answers from those pages only, citing each one.
+
+### 13.1a Setting up Claude
+
+- **If the app owner has set up Claude on the server**, Settings → AI Assistant (Claude) says "Claude is set up for everyone" and nothing else is needed.
+- **Otherwise**, get an API key from platform.claude.com (API Keys), enter it in Settings → AI Assistant (Claude) or on the Ask tab (⚙️ Claude), tap **Save Key**, then **Test**. The key is kept on that phone only.
+- **Choose a model:** Opus 5.5 (most accurate – default), Sonnet 5.5 (balanced) or Haiku 5.5 (fastest, lowest cost).
 
 ### 13.2 Accessing Q&A
 
@@ -1268,9 +1274,14 @@ Navigate to `/qa` from the Settings menu or Library page.
 ### 13.3 Asking Questions
 
 1. Enter your question in the text field
-2. Select relevant documents (optional)
-3. Press Enter or click "Ask"
-4. View the AI-generated answer
+2. Tick documents to search only those (optional – otherwise the whole library is searched)
+3. Press Enter or tap **Ask Claude** (answers can take up to a minute)
+4. Read the answer – each fact is followed by a reference such as [S1]
+5. Under **Sources**, tap a reference to open that document at that page and check it
+
+If the documents don't cover the question, Claude says so instead of guessing. Answers are guidance from the documents – always follow the approved TGS/TMP and check the source page for anything safety-critical.
+
+Without Claude set up, the button reads **Generate Prompt** and creates a prompt you can paste into any AI assistant.
 
 ### 13.4 Document Selection
 
@@ -1363,7 +1374,7 @@ Access settings by tapping the ☰ (hamburger) icon in the header. A bottom shee
 | Offline Data         | Download/update/clear data, 7 offline toggles                                                                               |
 | Speed Zone Overrides | Override status, affected roads, management link                                                                            |
 | Admin Data Sync      | Sync all, debug, dataset stats                                                                                              |
-| AI Assistant         | API key input, save/test, enable/disable direct chat                                                                        |
+| AI Assistant         | Claude status, model choice (Opus/Sonnet/Haiku), API key save/test                                                          |
 | About                | App name, version, developer, user manual link                                                                              |
 
 ### 16.2 GPS Settings

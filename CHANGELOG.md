@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.37.0] - 2026-12-10
+
+### Changed
+
+- **AI Q&A Assistant now uses Claude** (Anthropic) instead of z.ai
+  - Answers come from the library documents themselves: the question is matched against every page of the library PDFs and the best pages (about 16) are sent to Claude
+  - Claude Haiku first suggests extra search terms (e.g. "taper", "TGS") so the right pages are found
+  - Answers cite their pages as [S1], [S2]… and the app lists each cited document and page with a link that opens the page in the viewer
+  - Claude is told to answer only from the pages, quote figures exactly, put MRWA requirements first, and flag drafts, superseded documents, VicRoads documents and project TMPs
+  - Choice of model in Settings: Opus 5.5 (default, most accurate), Sonnet 5.5, Haiku 5.5
+  - API key can be set once on the server (`ANTHROPIC_API_KEY` in Vercel) or saved on each phone
+  - Ticking documents in the Ask tab limits the search to those documents
+- Document summary and diagram analysis routes now also use Claude (`z-ai-web-dev-sdk` no longer used)
+- One shared Claude settings box on the Settings page, Settings drawer and Q&A page
+
+### Added
+
+- `scripts/build-library-text.py` – extracts page-by-page text from the library PDFs into `data/library-text/` (re-run when library documents change)
+- `src/lib/library-search.ts` (page search), `src/lib/claude.ts` (Claude API), `src/lib/ai-settings.ts`, `src/components/ClaudeAiSettings.tsx`
+- `ANTHROPIC_API_KEY` and `CLAUDE_MODEL` in `.env.example`
+
+### Notes
+
+- Old z.ai keys saved on phones are ignored; a Claude key is needed
+- MRWA Spec 202 is an image-only PDF, so its text cannot be searched
+
+---
+
 ## [1.36.0] - 2026-12-10
 
 ### Added

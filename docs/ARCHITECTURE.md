@@ -1,6 +1,6 @@
 # TC Work Zone Locator
 
-## Version 1.36.0
+## Version 1.37.0
 
 **Complete Layout & Functionality Documentation**
 
@@ -360,7 +360,7 @@ Fixed at bottom-left of map:
 
 ### 8.1 Header
 
-- Version: "v1.36.0"
+- Version: "v1.37.0"
 - Storage mode: "Local Storage"
 - Back to Work Zone Locator button
 
@@ -472,10 +472,12 @@ Columns: ID, Road, SLK, Direction, Sign Type, Front Speed, Back Speed, Actions
 - "Clear" button deselects all documents
 - Selection count shows correctly
 
-### 11.4 AI Response
+### 11.4 AI Response (Claude)
 
-- Answer displays in formatted text
-- Source documents shown with badges
+- Header shows "Claude Ready" when a server or device key is available; ⚙️ Claude opens the shared Claude settings
+- Answer displays in formatted text with [S#] page references
+- Sources list shows each cited document and page; tapping opens `/library/viewer/[docId]/[page]`
+- Model used is shown under the sources
 - "Save" button opens save dialog
 - "Copy" button copies answer to clipboard
 
@@ -770,6 +772,9 @@ Community-verified corrections to MRWA speed zone data. Stored in localStorage, 
 | qa-storage              | Q&A history storage                               |
 | summaries-storage       | AI document summaries storage                     |
 | cycle-timer-storage     | Cycle timer CRUD with laps                        |
+| claude                  | Claude Messages API helper (server)               |
+| library-search          | BM25 page search over library PDF text (server)   |
+| ai-settings             | Claude key and model saved on the device          |
 | slk-marks-storage       | Mark SLK list storage and share-text builder      |
 | traffic-counter-storage | Traffic counter session storage                   |
 | traffic-event-logger    | Traffic event logging with Google Sheets sync     |
@@ -808,7 +813,11 @@ Community-verified corrections to MRWA speed zone data. Stored in localStorage, 
 
 ## 20. Version History
 
-### 1.36.0 (Current) - Mark SLK Tool
+### 1.37.0 (Current) - Claude AI Q&A
+
+- **AI Q&A** (`/qa`) now uses Claude with library page search and page citations
+
+### 1.36.0 - Mark SLK Tool
 
 - **Mark SLK** (`/mark-slk`) — Record SLKs by GPS or by hand, choose True Left / True Right, and send the list by text, email or share sheet
 

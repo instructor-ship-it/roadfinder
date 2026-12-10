@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { ClaudeAiSettings } from '@/components/ClaudeAiSettings';
 import {
   Select,
   SelectContent,
@@ -130,10 +131,6 @@ export default function SettingsPage() {
   const [regions, setRegions] = useState<string[]>([]);
   const [windGustThreshold, setWindGustThreshold] = useState(60);
 
-  // AI settings state
-  const [aiApiKey, setAiApiKey] = useState('');
-  const [aiTestingKey, setAiTestingKey] = useState(false);
-
   // Load settings from localStorage
   useEffect(() => {
     // GPS settings
@@ -143,6 +140,8 @@ export default function SettingsPage() {
     const savedLag = localStorage.getItem('gps_lag_compensation');
     const savedLookahead = localStorage.getItem('speed_lookahead_time');
 
+    // Reading saved preferences from localStorage on first load
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (savedEkf !== null) setEkfEnabled(savedEkf === 'true');
     if (savedUncertainty !== null) setShowUncertainty(savedUncertainty === 'true');
     if (savedEarly !== null) setEarlyWarnings(savedEarly === 'true');
@@ -155,10 +154,6 @@ export default function SettingsPage() {
 
     if (savedRegion) setDefaultRegion(savedRegion);
     if (savedWindGust) setWindGustThreshold(parseInt(savedWindGust) || 60);
-
-    // AI settings
-    const savedKey = localStorage.getItem('ai_api_key') || '';
-    setAiApiKey(savedKey);
 
     // Load regions
     const loadRegions = async () => {
@@ -178,36 +173,6 @@ export default function SettingsPage() {
   // Save handlers
   const saveGpsSetting = (key: string, value: boolean | number) => {
     localStorage.setItem(key, String(value));
-  };
-
-  const saveAiApiKey = () => {
-    localStorage.setItem('ai_api_key', aiApiKey);
-    alert('✓ API key saved!');
-  };
-
-  const testAiConnection = async () => {
-    if (!aiApiKey) {
-      alert('Please enter an API key first');
-      return;
-    }
-    setAiTestingKey(true);
-    try {
-      const response = await fetch('/api/ai/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ apiKey: aiApiKey }),
-      });
-      const data = await response.json();
-      if (data.success) {
-        alert('✓ Connection successful!');
-      } else {
-        alert('✗ ' + (data.error || 'Connection failed'));
-      }
-    } catch {
-      alert('✗ Connection failed: Network error');
-    } finally {
-      setAiTestingKey(false);
-    }
   };
 
   return (
@@ -383,30 +348,9 @@ export default function SettingsPage() {
       </Section>
 
       {/* AI ASSISTANT Section */}
-      <Section icon="🤖" title="AI Assistant">
-        <div className="py-3 space-y-2">
-          <input
-            type="password"
-            value={aiApiKey}
-            onChange={(e) => setAiApiKey(e.target.value)}
-            placeholder="Enter API key"
-            className="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
-          />
-          <div className="flex gap-2">
-            <Button onClick={saveAiApiKey} className="flex-1 bg-cyan-600 hover:bg-cyan-700 h-9">
-              Save Key
-            </Button>
-            <Button
-              onClick={testAiConnection}
-              disabled={aiTestingKey}
-              className="bg-gray-700 hover:bg-gray-600 h-9"
-            >
-              {aiTestingKey ? 'Testing...' : 'Test'}
-            </Button>
-          </div>
-          <p className="text-xs text-amber-500/80 mt-1">
-            ⚠️ Key stored locally. Only use on trusted devices.
-          </p>
+      <Section icon="🤖" title="AI Assistant (Claude)">
+        <div className="py-3">
+          <ClaudeAiSettings />
         </div>
       </Section>
 

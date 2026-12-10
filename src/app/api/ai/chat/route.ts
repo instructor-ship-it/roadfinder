@@ -1,107 +1,172 @@
 import { NextResponse } from 'next/server';
+import {
+  callClaude,
+  pickModel,
+  resolveApiKey,
+  FAST_CLAUDE_MODEL,
+  type ClaudeMessage,
+} from '@/lib/claude';
+import { searchLibrary, libraryAvailable, type LibraryPage } from '@/lib/library-search';
 
 /**
- * Chat with z.ai API
+ * AI Q&A – answer a question from the document library using Claude
  * POST /api/ai/chat
- * Body: { apiKey?: string, messages: ChatMessage[], context?: string }
+ * Body: { apiKey?: string, model?: string, messages: {role, content}[], docIds?: string[] }
  *
- * Uses z.ai public API: https://api.z.ai/api/paas/v4/chat/completions
+ * 1. Claude Haiku suggests extra search words for the question (cheap, fast)
+ * 2. The library pages that best match are found (src/lib/library-search.ts)
+ * 3. The chosen Claude model answers using only those pages, citing them as [S1], [S2]…
+ *
+ * Returns: { success, answer, sources: [{ n, docId, shortTitle, title, page, url }], model, keySource }
  */
+
+export const maxDuration = 120;
+
+const SYSTEM_PROMPT = `You are the document assistant in the TC Work Zone Locator app, used by traffic controllers and traffic management staff in Western Australia.
+
+Answer the question using ONLY the numbered document excerpts provided ([S1], [S2] …). Each excerpt is one PDF page and shows the document, its type and status.
+
+Rules:
+- Every requirement, number or rule you state must come from an excerpt. Put the excerpt number in square brackets straight after it, e.g. "The taper must be at least 60 m [S3]."
+- Quote figures exactly as written (distances, speeds, times, spacings) with their units, and include any conditions attached to them (speed zone, road type, day/night, etc.).
+- If the excerpts do not answer the question, or only partly answer it, say so plainly. Say what is missing and which document would probably cover it. Do not fill gaps from general knowledge.
+- Where an MRWA document and an Austroads document (AGTTM, Quick Guide) differ, give the MRWA requirement first, because it applies on WA roads, and note the difference.
+- Treat documents marked draft as proposals, superseded documents as no longer in force, VicRoads documents as Victorian, and traffic management plans (TMP) as specific to that one project. Say so when you rely on them.
+- If excerpts conflict, show both and say which document each comes from.
+- Be practical and concise. Plain language. Use short paragraphs or a list for steps. Use a small table only when comparing values.
+- Do not add a sources list at the end – the app shows the sources.
+- This is guidance from the documents, not a substitute for the approved TGS/TMP or a qualified person's judgement; mention that only when the answer is safety-critical.`;
+
+function describeDoc(p: LibraryPage): string {
+  const bits = [p.agency, p.type?.replace(/-/g, ' '), p.status].filter(Boolean).join(', ');
+  return `${p.title}${bits ? ` (${bits})` : ''}`;
+}
+
+async function suggestSearchTerms(apiKey: string, question: string): Promise<string[]> {
+  const result = await callClaude({
+    apiKey,
+    model: FAST_CLAUDE_MODEL,
+    maxTokens: 1500,
+    timeoutMs: 20_000,
+    messages: [
+      {
+        role: 'user',
+        content: `A traffic controller in Western Australia asked: "${question}"
+
+List 6-12 search words or short phrases that would appear in Australian temporary traffic management documents (Austroads AGTTM, Main Roads WA Code of Practice, WHS laws) on the pages that answer this. Include technical terms and synonyms (e.g. "taper", "lateral shift", "TGS", "traffic guidance scheme", "advance warning", "sign spacing").
+
+Reply with only a JSON array of strings.`,
+      },
+    ],
+  });
+  if (!result.ok) return [];
+  const match = result.text.match(/\[[\s\S]*\]/);
+  if (!match) return [];
+  try {
+    const arr = JSON.parse(match[0]);
+    return Array.isArray(arr) ? arr.filter((t) => typeof t === 'string').slice(0, 15) : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { apiKey, messages, context } = body;
+    const { apiKey, model: requestedModel, messages, docIds } = body as {
+      apiKey?: string;
+      model?: string;
+      messages?: ClaudeMessage[];
+      docIds?: string[];
+    };
 
-    if (!messages || !Array.isArray(messages)) {
+    if (!Array.isArray(messages) || messages.length === 0) {
+      return NextResponse.json({ success: false, error: 'A question is required' }, { status: 400 });
+    }
+
+    const { key, source: keySource } = resolveApiKey(apiKey);
+    if (!key) {
       return NextResponse.json(
-        { success: false, error: 'Messages array is required' },
+        {
+          success: false,
+          error: 'No Claude API key is set up. Add one in Settings, or ask the app owner to set ANTHROPIC_API_KEY.',
+        },
         { status: 400 }
       );
     }
 
-    if (!apiKey) {
-      return NextResponse.json(
-        { success: false, error: 'API key is required. Configure it in Settings.' },
-        { status: 400 }
-      );
+    const model = pickModel(requestedModel);
+    const history = messages
+      .filter((m) => (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+      .slice(-6);
+    const lastUserIdx = history.map((m) => m.role).lastIndexOf('user');
+    const lastContent = lastUserIdx >= 0 ? history[lastUserIdx].content : '';
+    const question = typeof lastContent === 'string' ? lastContent.trim() : '';
+    if (!question) {
+      return NextResponse.json({ success: false, error: 'A question is required' }, { status: 400 });
     }
 
-    // Build system message with context if provided
-    const systemMessage = context
-      ? {
-          role: 'system' as const,
-          content: `You are a helpful assistant for Traffic Controllers in Western Australia. Answer questions based on the following document context:\n\n${context}`,
-        }
-      : {
-          role: 'system' as const,
-          content:
-            'You are a helpful assistant for Traffic Controllers in Western Australia. Answer questions about traffic management, WHS, and road work procedures. Be concise and practical.',
-        };
+    // Find the pages that matter
+    let pages: LibraryPage[] = [];
+    if (libraryAvailable()) {
+      const terms = await suggestSearchTerms(key, question);
+      pages = searchLibrary(question, terms, Array.isArray(docIds) ? docIds : []);
+    }
 
-    // z.ai API endpoint (from docs.z.ai)
-    const apiUrl = 'https://api.z.ai/api/paas/v4/chat/completions';
+    const excerpts = pages.length
+      ? pages
+          .map((p, i) => `[S${i + 1}] ${describeDoc(p)} — page ${p.page}\n${p.text}`)
+          .join('\n\n---\n\n')
+      : '(No matching pages were found in the library.)';
 
-    // Make the API request
-    const response = await fetch(apiUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'glm-4-plus',
-        messages: [systemMessage, ...messages],
-      }),
+    const userTurn: ClaudeMessage = {
+      role: 'user',
+      content: `Document excerpts:\n\n${excerpts}\n\n===\n\nQuestion: ${question}`,
+    };
+    // Earlier turns of the conversation (must start with a user turn)
+    const priorTurns = history.slice(0, lastUserIdx);
+    while (priorTurns.length && priorTurns[0].role !== 'user') priorTurns.shift();
+
+    const result = await callClaude({
+      apiKey: key,
+      model,
+      system: SYSTEM_PROMPT,
+      messages: [...priorTurns, userTurn],
+      maxTokens: 8000,
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('AI API error:', response.status, errorText);
-
-      // Parse error for better messages
-      try {
-        const errorJson = JSON.parse(errorText);
-        const errorCode = errorJson.error?.code;
-        const errorMsg = errorJson.error?.message || errorJson.error?.code;
-
-        if (errorCode === '1113' || errorMsg?.includes('Insufficient balance')) {
-          return NextResponse.json({
-            success: false,
-            error:
-              'Insufficient API balance. Please add credits to your z.ai account at z.ai/manage-apikey/billing',
-            needsCredits: true,
-          });
-        }
-
-        if (errorCode === '1211' || errorMsg?.includes('Unknown Model')) {
-          return NextResponse.json({
-            success: false,
-            error: 'API key may be invalid or not have access to this model.',
-          });
-        }
-
-        return NextResponse.json({
-          success: false,
-          error: errorMsg || `API error: ${response.status}`,
-        });
-      } catch {
-        // Not JSON, return raw error
-        return NextResponse.json({
-          success: false,
-          error: `API returned ${response.status}: ${errorText.slice(0, 200)}`,
-        });
-      }
+    if (!result.ok) {
+      return NextResponse.json({
+        success: false,
+        error: result.error,
+        needsCredits: result.needsCredits,
+        invalidKey: result.invalidKey,
+        keySource,
+      });
     }
 
-    const data = await response.json();
-
-    // Extract the assistant's response
-    const assistantMessage = data.choices?.[0]?.message?.content || '';
+    // Only list the pages Claude actually cited
+    const cited = new Set<number>();
+    for (const m of result.text.matchAll(/\[S(\d+)\]/g)) cited.add(Number(m[1]));
+    const sources = pages
+      .map((p, i) => ({
+        n: i + 1,
+        docId: p.docId,
+        shortTitle: p.shortTitle,
+        title: p.title,
+        page: p.page,
+        url: `/library/viewer/${p.docId}/${p.page}`,
+      }))
+      .filter((s) => cited.has(s.n));
 
     return NextResponse.json({
       success: true,
-      answer: assistantMessage,
-      usage: data.usage,
+      answer: result.text,
+      sources,
+      pagesSearched: pages.length,
+      model: result.model || model,
+      keySource,
+      usage: result.usage,
     });
   } catch (error) {
     console.error('AI chat error:', error);

@@ -4,7 +4,7 @@
 
 ### Complete Reference for All Data APIs and Sources
 
-**Version: 1.36.0**
+**Version: 1.37.0**
 
 **Date: April 2026**
 
@@ -282,8 +282,8 @@ The application provides internal API routes that aggregate data from multiple s
 | /api/intersections              | GET      | Cross road detection using MRWA nodes             |
 | /api/nearest-intersections      | GET      | Find nearest intersections for emergency location |
 | /api/toilets                    | GET      | National Public Toilet Map data for WA            |
-| /api/ai/chat                    | POST     | AI chat completions using z.ai API                |
-| /api/ai/verify                  | POST     | Verifies AI API key validity                      |
+| /api/ai/chat                    | POST     | Claude answer from library pages, with sources    |
+| /api/ai/verify                  | GET/POST | Claude server-key status / test a key             |
 | /api/documents                  | GET      | Lists available documents                         |
 | /api/documents/summarize        | POST     | AI document summarization                         |
 | /api/documents/analyze-diagrams | POST     | AI diagram analysis                               |

@@ -3,6 +3,12 @@ const nextConfig = {
   output: 'standalone',
   reactStrictMode: true,
 
+  // Ship the library page text (built by scripts/build-library-text.py)
+  // with the AI Q&A route so it can search the documents
+  outputFileTracingIncludes: {
+    '/api/ai/chat': ['./data/library-text/**/*'],
+  },
+
   // Allow cross-origin requests from preview environment
   allowedDevOrigins: [
     '.space.z.ai',

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { callClaude, pickModel, resolveApiKey } from '@/lib/claude';
 
 /**
  * Document Summarization API
@@ -6,7 +7,8 @@ import { NextResponse } from 'next/server';
  *
  * Body: {
  *   documentId: string,
- *   apiKey: string,
+ *   apiKey?: string (not needed when ANTHROPIC_API_KEY is set on the server),
+ *   model?: string,
  *   extractType: 'abstract' | 'keywords' | 'sections' | 'full'
  * }
  *
@@ -178,9 +180,10 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!apiKey) {
+    const { key } = resolveApiKey(apiKey);
+    if (!key) {
       return NextResponse.json(
-        { success: false, error: 'API key is required. Configure it in Settings.' },
+        { success: false, error: 'Claude API key is required. Configure it in Settings.' },
         { status: 400 }
       );
     }
@@ -246,52 +249,22 @@ export async function POST(request: Request) {
       extractedText.slice(0, 15000)
     );
 
-    // Call z.ai API
-    const apiUrl = 'https://api.z.ai/api/paas/v4/chat/completions';
-
-    const aiResponse = await fetch(apiUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'glm-4-plus',
-        messages: [
-          {
-            role: 'system',
-            content:
-              'You are an expert in traffic management and road safety documentation for Western Australia. Extract and summarize information accurately and professionally.',
-          },
-          {
-            role: 'user',
-            content: prompt,
-          },
-        ],
-        temperature: 0.3, // Lower temperature for more consistent extraction
-      }),
+    // Call Claude
+    const aiResult = await callClaude({
+      apiKey: key,
+      model: pickModel(body.model),
+      maxTokens: 8000,
+      system:
+        'You are an expert in traffic management and road safety documentation for Western Australia. Extract and summarize information accurately and professionally.',
+      messages: [{ role: 'user', content: prompt }],
     });
 
-    if (!aiResponse.ok) {
-      const errorText = await aiResponse.text();
-      console.error('AI API error:', aiResponse.status, errorText);
-
-      try {
-        const errorJson = JSON.parse(errorText);
-        return NextResponse.json({
-          success: false,
-          error: errorJson.error?.message || `API error: ${aiResponse.status}`,
-        });
-      } catch {
-        return NextResponse.json({
-          success: false,
-          error: `API returned ${aiResponse.status}`,
-        });
-      }
+    if (!aiResult.ok) {
+      return NextResponse.json({ success: false, error: aiResult.error });
     }
 
-    const data = await aiResponse.json();
-    const extractedContent = data.choices?.[0]?.message?.content || '';
+    const data = { usage: aiResult.usage };
+    const extractedContent = aiResult.text;
 
     // For structured extraction, parse the JSON response
     if (extractType === 'structured') {

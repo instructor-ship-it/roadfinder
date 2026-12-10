@@ -2,7 +2,7 @@
 
 **Data Dictionary**
 
-Version 1.36.0
+Version 1.37.0
 
 Comprehensive Data Structure Reference
 
@@ -836,7 +836,8 @@ For both-ways mode, the worst case (higher queue) direction is used.
 | cycleTimers          | CycleTimer[]          | Cycle timer records        |
 | tc-slk-marks         | SlkMarksState         | Mark SLK list              |
 | trafficEventLogger   | TrafficEventState     | Traffic event logger state |
-| ai_api_key           | string                | AI API key for Q&A         |
+| claude_api_key       | string                | Claude API key (device)    |
+| claude_model         | string                | Chosen Claude model        |
 
 ### 13.2 OfflineToggles
 

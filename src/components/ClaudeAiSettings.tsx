@@ -1,0 +1,154 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import {
+  CLAUDE_MODEL_OPTIONS,
+  fetchAiServerStatus,
+  getClaudeKey,
+  getClaudeModel,
+  setClaudeKey,
+  setClaudeModel,
+} from '@/lib/ai-settings';
+
+interface Props {
+  /** Called after the key or model changes, with whether Claude can now be used */
+  onChange?: (ready: boolean) => void;
+}
+
+/**
+ * Claude AI settings: shows whether a server key is set up, lets the user
+ * pick the model, and (if there is no server key) enter and test their own key.
+ * Used on the Settings page, in the Settings drawer and on the Q&A page.
+ */
+export function ClaudeAiSettings({ onChange }: Props) {
+  const [serverKey, setServerKey] = useState<boolean | null>(null);
+  const [key, setKey] = useState('');
+  const [model, setModel] = useState('claude-opus-5-5');
+  const [testing, setTesting] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  useEffect(() => {
+    setKey(getClaudeKey());
+    setModel(getClaudeModel());
+    fetchAiServerStatus().then((s) => {
+      setServerKey(s.serverKey);
+      onChange?.(s.serverKey || Boolean(getClaudeKey()));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const save = () => {
+    setClaudeKey(key);
+    setMessage({ ok: true, text: key.trim() ? 'Key saved on this device.' : 'Key removed.' });
+    onChange?.(Boolean(serverKey) || Boolean(key.trim()));
+  };
+
+  const test = async () => {
+    setTesting(true);
+    setMessage(null);
+    try {
+      const res = await fetch('/api/ai/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ apiKey: serverKey ? undefined : key.trim() }),
+      });
+      const data = await res.json();
+      setMessage(
+        data.success
+          ? { ok: true, text: '✓ Claude is connected and working.' }
+          : { ok: false, text: `✗ ${data.error || 'Connection failed'}` }
+      );
+    } catch {
+      setMessage({ ok: false, text: '✗ No connection – check your signal.' });
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  const changeModel = (id: string) => {
+    setModel(id);
+    setClaudeModel(id);
+  };
+
+  return (
+    <div className="space-y-3">
+      {/* Status */}
+      {serverKey === null ? (
+        <p className="text-xs text-gray-400">Checking Claude setup…</p>
+      ) : serverKey ? (
+        <p className="text-xs text-green-300 bg-green-900/30 border border-green-800 rounded p-2">
+          ✓ Claude is set up for everyone using this app – no key needed on this phone.
+        </p>
+      ) : (
+        <p className="text-xs text-gray-300">
+          Enter a Claude API key from <span className="text-cyan-400">platform.claude.com</span> (API
+          Keys). It is kept on this device only.
+        </p>
+      )}
+
+      {/* Model */}
+      <div>
+        <label className="block text-xs text-gray-400 mb-1">Claude model</label>
+        <div className="space-y-1" role="radiogroup" aria-label="Claude model">
+          {CLAUDE_MODEL_OPTIONS.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              role="radio"
+              aria-checked={model === o.id}
+              onClick={() => changeModel(o.id)}
+              className={`w-full text-left px-3 py-2 rounded border text-sm transition-colors ${
+                model === o.id
+                  ? 'bg-cyan-900/40 border-cyan-600 text-white'
+                  : 'bg-gray-800 border-gray-700 text-gray-300 hover:bg-gray-700'
+              }`}
+            >
+              <span className="font-medium">{o.label}</span>
+              <span className="block text-xs text-gray-400">{o.hint}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Device key (only when the server has none) */}
+      {serverKey === false && (
+        <div className="space-y-2">
+          <input
+            type="password"
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+            placeholder="Claude API key (sk-ant-…)"
+            autoComplete="off"
+            className="w-full px-3 py-2 rounded bg-gray-800 border border-gray-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
+          />
+          <div className="flex gap-2">
+            <Button onClick={save} className="flex-1 bg-cyan-600 hover:bg-cyan-700 h-9">
+              Save Key
+            </Button>
+            <Button
+              onClick={test}
+              disabled={testing || !key.trim()}
+              className="bg-gray-700 hover:bg-gray-600 h-9"
+            >
+              {testing ? 'Testing…' : 'Test'}
+            </Button>
+          </div>
+          <p className="text-xs text-amber-500/80">⚠️ Only save a key on a phone you trust.</p>
+        </div>
+      )}
+
+      {serverKey && (
+        <Button onClick={test} disabled={testing} className="w-full bg-gray-700 hover:bg-gray-600 h-9">
+          {testing ? 'Testing…' : 'Test Claude connection'}
+        </Button>
+      )}
+
+      {message && (
+        <p className={`text-xs ${message.ok ? 'text-green-300' : 'text-red-300'}`}>{message.text}</p>
+      )}
+    </div>
+  );
+}
+
+export default ClaudeAiSettings;

@@ -21,6 +21,17 @@ import {
   type QaEntry,
 } from '@/lib/qa-storage';
 import { usePromptDialog } from '@/components/ui/prompt-dialog';
+import { ClaudeAiSettings } from '@/components/ClaudeAiSettings';
+import { fetchAiServerStatus, getClaudeKey, getClaudeModel } from '@/lib/ai-settings';
+
+interface AiSource {
+  n: number;
+  docId: string;
+  shortTitle: string;
+  title: string;
+  page: number;
+  url: string;
+}
 
 // Types
 interface SearchableDocument {
@@ -48,12 +59,13 @@ export default function QaPage() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   // AI direct chat state
-  const [aiApiKey, setAiApiKey] = useState('');
+  const [aiReady, setAiReady] = useState(false);
   const [aiAnswer, setAiAnswer] = useState<string | null>(null);
+  const [aiSources, setAiSources] = useState<AiSource[]>([]);
+  const [aiModelUsed, setAiModelUsed] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [showApiKeyInput, setShowApiKeyInput] = useState(false);
-  const [aiTestingKey, setAiTestingKey] = useState(false);
 
   // Load documents and saved Q&As on mount
   useEffect(() => {
@@ -105,9 +117,8 @@ export default function QaPage() {
     loadDocuments();
     loadSavedQAs();
 
-    // Load API key from localStorage
-    const savedKey = localStorage.getItem('ai_api_key') || '';
-    setAiApiKey(savedKey);
+    // Claude can be used if the server has a key or this phone has one
+    fetchAiServerStatus().then((st) => setAiReady(st.serverKey || Boolean(getClaudeKey())));
   }, []);
 
   // Toggle document selection
@@ -170,38 +181,30 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
     setGeneratedPrompt(prompt);
   };
 
-  // Ask AI directly (requires API key)
+  // Ask Claude directly (needs a key on the server or on this phone)
   const askAiDirectly = async () => {
     if (!question.trim()) return;
 
-    // Check for API key
-    const key = localStorage.getItem('ai_api_key') || aiApiKey;
-    if (!key) {
-      setAiError('Please configure your z.ai API key first.');
+    if (!aiReady) {
+      setAiError('Claude is not set up yet. Tap ⚙️ Claude to add an API key.');
       return;
     }
-
-    const docsToSearch =
-      selectedDocs.size > 0 ? documents.filter((d) => selectedDocs.has(d.id)) : documents;
-
-    // Build context from document titles
-    const context = docsToSearch
-      .slice(0, 10)
-      .map((d) => `Document: ${d.title} (${d.id})`)
-      .join('\n');
 
     setAiLoading(true);
     setAiError(null);
     setAiAnswer(null);
+    setAiSources([]);
+    setAiModelUsed(null);
 
     try {
       const response = await fetch('/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          apiKey: key,
+          apiKey: getClaudeKey() || undefined,
+          model: getClaudeModel(),
           messages: [{ role: 'user', content: question }],
-          context,
+          docIds: Array.from(selectedDocs),
         }),
       });
 
@@ -209,6 +212,8 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
 
       if (data.success) {
         setAiAnswer(data.answer);
+        setAiSources(data.sources || []);
+        setAiModelUsed(data.model || null);
       } else {
         setAiError(data.error || 'Failed to get answer');
       }
@@ -219,23 +224,31 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
     }
   };
 
+  // Answer text with its source list, for saving and copying
+  const answerWithSources = (): string => {
+    if (!aiAnswer) return '';
+    if (!aiSources.length) return aiAnswer;
+    const list = aiSources.map((src) => `[S${src.n}] ${src.shortTitle}, page ${src.page}`).join('\n');
+    return `${aiAnswer}\n\n**Sources**\n${list}`;
+  };
+
   // Save AI answer to history
   const saveAiAnswer = () => {
     if (!aiAnswer || !question) return;
 
-    const docsToSearch =
-      selectedDocs.size > 0 ? documents.filter((d) => selectedDocs.has(d.id)) : documents;
+    const citedDocs = Array.from(new Map(aiSources.map((src) => [src.docId, src])).values());
 
     const entry = saveQaEntry({
       question,
-      answer: aiAnswer,
-      documents: docsToSearch.slice(0, 10).map((d) => d.id),
-      documentNames: docsToSearch.slice(0, 10).map((d) => d.shortTitle),
-      category: 'AI Chat',
+      answer: answerWithSources(),
+      documents: citedDocs.map((d) => d.docId),
+      documentNames: citedDocs.map((d) => d.shortTitle),
+      category: 'AI Chat (Claude)',
     });
 
     setSavedQAs((prev) => [entry, ...prev]);
     setAiAnswer(null);
+    setAiSources([]);
     setQuestion('');
     alert('Saved to Q&A history!');
   };
@@ -562,88 +575,35 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
           <TabsContent value="ask" className="space-y-4">
             {/* Mode indicator & API Key config */}
             <div
-              className={`rounded-lg p-4 border text-sm ${aiApiKey ? 'bg-green-900/30 border-green-700' : 'bg-blue-900/30 border-blue-700'}`}
+              className={`rounded-lg p-4 border text-sm ${aiReady ? 'bg-green-900/30 border-green-700' : 'bg-blue-900/30 border-blue-700'}`}
             >
               <div className="flex items-center justify-between mb-2">
-                <h3 className={`font-semibold ${aiApiKey ? 'text-green-300' : 'text-blue-300'}`}>
-                  {aiApiKey ? '🤖 AI Chat Ready' : '📋 Prompt Generation Mode'}
+                <h3 className={`font-semibold ${aiReady ? 'text-green-300' : 'text-blue-300'}`}>
+                  {aiReady ? '🤖 Claude Ready' : '📋 Prompt Generation Mode'}
                 </h3>
                 <Button
                   size="sm"
                   onClick={() => setShowApiKeyInput(!showApiKeyInput)}
                   className="bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs"
                 >
-                  {showApiKeyInput ? '✕ Close' : '⚙️ API Key'}
+                  {showApiKeyInput ? '✕ Close' : '⚙️ Claude'}
                 </Button>
               </div>
 
-              {aiApiKey ? (
+              {aiReady ? (
                 <p className="text-green-200">
-                  Ask questions and get direct AI responses. Your API key is configured.
+                  Claude searches the library documents and answers with page references.
                 </p>
               ) : (
                 <p className="text-blue-200">
-                  Generate prompts to use with any AI assistant (ChatGPT, Claude, etc.), or
-                  configure your API key below for direct AI chat.
+                  Generate prompts to use with any AI assistant, or tap ⚙️ Claude to set up direct
+                  answers from the library documents.
                 </p>
               )}
 
-              {/* API Key Input Section */}
               {showApiKeyInput && (
-                <div className="mt-3 pt-3 border-t border-gray-700 space-y-2">
-                  <label className="block text-xs text-gray-400">z.ai API Key</label>
-                  <div className="flex gap-2">
-                    <Input
-                      type="password"
-                      placeholder="Enter your API key"
-                      value={aiApiKey}
-                      onChange={(e) => setAiApiKey(e.target.value)}
-                      className="bg-gray-800 border-gray-600 text-white flex-1 h-9"
-                    />
-                    <Button
-                      onClick={() => {
-                        localStorage.setItem('ai_api_key', aiApiKey);
-                        setShowApiKeyInput(false);
-                        alert('✓ API key saved!');
-                      }}
-                      className="bg-cyan-600 hover:bg-cyan-700 h-9"
-                    >
-                      Save
-                    </Button>
-                    <Button
-                      onClick={async () => {
-                        if (!aiApiKey) {
-                          alert('Please enter an API key first');
-                          return;
-                        }
-                        setAiTestingKey(true);
-                        try {
-                          const response = await fetch('/api/ai/verify', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ apiKey: aiApiKey }),
-                          });
-                          const data = await response.json();
-                          if (data.success) {
-                            alert('✓ API key is valid!');
-                          } else {
-                            alert('✗ API key verification failed');
-                          }
-                        } catch {
-                          alert('✗ Connection failed');
-                        } finally {
-                          setAiTestingKey(false);
-                        }
-                      }}
-                      disabled={aiTestingKey}
-                      className="bg-gray-700 hover:bg-gray-600 h-9"
-                    >
-                      {aiTestingKey ? 'Testing...' : 'Test'}
-                    </Button>
-                  </div>
-                  <p className="text-xs text-gray-500">
-                    Get your API key from z.ai. The key is stored locally on your device.
-                  </p>
+                <div className="mt-3 pt-3 border-t border-gray-700">
+                  <ClaudeAiSettings onChange={setAiReady} />
                 </div>
               )}
             </div>
@@ -660,17 +620,17 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
                   onKeyDown={(e) =>
-                    e.key === 'Enter' && (aiApiKey ? askAiDirectly() : generatePrompt())
+                    e.key === 'Enter' && (aiReady ? askAiDirectly() : generatePrompt())
                   }
                   className="bg-gray-700 border-gray-600 text-white flex-1"
                 />
-                {aiApiKey ? (
+                {aiReady ? (
                   <Button
                     onClick={askAiDirectly}
                     disabled={!question.trim() || aiLoading}
                     className="bg-green-600 hover:bg-green-700 px-6 disabled:opacity-50"
                   >
-                    {aiLoading ? '🤔 Thinking...' : '🤖 Ask AI'}
+                    {aiLoading ? '🔎 Searching…' : '🤖 Ask Claude'}
                   </Button>
                 ) : (
                   <Button
@@ -683,8 +643,8 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                 )}
               </div>
               <p className="text-xs text-gray-500 mt-2">
-                {aiApiKey
-                  ? 'Press Enter or click Ask AI to get an answer directly.'
+                {aiReady
+                  ? 'Claude reads the most relevant pages of the library (or only the documents you tick below) and cites them. Answers can take up to a minute.'
                   : 'Press Enter or click Generate Prompt to create a prompt you can use with any AI assistant.'}
               </p>
             </div>
@@ -725,7 +685,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
               >
                 <div className="flex items-center justify-between mb-3">
                   <h3 className={`font-semibold ${aiError ? 'text-red-300' : 'text-green-300'}`}>
-                    {aiError ? '❌ Error' : '✅ AI Answer'}
+                    {aiError ? '❌ Error' : '✅ Claude’s Answer'}
                   </h3>
                   {aiAnswer && (
                     <div className="flex gap-2">
@@ -736,7 +696,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                         💾 Save to Answers
                       </Button>
                       <Button
-                        onClick={() => copyToClipboard(aiAnswer)}
+                        onClick={() => copyToClipboard(answerWithSources())}
                         className="bg-blue-600 hover:bg-blue-700 text-sm"
                       >
                         {copied ? '✓ Copied!' : '📋 Copy'}
@@ -751,15 +711,34 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{aiAnswer}</ReactMarkdown>
                   </div>
                 ) : null}
-                {aiAnswer && selectedDocs.size > 0 && (
-                  <p className="text-xs text-gray-500 mt-3">
-                    Sources:{' '}
-                    {documents
-                      .filter((d) => selectedDocs.has(d.id))
-                      .slice(0, 10)
-                      .map((d) => d.shortTitle)
-                      .join(', ')}
-                  </p>
+                {aiAnswer && (
+                  <div className="mt-3 pt-3 border-t border-green-800/60">
+                    {aiSources.length > 0 ? (
+                      <>
+                        <p className="text-xs font-semibold text-gray-300 mb-1">Sources</p>
+                        <ul className="space-y-1">
+                          {aiSources.map((src) => (
+                            <li key={src.n} className="text-xs">
+                              <button
+                                onClick={() => router.push(src.url)}
+                                className="text-cyan-400 hover:underline text-left"
+                              >
+                                [S{src.n}] {src.shortTitle}, page {src.page}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : (
+                      <p className="text-xs text-amber-300">
+                        No document pages were cited – treat this answer with caution.
+                      </p>
+                    )}
+                    <p className="text-[11px] text-gray-500 mt-2">
+                      {aiModelUsed ? `Answered by ${aiModelUsed}. ` : ''}Check the source pages
+                      before relying on an answer.
+                    </p>
+                  </div>
                 )}
               </div>
             )}
