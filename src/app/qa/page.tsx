@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -46,7 +46,8 @@ export default function QaPage() {
   const promptDialog = usePromptDialog();
 
   // State
-  const [activeTab, setActiveTab] = useState('answers');
+  const [activeTab, setActiveTab] = useState('ask');
+  const answerRef = useRef<HTMLDivElement>(null);
   const [documents, setDocuments] = useState<SearchableDocument[]>([]);
   const [selectedDocs, setSelectedDocs] = useState<Set<string>>(new Set());
   const [question, setQuestion] = useState('');
@@ -65,7 +66,6 @@ export default function QaPage() {
   const [aiModelUsed, setAiModelUsed] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
-  const [showApiKeyInput, setShowApiKeyInput] = useState(false);
 
   // Load documents and saved Q&As on mount
   useEffect(() => {
@@ -217,6 +217,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
       } else {
         setAiError(data.error || 'Failed to get answer');
       }
+      setTimeout(() => answerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
     } catch (err) {
       setAiError(err instanceof Error ? err.message : 'Network error');
     } finally {
@@ -387,7 +388,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                 ← Back
               </Button>
               <div>
-                <h1 className="text-xl font-bold text-white">🤖 AI Q&A Assistant</h1>
+                <h1 className="text-xl font-bold text-white">🤖 Ask the Documents</h1>
                 <p className="text-xs text-gray-500">{APP_VERSION}</p>
               </div>
             </div>
@@ -407,16 +408,16 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-2 bg-gray-700 border border-gray-600 mb-6 h-12">
             <TabsTrigger
-              value="answers"
-              className="text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=inactive]:hover:bg-gray-600 transition-colors"
-            >
-              📚 Answers ({savedQAs.length})
-            </TabsTrigger>
-            <TabsTrigger
               value="ask"
               className="text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=inactive]:hover:bg-gray-600 transition-colors"
             >
-              💬 Ask a Question
+              💬 Ask
+            </TabsTrigger>
+            <TabsTrigger
+              value="answers"
+              className="text-gray-300 data-[state=active]:bg-blue-600 data-[state=active]:text-white data-[state=inactive]:hover:bg-gray-600 transition-colors"
+            >
+              📚 Saved ({savedQAs.length})
             </TabsTrigger>
           </TabsList>
 
@@ -573,137 +574,73 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
 
           {/* ASK TAB */}
           <TabsContent value="ask" className="space-y-4">
-            {/* Mode indicator & API Key config */}
-            <div
-              className={`rounded-lg p-4 border text-sm ${aiReady ? 'bg-green-900/30 border-green-700' : 'bg-blue-900/30 border-blue-700'}`}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <h3 className={`font-semibold ${aiReady ? 'text-green-300' : 'text-blue-300'}`}>
-                  {aiReady ? '🤖 Claude Ready' : '📋 Prompt Generation Mode'}
-                </h3>
-                <Button
-                  size="sm"
-                  onClick={() => setShowApiKeyInput(!showApiKeyInput)}
-                  className="bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs"
-                >
-                  {showApiKeyInput ? '✕ Close' : '⚙️ Claude'}
-                </Button>
-              </div>
+            {/* Question */}
+            <div className="bg-gray-800 rounded-lg p-4 border border-gray-700 space-y-3">
+              <label htmlFor="qa-question" className="block text-base font-semibold text-white">
+                Ask a question
+              </label>
+              <textarea
+                id="qa-question"
+                rows={3}
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey && aiReady) {
+                    e.preventDefault();
+                    askAiDirectly();
+                  }
+                }}
+                enterKeyHint="send"
+                placeholder="e.g. What taper length do I need for a lane closure in an 80 km/h zone?"
+                className="w-full px-3 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white text-base focus:outline-none focus:ring-2 focus:ring-cyan-500"
+              />
 
               {aiReady ? (
-                <p className="text-green-200">
-                  Claude searches the library documents and answers with page references.
-                </p>
+                <Button
+                  onClick={askAiDirectly}
+                  disabled={!question.trim() || aiLoading}
+                  className="w-full h-12 text-base font-semibold bg-green-600 hover:bg-green-700 disabled:opacity-50"
+                >
+                  {aiLoading ? '🔎 Reading the documents…' : '🤖 Get answer'}
+                </Button>
               ) : (
-                <p className="text-blue-200">
-                  Generate prompts to use with any AI assistant, or tap ⚙️ Claude to set up direct
-                  answers from the library documents.
-                </p>
-              )}
-
-              {showApiKeyInput && (
-                <div className="mt-3 pt-3 border-t border-gray-700">
+                <div className="rounded-lg bg-blue-900/30 border border-blue-700 p-3 space-y-3">
+                  <p className="text-sm text-blue-200">
+                    Claude isn’t set up on this phone yet. Paste your Claude API key below, tap
+                    Save Key, and the Get answer button will appear.
+                  </p>
                   <ClaudeAiSettings onChange={setAiReady} />
                 </div>
               )}
-            </div>
 
-            {/* Question Input */}
-            <div className="bg-gray-800 rounded-lg p-4 border border-gray-700">
-              <label className="block text-sm font-medium text-gray-300 mb-2">
-                Ask a question about traffic management, WHS, or road work:
-              </label>
-              <div className="flex gap-2">
-                <Input
-                  type="text"
-                  placeholder="e.g., What are the speed zone requirements for TC positions?"
-                  value={question}
-                  onChange={(e) => setQuestion(e.target.value)}
-                  onKeyDown={(e) =>
-                    e.key === 'Enter' && (aiReady ? askAiDirectly() : generatePrompt())
-                  }
-                  className="bg-gray-700 border-gray-600 text-white flex-1"
-                />
-                {aiReady ? (
-                  <Button
-                    onClick={askAiDirectly}
-                    disabled={!question.trim() || aiLoading}
-                    className="bg-green-600 hover:bg-green-700 px-6 disabled:opacity-50"
-                  >
-                    {aiLoading ? '🔎 Searching…' : '🤖 Ask Claude'}
-                  </Button>
-                ) : (
-                  <Button
-                    onClick={generatePrompt}
-                    disabled={!question.trim()}
-                    className="bg-blue-600 hover:bg-blue-700 px-6 disabled:opacity-50"
-                  >
-                    📋 Generate Prompt
-                  </Button>
-                )}
-              </div>
-              <p className="text-xs text-gray-500 mt-2">
-                {aiReady
-                  ? 'Claude reads the most relevant pages of the library (or only the documents you tick below) and cites them. Answers can take up to a minute.'
-                  : 'Press Enter or click Generate Prompt to create a prompt you can use with any AI assistant.'}
-              </p>
-            </div>
-
-            {/* Generated Prompt */}
-            {generatedPrompt && (
-              <div className="bg-green-900/30 border border-green-700 rounded-lg p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-semibold text-green-300">✅ Your Prompt is Ready!</h3>
-                  <div className="flex gap-2">
-                    <Button
-                      onClick={() => copyToClipboard(generatedPrompt!)}
-                      className={copied ? 'bg-green-600' : 'bg-blue-600 hover:bg-blue-700'}
-                    >
-                      {copied ? '✓ Copied!' : '📋 Copy'}
-                    </Button>
-                    <Button
-                      onClick={() => setGeneratedPrompt(null)}
-                      className="bg-gray-700 hover:bg-gray-600 text-gray-300"
-                    >
-                      ✕ Clear
-                    </Button>
-                  </div>
-                </div>
-                <pre className="bg-gray-900 rounded p-3 text-sm text-gray-300 whitespace-pre-wrap overflow-x-auto max-h-64 overflow-y-auto">
-                  {generatedPrompt}
-                </pre>
-                <p className="text-green-200 text-sm mt-3">
-                  👆 Copy this prompt and paste it in your AI chat (ChatGPT, Claude, etc.)
+              {selectedDocs.size > 0 && (
+                <p className="text-xs text-cyan-300">
+                  Searching only {selectedDocs.size} chosen document
+                  {selectedDocs.size !== 1 ? 's' : ''} ·{' '}
+                  <button onClick={clearSelection} className="underline">
+                    search all
+                  </button>
                 </p>
+              )}
+            </div>
+
+            {/* Working */}
+            {aiLoading && (
+              <div className="rounded-lg p-4 border border-cyan-800 bg-cyan-900/20 text-sm text-cyan-200 flex items-center gap-3">
+                <span className="inline-block w-4 h-4 border-2 border-cyan-300 border-t-transparent rounded-full animate-spin" />
+                Claude is finding the right pages and reading them. This can take up to a minute.
               </div>
             )}
 
-            {/* AI Answer */}
+            {/* Answer */}
             {(aiAnswer || aiError) && (
               <div
-                className={`rounded-lg p-4 border ${aiError ? 'bg-red-900/30 border-red-700' : 'bg-green-900/30 border-green-700'}`}
+                ref={answerRef}
+                className={`rounded-lg p-4 border scroll-mt-24 ${aiError ? 'bg-red-900/30 border-red-700' : 'bg-green-900/20 border-green-700'}`}
               >
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className={`font-semibold ${aiError ? 'text-red-300' : 'text-green-300'}`}>
-                    {aiError ? '❌ Error' : '✅ Claude’s Answer'}
-                  </h3>
-                  {aiAnswer && (
-                    <div className="flex gap-2">
-                      <Button
-                        onClick={saveAiAnswer}
-                        className="bg-purple-600 hover:bg-purple-700 text-sm"
-                      >
-                        💾 Save to Answers
-                      </Button>
-                      <Button
-                        onClick={() => copyToClipboard(answerWithSources())}
-                        className="bg-blue-600 hover:bg-blue-700 text-sm"
-                      >
-                        {copied ? '✓ Copied!' : '📋 Copy'}
-                      </Button>
-                    </div>
-                  )}
-                </div>
+                <h3 className={`font-semibold mb-3 ${aiError ? 'text-red-300' : 'text-green-300'}`}>
+                  {aiError ? '❌ Couldn’t get an answer' : '✅ Answer'}
+                </h3>
                 {aiError ? (
                   <p className="text-red-200">{aiError}</p>
                 ) : aiAnswer ? (
@@ -711,96 +648,180 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{aiAnswer}</ReactMarkdown>
                   </div>
                 ) : null}
+
                 {aiAnswer && (
-                  <div className="mt-3 pt-3 border-t border-green-800/60">
-                    {aiSources.length > 0 ? (
-                      <>
-                        <p className="text-xs font-semibold text-gray-300 mb-1">Sources</p>
-                        <ul className="space-y-1">
-                          {aiSources.map((src) => (
-                            <li key={src.n} className="text-xs">
-                              <button
-                                onClick={() => router.push(src.url)}
-                                className="text-cyan-400 hover:underline text-left"
-                              >
-                                [S{src.n}] {src.shortTitle}, page {src.page}
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    ) : (
-                      <p className="text-xs text-amber-300">
-                        No document pages were cited – treat this answer with caution.
+                  <>
+                    <div className="mt-3 pt-3 border-t border-green-800/60">
+                      {aiSources.length > 0 ? (
+                        <>
+                          <p className="text-xs font-semibold text-gray-300 mb-1">
+                            Where this comes from (tap to open the page)
+                          </p>
+                          <ul className="space-y-1">
+                            {aiSources.map((src) => (
+                              <li key={src.n} className="text-sm">
+                                <button
+                                  onClick={() => router.push(src.url)}
+                                  className="text-cyan-400 hover:underline text-left"
+                                >
+                                  [S{src.n}] {src.shortTitle}, page {src.page}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      ) : (
+                        <p className="text-xs text-amber-300">
+                          No document pages were cited – treat this answer with caution.
+                        </p>
+                      )}
+                      <p className="text-[11px] text-gray-500 mt-2">
+                        {aiModelUsed ? `Answered by ${aiModelUsed}. ` : ''}Check the source pages
+                        before relying on an answer.
                       </p>
-                    )}
-                    <p className="text-[11px] text-gray-500 mt-2">
-                      {aiModelUsed ? `Answered by ${aiModelUsed}. ` : ''}Check the source pages
-                      before relying on an answer.
-                    </p>
-                  </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 mt-4">
+                      <Button
+                        onClick={saveAiAnswer}
+                        className="bg-purple-600 hover:bg-purple-700 text-sm"
+                      >
+                        💾 Save
+                      </Button>
+                      <Button
+                        onClick={() => copyToClipboard(answerWithSources())}
+                        className="bg-blue-600 hover:bg-blue-700 text-sm"
+                      >
+                        {copied ? '✓ Copied' : '📋 Copy'}
+                      </Button>
+                      <Button
+                        onClick={() => {
+                          setAiAnswer(null);
+                          setAiSources([]);
+                          setQuestion('');
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="bg-gray-700 hover:bg-gray-600 text-sm"
+                      >
+                        ➕ New
+                      </Button>
+                    </div>
+                  </>
                 )}
               </div>
             )}
 
-            {/* Document Selection */}
-            <div className="bg-gray-800 rounded-lg p-4 border border-gray-700">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-white">📄 Select Documents to Search</h3>
-                <div className="flex gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={selectAllDocuments}
-                    className="text-blue-400"
-                  >
-                    Select All
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={clearSelection}
-                    className="text-gray-400"
-                  >
-                    Clear
-                  </Button>
+            {/* More options */}
+            <details className="bg-gray-800 rounded-lg border border-gray-700 group">
+              <summary className="cursor-pointer select-none px-4 py-3 text-sm text-gray-300 list-none flex items-center justify-between">
+                <span>⚙️ More options</span>
+                <span className="text-gray-500 group-open:rotate-180 transition-transform">▾</span>
+              </summary>
+              <div className="px-4 pb-4 space-y-5">
+                {/* Document selection */}
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <h3 className="font-semibold text-white text-sm">
+                      📄 Search only certain documents
+                    </h3>
+                    <div className="flex gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={selectAllDocuments}
+                        className="text-blue-400 h-7 px-2"
+                      >
+                        All
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={clearSelection}
+                        className="text-gray-400 h-7 px-2"
+                      >
+                        None
+                      </Button>
+                    </div>
+                  </div>
+                  <p className="text-xs text-gray-500 mb-2">
+                    Leave all unticked to search the whole library (recommended).
+                  </p>
+                  {loadingDocs ? (
+                    <div className="text-center py-4 text-gray-400">Loading documents...</div>
+                  ) : (
+                    <div className="space-y-3 max-h-64 overflow-y-auto">
+                      {Object.entries(documentsByCategory).map(([category, docs]) => (
+                        <div key={category}>
+                          <p className="text-xs text-gray-500 uppercase mb-1">{category}</p>
+                          <div className="flex flex-wrap gap-2">
+                            {docs.map((doc) => (
+                              <button
+                                key={doc.id}
+                                onClick={() => toggleDocument(doc.id)}
+                                className={`px-3 py-1 rounded text-sm transition-colors ${
+                                  selectedDocs.has(doc.id)
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                                }`}
+                              >
+                                {selectedDocs.has(doc.id) ? '☑ ' : '☐ '}
+                                {doc.shortTitle}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
 
-              {loadingDocs ? (
-                <div className="text-center py-4 text-gray-400">Loading documents...</div>
-              ) : (
-                <div className="space-y-3 max-h-64 overflow-y-auto">
-                  {Object.entries(documentsByCategory).map(([category, docs]) => (
-                    <div key={category}>
-                      <p className="text-xs text-gray-500 uppercase mb-1">{category}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {docs.map((doc) => (
-                          <button
-                            key={doc.id}
-                            onClick={() => toggleDocument(doc.id)}
-                            className={`px-3 py-1 rounded text-sm transition-colors ${
-                              selectedDocs.has(doc.id)
-                                ? 'bg-blue-600 text-white'
-                                : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                            }`}
-                          >
-                            {selectedDocs.has(doc.id) ? '☑ ' : '☐ '}
-                            {doc.shortTitle}
-                          </button>
-                        ))}
+                {/* Claude settings */}
+                {aiReady && (
+                  <div>
+                    <h3 className="font-semibold text-white text-sm mb-2">🤖 Claude settings</h3>
+                    <ClaudeAiSettings onChange={setAiReady} />
+                  </div>
+                )}
+
+                {/* Prompt for another AI */}
+                <div>
+                  <h3 className="font-semibold text-white text-sm mb-1">
+                    📋 Make a prompt for another AI app
+                  </h3>
+                  <p className="text-xs text-gray-500 mb-2">
+                    Turns your question into text you can paste into any AI chat app.
+                  </p>
+                  <Button
+                    onClick={generatePrompt}
+                    disabled={!question.trim()}
+                    className="w-full bg-gray-700 hover:bg-gray-600 disabled:opacity-50"
+                  >
+                    Make prompt
+                  </Button>
+                  {generatedPrompt && (
+                    <div className="mt-3 space-y-2">
+                      <pre className="bg-gray-900 rounded p-3 text-xs text-gray-300 whitespace-pre-wrap overflow-x-auto max-h-64 overflow-y-auto">
+                        {generatedPrompt}
+                      </pre>
+                      <div className="flex gap-2">
+                        <Button
+                          onClick={() => copyToClipboard(generatedPrompt!)}
+                          className={`flex-1 ${copied ? 'bg-green-600' : 'bg-blue-600 hover:bg-blue-700'}`}
+                        >
+                          {copied ? '✓ Copied!' : '📋 Copy prompt'}
+                        </Button>
+                        <Button
+                          onClick={() => setGeneratedPrompt(null)}
+                          className="bg-gray-700 hover:bg-gray-600 text-gray-300"
+                        >
+                          ✕
+                        </Button>
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
-              )}
-
-              <p className="text-xs text-gray-500 mt-3">
-                {selectedDocs.size === 0
-                  ? 'No documents selected - will search all documents'
-                  : `${selectedDocs.size} document${selectedDocs.size !== 1 ? 's' : ''} selected`}
-              </p>
-            </div>
+              </div>
+            </details>
           </TabsContent>
         </Tabs>
       </div>

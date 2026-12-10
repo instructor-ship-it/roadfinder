@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.37.0
+> **Current Version:** 1.37.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.37.0 (Current) - Claude AI Q&A
+### 1.37.1 (Current) - Simpler Ask screen
+
+- Q&A page opens on **Ask** with one question box and a **Get answer** button; the answer and its sources appear underneath
+- Document choice, Claude settings and prompt-for-another-AI moved under **More options**
+
+### 1.37.0 - Claude AI Q&A
 
 - **AI provider:** Claude (Anthropic) replaces z.ai for `/api/ai/chat`, `/api/ai/verify`, `/api/documents/summarize`, `/api/documents/analyze-diagrams`
 - **How answers are built (`/api/ai/chat`):**

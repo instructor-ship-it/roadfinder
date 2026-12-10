@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.37.1] - 2026-12-10
+
+### Changed
+
+- **Simpler Ask screen** – the Q&A page (now titled "Ask the Documents") opens on **Ask** with a large question box and one **Get answer** button; the answer appears directly below with its sources and Save / Copy / New buttons
+- If Claude isn't set up, the key box appears in place of the button
+- "Search only certain documents", Claude settings and "Make a prompt for another AI app" moved under **More options**
+- Saved answers tab renamed **Saved** and moved second
+
+---
+
 ## [1.37.0] - 2026-12-10
 
 ### Changed

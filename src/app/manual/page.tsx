@@ -387,8 +387,8 @@ export default function UserManualPage() {
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">🤖 AI Q&A Assistant</h3>
         <p class="mb-3">Ask questions about traffic management, sign usage, and road regulations. The Q&A page uses a tab-based layout:</p>
         <ul class="list-disc list-inside space-y-1 mb-3">
-          <li><strong>Answers Tab:</strong> View, search, and manage your saved Q&As. Filter by favorites, expand answers, copy to clipboard.</li>
-          <li><strong>Ask Tab:</strong> Enter questions and select documents to search. Choose between direct AI chat or prompt generation.</li>
+          <li><strong>Ask Tab (opens first):</strong> Type a question and tap <strong>Get answer</strong>. The answer appears underneath with the document pages it came from. Document choice, Claude settings and prompt generation are under <strong>More options</strong>.</li>
+          <li><strong>Saved Tab:</strong> View, search, and manage your saved answers. Filter by favorites, expand answers, copy to clipboard.</li>
         </ul>
         <p class="mb-2"><strong>Two Modes Available:</strong></p>
         <ul class="list-disc list-inside space-y-1 mb-3">

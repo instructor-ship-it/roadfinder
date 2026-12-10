@@ -1,4 +1,4 @@
-# TC Work Zone Locator - v1.37.0 Test Checklist
+# TC Work Zone Locator - v1.37.1 Test Checklist
 
 ## Pre-Test Setup
 
@@ -346,7 +346,7 @@
 - [ ] Settings → AI Assistant (Claude) shows "set up for everyone" when ANTHROPIC_API_KEY is set, otherwise a key box
 - [ ] Test with a valid key shows "Claude is connected and working"; a wrong key shows "not accepted"
 - [ ] Model choice (Opus / Sonnet / Haiku) is remembered
-- [ ] Ask tab shows "Claude Ready" once a key is available
+- [ ] Q&A page opens on Ask with a question box; Get answer button shows once a key is available (otherwise the key box shows)
 - [ ] Asking a question returns an answer with [S1]… references and a Sources list
 - [ ] Tapping a source opens the document viewer at that page
 - [ ] Ticking documents limits sources to those documents

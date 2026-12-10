@@ -1273,9 +1273,9 @@ Navigate to `/qa` from the Settings menu or Library page.
 
 ### 13.3 Asking Questions
 
-1. Enter your question in the text field
-2. Tick documents to search only those (optional – otherwise the whole library is searched)
-3. Press Enter or tap **Ask Claude** (answers can take up to a minute)
+1. Open **Library → AI Q&A Assistant**. The page opens on **Ask**.
+2. Type your question in the box
+3. Tap **Get answer** (answers can take up to a minute). To search only certain documents, open **More options** first
 4. Read the answer – each fact is followed by a reference such as [S1]
 5. Under **Sources**, tap a reference to open that document at that page and check it
 
