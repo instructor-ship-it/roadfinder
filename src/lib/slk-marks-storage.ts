@@ -7,12 +7,15 @@
  * @module lib/slk-marks-storage
  */
 
+/** TL = True Left (increasing SLK side), TR = True Right (decreasing SLK side) */
+export type SlkSide = 'TL' | 'TR';
+
 export interface SlkMark {
   id: string;
   road_id: string;
   road_name: string;
   slk: number;
-  carriageway: string | null;
+  side: SlkSide | null;
   lat: number | null;
   lon: number | null;
   note: string;
@@ -23,6 +26,8 @@ export interface SlkMark {
 export interface SlkMarksState {
   title: string;
   includeMapLinks: boolean;
+  /** Side chosen for the next mark – remembered between marks */
+  side: SlkSide;
   marks: SlkMark[];
 }
 
@@ -31,6 +36,7 @@ const STORAGE_KEY = 'tc-slk-marks';
 const DEFAULT_STATE: SlkMarksState = {
   title: '',
   includeMapLinks: true,
+  side: 'TL',
   marks: [],
 };
 
@@ -43,11 +49,24 @@ export function getSlkMarksState(): SlkMarksState {
     return {
       title: typeof parsed.title === 'string' ? parsed.title : '',
       includeMapLinks: parsed.includeMapLinks !== false,
-      marks: Array.isArray(parsed.marks) ? parsed.marks : [],
+      side: parsed.side === 'TR' ? 'TR' : 'TL',
+      marks: Array.isArray(parsed.marks) ? parsed.marks.map(normaliseMark) : [],
     };
   } catch {
     return { ...DEFAULT_STATE };
   }
+}
+
+/** Older saved marks stored a carriageway code instead of a side */
+function normaliseMark(m: any): SlkMark {
+  let side: SlkSide | null = m.side === 'TL' || m.side === 'TR' ? m.side : null;
+  if (!side && typeof m.carriageway === 'string') {
+    const c = m.carriageway.trim().toUpperCase();
+    if (c === 'L') side = 'TL';
+    if (c === 'R') side = 'TR';
+  }
+  const { carriageway: _old, ...rest } = m;
+  return { ...rest, side } as SlkMark;
 }
 
 export function saveSlkMarksState(state: SlkMarksState): void {
@@ -63,14 +82,10 @@ export function newMarkId(): string {
   return `slk-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-/** Carriageway code -> short label (L = True Left / increasing SLK, R = True Right / decreasing SLK) */
-export function carriagewayLabel(cwy: string | null | undefined): string {
-  if (!cwy) return '';
-  const c = cwy.trim().toUpperCase();
-  if (c === 'L' || c === 'LEFT') return 'Left cwy';
-  if (c === 'R' || c === 'RIGHT') return 'Right cwy';
-  if (c === 'S' || c === 'SINGLE') return 'Single cwy';
-  return `Cwy ${cwy}`;
+export function sideLabel(side: SlkSide | null | undefined): string {
+  if (side === 'TL') return 'True Left';
+  if (side === 'TR') return 'True Right';
+  return '';
 }
 
 export function formatMarkTime(iso: string): string {
@@ -89,11 +104,11 @@ export function mapsLink(lat: number, lon: number): string {
   return `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
 }
 
-/** One-line description of a mark, e.g. "H005 Great Eastern Hwy – SLK 123.45 (Left cwy)" */
+/** One-line description of a mark, e.g. "H005 Great Eastern Hwy – SLK 123.45 True Left" */
 export function describeMark(m: SlkMark): string {
   const road = [m.road_id, m.road_name].filter(Boolean).join(' ');
-  const cwy = carriagewayLabel(m.carriageway);
-  return `${road || 'Road ?'} – SLK ${m.slk.toFixed(2)}${cwy ? ` (${cwy})` : ''}`;
+  const side = sideLabel(m.side);
+  return `${road || 'Road ?'} – SLK ${m.slk.toFixed(2)}${side ? ` ${side}` : ''}`;
 }
 
 /** Build the message body sent by SMS, email or the share sheet. */

@@ -8,10 +8,11 @@ import { findRoadNearGps } from '@/lib/offline-db';
 import {
   type SlkMark,
   type SlkMarksState,
+  type SlkSide,
   getSlkMarksState,
   saveSlkMarksState,
   newMarkId,
-  carriagewayLabel,
+  sideLabel,
   formatMarkTime,
   mapsLink,
   buildShareText,
@@ -24,10 +25,9 @@ interface RoadLookup {
   road_id: string;
   road_name: string;
   slk: number;
-  carriageway: string | null;
 }
 
-/** Look up road + SLK: online MRWA service first (gives carriageway), offline data as fallback. */
+/** Look up road + SLK: online MRWA service first, offline data as fallback. */
 async function lookupRoad(lat: number, lon: number): Promise<RoadLookup | null> {
   if (typeof navigator === 'undefined' || navigator.onLine) {
     try {
@@ -42,7 +42,6 @@ async function lookupRoad(lat: number, lon: number): Promise<RoadLookup | null> 
             road_id: data.road_id,
             road_name: data.road_name || '',
             slk: data.slk,
-            carriageway: data.carriageway ?? null,
           };
         }
       }
@@ -53,7 +52,7 @@ async function lookupRoad(lat: number, lon: number): Promise<RoadLookup | null> 
 
   try {
     const r = await findRoadNearGps(lat, lon, 0.5);
-    if (r) return { road_id: r.road_id, road_name: r.road_name, slk: r.slk, carriageway: null };
+    if (r) return { road_id: r.road_id, road_name: r.road_name, slk: r.slk };
   } catch {
     // no offline data
   }
@@ -74,14 +73,45 @@ function getPosition(): Promise<GeolocationPosition> {
   });
 }
 
-const inputClass =
-  'w-full px-3 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500';
+/** True Left / True Right picker */
+function SideToggle({ value, onChange }: { value: SlkSide | null; onChange: (s: SlkSide) => void }) {
+  const opts: { v: SlkSide; label: string; hint: string }[] = [
+    { v: 'TL', label: 'True Left', hint: 'increasing SLK' },
+    { v: 'TR', label: 'True Right', hint: 'decreasing SLK' },
+  ];
+  return (
+    <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Side of road">
+      {opts.map((o) => (
+        <button
+          key={o.v}
+          type="button"
+          role="radio"
+          aria-checked={value === o.v}
+          onClick={() => onChange(o.v)}
+          className={`py-2 rounded-lg border text-sm font-semibold touch-manipulation transition-colors ${
+            value === o.v
+              ? 'bg-amber-500 border-amber-400 text-gray-900'
+              : 'bg-gray-800 border-gray-600 text-gray-300 hover:bg-gray-700'
+          }`}
+        >
+          {o.label}
+          <span className="block text-[10px] font-normal opacity-80">{o.hint}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const inputBase =
+  'px-3 py-2 rounded-lg bg-gray-700 border border-gray-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500';
+const inputClass = `w-full ${inputBase}`;
 
 export default function MarkSlkPage() {
   const confirm = useConfirm();
   const [state, setState] = useState<SlkMarksState>({
     title: '',
     includeMapLinks: true,
+    side: 'TL',
     marks: [],
   });
   const [loaded, setLoaded] = useState(false);
@@ -102,6 +132,7 @@ export default function MarkSlkPage() {
   const [eRoadName, setERoadName] = useState('');
   const [eSlk, setESlk] = useState('');
   const [eNote, setENote] = useState('');
+  const [eSide, setESide] = useState<SlkSide | null>(null);
 
   useEffect(() => {
     setState(getSlkMarksState());
@@ -138,7 +169,7 @@ export default function MarkSlkPage() {
         road_id: road.road_id,
         road_name: road.road_name,
         slk: Math.round(road.slk * 1000) / 1000,
-        carriageway: road.carriageway,
+        side: state.side,
         lat: latitude,
         lon: longitude,
         note: nextNote.trim(),
@@ -147,7 +178,10 @@ export default function MarkSlkPage() {
       };
       update((s) => ({ ...s, marks: [...s.marks, mark] }));
       setNextNote('');
-      toastSuccess(`Marked SLK ${mark.slk.toFixed(2)}`, `${road.road_id} ${road.road_name}`);
+      toastSuccess(
+        `Marked SLK ${mark.slk.toFixed(2)} ${sideLabel(mark.side)}`,
+        `${road.road_id} ${road.road_name}`
+      );
     } catch (e: any) {
       if (e?.code === 1) toastError('GPS permission denied', 'Allow location access and try again.');
       else if (e?.code === 3) toastError('GPS timed out', 'Try again with a clearer view of the sky.');
@@ -170,7 +204,7 @@ export default function MarkSlkPage() {
       road_id: mRoadId.trim().toUpperCase(),
       road_name: mRoadName.trim(),
       slk,
-      carriageway: null,
+      side: state.side,
       lat: null,
       lon: null,
       note: mNote.trim(),
@@ -181,7 +215,7 @@ export default function MarkSlkPage() {
     // Keep road ID / name for the next one – usually the same road
     setMSlk('');
     setMNote('');
-    toastSuccess(`Added SLK ${slk.toFixed(2)}`);
+    toastSuccess(`Added SLK ${slk.toFixed(2)} ${sideLabel(state.side)}`);
   };
 
   // ── Edit / delete ──────────────────────────────────────────────────────────
@@ -191,6 +225,7 @@ export default function MarkSlkPage() {
     setERoadName(m.road_name);
     setESlk(String(m.slk));
     setENote(m.note);
+    setESide(m.side);
   };
 
   const saveEdit = () => {
@@ -208,6 +243,7 @@ export default function MarkSlkPage() {
               road_id: eRoadId.trim().toUpperCase(),
               road_name: eRoadName.trim(),
               slk,
+              side: eSide,
               note: eNote.trim(),
             }
           : m
@@ -219,7 +255,7 @@ export default function MarkSlkPage() {
   const deleteMark = async (m: SlkMark) => {
     const ok = await confirm({
       title: 'Delete this mark?',
-      message: `SLK ${m.slk.toFixed(2)} on ${m.road_id}`,
+      message: `SLK ${m.slk.toFixed(2)} ${sideLabel(m.side)} on ${m.road_id}`,
       confirmLabel: 'Delete',
       variant: 'danger',
     });
@@ -283,6 +319,7 @@ export default function MarkSlkPage() {
 
       {/* Mark here */}
       <section className="py-4 border-b border-gray-800 space-y-2">
+        <SideToggle value={state.side} onChange={(v) => update((s) => ({ ...s, side: v }))} />
         <input
           type="text"
           value={nextNote}
@@ -316,14 +353,14 @@ export default function MarkSlkPage() {
                 value={mRoadId}
                 onChange={(e) => setMRoadId(e.target.value)}
                 placeholder="Road ID (H005)"
-                className={`${inputClass} w-1/3`}
+                className={`${inputBase} w-28 shrink-0`}
               />
               <input
                 type="text"
                 value={mRoadName}
                 onChange={(e) => setMRoadName(e.target.value)}
                 placeholder="Road name (optional)"
-                className={`${inputClass} flex-1`}
+                className={`${inputBase} flex-1 min-w-0`}
               />
             </div>
             <div className="flex gap-2">
@@ -334,21 +371,21 @@ export default function MarkSlkPage() {
                 value={mSlk}
                 onChange={(e) => setMSlk(e.target.value)}
                 placeholder="SLK"
-                className={`${inputClass} w-1/3`}
+                className={`${inputBase} w-28 shrink-0`}
               />
               <input
                 type="text"
                 value={mNote}
                 onChange={(e) => setMNote(e.target.value)}
                 placeholder="Note (optional)"
-                className={`${inputClass} flex-1`}
+                className={`${inputBase} flex-1 min-w-0`}
               />
             </div>
             <button
               onClick={handleAddManual}
               className="w-full py-2 rounded-lg bg-gray-600 text-white text-sm font-medium hover:bg-gray-500"
             >
-              Add to list
+              Add to list ({sideLabel(state.side)})
             </button>
           </div>
         )}
@@ -377,18 +414,19 @@ export default function MarkSlkPage() {
           {state.marks.map((m, i) =>
             editId === m.id ? (
               <li key={m.id} className="p-3 rounded-lg bg-gray-800 border border-cyan-700 space-y-2">
+                <SideToggle value={eSide} onChange={setESide} />
                 <div className="flex gap-2">
                   <input
                     value={eRoadId}
                     onChange={(e) => setERoadId(e.target.value)}
                     placeholder="Road ID"
-                    className={`${inputClass} w-1/3`}
+                    className={`${inputBase} w-28 shrink-0`}
                   />
                   <input
                     value={eRoadName}
                     onChange={(e) => setERoadName(e.target.value)}
                     placeholder="Road name"
-                    className={`${inputClass} flex-1`}
+                    className={`${inputBase} flex-1 min-w-0`}
                   />
                 </div>
                 <div className="flex gap-2">
@@ -399,13 +437,13 @@ export default function MarkSlkPage() {
                     value={eSlk}
                     onChange={(e) => setESlk(e.target.value)}
                     placeholder="SLK"
-                    className={`${inputClass} w-1/3`}
+                    className={`${inputBase} w-28 shrink-0`}
                   />
                   <input
                     value={eNote}
                     onChange={(e) => setENote(e.target.value)}
                     placeholder="Note"
-                    className={`${inputClass} flex-1`}
+                    className={`${inputBase} flex-1 min-w-0`}
                   />
                 </div>
                 <div className="flex gap-2">
@@ -429,9 +467,9 @@ export default function MarkSlkPage() {
                 <div className="flex-1 min-w-0">
                   <div className="text-white font-semibold">
                     SLK {m.slk.toFixed(2)}
-                    {m.carriageway && (
-                      <span className="ml-2 text-xs font-normal text-gray-400">
-                        {carriagewayLabel(m.carriageway)}
+                    {m.side && (
+                      <span className="ml-2 text-sm font-semibold text-amber-400">
+                        {sideLabel(m.side)}
                       </span>
                     )}
                   </div>
