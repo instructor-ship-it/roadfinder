@@ -41,6 +41,7 @@ export default function UserManualPage() {
           <li><strong>Speed Zone Display</strong> - See current speed limit with lookahead warnings</li>
           <li><strong>AfterCare Tracking</strong> - Track signage placed for later retrieval</li>
           <li><strong>Traffic Counter</strong> - Count vehicles and calculate lane capacity</li>
+          <li><strong>Mark SLK</strong> - Record several SLKs and send them by text or email</li>
           <li><strong>Cycle Timer</strong> - Monitor truck travel times with lap times</li>
           <li><strong>Traffic Event Logger</strong> - Log TC events with timestamps and GPS</li>
           <li><strong>Document Library</strong> - Access TMP documents and regulations</li>
@@ -102,6 +103,7 @@ export default function UserManualPage() {
           <li>AfterCare Jobs (localStorage)</li>
           <li>Traffic Counter (localStorage)</li>
           <li>Cycle Timer (localStorage)</li>
+          <li>Mark SLK list (localStorage; GPS lookup uses offline road data)</li>
           <li>Traffic Event Logger (localStorage, syncs when online)</li>
           <li>Signage Corridor (IndexedDB)</li>
           <li>TC Position Calculation (computed locally)</li>
@@ -275,10 +277,23 @@ export default function UserManualPage() {
       {
         id: 'tc-tools',
         title: '6. TC Tools',
-        keywords: ['tools', 'timer', 'counter', 'logger', 'traffic', 'cycle', 'event'],
+        keywords: ['tools', 'timer', 'counter', 'logger', 'traffic', 'cycle', 'event', 'mark', 'slk', 'sms', 'email'],
         content: `
         <h3 class="text-lg font-semibold text-cyan-400 mt-4 mb-2">Overview</h3>
-        <p class="mb-3">TC Tools are specialized utilities for Traffic Controllers. Access them from Settings → TC Tools section (expand the section first).</p>
+        <p class="mb-3">TC Tools are specialized utilities for Traffic Controllers. Access them from the <strong>Tools</strong> button on the bottom bar, or from Settings → TC Tools section (expand the section first).</p>
+
+        <h3 class="text-lg font-semibold text-cyan-400 mt-4 mb-2">📌 Mark SLK</h3>
+        <p class="mb-2">Record several SLKs on site and send them to others by text, email or any share app.</p>
+        <p class="mb-2"><strong>How to use:</strong></p>
+        <ul class="list-disc list-inside space-y-1 mb-3">
+          <li>Optional: type a job or description – it becomes the message heading</li>
+          <li>Choose <strong>True Left</strong> (increasing SLK) or <strong>True Right</strong> (decreasing SLK) – the choice is remembered</li>
+          <li>Optional: type a note, then tap <strong>Mark SLK here</strong> – GPS finds the road and SLK (offline road data is used without signal)</li>
+          <li>Or tap <strong>Enter an SLK by hand</strong> for a point you are not standing at</li>
+          <li>Edit ✏️ or delete 🗑️ marks, or Clear all to start again</li>
+          <li>Send with <strong>Text</strong>, <strong>Email</strong>, <strong>Share…</strong> or <strong>Copy</strong> – each line shows the time, road, SLK, side and note, with optional Google Maps links</li>
+        </ul>
+        <p class="text-sm text-gray-400 mb-3">Use Case: Record the start and end of works or hazard locations and send them to a supervisor or crew.</p>
 
         <h3 class="text-lg font-semibold text-cyan-400 mt-4 mb-2">⏱️ Cycle Timer</h3>
         <p class="mb-2">Monitor truck travel times and vehicle cycles with lap timing.</p>
@@ -535,7 +550,7 @@ export default function UserManualPage() {
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">Settings Sections</h3>
         <ul class="list-disc list-inside space-y-1 mb-3 text-sm">
-          <li><strong>🛠️ TC Tools</strong> - Cycle Timer, Traffic Counter, Event Logger, AfterCare, Set Distance</li>
+          <li><strong>🛠️ TC Tools</strong> - Mark SLK, Cycle Timer, Traffic Counter, Event Logger, AfterCare, Set Distance</li>
           <li><strong>📚 Library</strong> - Document registers, AI Q&A, TMP documents</li>
           <li><strong>⚙️ Preferences</strong> - GPS settings, default region, wind gust threshold, speed display</li>
           <li><strong>📍 GPS & Calibration</strong> - Lag compensation, calibration tool link</li>

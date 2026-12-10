@@ -1,4 +1,4 @@
-# TC Work Zone Locator - v1.35.0 Test Checklist
+# TC Work Zone Locator - v1.36.0 Test Checklist
 
 ## Pre-Test Setup
 
@@ -338,6 +338,41 @@
 
 - [ ] Delete button shows confirmation
 - [ ] Confirm removes override from list
+
+---
+
+## Mark SLK Tests (/mark-slk)
+
+### Page Load
+
+- [ ] Tools menu (bottom bar) shows "📌 Mark SLK" and opens `/mark-slk`
+- [ ] Settings drawer → TC Tools and Settings page also link to Mark SLK
+- [ ] Empty list shows "No SLKs yet" message
+
+### Marking
+
+- [ ] True Left / True Right buttons highlight the selected side and the choice is remembered after reload
+- [ ] "Mark SLK here" gets GPS, shows road ID, road name and SLK, with the chosen side
+- [ ] Note typed before marking is saved with the mark and the note box clears
+- [ ] With no signal and offline data downloaded, marking still finds the road
+- [ ] With no road within 500 m, an error shows and manual entry opens
+- [ ] "Enter an SLK by hand" adds a mark; road ID stays filled for the next entry
+
+### Editing
+
+- [ ] Edit changes road, SLK, side and note; Cancel leaves the mark unchanged
+- [ ] Delete asks for confirmation; Clear all removes every mark
+- [ ] Marks are still there after closing and reopening the app
+
+### Sending
+
+- [ ] Message shows heading with job description and date
+- [ ] Each line shows number, time, road, SLK and True Left / True Right, then note
+- [ ] Google Maps links appear only when "Include Google Maps links" is ticked, and only for GPS marks
+- [ ] Marks on different days show the date with the time
+- [ ] Text opens the SMS app with the message filled in
+- [ ] Email opens the mail app with subject and message filled in
+- [ ] Share… opens the phone share sheet; Copy puts the message on the clipboard
 
 ---
 

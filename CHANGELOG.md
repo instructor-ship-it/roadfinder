@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.36.0] - 2026-12-10
+
+### Added
+
+- **Mark SLK tool** (`/mark-slk`) — record several SLKs on site and send them to others
+  - **Mark SLK here** takes a GPS fix and looks up the road and SLK (online MRWA lookup via `/api/gps`, falling back to downloaded offline road data)
+  - **True Left / True Right** choice for each mark (True Left = increasing SLK, True Right = decreasing SLK); the last choice is remembered
+  - Optional note per mark (e.g. "start of works") and an optional job/description heading
+  - **Enter an SLK by hand** for points you are not standing at (road ID is kept for the next entry)
+  - Edit or delete any mark, or clear the whole list
+  - **Text**, **Email**, **Share…** and **Copy** buttons send a numbered list with the time of each mark, road, SLK, side, note and an optional Google Maps link (the date is added when marks span more than one day)
+  - Marks are kept on the device in localStorage (`tc-slk-marks`)
+- Mark SLK added to the bottom-bar **Tools** menu, the Settings drawer **TC Tools** section and the Settings page tools list
+
+---
+
 ## [1.35.0] - 2026-04-22
 
 ### Added

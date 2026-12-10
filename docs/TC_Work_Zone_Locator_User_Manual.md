@@ -2,9 +2,9 @@
 
 **User Manual**
 
-Version 1.35.0
+Version 1.36.0
 
-April 2026
+December 2026
 
 _For Traffic Controllers in Western Australia_
 
@@ -19,7 +19,7 @@ https://github.com/instructor-ship-it/roadfinder
 3. Offline Capability
 4. Home Page - Work Zone Lookup
 5. Drive Page - GPS Tracking
-6. TC Tools - Cycle Timer, Traffic Counter, Event Logger
+6. TC Tools - Mark SLK, Cycle Timer, Traffic Counter, Event Logger
 7. AfterCare - Signage Tracking
 8. AfterCare Map - Visual Sign Locator
 9. Overrides Page - Speed Sign Corrections
@@ -56,6 +56,7 @@ TC Work Zone Locator is a mobile-first web application designed specifically for
 - **PWA Support** - Install on your phone's home screen like a native app
 - **Library** - Access documentation and resources
 - **Traffic Counter** - Count vehicles for traffic studies
+- **Mark SLK** - Record several SLKs and send them by text or email
 - **Cycle Timer** - Monitor truck travel times with lap times
 - **Traffic Event Logger** - Log TC events with timestamps, GPS, and Google Sheets sync
 - **Q&A Assistant** - AI-powered help with questions (prompt generation or direct chat)
@@ -181,6 +182,7 @@ This is essential for Traffic Controllers working in remote areas of Western Aus
 | WHS Library             | Cached docs + IndexedDB  | ✓ Yes                                      |
 | Traffic Counter         | localStorage             | ✓ Yes                                      |
 | Cycle Timer             | localStorage             | ✓ Yes                                      |
+| Mark SLK                | localStorage + GPS       | ✓ Yes (offline road data needed for GPS)   |
 | Traffic Event Logger    | localStorage             | ✓ Yes (syncs when online)                  |
 | Saved Locations         | IndexedDB                | ✓ Yes (unlimited)                          |
 | Saved Locations Map     | OpenStreetMap tiles\*    | ✓ Yes                                      |
@@ -367,6 +369,7 @@ In Settings (☰), you'll find TC Tools:
 
 - **Set Distance** - GPS-based distance measurement tool
 - **Export Report** - Generate work zone report (PDF/text)
+- **Mark SLK** - Record SLKs and send them on
 - **AfterCare Signs** - Link to AfterCare page
 - **Traffic Counter** - Vehicle counting tool
 - **Cycle Timer** - Configurable traffic control timer
@@ -547,7 +550,7 @@ Turbo Mode significantly increases GPS polling frequency. The 5-minute auto-reve
 
 ## 6. TC Tools
 
-TC Tools are specialized utilities for Traffic Controllers. Access them from Settings (☰) → TC Tools section.
+TC Tools are specialized utilities for Traffic Controllers. Access them from the **Tools** button on the bottom bar, or from Settings (☰) → TC Tools section.
 
 ### 6.1 Cycle Timer
 
@@ -665,6 +668,52 @@ A contact directory for managing work-related contacts with job-based tagging. A
 - Contacts are saved immediately to localStorage
 
 **Use Case:** Keep a directory of supervisors, plant operators, and other key contacts organized by job role for quick access on site.
+
+### 6.6 Mark SLK
+
+Record several SLKs on site and send them to others by text message, email or any other app. Open it from **Tools → 📌 Mark SLK** (`/mark-slk`).
+
+**Recording SLKs:**
+
+1. (Optional) Type a job or description at the top — it becomes the heading of the message.
+2. Choose **True Left** (increasing SLK side) or **True Right** (decreasing SLK side). The choice stays selected for later marks until you change it.
+3. (Optional) Type a note for this point, e.g. "start of works".
+4. Tap **Mark SLK here**. The app takes a GPS fix, finds the nearest road within 500 m and records the road, SLK, side, time and position.
+   - With signal, the MRWA road service is used; without signal, the downloaded offline road data is used.
+   - If no road is found, the manual entry form opens.
+5. Repeat at each point.
+
+**Entering an SLK by hand:** tap **Enter an SLK by hand**, fill in the road ID (e.g. H005), optional road name, SLK and note, then **Add to list**. The road ID stays filled in for the next entry. The side chosen above is used.
+
+**Managing the list:**
+
+- Tap ✏️ to change a mark's road, SLK, side or note.
+- Tap 🗑️ to delete a mark, or **Clear all** to start a new list.
+- Marks are saved on the phone and stay there until you clear them.
+
+**Sending the list:**
+
+- **Text** – opens your SMS app with the message filled in
+- **Email** – opens your email app with a subject and the message
+- **Share…** – opens the phone's share sheet (WhatsApp, Teams, etc.)
+- **Copy** – copies the message to paste anywhere
+- Untick **Include Google Maps links** to leave the map links out.
+
+Example message:
+
+```
+Pothole repairs – SLK marks (Thu, 10/12/2026)
+
+1. 13:14 – H005 Great Eastern Hwy – SLK 23.42 True Left
+   Start of works
+   https://maps.google.com/?q=-31.893500,116.123400
+2. 13:20 – H005 Great Eastern Hwy – SLK 24.05 True Right
+   End of works
+```
+
+If the marks were taken on different days, the date is shown with each time (e.g. `10/12 13:14`).
+
+**Use Case:** Record the start and end of works, hazards or sign positions along a road and send the list to a supervisor or crew.
 
 ---
 
@@ -1307,7 +1356,7 @@ Access settings by tapping the ☰ (hamburger) icon in the header. A bottom shee
 
 | **Section**          | **Contents**                                                                                                                |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| TC Tools             | Set Distance, Export Report, AfterCare, Traffic Counter, Cycle Timer, Contact Directory, Event Logger                       |
+| TC Tools             | Set Distance, Export Report, Mark SLK, AfterCare, Traffic Counter, Cycle Timer, Contact Directory, Event Logger             |
 | Library              | Document Registers, AI Q&A, Expanded Library, TMP Documents                                                                 |
 | Preferences          | EKF Filtering, Uncertainty, Early Warnings, Speed Display, AfterCare Alerts, AfterCare Lookahead, Default Region, Wind Gust |
 | GPS & Calibration    | Lag Compensation, Calibration Tool link                                                                                     |

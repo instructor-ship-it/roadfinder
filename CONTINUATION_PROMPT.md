@@ -69,7 +69,7 @@ The "SIGNAGE CORRIDOR" section now correctly shows only actual intersections wit
 ## 🌐 GITHUB REPOSITORY
 
 - **URL:** https://github.com/instructor-ship-it/roadfinder.git
-- **Branches:** master, main (kept in sync)
+- **Branches:** main (default, deployed by Vercel); master is older and no longer kept in sync
 - **Push to both:**
   ```bash
   git push origin master

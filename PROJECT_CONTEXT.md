@@ -1,9 +1,9 @@
 # TC Work Zone Locator - Project Context
 
-> **Last Updated:** 2026-04-22
-> **Current Version:** 1.35.0
+> **Last Updated:** 2026-12-10
+> **Current Version:** 1.36.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
-> **Branches:** master, main (kept in sync)
+> **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
 
 ---
@@ -211,6 +211,7 @@ src/
 │   ├── qa/page.tsx           # AI Q&A assistant
 │   ├── library/page.tsx      # Document library
 │   ├── cycle-timer/page.tsx  # Cycle timer tool
+│   ├── mark-slk/page.tsx     # Mark SLK – record and send SLKs
 │   ├── contacts/page.tsx     # Contact directory
 │   ├── event-logger/page.tsx # Standalone event logger
 │   ├── settings/page.tsx     # Settings page
@@ -266,6 +267,7 @@ src/
 │   ├── fire-stations.ts     # Fire station data
 │   ├── contacts-storage.ts  # Contact directory storage
 │   ├── cycle-timer-storage.ts # Cycle timer lap storage
+│   ├── slk-marks-storage.ts # Mark SLK list storage and share text
 │   ├── saved-locations-db.ts # Saved locations IndexedDB storage
 │   ├── summaries-storage.ts # Document summary storage
 │   ├── config.ts            # App configuration
@@ -494,7 +496,18 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.35.0 (Current) - WHS Library Documents & Registry Updates
+### 1.36.0 (Current) - Mark SLK Tool
+
+- **Mark SLK** (`/mark-slk`) — record several SLKs and send them by text, email or share sheet
+  - GPS marking: `/api/gps` (MRWA Layer 17) first, `findRoadNearGps()` offline data as fallback
+  - User chooses True Left (increasing SLK) or True Right (decreasing SLK) per mark; carriageway from MRWA is not used
+  - Manual entry, edit, delete, clear all; optional note per mark and job heading
+  - Share text: numbered list with time (date added if marks span days), road, SLK, side, note, optional Google Maps link
+  - Storage: localStorage key `tc-slk-marks` (`src/lib/slk-marks-storage.ts`)
+- **Menus:** added to `TOOLS_ITEMS` in `bottom-nav.tsx`, SettingsDrawer TC Tools, Settings page tools list
+- **Files Added:** `src/app/mark-slk/page.tsx`, `src/lib/slk-marks-storage.ts`
+
+### 1.35.0 - WHS Library Documents & Registry Updates
 
 - **WHS Codes of Practice - All 4 Documents Now Available**
   - Downloaded Construction Work Code of Practice (Safe Work Australia, 13 pages)
@@ -1490,7 +1503,7 @@ None required - all APIs are free or use static data.
 
 `https://github.com/instructor-ship-it/roadfinder.git`
 
-Branches: `master` and `main` (kept in sync)
+Branches: `main` (default, deployed by Vercel); `master` is older and no longer kept in sync
 
 ---
 

@@ -1,7 +1,30 @@
 # TC Work Zone Locator - Work Log
 
-> **Last Updated:** 2026-04-22
-> **Current Version:** 1.35.0
+> **Last Updated:** 2026-12-10
+> **Current Version:** 1.36.0
+
+---
+
+## Task ID: 2026-12-10-001
+
+**Agent:** Claude
+**Task:** Mark SLK tool and documentation update (v1.36.0)
+
+### Work Log:
+
+- Added **Mark SLK** page (`/mark-slk`) and storage helper (`src/lib/slk-marks-storage.ts`)
+  - GPS marking (online `/api/gps`, offline `findRoadNearGps()` fallback) and manual entry
+  - True Left / True Right selector (replaced the earlier carriageway display at the user's request)
+  - Time of each mark added to the shared message
+  - Text (sms:), Email (mailto:), Share (Web Share API) and Copy
+- Added Mark SLK to bottom-bar Tools menu, Settings drawer and Settings page
+- Tested in a 390 px mobile viewport with Playwright (GPS lookup mocked); TypeScript and ESLint clean for new files
+- Documentation updated: README, CHANGELOG, PROJECT_CONTEXT, user manual, in-app manual, ARCHITECTURE, File Structure, Data Structures, API Reference, test checklists
+- Version bumped 1.35.0 → 1.36.0
+
+### Stage Summary:
+
+- Version check: all files at 1.36.0
 
 ---
 

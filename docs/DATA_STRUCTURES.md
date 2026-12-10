@@ -2,7 +2,7 @@
 
 **Data Dictionary**
 
-Version 1.35.0
+Version 1.36.0
 
 Comprehensive Data Structure Reference
 
@@ -834,6 +834,7 @@ For both-ways mode, the worst case (higher queue) direction is used.
 | offlineToggles       | OfflineToggles        | Data source toggles        |
 | trafficCountHistory  | TrafficCountRecord[]  | Traffic count records      |
 | cycleTimers          | CycleTimer[]          | Cycle timer records        |
+| tc-slk-marks         | SlkMarksState         | Mark SLK list              |
 | trafficEventLogger   | TrafficEventState     | Traffic event logger state |
 | ai_api_key           | string                | AI API key for Q&A         |
 
@@ -991,6 +992,31 @@ Completed lap record:
 | startTime | number         | Lap start timestamp                  |
 | endTime   | number \| null | Lap end timestamp (null if running)  |
 | duration  | number \| null | Lap duration in ms (null if running) |
+
+### 14.6 SlkMarksState
+
+Mark SLK list, stored in localStorage under `tc-slk-marks`:
+
+| **Field**       | **Type**     | **Description**                             |
+| --------------- | ------------ | ------------------------------------------- |
+| title           | string       | Job/description used as the message heading |
+| includeMapLinks | boolean      | Add Google Maps links to the shared message |
+| side            | 'TL' \| 'TR' | Side used for the next mark (remembered)    |
+| marks           | SlkMark[]    | Recorded marks, in the order taken          |
+
+### 14.7 SlkMark
+
+| **Field**  | **Type**             | **Description**                                       |
+| ---------- | -------------------- | ----------------------------------------------------- |
+| id         | string               | Unique mark ID                                        |
+| road_id    | string               | MRWA road ID (e.g. H005)                              |
+| road_name  | string               | Road name (may be empty for manual entries)           |
+| slk        | number               | SLK in km                                             |
+| side       | 'TL' \| 'TR' \| null | True Left (increasing SLK) or True Right (decreasing) |
+| lat / lon  | number \| null       | GPS position (null for manual entries)                |
+| note       | string               | Optional note                                         |
+| source     | 'gps' \| 'manual'    | How the mark was made                                 |
+| created_at | string               | ISO timestamp when the mark was made                  |
 
 ---
 

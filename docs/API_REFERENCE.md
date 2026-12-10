@@ -4,7 +4,7 @@
 
 ### Complete Reference for All Data APIs and Sources
 
-**Version: 1.35.0**
+**Version: 1.36.0**
 
 **Date: April 2026**
 

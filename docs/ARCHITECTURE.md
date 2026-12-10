@@ -1,6 +1,6 @@
 # TC Work Zone Locator
 
-## Version 1.35.0
+## Version 1.36.0
 
 **Complete Layout & Functionality Documentation**
 
@@ -119,6 +119,7 @@ The application has twenty-eight main pages:
 | Offline               | `/offline`                          | Offline status and data management      |
 | Contacts              | `/contacts`                         | Contact directory                       |
 | Cycle Timer           | `/cycle-timer`                      | Cycle timing tool                       |
+| Mark SLK              | `/mark-slk`                         | Record SLKs and send by text/email      |
 | Event Logger          | `/event-logger`                     | Traffic event logger                    |
 | Settings              | `/settings`                         | Settings page                           |
 | Manual                | `/manual`                           | User manual page                        |
@@ -359,7 +360,7 @@ Fixed at bottom-left of map:
 
 ### 8.1 Header
 
-- Version: "v1.35.0"
+- Version: "v1.36.0"
 - Storage mode: "Local Storage"
 - Back to Work Zone Locator button
 
@@ -769,6 +770,7 @@ Community-verified corrections to MRWA speed zone data. Stored in localStorage, 
 | qa-storage              | Q&A history storage                               |
 | summaries-storage       | AI document summaries storage                     |
 | cycle-timer-storage     | Cycle timer CRUD with laps                        |
+| slk-marks-storage       | Mark SLK list storage and share-text builder      |
 | traffic-counter-storage | Traffic counter session storage                   |
 | traffic-event-logger    | Traffic event logging with Google Sheets sync     |
 | traffic-calculations    | AADT, peak hour, heavy vehicle calculations       |
@@ -806,7 +808,11 @@ Community-verified corrections to MRWA speed zone data. Stored in localStorage, 
 
 ## 20. Version History
 
-### 1.35.0 (Current) - WHS Library Documents & Registry Updates
+### 1.36.0 (Current) - Mark SLK Tool
+
+- **Mark SLK** (`/mark-slk`) — Record SLKs by GPS or by hand, choose True Left / True Right, and send the list by text, email or share sheet
+
+### 1.35.0 - WHS Library Documents & Registry Updates
 
 - **WHS Library Documents** — Registry and viewer for WHS documents with TMP and PDF support
 - **Library TMP Viewer** (`/library/tmp/[region]/[document]`) — Browse TMP documents by region

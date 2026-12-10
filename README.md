@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.35.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.36.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -127,6 +127,16 @@ A mobile-friendly web application for Traffic Controller (TC) work zone planning
 - Timer with presets (3, 5, 15 minutes) or custom duration
 - Reference tables (Lane Capacity, Shuttle Flow, Volume Reduction, Queue Length)
 - GPS location capture with road ID/SLK
+
+### 📌 Mark SLK (v1.36+)
+
+- Record several SLKs on site and send them on by text, email or any share app
+- One-tap **Mark SLK here** using GPS (online MRWA lookup, offline road data as fallback)
+- Choose **True Left** (increasing SLK) or **True Right** (decreasing SLK) for each mark
+- Optional note per mark and a job/description heading for the message
+- Enter SLKs by hand, edit or delete marks
+- Message includes the time of each mark and optional Google Maps links
+- Persistent localStorage storage
 
 ### ⏱️ Cycle Timer
 
@@ -421,6 +431,7 @@ src/
 │   │   └── map/          # Override map view
 │   ├── contacts/         # Contact directory
 │   ├── cycle-timer/      # Cycle timer tool
+│   ├── mark-slk/         # Mark SLK – record and send SLKs
 │   ├── event-logger/     # Traffic event logger
 │   ├── offline/          # Offline management page
 │   ├── settings/         # Settings page
@@ -446,6 +457,7 @@ src/
 │   ├── traffic-event-logger.ts # Traffic event logging storage
 │   ├── cycle-timer-storage.ts  # Cycle timer data storage
 │   ├── contacts-storage.ts     # Contact directory storage
+│   ├── slk-marks-storage.ts    # Mark SLK storage and message text
 │   ├── toilet-map.ts     # National Public Toilet Map data
 │   ├── fire-stations.ts  # Fire station data utilities
 │   ├── push-notifications.ts   # Push notification utilities
@@ -529,7 +541,7 @@ src/
 
 This app uses **client-side storage only**:
 
-- **localStorage** — User preferences, AfterCare jobs, Q&A history, Contact directory, sort preferences
+- **localStorage** — User preferences, AfterCare jobs, Q&A history, Contact directory, Mark SLK list, sort preferences
 - **IndexedDB** — Offline road data, speed zones, signage, saved locations
 
 **Important**: All data is stored locally on your device. No data is sent to external servers unless you explicitly configure cloud sync.
@@ -569,7 +581,15 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.35.0 (Current) - WHS Library Documents & Registry Updates
+### 1.36.0 (Current) - Mark SLK Tool
+
+- **Mark SLK** (`/mark-slk`) — new tool under Tools to record several SLKs and send them by text or email
+  - GPS marking with online MRWA lookup and offline fallback, or manual entry
+  - True Left / True Right choice per mark, optional notes and job heading
+  - Message lists time, road, SLK, side, note and optional Google Maps link
+- Added to the bottom-bar Tools menu, Settings drawer TC Tools and Settings page
+
+### 1.35.0 - WHS Library Documents & Registry Updates
 
 - **WHS Codes of Practice** — All 4 documents now available with local PDFs
   - Downloaded Construction Work Code of Practice (Safe Work Australia, 13 pages)

@@ -2,7 +2,7 @@
 
 ## File Structure Documentation
 
-**Version 1.35.0**
+**Version 1.36.0**
 
 ---
 
@@ -52,6 +52,7 @@ The TC Work Zone Locator is a Next.js 16 application built with the App Router a
 | `library/tmp/[region]/page.tsx`             | TMP region viewer                                  |
 | `contacts/page.tsx`                         | Contact directory                                  |
 | `cycle-timer/page.tsx`                      | Cycle timer tool                                   |
+| `mark-slk/page.tsx`                         | Mark SLK – record and send SLKs                    |
 | `event-logger/page.tsx`                     | Traffic event logger                               |
 | `settings/page.tsx`                         | Settings page                                      |
 | `saved-locations/map/page.tsx`              | Saved locations map                                |
@@ -120,6 +121,7 @@ The TC Work Zone Locator is a Next.js 16 application built with the App Router a
 | `traffic-counter-storage.ts` | Traffic count record storage                                        |
 | `saved-locations-db.ts`      | Saved locations IndexedDB storage                                   |
 | `cycle-timer-storage.ts`     | Cycle timer storage                                                 |
+| `slk-marks-storage.ts`       | Mark SLK list storage and share text                                |
 | `traffic-event-logger.ts`    | Traffic event logger                                                |
 | `summaries-storage.ts`       | Document summaries storage                                          |
 | `fire-stations.ts`           | Fire station data                                                   |
@@ -451,6 +453,7 @@ The offline database is split into 12 modular files for maintainability:
 
 | Version   | Date       | Key Changes                                                                                                 |
 | --------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 1.36.0    | Dec 2026   | Mark SLK tool (record SLKs, True Left/Right, send by text/email)                                            |
 | 1.35.0    | May 2026   | Turbo Mode, Traffic Event Logger components, WHS Library, onboarding, saved locations map, API health check |
 | 1.34.1    | April 2026 | Phase 3 refactoring, component extraction, mrwaStatus type fix                                              |
 | 1.34.0    | April 2026 | IndexedDB for saved locations, unlimited storage, localStorage migration                                    |
