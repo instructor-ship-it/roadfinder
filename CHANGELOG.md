@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.41.1] - 2026-12-11
+
+### Changed
+
+- **PDF pages open fitted to the screen width** (about 63–70% on a phone) instead of 100%, which cut off the edges. Reset, double-tap, turning the page and rotating the phone go back to the fitted size; + / − and pinch still zoom
+
+### Fixed
+
+- The bottom menu bar covered the viewer's ← Prev / page / Next → bar on phones; the menu is now hidden in the PDF page viewer (use the ← at the top to go back)
+
+---
+
 ## [1.41.0] - 2026-12-11
 
 ### Added

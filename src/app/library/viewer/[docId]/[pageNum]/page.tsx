@@ -58,6 +58,9 @@ export default function PdfViewer() {
   const [summary, setSummary] = useState<DocumentSummary | null>(null);
   const [numPages, setNumPages] = useState<number>(0);
   const [scale, setScale] = useState(1.0);
+  // Zoom that fits the page to the screen width (worked out when the page loads)
+  const [fitScale, setFitScale] = useState(1.0);
+  const fitScaleRef = useRef(1.0);
   const [loading, setLoading] = useState(true);
   const [mounted, setMounted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -177,12 +180,48 @@ export default function PdfViewer() {
   }, []);
 
   const zoomOut = useCallback(() => {
-    setScale((s) => Math.max(s - 0.25, 0.5));
+    setScale((s) => Math.max(s - 0.25, Math.min(0.5, fitScaleRef.current)));
   }, []);
 
   const resetZoom = useCallback(() => {
-    setScale(1);
+    setScale(fitScaleRef.current);
+    setPosition({ x: 0, y: 0 });
   }, []);
+
+  // Fit the page to the screen width when it loads (and on rotation)
+  const pageWidthRef = useRef(0);
+  const applyFit = useCallback(() => {
+    const container = containerRef.current;
+    const pageWidth = pageWidthRef.current;
+    if (!container || !pageWidth) return;
+    const available = container.clientWidth - 8; // small margin
+    const fit = Math.max(0.2, Math.min(1, available / pageWidth));
+    fitScaleRef.current = fit;
+    setFitScale(fit);
+    setScale(fit);
+    setPosition({ x: 0, y: 0 });
+  }, []);
+
+  const onPageRenderSuccess = useCallback(
+    (page: { width: number }) => {
+      // page.width is the drawn width at scale 1 (before our zoom)
+      if (page.width && page.width !== pageWidthRef.current) {
+        pageWidthRef.current = page.width;
+        applyFit();
+      }
+    },
+    [applyFit]
+  );
+
+  useEffect(() => {
+    const onResize = () => applyFit();
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+    };
+  }, [applyFit]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -259,13 +298,13 @@ export default function PdfViewer() {
         touchState.current.initialDistance = getTouchDistance(e.touches);
         touchState.current.initialScale = scale;
         touchState.current.isPanning = false;
-      } else if (e.touches.length === 1 && scale > 1) {
+      } else if (e.touches.length === 1 && scale > fitScale + 0.01) {
         touchState.current.isPanning = true;
         touchState.current.lastX = e.touches[0].clientX;
         touchState.current.lastY = e.touches[0].clientY;
       }
     },
-    [scale]
+    [scale, fitScale]
   );
 
   const handleTouchMove = useCallback(
@@ -278,12 +317,16 @@ export default function PdfViewer() {
 
         if (initialDistance > 0) {
           const newScale = Math.max(
-            0.5,
+            Math.min(0.5, fitScale),
             Math.min(3, touchState.current.initialScale * (currentDistance / initialDistance))
           );
           setScale(newScale);
         }
-      } else if (e.touches.length === 1 && touchState.current.isPanning && scale > 1) {
+      } else if (
+        e.touches.length === 1 &&
+        touchState.current.isPanning &&
+        scale > fitScale + 0.01
+      ) {
         const dx = e.touches[0].clientX - touchState.current.lastX;
         const dy = e.touches[0].clientY - touchState.current.lastY;
 
@@ -293,7 +336,7 @@ export default function PdfViewer() {
         touchState.current.lastY = e.touches[0].clientY;
       }
     },
-    [scale, constrainPosition]
+    [scale, fitScale, constrainPosition]
   );
 
   const handleTouchEnd = useCallback(() => {
@@ -307,11 +350,11 @@ export default function PdfViewer() {
     (e: React.TouchEvent) => {
       const now = Date.now();
       if (now - lastTap.current < 300) {
-        if (scale > 1) {
-          setScale(1);
+        if (scale > fitScale + 0.01) {
+          setScale(fitScale);
           setPosition({ x: 0, y: 0 });
         } else {
-          setScale(2);
+          setScale(fitScale * 2);
           const container = containerRef.current?.getBoundingClientRect();
           if (container) {
             const tapX = e.touches[0].clientX - container.left - container.width / 2;
@@ -322,19 +365,19 @@ export default function PdfViewer() {
       }
       lastTap.current = now;
     },
-    [scale]
+    [scale, fitScale]
   );
 
   // Mouse wheel zoom
   const handleWheel = useCallback((e: React.WheelEvent) => {
     e.preventDefault();
     const delta = e.deltaY > 0 ? -0.1 : 0.1;
-    setScale((s) => Math.max(0.5, Math.min(3, s + delta)));
+    setScale((s) => Math.max(Math.min(0.5, fitScaleRef.current), Math.min(3, s + delta)));
   }, []);
 
-  // Reset position when page changes
+  // Back to fitted zoom when the page changes
   useEffect(() => {
-    setScale(1);
+    setScale(fitScaleRef.current);
     setPosition({ x: 0, y: 0 });
   }, [pageNum]);
 
@@ -532,7 +575,8 @@ export default function PdfViewer() {
                 pageNumber={pageNum}
                 renderTextLayer={false}
                 renderAnnotationLayer={false}
-                className="shadow-2xl max-w-full max-h-full object-contain pointer-events-none"
+                onRenderSuccess={onPageRenderSuccess}
+                className="shadow-2xl pointer-events-none"
                 loading={
                   <div className="flex items-center justify-center w-[600px] h-[800px] bg-gray-800">
                     <div className="text-center">

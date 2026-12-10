@@ -348,7 +348,8 @@ export function useShowBottomNav(): boolean {
   const pathname = usePathname();
 
   // Hide bottom nav on full-screen pages
-  const hideOnPages = ['/drive', '/calibrate', '/event-logger'];
+  // (the PDF page viewer has its own back button and Prev/Next bar, which the menu covered)
+  const hideOnPages = ['/drive', '/calibrate', '/event-logger', '/library/viewer'];
 
   return !hideOnPages.some((page) => pathname.startsWith(page));
 }

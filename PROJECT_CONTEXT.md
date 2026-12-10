@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.41.0
+> **Current Version:** 1.41.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.41.0 (Current) - Source links in saved answers
+### 1.41.1 (Current) - PDF viewer fits the screen
+
+- `/library/viewer/[docId]/[pageNum]`: zoom starts at fit-to-width (`fitScale` from `onRenderSuccess` page width ÷ container width, max 100%); Reset, double-tap, page change and rotation return to it; panning allowed above fit
+- Bottom menu hidden on `/library/viewer` (it covered the Prev/Next bar)
+
+### 1.41.0 - Source links in saved answers
 
 - `QaEntry.sources` (`QaSource[]`: n, docId, shortTitle, page) saved with each Claude answer; answer text saved without the source list
 - `splitAnswerSources()` reads the "**Sources**" list from answers saved before v1.41 so they get links too
