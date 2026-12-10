@@ -1,5 +1,12 @@
 import { NextResponse } from 'next/server';
-import { callClaude, resolveApiKey, malformedKeyMessage, FAST_CLAUDE_MODEL, CLAUDE_MODELS, pickModel } from '@/lib/claude';
+import {
+  callClaude,
+  resolveApiKey,
+  malformedKeyMessage,
+  FAST_CLAUDE_MODEL,
+  CLAUDE_MODELS,
+  pickModel,
+} from '@/lib/claude';
 
 /**
  * Claude connection status and key test
@@ -30,7 +37,11 @@ export async function POST(request: Request) {
     }
 
     if (malformed) {
-      return NextResponse.json({ success: false, error: malformedKeyMessage(source), keySource: source });
+      return NextResponse.json({
+        success: false,
+        error: malformedKeyMessage(source),
+        keySource: source,
+      });
     }
 
     const result = await callClaude({

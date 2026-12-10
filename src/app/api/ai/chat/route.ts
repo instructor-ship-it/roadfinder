@@ -82,7 +82,12 @@ Reply with only a JSON array of strings.`,
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { apiKey, model: requestedModel, messages, docIds } = body as {
+    const {
+      apiKey,
+      model: requestedModel,
+      messages,
+      docIds,
+    } = body as {
       apiKey?: string;
       model?: string;
       messages?: ClaudeMessage[];
@@ -90,7 +95,10 @@ export async function POST(request: Request) {
     };
 
     if (!Array.isArray(messages) || messages.length === 0) {
-      return NextResponse.json({ success: false, error: 'A question is required' }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: 'A question is required' },
+        { status: 400 }
+      );
     }
 
     const { key, source: keySource, malformed } = resolveApiKey(apiKey);
@@ -98,14 +106,19 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           success: false,
-          error: 'No Claude API key is set up. Add one in Settings, or ask the app owner to set ANTHROPIC_API_KEY.',
+          error:
+            'No Claude API key is set up. Add one in Settings, or ask the app owner to set ANTHROPIC_API_KEY.',
         },
         { status: 400 }
       );
     }
 
     if (malformed) {
-      return NextResponse.json({ success: false, error: malformedKeyMessage(keySource), keySource });
+      return NextResponse.json({
+        success: false,
+        error: malformedKeyMessage(keySource),
+        keySource,
+      });
     }
 
     const model = pickModel(requestedModel);
@@ -116,7 +129,10 @@ export async function POST(request: Request) {
     const lastContent = lastUserIdx >= 0 ? history[lastUserIdx].content : '';
     const question = typeof lastContent === 'string' ? lastContent.trim() : '';
     if (!question) {
-      return NextResponse.json({ success: false, error: 'A question is required' }, { status: 400 });
+      return NextResponse.json(
+        { success: false, error: 'A question is required' },
+        { status: 400 }
+      );
     }
 
     // Find the pages that matter

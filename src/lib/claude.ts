@@ -10,7 +10,10 @@
  * @module lib/claude
  */
 
-const CLAUDE_BASE_URL = (process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/$/, '');
+const CLAUDE_BASE_URL = (process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(
+  /\/$/,
+  ''
+);
 export const CLAUDE_API_URL = `${CLAUDE_BASE_URL}/v1/messages`;
 export const CLAUDE_API_VERSION = '2026-10-21';
 
@@ -128,21 +131,35 @@ function explainError(status: number, body: string): ClaudeResult {
   }
 
   if (status === 401 || type === 'authentication_error') {
-    return { ok: false, text: '', invalidKey: true, error: 'The Claude API key was not accepted. Check it was copied correctly.' };
+    return {
+      ok: false,
+      text: '',
+      invalidKey: true,
+      error: 'The Claude API key was not accepted. Check it was copied correctly.',
+    };
   }
   if (/credit balance/i.test(message) || type === 'billing_error') {
     return {
       ok: false,
       text: '',
       needsCredits: true,
-      error: 'The Claude account has run out of credit. Add credit at platform.claude.com (Settings → Billing).',
+      error:
+        'The Claude account has run out of credit. Add credit at platform.claude.com (Settings → Billing).',
     };
   }
   if (status === 403 || type === 'permission_error') {
-    return { ok: false, text: '', error: 'This API key does not have access to that Claude model.' };
+    return {
+      ok: false,
+      text: '',
+      error: 'This API key does not have access to that Claude model.',
+    };
   }
   if (status === 429 || type === 'rate_limit_error') {
-    return { ok: false, text: '', error: 'Too many questions at once – wait a minute and try again.' };
+    return {
+      ok: false,
+      text: '',
+      error: 'Too many questions at once – wait a minute and try again.',
+    };
   }
   if (status === 529 || status >= 500 || type === 'overloaded_error') {
     return { ok: false, text: '', error: 'Claude is busy right now – try again in a moment.' };
@@ -191,9 +208,17 @@ export async function callClaude(opts: {
     return { ok: true, text, usage: data.usage, model: data.model };
   } catch (e) {
     if (e instanceof Error && e.name === 'AbortError') {
-      return { ok: false, text: '', error: 'Claude took too long to answer – try again, or pick a faster model.' };
+      return {
+        ok: false,
+        text: '',
+        error: 'Claude took too long to answer – try again, or pick a faster model.',
+      };
     }
-    return { ok: false, text: '', error: e instanceof Error ? e.message : 'Could not reach Claude' };
+    return {
+      ok: false,
+      text: '',
+      error: e instanceof Error ? e.message : 'Could not reach Claude',
+    };
   } finally {
     clearTimeout(timer);
   }

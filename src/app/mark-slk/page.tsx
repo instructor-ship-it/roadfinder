@@ -74,7 +74,13 @@ function getPosition(): Promise<GeolocationPosition> {
 }
 
 /** True Left / True Right picker */
-function SideToggle({ value, onChange }: { value: SlkSide | null; onChange: (s: SlkSide) => void }) {
+function SideToggle({
+  value,
+  onChange,
+}: {
+  value: SlkSide | null;
+  onChange: (s: SlkSide) => void;
+}) {
   const opts: { v: SlkSide; label: string; hint: string }[] = [
     { v: 'TL', label: 'True Left', hint: 'increasing SLK' },
     { v: 'TR', label: 'True Right', hint: 'decreasing SLK' },
@@ -183,8 +189,10 @@ export default function MarkSlkPage() {
         `${road.road_id} ${road.road_name}`
       );
     } catch (e: any) {
-      if (e?.code === 1) toastError('GPS permission denied', 'Allow location access and try again.');
-      else if (e?.code === 3) toastError('GPS timed out', 'Try again with a clearer view of the sky.');
+      if (e?.code === 1)
+        toastError('GPS permission denied', 'Allow location access and try again.');
+      else if (e?.code === 3)
+        toastError('GPS timed out', 'Try again with a clearer view of the sky.');
       else toastError('Could not get GPS position', e?.message);
     } finally {
       setMarking(false);
@@ -413,7 +421,10 @@ export default function MarkSlkPage() {
         <ol className="space-y-2">
           {state.marks.map((m, i) =>
             editId === m.id ? (
-              <li key={m.id} className="p-3 rounded-lg bg-gray-800 border border-cyan-700 space-y-2">
+              <li
+                key={m.id}
+                className="p-3 rounded-lg bg-gray-800 border border-cyan-700 space-y-2"
+              >
                 <SideToggle value={eSide} onChange={setESide} />
                 <div className="flex gap-2">
                   <input

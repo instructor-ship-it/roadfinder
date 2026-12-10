@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.39.0] - 2026-12-10
+
+### Added
+
+- **Claude credit estimate** – type the balance from platform.claude.com → Settings → Billing into Claude settings (Settings page, Settings drawer or More options on the Ask screen) and the app subtracts the estimated cost of each question
+  - Bar showing about how much is left in US$ and as a percentage (green, amber at 40% or less, red at 15% or less)
+  - "about N% credit left" under each answer
+  - Warning at the top of the Ask screen at 15% or less
+  - "Update balance" after topping up; resetting the usage totals keeps the estimate
+  - Counts only questions asked on this phone
+
+---
+
 ## [1.38.0] - 2026-12-10
 
 ### Added

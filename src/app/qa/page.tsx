@@ -26,6 +26,7 @@ import { fetchAiServerStatus, getClaudeKey, getClaudeModel } from '@/lib/ai-sett
 import {
   addAiUsage,
   getAiUsage,
+  getCreditEstimate,
   resetAiUsage,
   formatUsd,
   formatTokens,
@@ -234,7 +235,10 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
       } else {
         setAiError(data.error || 'Failed to get answer');
       }
-      setTimeout(() => answerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      setTimeout(
+        () => answerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+        100
+      );
     } catch (err) {
       setAiError(err instanceof Error ? err.message : 'Network error');
     } finally {
@@ -246,7 +250,9 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
   const answerWithSources = (): string => {
     if (!aiAnswer) return '';
     if (!aiSources.length) return aiAnswer;
-    const list = aiSources.map((src) => `[S${src.n}] ${src.shortTitle}, page ${src.page}`).join('\n');
+    const list = aiSources
+      .map((src) => `[S${src.n}] ${src.shortTitle}, page ${src.page}`)
+      .join('\n');
     return `${aiAnswer}\n\n**Sources**\n${list}`;
   };
 
@@ -591,6 +597,16 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
 
           {/* ASK TAB */}
           <TabsContent value="ask" className="space-y-4">
+            {/* Low credit warning */}
+            {usage && getCreditEstimate(usage) && getCreditEstimate(usage)!.percentLeft <= 15 && (
+              <div className="rounded-lg p-3 border border-red-700 bg-red-900/30 text-sm text-red-200">
+                ⚠️ Claude credit is low – about {getCreditEstimate(usage)!.percentLeft}% (
+                {formatUsd(getCreditEstimate(usage)!.remainingUsd)}) left. Top up at
+                platform.claude.com → Settings → Billing, then update the balance under More
+                options.
+              </div>
+            )}
+
             {/* Question */}
             <div className="bg-gray-800 rounded-lg p-4 border border-gray-700 space-y-3">
               <label htmlFor="qa-question" className="block text-base font-semibold text-white">
@@ -623,10 +639,14 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
               ) : (
                 <div className="rounded-lg bg-blue-900/30 border border-blue-700 p-3 space-y-3">
                   <p className="text-sm text-blue-200">
-                    Claude isn’t set up on this phone yet. Paste your Claude API key below, tap
-                    Save Key, and the Get answer button will appear.
+                    Claude isn’t set up on this phone yet. Paste your Claude API key below, tap Save
+                    Key, and the Get answer button will appear.
                   </p>
-                  <ClaudeAiSettings onChange={setAiReady} />
+                  <ClaudeAiSettings
+                    onChange={setAiReady}
+                    usageVersion={usage?.allTime.questions ?? 0}
+                    onCreditChange={() => setUsage(getAiUsage())}
+                  />
                 </div>
               )}
 
@@ -701,6 +721,9 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                           This answer: {formatTokens(aiCost.inputTokens + aiCost.outputTokens)}{' '}
                           tokens · about {formatUsd(aiCost.usd)}
                           {usage ? ` · today ${formatUsd(usage.today.usd)}` : ''}
+                          {usage && getCreditEstimate(usage)
+                            ? ` · about ${getCreditEstimate(usage)!.percentLeft}% credit left`
+                            : ''}
                         </p>
                       )}
                     </div>
@@ -802,7 +825,9 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                 {/* Usage on this phone */}
                 {usage && (
                   <div>
-                    <h3 className="font-semibold text-white text-sm mb-2">💲 Claude usage on this phone</h3>
+                    <h3 className="font-semibold text-white text-sm mb-2">
+                      💲 Claude usage on this phone
+                    </h3>
                     <div className="grid grid-cols-3 gap-2 text-center">
                       {[
                         { label: 'Today', p: usage.today },
@@ -836,7 +861,11 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                 {aiReady && (
                   <div>
                     <h3 className="font-semibold text-white text-sm mb-2">🤖 Claude settings</h3>
-                    <ClaudeAiSettings onChange={setAiReady} />
+                    <ClaudeAiSettings
+                      onChange={setAiReady}
+                      usageVersion={usage?.allTime.questions ?? 0}
+                      onCreditChange={() => setUsage(getAiUsage())}
+                    />
                   </div>
                 )}
 

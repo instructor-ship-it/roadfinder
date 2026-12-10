@@ -178,7 +178,8 @@ export function searchLibrary(
       if (!f) continue;
       const n = index.df.get(term) || 0;
       const idf = Math.log(1 + (N - n + 0.5) / (n + 0.5));
-      score += w * idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * page.length) / index.avgLength)));
+      score +=
+        w * idf * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * page.length) / index.avgLength)));
     }
     if (score <= 0) continue;
     if (phrases.length) {

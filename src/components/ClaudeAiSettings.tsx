@@ -11,10 +11,43 @@ import {
   setClaudeKey,
   setClaudeModel,
 } from '@/lib/ai-settings';
+import {
+  getCreditEstimate,
+  setCreditBalance,
+  formatUsd,
+  type CreditEstimate,
+} from '@/lib/ai-usage';
 
 interface Props {
   /** Called after the key or model changes, with whether Claude can now be used */
   onChange?: (ready: boolean) => void;
+  /** Change this number to make the credit estimate re-read the totals */
+  usageVersion?: number;
+  /** Called after the credit balance is set or cleared */
+  onCreditChange?: () => void;
+}
+
+function CreditBar({ est }: { est: CreditEstimate }) {
+  const colour =
+    est.percentLeft <= 15 ? 'bg-red-500' : est.percentLeft <= 40 ? 'bg-amber-500' : 'bg-green-500';
+  return (
+    <div>
+      <div className="flex justify-between text-xs mb-1">
+        <span className="text-white font-semibold">
+          About {formatUsd(est.remainingUsd)} left ({est.percentLeft}%)
+        </span>
+        <span className="text-gray-400">of {formatUsd(est.balanceUsd)}</span>
+      </div>
+      <div className="h-2 rounded bg-gray-700 overflow-hidden">
+        <div className={`h-full ${colour}`} style={{ width: `${est.percentLeft}%` }} />
+      </div>
+      <p className="text-[11px] text-gray-500 mt-1">
+        Balance entered{' '}
+        {new Date(est.setAt).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })}; about{' '}
+        {formatUsd(est.spentSinceUsd)} used on this phone since.
+      </p>
+    </div>
+  );
 }
 
 /**
@@ -22,12 +55,29 @@ interface Props {
  * pick the model, and (if there is no server key) enter and test their own key.
  * Used on the Settings page, in the Settings drawer and on the Q&A page.
  */
-export function ClaudeAiSettings({ onChange }: Props) {
+export function ClaudeAiSettings({ onChange, usageVersion = 0, onCreditChange }: Props) {
   const [serverKey, setServerKey] = useState<boolean | null>(null);
   const [key, setKey] = useState('');
   const [model, setModel] = useState('claude-opus-5-5');
   const [testing, setTesting] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [credit, setCredit] = useState<CreditEstimate | null>(null);
+  const [balanceInput, setBalanceInput] = useState('');
+  const [editingBalance, setEditingBalance] = useState(false);
+
+  useEffect(() => {
+    setCredit(getCreditEstimate());
+  }, [usageVersion]);
+
+  const saveBalance = () => {
+    const value = parseFloat(balanceInput.replace(/[^0-9.]/g, ''));
+    if (!(value > 0)) return;
+    setCreditBalance(value);
+    setCredit(getCreditEstimate());
+    setBalanceInput('');
+    setEditingBalance(false);
+    onCreditChange?.();
+  };
 
   useEffect(() => {
     setKey(getClaudeKey());
@@ -92,8 +142,8 @@ export function ClaudeAiSettings({ onChange }: Props) {
         </p>
       ) : (
         <p className="text-xs text-gray-300">
-          Enter a Claude API key from <span className="text-cyan-400">platform.claude.com</span> (API
-          Keys). It is kept on this device only.
+          Enter a Claude API key from <span className="text-cyan-400">platform.claude.com</span>{' '}
+          (API Keys). It is kept on this device only.
         </p>
       )}
 
@@ -149,14 +199,74 @@ export function ClaudeAiSettings({ onChange }: Props) {
       )}
 
       {serverKey && (
-        <Button onClick={test} disabled={testing} className="w-full bg-gray-700 hover:bg-gray-600 h-9">
+        <Button
+          onClick={test}
+          disabled={testing}
+          className="w-full bg-gray-700 hover:bg-gray-600 h-9"
+        >
           {testing ? 'Testing…' : 'Test Claude connection'}
         </Button>
       )}
 
       {message && (
-        <p className={`text-xs ${message.ok ? 'text-green-300' : 'text-red-300'}`}>{message.text}</p>
+        <p className={`text-xs ${message.ok ? 'text-green-300' : 'text-red-300'}`}>
+          {message.text}
+        </p>
       )}
+
+      {/* Credit balance */}
+      <div className="pt-3 border-t border-gray-700 space-y-2">
+        <label className="block text-xs text-gray-400">Claude credit left (estimate)</label>
+        {credit && !editingBalance ? (
+          <>
+            <CreditBar est={credit} />
+            <button
+              type="button"
+              onClick={() => setEditingBalance(true)}
+              className="text-xs text-cyan-400 underline"
+            >
+              Update balance
+            </button>
+          </>
+        ) : (
+          <>
+            <p className="text-xs text-gray-400">
+              Type the credit balance shown at platform.claude.com → Settings → Billing. The app
+              then subtracts what each question costs.
+            </p>
+            <div className="flex gap-2">
+              <div className="flex-1 flex items-center rounded bg-gray-800 border border-gray-700 focus-within:ring-2 focus-within:ring-cyan-500">
+                <span className="pl-3 text-sm text-gray-400">US$</span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  step="0.01"
+                  min="0"
+                  value={balanceInput}
+                  onChange={(e) => setBalanceInput(e.target.value)}
+                  placeholder="e.g. 10.00"
+                  className="flex-1 min-w-0 px-2 py-2 bg-transparent text-white text-sm focus:outline-none"
+                />
+              </div>
+              <Button
+                onClick={saveBalance}
+                disabled={!(parseFloat(balanceInput) > 0)}
+                className="bg-cyan-600 hover:bg-cyan-700 h-9"
+              >
+                Set
+              </Button>
+              {credit && (
+                <Button
+                  onClick={() => setEditingBalance(false)}
+                  className="bg-gray-700 hover:bg-gray-600 h-9"
+                >
+                  Cancel
+                </Button>
+              )}
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }

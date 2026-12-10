@@ -1,4 +1,4 @@
-# TC Work Zone Locator - v1.38.0 Test Checklist
+# TC Work Zone Locator - v1.39.0 Test Checklist
 
 ## Pre-Test Setup
 
@@ -352,6 +352,7 @@
 - [ ] Ticking documents limits sources to those documents
 - [ ] A question the library can't answer gets a clear "not covered" reply
 - [ ] Save to Answers and Copy include the sources list
+- [ ] Entering a balance in Claude settings shows a credit bar; each answer then shows "about N% credit left"; a warning appears at 15% or less
 - [ ] Each answer shows tokens and estimated cost; More options shows today / month / all-time totals that survive a reload
 - [ ] With no key anywhere, Generate Prompt mode still works
 

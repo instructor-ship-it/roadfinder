@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.38.0
+> **Current Version:** 1.39.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,13 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.38.0 (Current) - Claude cost tracking
+### 1.39.0 (Current) - Claude credit estimate
+
+- User types the Console balance into Claude settings; `setCreditBalance()` stores it with the all-time spend at that moment; `getCreditEstimate()` = balance − spend since (this phone only)
+- Shown as a bar (green / amber ≤40% / red ≤15%) in Claude settings, as "about N% credit left" under each answer, and as a warning at the top of the Ask screen at 15% or less
+- Resetting totals keeps the estimate (re-based on what's left)
+
+### 1.38.0 - Claude cost tracking
 
 - `/api/ai/chat` returns `cost: { inputTokens, outputTokens, usd }` for each question (search-term step + answer), using list prices in `CLAUDE_PRICES_USD` (`src/lib/claude.ts`) – update these if Anthropic changes prices
 - Ask screen shows tokens and estimated cost under each answer; More options shows today / this month / all-time totals for the phone (`src/lib/ai-usage.ts`, localStorage `claude_usage`)

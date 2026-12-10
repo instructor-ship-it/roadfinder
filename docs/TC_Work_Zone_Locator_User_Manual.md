@@ -1281,6 +1281,8 @@ Navigate to `/qa` from the Settings menu or Library page.
 
 Under each answer the app shows how many tokens it used and roughly what it cost (in US dollars). **More options → Claude usage on this phone** shows today's, this month's and all-time totals. These are estimates for this phone only – the exact balance is at platform.claude.com → Settings → Billing.
 
+**Credit left:** in the Claude settings (Settings → AI Assistant, or More options on the Ask screen), type the balance shown on the Claude Billing page and tap **Set**. The app then shows about how much credit is left, in dollars and as a percentage, and warns you at 15% or less. After topping up, tap **Update balance** and enter the new balance.
+
 If the documents don't cover the question, Claude says so instead of guessing. Answers are guidance from the documents – always follow the approved TGS/TMP and check the source page for anything safety-critical.
 
 Without Claude set up, the button reads **Generate Prompt** and creates a prompt you can paste into any AI assistant.
