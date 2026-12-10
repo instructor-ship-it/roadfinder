@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.41.1
+> **Current Version:** 1.41.2
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.41.1 (Current) - PDF viewer fits the screen
+### 1.41.2 (Current) - Readable card text
+
+- `Card` (`src/components/ui/card.tsx`) default text is now `text-gray-100` instead of the light-theme `text-card-foreground` (near black). Every card in the app has a dark background, and headings without their own colour were almost invisible (Expanded Library, TMP regions)
+
+### 1.41.1 - PDF viewer fits the screen
 
 - `/library/viewer/[docId]/[pageNum]`: zoom starts at fit-to-width (`fitScale` from `onRenderSuccess` page width ÷ container width, max 100%); Reset, double-tap, page change and rotation return to it; panning allowed above fit
 - Bottom menu hidden on `/library/viewer` (it covered the Prev/Next bar)

@@ -74,11 +74,11 @@ export default function ExpandedLibraryPage() {
                     <span className="text-4xl">{category.icon}</span>
                     <div className="flex-1">
                       <h3 className="font-semibold text-lg">{category.title}</h3>
-                      <p className="text-sm text-gray-400">{category.description}</p>
+                      <p className="text-sm text-gray-300">{category.description}</p>
                     </div>
                     <div className="text-right">
                       <Badge className="bg-green-600 mb-1">{category.itemCount}</Badge>
-                      <p className="text-xs text-gray-500">View →</p>
+                      <p className="text-xs text-gray-300">View →</p>
                     </div>
                   </div>
                 </CardContent>

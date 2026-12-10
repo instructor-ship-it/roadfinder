@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.41.2] - 2026-12-11
+
+### Fixed
+
+- **Hard-to-read dark titles on dark cards** – e.g. Expanded Library (Traffic Management Plans, AGTTM Parts, Codes of Practice) and the Traffic Management Plans region list (Wheatbelt, Metropolitan…). Cards now default to light text; Expanded Library descriptions and "View →" are also brighter
+
+---
+
 ## [1.41.1] - 2026-12-11
 
 ### Changed
