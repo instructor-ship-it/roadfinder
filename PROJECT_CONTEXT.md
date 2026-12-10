@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.37.1
+> **Current Version:** 1.37.2
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.37.1 (Current) - Simpler Ask screen
+### 1.37.2 (Current) - API key clean-up
+
+- Stray characters (emoji, spaces, quotes, line breaks) are stripped from Claude keys on the phone and in `ANTHROPIC_API_KEY`; keys that don't start with `sk-ant-` get a clear message naming where the bad key is saved
+
+### 1.37.1 - Simpler Ask screen
 
 - Q&A page opens on **Ask** with one question box and a **Get answer** button; the answer and its sources appear underneath
 - Document choice, Claude settings and prompt-for-another-AI moved under **More options**

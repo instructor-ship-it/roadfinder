@@ -3,6 +3,7 @@ import {
   callClaude,
   pickModel,
   resolveApiKey,
+  malformedKeyMessage,
   FAST_CLAUDE_MODEL,
   type ClaudeMessage,
 } from '@/lib/claude';
@@ -84,7 +85,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: 'A question is required' }, { status: 400 });
     }
 
-    const { key, source: keySource } = resolveApiKey(apiKey);
+    const { key, source: keySource, malformed } = resolveApiKey(apiKey);
     if (!key) {
       return NextResponse.json(
         {
@@ -93,6 +94,10 @@ export async function POST(request: Request) {
         },
         { status: 400 }
       );
+    }
+
+    if (malformed) {
+      return NextResponse.json({ success: false, error: malformedKeyMessage(keySource), keySource });
     }
 
     const model = pickModel(requestedModel);

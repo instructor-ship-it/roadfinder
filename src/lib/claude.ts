@@ -34,13 +34,36 @@ export function pickModel(requested?: string | null): ClaudeModel {
   return DEFAULT_CLAUDE_MODEL;
 }
 
+/**
+ * Keep only characters that can be in an API key. Copying a key on a phone can
+ * pick up emoji, spaces, quotes or line breaks, which break the request header.
+ */
+export function cleanApiKey(raw?: string | null): string {
+  return (raw || '').replace(/[^A-Za-z0-9_-]/g, '');
+}
+
+export function looksLikeClaudeKey(key: string): boolean {
+  return /^sk-ant-[A-Za-z0-9_-]{20,}$/.test(key);
+}
+
 /** Server key wins; otherwise the key sent from the device */
-export function resolveApiKey(deviceKey?: string | null): { key: string | null; source: 'server' | 'device' | null } {
-  const server = process.env.ANTHROPIC_API_KEY?.trim();
-  if (server) return { key: server, source: 'server' };
-  const device = deviceKey?.trim();
-  if (device) return { key: device, source: 'device' };
+export function resolveApiKey(deviceKey?: string | null): {
+  key: string | null;
+  source: 'server' | 'device' | null;
+  malformed?: boolean;
+} {
+  const server = cleanApiKey(process.env.ANTHROPIC_API_KEY);
+  if (server) return { key: server, source: 'server', malformed: !looksLikeClaudeKey(server) };
+  const device = cleanApiKey(deviceKey);
+  if (device) return { key: device, source: 'device', malformed: !looksLikeClaudeKey(device) };
   return { key: null, source: null };
+}
+
+/** Message shown when a key doesn't look like a Claude key */
+export function malformedKeyMessage(source: 'server' | 'device' | null): string {
+  return source === 'server'
+    ? 'The Claude key saved in Vercel (ANTHROPIC_API_KEY) does not look right. It should start with sk-ant-. Re-copy it from platform.claude.com, update it in Vercel, then redeploy.'
+    : 'The Claude key saved on this phone does not look right. It should start with sk-ant-. Re-copy it from platform.claude.com and save it again in Settings → AI Assistant.';
 }
 
 export type ClaudeContentBlock =

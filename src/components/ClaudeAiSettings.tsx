@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   CLAUDE_MODEL_OPTIONS,
+  cleanKey,
   fetchAiServerStatus,
   getClaudeKey,
   getClaudeModel,
@@ -39,9 +40,18 @@ export function ClaudeAiSettings({ onChange }: Props) {
   }, []);
 
   const save = () => {
-    setClaudeKey(key);
-    setMessage({ ok: true, text: key.trim() ? 'Key saved on this device.' : 'Key removed.' });
-    onChange?.(Boolean(serverKey) || Boolean(key.trim()));
+    const cleaned = cleanKey(key);
+    if (cleaned && !cleaned.startsWith('sk-ant-')) {
+      setMessage({
+        ok: false,
+        text: '✗ That doesn’t look like a Claude key – it should start with sk-ant-. Copy it again from platform.claude.com.',
+      });
+      return;
+    }
+    setClaudeKey(cleaned);
+    setKey(cleaned);
+    setMessage({ ok: true, text: cleaned ? 'Key saved on this device.' : 'Key removed.' });
+    onChange?.(Boolean(serverKey) || Boolean(cleaned));
   };
 
   const test = async () => {
@@ -51,7 +61,7 @@ export function ClaudeAiSettings({ onChange }: Props) {
       const res = await fetch('/api/ai/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ apiKey: serverKey ? undefined : key.trim() }),
+        body: JSON.stringify({ apiKey: serverKey ? undefined : cleanKey(key) }),
       });
       const data = await res.json();
       setMessage(

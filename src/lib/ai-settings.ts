@@ -40,8 +40,10 @@ function write(key: string, value: string): void {
   }
 }
 
-export const getClaudeKey = () => read(CLAUDE_KEY_STORAGE);
-export const setClaudeKey = (key: string) => write(CLAUDE_KEY_STORAGE, key.trim());
+/** Strip anything that can't be in a key (emoji, spaces, quotes picked up when copying) */
+export const cleanKey = (key: string) => key.replace(/[^A-Za-z0-9_-]/g, '');
+export const setClaudeKey = (key: string) => write(CLAUDE_KEY_STORAGE, cleanKey(key));
+export const getClaudeKey = () => cleanKey(read(CLAUDE_KEY_STORAGE));
 export const getClaudeModel = () => read(CLAUDE_MODEL_STORAGE) || DEFAULT_MODEL_ID;
 export const setClaudeModel = (model: string) => write(CLAUDE_MODEL_STORAGE, model);
 

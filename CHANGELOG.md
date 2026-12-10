@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.37.2] - 2026-12-10
+
+### Fixed
+
+- **"Cannot convert argument to a ByteString" error** when asking a question. A copied API key contained an emoji/stray character, which can't be sent in the request header. Keys are now cleaned (only letters, numbers, `-` and `_` kept) on the phone and on the server, and a key that doesn't start with `sk-ant-` shows a clear message saying whether the phone key or the Vercel key needs re-copying
+
+---
+
 ## [1.37.1] - 2026-12-10
 
 ### Changed
