@@ -15,6 +15,42 @@ export interface QaEntry {
   createdAt: string;
   isFavorite: boolean;
   category?: string; // User-assigned category
+  sources?: QaSource[]; // Pages Claude cited (v1.41+)
+}
+
+/** A document page cited in an answer */
+export interface QaSource {
+  n: number; // the [S#] number used in the answer
+  docId?: string;
+  shortTitle: string;
+  page: number;
+}
+
+/**
+ * Answers saved before v1.41 have their sources written at the end of the
+ * answer text ("**Sources**" then "[S1] Title, page 12" lines). Split that
+ * list off so it can be shown as links.
+ */
+export function splitAnswerSources(entry: Pick<QaEntry, 'answer' | 'sources'>): {
+  text: string;
+  sources: QaSource[];
+} {
+  const marker = entry.answer.lastIndexOf('**Sources**');
+  const lines =
+    marker >= 0
+      ? entry.answer
+          .slice(marker + '**Sources**'.length)
+          .trim()
+          .split('\n')
+      : [];
+  const parsed: QaSource[] = [];
+  for (const line of lines) {
+    const m = line.trim().match(/^\[S(\d+)\]\s+(.+?),\s*page\s+(\d+)\s*$/i);
+    if (m) parsed.push({ n: Number(m[1]), shortTitle: m[2], page: Number(m[3]) });
+  }
+  const text = marker >= 0 && parsed.length ? entry.answer.slice(0, marker).trim() : entry.answer;
+  if (entry.sources && entry.sources.length) return { text, sources: entry.sources };
+  return { text, sources: parsed };
 }
 
 // Get all saved Q&A entries
@@ -165,6 +201,7 @@ export function importQaHistory(jsonData: string): {
           createdAt: entry.createdAt,
           isFavorite: entry.isFavorite || false,
           category: entry.category,
+          sources: Array.isArray(entry.sources) ? entry.sources : undefined,
         });
       }
     }

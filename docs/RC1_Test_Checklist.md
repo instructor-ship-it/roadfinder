@@ -1,4 +1,4 @@
-# TC Work Zone Locator - v1.40.1 Test Checklist
+# TC Work Zone Locator - v1.41.0 Test Checklist
 
 ## Pre-Test Setup
 
@@ -352,6 +352,7 @@
 - [ ] Ticking documents limits sources to those documents
 - [ ] A question the library can't answer gets a clear "not covered" reply
 - [ ] Save to Answers and Copy include the sources list
+- [ ] Saved tab shows each source as a link that opens the PDF page (also for answers saved before v1.41); sources whose document isn't in the library show "(not in library)"
 - [ ] Entering a balance in Claude settings shows a credit bar; each answer then shows "about N% credit left"; a warning appears at 15% or less
 - [ ] A$/US$ switch changes every amount; the A$ exchange rate can be edited; % left stays the same when switching
 - [ ] Each answer shows tokens and estimated cost; More options shows today / month / all-time totals that survive a reload

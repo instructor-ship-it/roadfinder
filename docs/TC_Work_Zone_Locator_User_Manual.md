@@ -1287,6 +1287,8 @@ Under each answer the app shows how many tokens it used and roughly what it cost
 
 If the documents don't cover the question, Claude says so instead of guessing. Answers are guidance from the documents – always follow the approved TGS/TMP and check the source page for anything safety-critical.
 
+Saved answers (Saved tab) keep their sources – tap one to open the document at that page. A source shows as "(not in library)" if that document has since been removed.
+
 Without Claude set up, the button reads **Generate Prompt** and creates a prompt you can paste into any AI assistant.
 
 ### 13.4 Document Selection

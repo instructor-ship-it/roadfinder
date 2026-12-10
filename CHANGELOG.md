@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.41.0] - 2026-12-11
+
+### Added
+
+- **Source links in saved answers** – the Saved tab lists each cited document page as a link that opens the PDF at that page
+  - Works for answers saved earlier too (their source list is read from the saved text)
+  - A link is shown only if the document's PDF is in the library; otherwise the source is shown greyed out with "(not in library)"
+  - Copying a saved answer still includes the source list
+
+---
+
 ## [1.40.1] - 2026-12-10
 
 ### Fixed

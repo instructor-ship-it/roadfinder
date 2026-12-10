@@ -19,6 +19,8 @@ import {
   importQaHistory,
   saveQaEntry,
   type QaEntry,
+  splitAnswerSources,
+  type QaSource,
 } from '@/lib/qa-storage';
 import { usePromptDialog } from '@/components/ui/prompt-dialog';
 import { ClaudeAiSettings } from '@/components/ClaudeAiSettings';
@@ -76,6 +78,8 @@ export default function QaPage() {
   const [aiSources, setAiSources] = useState<AiSource[]>([]);
   const [aiModelUsed, setAiModelUsed] = useState<string | null>(null);
   const [aiCost, setAiCost] = useState<QuestionCost | null>(null);
+  // Library documents that have a PDF: docId -> shortTitle (for saved-answer links)
+  const [libraryFiles, setLibraryFiles] = useState<Map<string, string> | null>(null);
   const [usage, setUsage] = useState<AiUsageTotals | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
@@ -133,6 +137,17 @@ export default function QaPage() {
     // Claude can be used if the server has a key or this phone has one
     fetchAiServerStatus().then((st) => setAiReady(st.serverKey || Boolean(getClaudeKey())));
     setUsage(getAiUsage());
+    fetch('/library/registry.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((reg) => {
+        if (!reg?.documents) return;
+        const map = new Map<string, string>();
+        for (const d of reg.documents as { id: string; shortTitle: string; file?: string }[]) {
+          if (d.file) map.set(d.id, d.shortTitle);
+        }
+        setLibraryFiles(map);
+      })
+      .catch(() => setLibraryFiles(new Map()));
   }, []);
 
   // Toggle document selection
@@ -247,6 +262,24 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
     }
   };
 
+  // Link for a saved source, only if that document's PDF is in the library
+  const savedSourceLink = (src: QaSource): string | null => {
+    if (!libraryFiles) return null;
+    let docId = src.docId;
+    if (!docId) {
+      for (const [id, title] of libraryFiles) if (title === src.shortTitle) docId = id;
+    }
+    return docId && libraryFiles.has(docId) ? `/library/viewer/${docId}/${src.page}` : null;
+  };
+
+  // Saved answer with its source list, for copying
+  const savedAnswerText = (qa: { answer: string; sources?: QaSource[] }): string => {
+    const { text, sources } = splitAnswerSources(qa);
+    if (!sources.length) return text;
+    const list = sources.map((src) => `[S${src.n}] ${src.shortTitle}, page ${src.page}`).join('\n');
+    return `${text}\n\n**Sources**\n${list}`;
+  };
+
   // Answer text with its source list, for saving and copying
   const answerWithSources = (): string => {
     if (!aiAnswer) return '';
@@ -265,7 +298,13 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
 
     const entry = saveQaEntry({
       question,
-      answer: answerWithSources(),
+      answer: aiAnswer,
+      sources: aiSources.map((src) => ({
+        n: src.n,
+        docId: src.docId,
+        shortTitle: src.shortTitle,
+        page: src.page,
+      })),
       documents: citedDocs.map((d) => d.docId),
       documentNames: citedDocs.map((d) => d.shortTitle),
       category: 'AI Chat (Claude)',
@@ -519,7 +558,9 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                             <div
                               className={`text-sm text-gray-300 prose prose-invert prose-sm max-w-none ${expandedId === qa.id ? '' : 'line-clamp-3'}`}
                             >
-                              <ReactMarkdown remarkPlugins={[remarkGfm]}>{qa.answer}</ReactMarkdown>
+                              <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                {splitAnswerSources(qa).text}
+                              </ReactMarkdown>
                             </div>
                             <button
                               onClick={() => setExpandedId(expandedId === qa.id ? null : qa.id)}
@@ -527,11 +568,46 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                             >
                               {expandedId === qa.id ? '▲ Show less' : '▼ Show full answer'}
                             </button>
-                            {qa.documentNames?.length > 0 && (
-                              <p className="text-xs text-gray-500 mt-2">
-                                Sources: {qa.documentNames.join(', ')}
-                              </p>
-                            )}
+                            {(() => {
+                              const sources = splitAnswerSources(qa).sources;
+                              if (!sources.length) {
+                                return qa.documentNames?.length > 0 ? (
+                                  <p className="text-xs text-gray-500 mt-2">
+                                    Sources: {qa.documentNames.join(', ')}
+                                  </p>
+                                ) : null;
+                              }
+                              return (
+                                <div className="mt-2">
+                                  <p className="text-xs font-semibold text-gray-400 mb-1">
+                                    Sources
+                                  </p>
+                                  <ul className="space-y-1">
+                                    {sources.map((src) => {
+                                      const link = savedSourceLink(src);
+                                      const label = `[S${src.n}] ${src.shortTitle}, page ${src.page}`;
+                                      return (
+                                        <li key={src.n} className="text-xs">
+                                          {link ? (
+                                            <button
+                                              onClick={() => router.push(link)}
+                                              className="text-cyan-400 hover:underline text-left"
+                                            >
+                                              {label}
+                                            </button>
+                                          ) : (
+                                            <span className="text-gray-500">
+                                              {label}
+                                              {libraryFiles ? ' (not in library)' : ''}
+                                            </span>
+                                          )}
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              );
+                            })()}
                           </div>
                           <div className="flex flex-col gap-1 shrink-0">
                             <Button
@@ -545,7 +621,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                             <Button
                               variant="ghost"
                               size="sm"
-                              onClick={() => copyToClipboard(qa.answer)}
+                              onClick={() => copyToClipboard(savedAnswerText(qa))}
                               className="text-blue-400"
                             >
                               📋

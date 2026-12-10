@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.40.1
+> **Current Version:** 1.41.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,13 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.40.1 (Current) - PDF page viewer fix
+### 1.41.0 (Current) - Source links in saved answers
+
+- `QaEntry.sources` (`QaSource[]`: n, docId, shortTitle, page) saved with each Claude answer; answer text saved without the source list
+- `splitAnswerSources()` reads the "**Sources**" list from answers saved before v1.41 so they get links too
+- Saved tab links each source to `/library/viewer/[docId]/[page]` only when the document has a PDF in `registry.json`; otherwise shows "(not in library)"
+
+### 1.40.1 - PDF page viewer fix
 
 - `/library/viewer/[docId]/[pageNum]` now loads the PDF.js worker from `/pdfjs/pdf.worker.min.mjs` (shipped in `public/`) instead of unpkg, which the CSP (`script-src 'self'`) blocked. Keep that file matching the installed `pdfjs-dist` version (5.4.296)
 
