@@ -100,6 +100,16 @@ export function formatMarkTime(iso: string): string {
   });
 }
 
+/** "13:14", or "10/12 13:14" when the date is needed */
+export function formatShareTime(iso: string, withDate: boolean): string {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const time = d.toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit', hour12: false });
+  if (!withDate) return time;
+  const date = d.toLocaleDateString('en-AU', { day: '2-digit', month: '2-digit' });
+  return `${date} ${time}`;
+}
+
 export function mapsLink(lat: number, lon: number): string {
   return `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
 }
@@ -122,8 +132,13 @@ export function buildShareText(state: SlkMarksState, marks: SlkMark[] = state.ma
   const heading = state.title.trim() ? `${state.title.trim()} – SLK marks` : 'SLK marks';
   const lines: string[] = [`${heading} (${today})`, ''];
 
+  // Show the date as well as the time only if the marks span more than one day
+  const days = new Set(marks.map((m) => new Date(m.created_at).toDateString()));
+  const showDate = days.size > 1;
+
   marks.forEach((m, i) => {
-    lines.push(`${i + 1}. ${describeMark(m)}`);
+    const when = formatShareTime(m.created_at, showDate);
+    lines.push(`${i + 1}. ${when ? `${when} – ` : ''}${describeMark(m)}`);
     if (m.note.trim()) lines.push(`   ${m.note.trim()}`);
     if (state.includeMapLinks && m.lat !== null && m.lon !== null) {
       lines.push(`   ${mapsLink(m.lat, m.lon)}`);
