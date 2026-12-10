@@ -72,16 +72,10 @@ export default function PdfViewer() {
   useEffect(() => {
     setMounted(true);
     import('react-pdf').then((mod) => {
-      // Use multiple fallback options for the worker
-      const version = mod.pdfjs.version;
-      const workerUrls = [
-        `https://unpkg.com/pdfjs-dist@${version}/build/pdf.worker.min.mjs`,
-        `https://cdn.jsdelivr.net/npm/pdfjs-dist@${version}/build/pdf.worker.min.mjs`,
-        `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${version}/pdf.worker.min.js`,
-      ];
-
-      // Try the first URL (unpkg)
-      mod.pdfjs.GlobalWorkerOptions.workerSrc = workerUrls[0];
+      // Use the worker shipped with the app (public/pdfjs/), same as PdfViewerModal.
+      // Loading it from a CDN was blocked by the Content-Security-Policy and failed offline.
+      // Keep public/pdfjs/pdf.worker.min.mjs in step with the installed pdfjs-dist version.
+      mod.pdfjs.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.mjs';
     });
   }, []);
 

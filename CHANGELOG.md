@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.40.1] - 2026-12-10
+
+### Fixed
+
+- **"Failed to load PDF: Setting up fake worker failed"** in the PDF page viewer (`/library/viewer/[docId]/[pageNum]`), e.g. when tapping a source under an AI answer. The viewer loaded its PDF.js worker from unpkg.com, which the app's security policy blocks; it now uses the copy shipped with the app (`/pdfjs/pdf.worker.min.mjs`), so pages also open without signal
+
+---
+
 ## [1.40.0] - 2026-12-10
 
 ### Added

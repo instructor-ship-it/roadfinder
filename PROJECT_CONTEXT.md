@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.40.0
+> **Current Version:** 1.40.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.40.0 (Current) - A$ amounts
+### 1.40.1 (Current) - PDF page viewer fix
+
+- `/library/viewer/[docId]/[pageNum]` now loads the PDF.js worker from `/pdfjs/pdf.worker.min.mjs` (shipped in `public/`) instead of unpkg, which the CSP (`script-src 'self'`) blocked. Keep that file matching the installed `pdfjs-dist` version (5.4.296)
+
+### 1.40.0 - A$ amounts
 
 - Costs and credit can be shown in A$ (default) or US$; totals are still kept in US$ (Claude's prices) and converted at a user-editable rate (default 1 US$ = 1.43 A$, `DEFAULT_AUD_PER_USD` in `src/lib/ai-usage.ts`); stored in localStorage `claude_currency`
 - A balance typed in A$ is converted to US$ for storage, so the % left doesn't depend on the rate
