@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
+// /api/gps is mocked on the browser context (page.context().route) so requests
+// that go through the app's service worker are caught too – see playwright.config.ts.
+
 /**
  * TC Work Zone Locator - GPS Lookup E2E Tests
  * Tests for GPS location lookup functionality
@@ -121,7 +124,7 @@ test.describe('GPS Lookup with Coordinates', () => {
 
   test('should lookup location from entered coordinates (mocked)', async ({ page }) => {
     // Mock the GPS API to return a successful result
-    await page.route('**/api/gps**', async (route) => {
+    await page.context().route('**/api/gps**', async (route) => {
       const url = new URL(route.request().url());
       const lat = url.searchParams.get('lat');
       const lon = url.searchParams.get('lon');
@@ -177,7 +180,7 @@ test.describe('GPS Lookup with Coordinates', () => {
 
   test('should populate form after successful GPS lookup (mocked)', async ({ page }) => {
     // Mock the GPS API
-    await page.route('**/api/gps**', async (route) => {
+    await page.context().route('**/api/gps**', async (route) => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -229,7 +232,7 @@ test.describe('GPS Lookup with Coordinates', () => {
 
   test('should handle GPS API error (mocked 404)', async ({ page }) => {
     // Mock the GPS API to return 404 (no roads found)
-    await page.route('**/api/gps**', async (route) => {
+    await page.context().route('**/api/gps**', async (route) => {
       await route.fulfill({
         status: 404,
         contentType: 'application/json',
@@ -270,7 +273,7 @@ test.describe('GPS Lookup with Coordinates', () => {
 
   test('should handle GPS API failure (mocked 500)', async ({ page }) => {
     // Mock the GPS API to return 500 (server error)
-    await page.route('**/api/gps**', async (route) => {
+    await page.context().route('**/api/gps**', async (route) => {
       await route.fulfill({
         status: 500,
         contentType: 'application/json',
@@ -373,7 +376,7 @@ test.describe('GPS and Form Integration', () => {
     page,
   }) => {
     // Mock the GPS API to return a Local Road
-    await page.route('**/api/gps**', async (route) => {
+    await page.context().route('**/api/gps**', async (route) => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
@@ -440,7 +443,7 @@ test.describe('GPS and Form Integration', () => {
     }
 
     // Mock the GPS API
-    await page.route('**/api/gps**', async (route) => {
+    await page.context().route('**/api/gps**', async (route) => {
       await route.fulfill({
         status: 200,
         contentType: 'application/json',

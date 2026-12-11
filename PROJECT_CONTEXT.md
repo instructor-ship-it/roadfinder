@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.41.2
+> **Current Version:** 1.41.3
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** `/home/z/my-project/`
@@ -496,7 +496,14 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.41.2 (Current) - Readable card text
+### 1.41.3 (Current) - Offline on first visit; E2E tests fixed
+
+- **Offline on first visit:** `ServiceWorkerRegistration` posts `CACHE_URLS` (the page's already-loaded `/_next/static/` files + current path) once the service worker is ready; `sw.js` `cacheUrls()` stores them in `CACHE_NAME`. Before, files loaded before the worker took control weren't cached, so going offline right after a first visit gave an unstyled, non-working page. Cache names unchanged (no user caches cleared)
+- **E2E tests:** Main Roads WA routes (`/api/roads` regions, list, detail, POST lookup) are mocked with `e2e/fixtures/mrwa-mocks.ts` (`mockMrwaApis(page)` in each `beforeEach`) – the live MRWA service isn't reliable from CI. Mocks use `page.context().route()` and `playwright.config.ts` sets `PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS=1`, so requests through the service worker are caught while it stays active (offline tests need it). `/api/gps` mocks in gps-lookup.spec.ts also moved to `context.route`
+- CI: E2E job runs on `ubuntu-24.04` (Playwright browsers unavailable on 26.04); ESLint ignores `public/**`
+- Local run: 56/56 passing (two tests can be timing-sensitive with parallel workers; CI uses 1 worker + 2 retries)
+
+### 1.41.2 - Readable card text
 
 - `Card` (`src/components/ui/card.tsx`) default text is now `text-gray-100` instead of the light-theme `text-card-foreground` (near black). Every card in the app has a dark background, and headings without their own colour were almost invisible (Expanded Library, TMP regions)
 

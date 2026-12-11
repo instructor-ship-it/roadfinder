@@ -62,3 +62,6 @@ server.log
 /roadfinder/
 UPDATE_GUIDE.md
 *.py
+# Playwright output
+test-results/
+playwright-report/

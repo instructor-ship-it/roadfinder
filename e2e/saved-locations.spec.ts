@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { mockMrwaApis } from './fixtures/mrwa-mocks';
+
+// Road data comes from Main Roads WA's live service, which CI can't rely on,
+// so each test mocks those API routes (see fixtures/mrwa-mocks.ts).
 
 /**
  * TC Work Zone Locator - Saved Locations E2E Tests
@@ -102,6 +106,7 @@ async function saveLocationWithName(
 
 test.describe('Saved Locations', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();
@@ -252,6 +257,7 @@ test.describe('Saved Locations', () => {
 
 test.describe('Saved Locations Persistence', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();
@@ -325,6 +331,7 @@ test.describe('Saved Locations Persistence', () => {
 
 test.describe('Saved Locations UX', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();

@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { mockMrwaApis } from './fixtures/mrwa-mocks';
+
+// Road data comes from Main Roads WA's live service, which CI can't rely on,
+// so each test mocks those API routes (see fixtures/mrwa-mocks.ts).
 
 /**
  * TC Work Zone Locator - Work Zone Lookup E2E Tests
@@ -85,6 +89,7 @@ async function submitAndWait(page: import('@playwright/test').Page) {
 
 test.describe('Work Zone Lookup', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();
@@ -201,6 +206,7 @@ test.describe('Work Zone Lookup', () => {
 
 test.describe('Work Zone Results Display', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();
@@ -270,6 +276,7 @@ test.describe('Work Zone Results Display', () => {
 
 test.describe('Work Zone Form Interactions', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();

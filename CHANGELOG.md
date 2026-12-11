@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.41.3] - 2026-12-11
+
+### Fixed
+
+- **Offline straight after a first visit** – the page's script and style files load before the service worker takes control, so they weren't stored for offline use; reopening the app with no signal soon after first installing it gave an unstyled page that didn't work. The app now sends those files to the service worker as soon as it is ready
+- **Browser (E2E) tests** – 24 tests failed in CI:
+  - Tests that pick a road or run a work zone lookup depended on the live Main Roads WA service; they now use fixed test data (`e2e/fixtures/mrwa-mocks.ts`)
+  - Mocked API answers were bypassed by the service worker; mocks now also catch requests made through it
+  - The offline "saved locations" tests failed because of the first-visit caching gap above
+
+### Changed
+
+- CI: E2E tests run on Ubuntu 24.04 (Playwright doesn't support the newer runner yet); ESLint skips `public/`
+
+---
+
 ## [1.41.2] - 2026-12-11
 
 ### Fixed

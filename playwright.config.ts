@@ -1,5 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Let context.route() mocks also catch requests made by the app's service worker
+// (Chromium only), so tests can mock Main Roads WA API routes and still test
+// offline behaviour that needs the service worker. See e2e/fixtures/mrwa-mocks.ts.
+process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = '1';
+
 /**
  * TC Work Zone Locator - Playwright E2E Configuration
  *
@@ -23,10 +28,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
 
   // Reporter configuration
-  reporter: [
-    ['html', { outputFolder: 'playwright-report' }],
-    ['list'],
-  ],
+  reporter: [['html', { outputFolder: 'playwright-report' }], ['list']],
 
   // Global test settings
   use: {

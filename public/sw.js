@@ -320,8 +320,41 @@ self.addEventListener('message', (event) => {
     case 'CACHE_STATIC_DATA':
       cacheStaticData();
       break;
+
+    case 'CACHE_URLS':
+      cacheUrls(data && data.urls);
+      break;
   }
 });
+
+/**
+ * Store the page and the script/style files it has already loaded.
+ * On the very first visit those files load before this service worker takes
+ * control, so without this the app would not open offline until a later visit.
+ */
+async function cacheUrls(urls) {
+  if (!Array.isArray(urls) || urls.length === 0) return;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(
+      urls.map(async (u) => {
+        try {
+          const url = new URL(u, location.origin);
+          if (url.origin !== location.origin) return;
+          const isAsset = url.pathname.startsWith('/_next/static/');
+          const request = isAsset ? new Request(url.href) : new Request(url.pathname);
+          if (await cache.match(request)) return;
+          const response = await fetch(request);
+          if (response.ok) await cache.put(request, response);
+        } catch {
+          // skip this one
+        }
+      })
+    );
+  } catch (error) {
+    console.error('[SW] Failed to cache page files:', error);
+  }
+}
 
 /**
  * Cache a document for offline use

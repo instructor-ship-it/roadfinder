@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { mockMrwaApis } from './fixtures/mrwa-mocks';
+
+// Road data comes from Main Roads WA's live service, which CI can't rely on,
+// so each test mocks those API routes (see fixtures/mrwa-mocks.ts).
 
 /**
  * TC Work Zone Locator - Offline Mode E2E Tests
@@ -96,6 +100,7 @@ async function openSettings(page: import('@playwright/test').Page) {
 
 test.describe('Offline Mode', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();
@@ -219,6 +224,7 @@ test.describe('Offline Mode', () => {
 
 test.describe('Offline Data Download', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();
@@ -307,6 +313,7 @@ test.describe('Offline Data Download', () => {
 
 test.describe('PWA Features', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();
@@ -372,6 +379,7 @@ test.describe('PWA Features', () => {
 
 test.describe('Offline Work Zone Lookup', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();
@@ -470,6 +478,7 @@ test.describe('Offline Work Zone Lookup', () => {
 
 test.describe('Offline Toggle Settings', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();
@@ -562,6 +571,7 @@ test.describe('Offline Toggle Settings', () => {
 
 test.describe('Network Recovery', () => {
   test.beforeEach(async ({ page }) => {
+    await mockMrwaApis(page);
     await page.goto('/');
     await skipOnboarding(page);
     await page.reload();

@@ -15,6 +15,25 @@ export function ServiceWorkerRegistration() {
           console.log('Service Worker registered:', registration.scope);
           setStatus('registered');
 
+          // On a first visit the page's script/style files load before the service
+          // worker takes control, so they aren't stored for offline use. Once it is
+          // ready, send it the list so the app also opens offline straight away.
+          navigator.serviceWorker.ready.then((ready) => {
+            const urls = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((name) => {
+                try {
+                  const u = new URL(name);
+                  return u.origin === location.origin && u.pathname.startsWith('/_next/static/');
+                } catch {
+                  return false;
+                }
+              });
+            urls.push(location.pathname);
+            ready.active?.postMessage({ type: 'CACHE_URLS', data: { urls } });
+          });
+
           // Check for updates
           registration.addEventListener('updatefound', () => {
             const newWorker = registration.installing;
