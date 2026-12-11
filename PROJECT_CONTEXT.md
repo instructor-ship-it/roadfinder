@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.43.2
+> **Current Version:** 1.43.3
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,17 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.43.2 (Current) - One-step version bump
+### 1.43.3 (Current) - Package updates
+
+- Next.js 16.1 → 16.5, React 19.0 → 19.3, react-pdf 10 → 11 (PDF viewer, with the matching pdf.js 6.5 worker), lucide-react icons 0.525 → 1.90, and in-range updates of the other packages
+- test tools updated (Vitest 5, jsdom 31, jest-dom 8, Playwright 1.66, lint-staged 17)
+- 30 packages and 32 interface components the app never used (charts, calendar, drag-and-drop, forms, sidebar, next-auth and others)
+- test that the PDF viewer's worker file matches the installed pdf.js version
+- Not updated yet (need their own testing): TypeScript 7, ESLint 10. Supersedes Dependabot PRs #30/#31 (which were based on the pre-cleanup code)
+- After any react-pdf/pdfjs-dist update: `cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs public/pdfjs/` (`src/lib/pdf-worker-version.test.ts` fails until done)
+- three stricter React checks from the new lint rules are warnings for now (57 places in existing pages)
+
+### 1.43.2 - One-step version bump
 
 - `bun run bump` – sets the new version in every file and adds the CHANGELOG and history entries in one step (`scripts/bump-version.mjs`)
 - CLAUDE.md and scripts/README.md describe the new command
@@ -1068,14 +1078,14 @@ See `scripts/README.md` for full documentation of available scripts.
   - Toggles persist in localStorage
   - "Reset All" button to restore defaults
 - **Toggle Functions**:
-  | Toggle | ON (Offline) | OFF (Online) |
-  |--------|--------------|--------------|
-  | Roads List | IndexedDB only | API → IndexedDB fallback |
-  | Work Zone Lookup | IndexedDB only | API → IndexedDB fallback |
-  | Speed Zones | Show from IndexedDB | Hide from corridor |
-  | Rail Crossings | Show from IndexedDB | Hide from corridor |
-  | Regulatory Signs | Show from IndexedDB | Hide from corridor |
-  | Warning Signs | Show from IndexedDB | Hide from corridor |
+  | Toggle           | ON (Offline)        | OFF (Online)             |
+  | ---------------- | ------------------- | ------------------------ |
+  | Roads List       | IndexedDB only      | API → IndexedDB fallback |
+  | Work Zone Lookup | IndexedDB only      | API → IndexedDB fallback |
+  | Speed Zones      | Show from IndexedDB | Hide from corridor       |
+  | Rail Crossings   | Show from IndexedDB | Hide from corridor       |
+  | Regulatory Signs | Show from IndexedDB | Hide from corridor       |
+  | Warning Signs    | Show from IndexedDB | Hide from corridor       |
 - **Default behavior**: All toggles OFF = online mode (preserves existing behavior)
 - **Safe incremental testing**: Each component can be tested independently
 

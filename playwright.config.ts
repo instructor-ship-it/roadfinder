@@ -69,9 +69,13 @@ export default defineConfig({
     // },
   ],
 
-  // Run local dev server before tests
+  // Server for the tests. In CI: the production build (CI runs `bun run build` first), which is
+  // what users get – the dev server behaves differently offline (Next 16.5 dev doesn't finish
+  // loading a page without its live-reload connection). Locally: the dev server.
   webServer: {
-    command: 'npm run dev',
+    command: process.env.CI
+      ? 'PORT=3000 HOSTNAME=127.0.0.1 node .next/standalone/server.js'
+      : 'npm run dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,

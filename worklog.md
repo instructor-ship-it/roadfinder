@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Work Log
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.43.2
+> **Current Version:** 1.43.3
 
 ---
 
@@ -2074,20 +2074,20 @@
   - TGS Index view organized by category (IW, LC, RF, EW, etc.)
 
 - **Categories Available**:
-  | Category | Name | Count |
-  |----------|------|-------|
-  | IW | Setup and Guidance Drawings | 10 |
-  | EW | Emergency Response Setups | 21 |
-  | AC | Aftercare Arrangements | 16 |
-  | LC | Lane Closure Setups | 18 |
-  | LS | Lateral Shift Setups | 12 |
-  | MS2 | Class 2 Mobile Scenarios | 16 |
-  | MS3 | Class 3 Mobile Scenarios | 11 |
-  | RA | Rail Approach Setups | 12 |
-  | RF | Reversible Flow Setups | 47 |
-  | STLI | Short Term Low Impact | 21 |
-  | TH | Traffic Hold Setups | 9 |
-  | WR | Works off Road Setups | 18 |
+  | Category | Name                        | Count |
+  | -------- | --------------------------- | ----- |
+  | IW       | Setup and Guidance Drawings | 10    |
+  | EW       | Emergency Response Setups   | 21    |
+  | AC       | Aftercare Arrangements      | 16    |
+  | LC       | Lane Closure Setups         | 18    |
+  | LS       | Lateral Shift Setups        | 12    |
+  | MS2      | Class 2 Mobile Scenarios    | 16    |
+  | MS3      | Class 3 Mobile Scenarios    | 11    |
+  | RA       | Rail Approach Setups        | 12    |
+  | RF       | Reversible Flow Setups      | 47    |
+  | STLI     | Short Term Low Impact       | 21    |
+  | TH       | Traffic Hold Setups         | 9     |
+  | WR       | Works off Road Setups       | 18    |
 
 ### Files Changed:
 
@@ -3148,14 +3148,15 @@
   - UI appears under Offline Data section after downloading
 
 - **Toggle Functions**:
-  | Toggle | ON (Offline) | OFF (Online) |
-  |--------|--------------|--------------|
-  | Roads List | IndexedDB only | API → IndexedDB fallback |
-  | Work Zone Lookup | IndexedDB only | API → IndexedDB fallback |
-  | Speed Zones | Show from IndexedDB | Hide from corridor |
-  | Rail Crossings | Show from IndexedDB | Hide from corridor |
-  | Regulatory Signs | Show from IndexedDB | Hide from corridor |
-  | Warning Signs | Show from IndexedDB | Hide from corridor |
+
+  | Toggle           | ON (Offline)        | OFF (Online)             |
+  | ---------------- | ------------------- | ------------------------ |
+  | Roads List       | IndexedDB only      | API → IndexedDB fallback |
+  | Work Zone Lookup | IndexedDB only      | API → IndexedDB fallback |
+  | Speed Zones      | Show from IndexedDB | Hide from corridor       |
+  | Rail Crossings   | Show from IndexedDB | Hide from corridor       |
+  | Regulatory Signs | Show from IndexedDB | Hide from corridor       |
+  | Warning Signs    | Show from IndexedDB | Hide from corridor       |
 
 - **Implementation Details**:
   - Added `OfflineToggles` interface and state management
