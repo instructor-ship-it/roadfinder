@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.44.0] - 2026-12-11
+
+### Added
+
+- 9 questions with known answers from the standards and alerts (src/lib/qa-accuracy-cases.json), each checked against its source page
+- unit test that the search finds the answer page for each question – runs free on every change
+- full check that asks the real Claude and checks the answers (GitHub → Actions → "Q&A accuracy check", or node scripts/qa-accuracy.mjs) – about US$1 a run with Opus
+
+---
+
 ## [1.43.3] - 2026-12-11
 
 ### Added

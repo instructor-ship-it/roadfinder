@@ -59,6 +59,11 @@ changes in plain language, and say clearly when something needs his decision.
   `python3 scripts/build-library-text.py --alerts` so the AI Q&A sees the update. Details:
   `.ai-context/banner-alert-workflow.md`.
 - **MRWA / OpenStreetMap data:** `bun run download:all` (see `scripts/README.md`).
+- **AI Q&A accuracy:** questions with known answers are in `src/lib/qa-accuracy-cases.json`.
+  `src/lib/qa-accuracy.test.ts` (part of `bun run test`, free) checks the search finds each
+  answer page; after changing the search, the prompt or the library, also run the full check
+  (GitHub → Actions → "Q&A accuracy check", or `node scripts/qa-accuracy.mjs`; about US$1 with
+  Opus). Add a case whenever a wrong answer is found – check the fact against the page first.
 - **Package updates:** after updating `react-pdf`/`pdfjs-dist`, copy
   `node_modules/pdfjs-dist/build/pdf.worker.min.mjs` to `public/pdfjs/` (a unit test checks).
 - **Claude prices** for the cost estimates are in `CLAUDE_PRICES_USD` in `src/lib/claude.ts`.
