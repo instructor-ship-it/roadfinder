@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.44.3
+> **Current Version:** 1.44.4
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,13 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.44.3 (Current) - Server runs in Sydney
+### 1.44.4 (Current) - Road lookups survive Main Roads' map server outages
+
+- Saved Locations Map and AfterCare's GPS lookup failed ("Could not fetch coordinates") because Main Roads' own map server stalls. Road-network lookups now fall back to the copy Main Roads publishes on ArcGIS Online
+- `fetchArcGIS` in `src/app/api/roads/route.ts`: on failure of layers 24/17 at gisservices.mainroads.wa.gov.au, queries `services2.arcgis.com/cHGEnmsJ165IBJRM/.../Road_Network_SLK_Search/FeatureServer/0` (same ROAD/ROAD_NAME/START_SLK/END_SLK/CWY/NETWORK_TYPE fields, no RA_NAME; adds `CWY <> 'Right'`, `NETWORK_TYPE = 'State Road'` for layer 24, `outSR=4326`). Region (RA_NAME) queries can't fall back. Other routes calling gisservices (gps, nearest-intersections, traffic, speed zones, sync) have no fallback yet
+- 11 Dec 2026: the gisservices layer-24 query stalled from a WA phone too; moving Vercel to syd1 (1.44.3) didn't fix it
+
+### 1.44.3 - Server runs in Sydney
 
 - Saved Locations Map showed "Could not fetch coordinates" for every location – the app's server ran in the USA and couldn't reach the Main Roads map service. It now runs in Sydney (Vercel region syd1), which also makes every server call quicker from WA
 - `vercel.json` `regions: ["syd1"]`. Found 11 Dec 2026: `/api/roads` (regions, locate) returned 5xx from the live site while other API routes worked; GitHub's US runners also time out connecting to gisservices.mainroads.wa.gov.au. Affects every route that calls MRWA GIS from the server
