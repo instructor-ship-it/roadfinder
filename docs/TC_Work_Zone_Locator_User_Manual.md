@@ -1290,7 +1290,7 @@ Navigate to `/qa` from the Settings menu or Library page.
 4. Read the answer – each fact is followed by a reference such as [S1]
 5. Under **Sources**, tap a reference to open that document at that page and check it
 
-**MRWA Safety Alerts:** the AI Q&A also searches the Main Roads safety (banner) alerts, so you can ask about past incidents – what happened, why, and what Main Roads said to do. When searching everything, a few matching alerts are included alongside the standards. To search **only** the alerts, open **More options** and tick **MRWA Safety Alerts** (under SAFETY-ALERTS). Alerts are cited as e.g. "MRWA alert EQ#35211 (Grey)" – tap it to open the alert PDF. Alerts report incidents; they are not requirements.
+**MRWA Safety Alerts:** the AI Q&A also searches the Main Roads safety (banner) alerts, so you can ask about past incidents – what happened, why, and what Main Roads said to do. When searching everything, matching alerts are included alongside the standards – up to 5 when the question is about incidents ("have…been hit", "any incidents with…"), otherwise only a closely matching one or two. To search **only** the alerts, open **More options** and tick **MRWA Safety Alerts** (under SAFETY-ALERTS). Alerts are cited as e.g. "MRWA alert EQ#35211 (Grey)" – tap it to open the alert PDF. Alerts report incidents; they are not requirements.
 
 Under each answer the app shows how many tokens it used and roughly what it cost (in US dollars). **More options → Claude usage on this phone** shows today's, this month's and all-time totals. These are estimates for this phone only – the exact balance is at platform.claude.com → Settings → Billing.
 

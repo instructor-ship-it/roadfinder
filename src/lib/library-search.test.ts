@@ -24,6 +24,17 @@ describe('library search – MRWA safety alerts', () => {
     expect(pages.length).toBeGreaterThan(alerts.length);
   });
 
+  it('finds alerts for a short incident question when searching everything', () => {
+    // John's first real question returned no alerts before 1.43.1
+    const pages = searchLibrary('Have traffic controllers been hit by vehicles');
+    expect(pages.filter((p) => p.group === ALERTS_GROUP).length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('adds no alerts to a plain rules question', () => {
+    const pages = searchLibrary('minimum taper length on an 80 km/h road');
+    expect(pages.some((p) => p.group === ALERTS_GROUP)).toBe(false);
+  });
+
   it('leaves the alerts out when other documents are chosen', () => {
     const all = searchLibrary('taper length lane closure');
     const docId = all.find((p) => p.group !== ALERTS_GROUP)!.docId;
