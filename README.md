@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.43.3-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.44.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -586,7 +586,13 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.43.3 (Current) - Package updates
+### 1.44.0 (Current) - AI Q&A accuracy check
+
+- 9 questions with known answers from the standards and alerts (src/lib/qa-accuracy-cases.json), each checked against its source page
+- unit test that the search finds the answer page for each question – runs free on every change
+- full check that asks the real Claude and checks the answers (GitHub → Actions → "Q&A accuracy check", or node scripts/qa-accuracy.mjs) – about US$1 a run with Opus
+
+### 1.43.3 - Package updates
 
 - Next.js 16.1 → 16.5, React 19.0 → 19.3, react-pdf 10 → 11 (PDF viewer, with the matching pdf.js 6.5 worker), lucide-react icons 0.525 → 1.90, and in-range updates of the other packages
 - test tools updated (Vitest 5, jsdom 31, jest-dom 8, Playwright 1.66, lint-staged 17)

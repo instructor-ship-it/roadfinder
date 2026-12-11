@@ -1,0 +1,68 @@
+{
+  "_about": "Questions with known answers for checking the AI Q&A. Used by src/lib/qa-accuracy.test.ts (does the search find the page? – free, runs in CI) and scripts/qa-accuracy.mjs (does Claude give the right answer? – uses Claude credit, run by hand). Each answer was checked against the page named in 'source'. 'answer' items are regular expressions (case-insensitive); all must match. 'source.docId' matches the start of a document id; 'page' is optional; 'alertsAtLeast' asks for that many alerts in the search results.",
+  "cases": [
+    {
+      "id": "stop-slow-bat-size",
+      "question": "What size STOP/SLOW bat should be used in WA?",
+      "source": { "docId": "mrwa-cop-2025", "page": 72 },
+      "answer": ["600\\s?mm"],
+      "fact": "MRWA Code of Practice: B size, 600 mm diameter, unless the A size (450 mm) is approved"
+    },
+    {
+      "id": "tc-rest-break",
+      "question": "How often must a traffic controller have a break, and for how long?",
+      "source": { "docId": "agttm-part-7", "page": 16 },
+      "answer": ["(2|two)\\s?(hours|hrs|h\\b)", "15\\s?min"],
+      "fact": "AGTTM Part 7: relieved after not more than 2 hours, for at least 15 minutes"
+    },
+    {
+      "id": "wa-merge-taper",
+      "question": "What is the minimum merge taper on WA roads?",
+      "source": { "docId": "mrwa-cop-2025", "page": 94 },
+      "answer": ["1\\s?:\\s?50"],
+      "fact": "MRWA Code of Practice: merge tapers no less than 1:50 (3.2 m lane = 160 m)"
+    },
+    {
+      "id": "wa-lateral-shift-taper",
+      "question": "What is the minimum lateral shift taper on WA roads?",
+      "source": { "docId": "mrwa-cop-2025", "page": 94 },
+      "answer": ["1\\s?:\\s?40"],
+      "fact": "MRWA Code of Practice: lateral shift tapers not less than 1:40 (3.2 m shift = 128 m)"
+    },
+    {
+      "id": "wa-merge-taper-length",
+      "question": "How long must a merge taper be for a 3.2 m wide lane on a WA road?",
+      "source": { "docId": "mrwa-cop-2025", "page": 94 },
+      "answer": ["160\\s?m"],
+      "fact": "MRWA Code of Practice: 3.2 m wide merged lanes need a merge taper of at least 160 m"
+    },
+    {
+      "id": "tc-accreditation-2026",
+      "question": "What extra units of competency are needed for traffic controller accreditation from 1 March 2026?",
+      "source": { "docId": "mrwa-cop-2025", "page": 101 },
+      "answer": ["RIIWHS206", "RIIWHS303"],
+      "fact": "MRWA Code of Practice: from 1 March 2026 also RIIWHS206 and RIIWHS303"
+    },
+    {
+      "id": "tc-max-speed",
+      "question": "What is the maximum speed of traffic approaching a traffic controller?",
+      "source": { "docId": "ttm-update-part-8", "page": 98 },
+      "answer": ["60\\s?km/?h"],
+      "fact": "AGTTM Part 3 (Nov 2025 update): 60 km/h maximum on the approach to a traffic controller"
+    },
+    {
+      "id": "alert-concrete-saw",
+      "question": "What happened in the MRWA safety alert about a concrete saw striking a worker, and at what time?",
+      "source": { "docId": "alert-2026-02-17_56820" },
+      "answer": ["11[:.]?30"],
+      "fact": "Grey alert EQ#56820 (corrected copy): incident at 11:30 AM on 17 Feb 2026"
+    },
+    {
+      "id": "alerts-tc-hit",
+      "question": "Have traffic controllers been hit by vehicles?",
+      "source": { "alertsAtLeast": 3 },
+      "answer": ["(EQ#?\\s?\\d{5}|INC-\\d{4})"],
+      "fact": "Several MRWA alerts report traffic controllers struck or nearly struck; the answer should cite them"
+    }
+  ]
+}

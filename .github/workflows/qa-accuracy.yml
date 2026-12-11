@@ -1,0 +1,36 @@
+name: Q&A accuracy check
+
+# Run by hand: GitHub → Actions → "Q&A accuracy check" → Run workflow.
+# Asks the live app's AI Q&A the questions in src/lib/qa-accuracy-cases.json and checks the
+# answers. Spends a little Claude credit (the key in Vercel), so it never runs automatically.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Claude model (leave blank for the app default)'
+        required: false
+        default: ''
+        type: choice
+        options: ['', claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5]
+      url:
+        description: 'Site to test'
+        required: false
+        default: 'https://roadfinder.vercel.app'
+
+permissions:
+  contents: read
+
+jobs:
+  accuracy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ask the questions
+        env:
+          SITE_URL: ${{ inputs.url }}
+          MODEL: ${{ inputs.model }}
+        run: node scripts/qa-accuracy.mjs --url "$SITE_URL" ${MODEL:+--model "$MODEL"}
