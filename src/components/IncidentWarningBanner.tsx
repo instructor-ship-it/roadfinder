@@ -34,22 +34,6 @@ export function IncidentWarningBanner({
   const [dismissed, setDismissed] = useState<Set<number>>(new Set());
   const [lastFetch, setLastFetch] = useState<number>(0);
 
-  // Fetch incidents for current road — fetchIncidents unstable, lastFetch excluded for throttling
-  useEffect(() => {
-    if (!enabled || !roadId) return;
-
-    const now = Date.now();
-    // Only fetch every 2 minutes
-    if (now - lastFetch < 2 * 60 * 1000) return;
-
-    fetchIncidents();
-
-    // Refresh every 2 minutes
-    const interval = setInterval(fetchIncidents, 2 * 60 * 1000);
-    return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roadId, enabled]);
-
   async function fetchIncidents() {
     if (!roadId) return;
 
@@ -75,6 +59,23 @@ export function IncidentWarningBanner({
       setLoading(false);
     }
   }
+
+  // Fetch incidents for current road — fetchIncidents unstable, lastFetch excluded for throttling
+  useEffect(() => {
+    if (!enabled || !roadId) return;
+
+    const now = Date.now();
+    // Only fetch every 2 minutes
+    if (now - lastFetch < 2 * 60 * 1000) return;
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
+    fetchIncidents();
+
+    // Refresh every 2 minutes
+    const interval = setInterval(fetchIncidents, 2 * 60 * 1000);
+    return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roadId, enabled]);
 
   function dismissIncident(fid: number) {
     setDismissed((prev) => new Set([...prev, fid]));

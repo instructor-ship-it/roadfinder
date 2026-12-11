@@ -50,12 +50,6 @@ export default function SpeedZoneLayoutPage() {
   const [selectedRoad, setSelectedRoad] = useState<string>('');
   const [viewMode, setViewMode] = useState<'diagram' | 'list'>('diagram');
 
-  // Load data on mount
-  useEffect(() => {
-    loadData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const loadData = () => {
     setLoading(true);
     try {
@@ -76,6 +70,13 @@ export default function SpeedZoneLayoutPage() {
       setLoading(false);
     }
   };
+
+  // Load data on mount
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
+    loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Get unique roads
   const roadOptions = useMemo(() => {

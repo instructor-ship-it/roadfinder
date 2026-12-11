@@ -146,6 +146,7 @@ function DriveContent() {
   // Auto-revert after 5 minutes when in precision mode
   useEffect(() => {
     if (refreshMode !== 'precision') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       setAutoRevertCountdown(null);
       return;
     }

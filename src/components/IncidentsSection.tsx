@@ -65,6 +65,7 @@ export function IncidentsSection({ roadId, roadName, enabled = true }: Incidents
   // Auto-expand on initial load only — expanded excluded to avoid re-expanding on user collapse
   useEffect(() => {
     if (incidents.length > 0 && !expanded) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       setExpanded(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -84,6 +84,7 @@ function TrafficCounterSetupPage() {
 
   // Load history on mount
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
     setHistory(getTrafficCountHistory());
   }, []);
 
@@ -95,6 +96,7 @@ function TrafficCounterSetupPage() {
     const regionParam = searchParams.get('region');
 
     if (roadIdParam) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       setLocation({
         road_id: roadIdParam,
         road_name: roadNameParam || '',

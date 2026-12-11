@@ -32,8 +32,10 @@ export default function LibraryError({
           <Button onClick={reset} className="bg-blue-600 hover:bg-blue-700">
             Try again
           </Button>
-          <Button 
-            onClick={() => window.location.href = '/'}
+          <Button
+            // A full reload on purpose: it clears whatever state caused the error
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+            onClick={() => (window.location.href = '/')}
             variant="outline"
             className="border-gray-600"
           >

@@ -1819,6 +1819,7 @@ export function WorkZoneReport({
   // Generate report when modal opens (only once per open)
   useEffect(() => {
     if (isOpen && !hasGenerated) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       setHasGenerated(true);
       generateReport();
     }

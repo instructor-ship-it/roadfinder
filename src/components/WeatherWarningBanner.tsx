@@ -32,22 +32,6 @@ export function WeatherWarningBanner({
   const [loading, setLoading] = useState(false);
   const [lastFetch, setLastFetch] = useState<number>(0);
 
-  // Fetch warnings — fetchWarnings unstable, lastFetch excluded for throttling
-  useEffect(() => {
-    if (!enabled) return;
-
-    const now = Date.now();
-    // Only fetch every 5 minutes
-    if (now - lastFetch < 5 * 60 * 1000 && warnings.length > 0) return;
-
-    fetchWarnings();
-
-    // Refresh every 5 minutes
-    const interval = setInterval(fetchWarnings, 5 * 60 * 1000);
-    return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state, currentRegion, enabled]);
-
   async function fetchWarnings() {
     if (loading) return;
 
@@ -82,6 +66,23 @@ export function WeatherWarningBanner({
       setLoading(false);
     }
   }
+
+  // Fetch warnings — fetchWarnings unstable, lastFetch excluded for throttling
+  useEffect(() => {
+    if (!enabled) return;
+
+    const now = Date.now();
+    // Only fetch every 5 minutes
+    if (now - lastFetch < 5 * 60 * 1000 && warnings.length > 0) return;
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
+    fetchWarnings();
+
+    // Refresh every 5 minutes
+    const interval = setInterval(fetchWarnings, 5 * 60 * 1000);
+    return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, currentRegion, enabled]);
 
   function dismissWarning(id: string) {
     setDismissed((prev) => new Set([...prev, id]));

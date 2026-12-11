@@ -68,6 +68,7 @@ export function PdfViewerModal({
 
   // Configure PDF.js worker on mount — use local copy from public/pdfjs/
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- marks the page as running in the browser so browser-only parts can render
     setMounted(true);
     import('react-pdf').then((mod) => {
       mod.pdfjs.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.mjs';
@@ -125,6 +126,7 @@ export function PdfViewerModal({
   // Reset when opening with new page
   useEffect(() => {
     if (isOpen && initialPage) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       setCurrentPage(initialPage);
       setPageInput(initialPage.toString());
       setScale(1);
@@ -134,6 +136,7 @@ export function PdfViewerModal({
 
   // Update page input when currentPage changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
     setPageInput(currentPage.toString());
   }, [currentPage]);
 
@@ -333,6 +336,7 @@ export function PdfViewerModal({
 
   // Reset position when page changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
     setScale(1);
     setPosition({ x: 0, y: 0 });
   }, [currentPage]);

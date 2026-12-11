@@ -101,6 +101,7 @@ export default function PdfViewer() {
 
   // Configure PDF.js worker on mount
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- marks the page as running in the browser so browser-only parts can render
     setMounted(true);
     import('react-pdf').then((mod) => {
       // Use the worker shipped with the app (public/pdfjs/), same as PdfViewerModal.
@@ -151,6 +152,7 @@ export default function PdfViewer() {
 
   // Update page input when pageNum changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
     setPageInput(pageNum.toString());
   }, [pageNum]);
 

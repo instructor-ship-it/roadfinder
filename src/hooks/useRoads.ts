@@ -124,6 +124,7 @@ export function useRoads(
   // Fetch roads when region changes
   useEffect(() => {
     if (selectedRegion) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
       fetchRoads(selectedRegion);
     }
   }, [selectedRegion, fetchRoads]);

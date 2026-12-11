@@ -28,6 +28,8 @@ export default function RootError({
             Try again
           </Button>
           <Button
+            // A full reload on purpose: it clears whatever state caused the error
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
             onClick={() => (window.location.href = '/')}
             variant="outline"
             className="border-gray-600"

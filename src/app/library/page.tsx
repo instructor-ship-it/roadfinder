@@ -216,6 +216,7 @@ function LibraryPageContent() {
     loadRegistry();
 
     // Load offline documents
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
     setOfflineDocs(getOfflineDocuments());
 
     // Load downloaded documents

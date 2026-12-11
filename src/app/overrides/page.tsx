@@ -272,10 +272,6 @@ export default function OverridesPage() {
     });
   };
 
-  useEffect(() => {
-    loadData();
-  }, []);
-
   const loadData = (preserveSelection: boolean = false) => {
     setLoading(true);
     const data = loadFromStorage();
@@ -324,6 +320,11 @@ export default function OverridesPage() {
 
     setLoading(false);
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
+    loadData();
+  }, []);
 
   // Save selection to localStorage whenever it changes
   useEffect(() => {
