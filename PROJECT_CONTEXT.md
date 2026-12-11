@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.43.1
+> **Current Version:** 1.43.2
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.43.1 (Current) - Alerts found when searching everything
+### 1.43.2 (Current) - One-step version bump
+
+- `bun run bump` – sets the new version in every file and adds the CHANGELOG and history entries in one step (`scripts/bump-version.mjs`)
+- CLAUDE.md and scripts/README.md describe the new command
+
+### 1.43.1 - Alerts found when searching everything
 
 - `searchLibrary` sets aside room for alerts before filling with standards pages: up to 5 alerts scoring ≥25% of the top document when the question uses incident words (`INCIDENT_WORDS`), otherwise up to 2 scoring ≥60%. Alerts are listed after the standards. Previously the standards' many pages crowded the alerts out
 

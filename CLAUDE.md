@@ -34,11 +34,12 @@ changes in plain language, and say clearly when something needs his decision.
    on pull requests and on `main`. `backup-stable-v1.41.3` is a frozen backup; don't change it.
 2. **Before committing:** `bun run lint`, `bun run typecheck`, `bun run test`. Run
    `bun run test:e2e` for changes to pages the E2E tests cover.
-3. **Version every change.** Patch for fixes, minor for features. Update the version in
-   `package.json`, `src/components/SettingsDrawer.tsx` (`APP_VERSION`), the README badge,
-   `PROJECT_CONTEXT.md`, `worklog.md` and both `RC1_Test_Checklist.md` copies, then run
-   `bun run version-check`. Add a `CHANGELOG.md` entry and a "(Current)" history entry in
-   README and PROJECT_CONTEXT.
+3. **Version every change.** Patch for fixes, minor for features. Use
+   `bun run bump <patch|minor> "Title" "Fixed: …" "Added: …"` – it updates `package.json`,
+   `SettingsDrawer.tsx` (`APP_VERSION`), the README badge, `PROJECT_CONTEXT.md`, `worklog.md`,
+   both `RC1_Test_Checklist.md` copies, adds the `CHANGELOG.md` entry and the "(Current)"
+   history entries in README and PROJECT_CONTEXT, then runs the version check. Add `--dry-run`
+   to preview. Afterwards add any extra technical detail to the PROJECT_CONTEXT entry by hand.
 4. **Keep docs in step** with the change: README, CHANGELOG, PROJECT_CONTEXT, the relevant
    `docs/` files, and the in-app manual (`src/app/manual/page.tsx`) for anything users see.
 5. **Check it on a phone-sized screen** (about 412 px wide) for UI changes. The app is dark
