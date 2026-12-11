@@ -2,7 +2,8 @@ name: Q&A accuracy check
 
 # Run by hand: GitHub → Actions → "Q&A accuracy check" → Run workflow.
 # Asks the live app's AI Q&A the questions in src/lib/qa-accuracy-cases.json and checks the
-# answers. Spends a little Claude credit (the key in Vercel), so it never runs automatically.
+# answers. Needs the repository secret CLAUDE_API_KEY (Settings → Secrets and variables →
+# Actions). Spends about US$1 of Claude credit with Opus, so it never runs automatically.
 on:
   workflow_dispatch:
     inputs:
@@ -33,4 +34,5 @@ jobs:
         env:
           SITE_URL: ${{ inputs.url }}
           MODEL: ${{ inputs.model }}
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
         run: node scripts/qa-accuracy.mjs --url "$SITE_URL" ${MODEL:+--model "$MODEL"}

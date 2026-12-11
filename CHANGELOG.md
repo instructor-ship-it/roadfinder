@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.44.1] - 2026-12-11
+
+### Fixed
+
+- the Q&A accuracy check failed with "No Claude API key" – the app has no key of its own (each phone sends its user's key), so the check now sends the key from the GitHub secret CLAUDE_API_KEY
+
+---
+
 ## [1.44.0] - 2026-12-11
 
 ### Added
