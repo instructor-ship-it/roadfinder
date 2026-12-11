@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.44.2-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.44.3-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -586,7 +586,11 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.44.2 (Current) - Code tidy-up
+### 1.44.3 (Current) - Server runs in Sydney
+
+- Saved Locations Map showed "Could not fetch coordinates" for every location – the app's server ran in the USA and couldn't reach the Main Roads map service. It now runs in Sydney (Vercel region syd1), which also makes every server call quicker from WA
+
+### 1.44.2 - Code tidy-up
 
 - CLAUDE.md said the Claude key is stored in Vercel – it isn't; each phone sends its own
 - the 60 km/h accuracy question accepts any standard that states it

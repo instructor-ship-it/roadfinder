@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.44.2
+> **Current Version:** 1.44.3
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.44.2 (Current) - Code tidy-up
+### 1.44.3 (Current) - Server runs in Sydney
+
+- Saved Locations Map showed "Could not fetch coordinates" for every location – the app's server ran in the USA and couldn't reach the Main Roads map service. It now runs in Sydney (Vercel region syd1), which also makes every server call quicker from WA
+- `vercel.json` `regions: ["syd1"]`. Found 11 Dec 2026: `/api/roads` (regions, locate) returned 5xx from the live site while other API routes worked; GitHub's US runners also time out connecting to gisservices.mainroads.wa.gov.au. Affects every route that calls MRWA GIS from the server
+
+### 1.44.2 - Code tidy-up
 
 - CLAUDE.md said the Claude key is stored in Vercel – it isn't; each phone sends its own
 - the 60 km/h accuracy question accepts any standard that states it
