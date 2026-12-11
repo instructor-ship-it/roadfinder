@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.42.0
+> **Current Version:** 1.42.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.42.0 (Current) - Banner alert library update; Claude prompts
+### 1.42.1 (Current) - Corrected alert 56820
+
+- Grey alert EQSafe 56820 replaced with the later (18 May 2026) corrected copy – incident time 11:30 AM, was 10:45 AM. Inbox now empty
+
+### 1.42.0 - Banner alert library update; Claude prompts
 
 - **Banner alerts:** single home `public/library/alerts-data/` (old `data/banner_alerts/pdf/` copy and `upload/` raw files removed). 139 new alerts filed from the loose PDFs in `data/` → 203 total (135 Red, 66 Grey, 2 notices). Every incident alert has a hand-checked `tc_relevance` (59 direct, 142 indirect; new `security` subcategory). 33 Red ↔ Grey pairs, incl. EQSafe→INC pairs matched by description and `MANUAL_PAIRS`
 - **`scripts/banner_alerts.py`** (`add` / `reparse` / `review`) replaces `process_banner_alerts.py`: label-based table parsing for both layouts, clean bullet lists, INC numbers (`incident_number`), Blue/Purple notices (`folder: notice`, `status: info`), dates from the paired alert or text when missing (`date_estimated`)

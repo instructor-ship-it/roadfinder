@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.42.1] - 2026-12-11
+
+### Fixed
+
+- MRWA alert EQSafe 56820 (concrete saw strikes worker in face) replaced with the corrected notice – incident time 11:30 AM, not 10:45 AM
+
+---
+
 ## [1.42.0] - 2026-12-11
 
 ### Added
