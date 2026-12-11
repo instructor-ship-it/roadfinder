@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Work Log
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.43.0
+> **Current Version:** 1.43.1
 
 ---
 

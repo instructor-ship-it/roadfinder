@@ -17,6 +17,10 @@ export const ALERTS_GROUP = 'mrwa-banner-alerts';
 /** Most alerts in one answer when other documents are searched too */
 const MAX_ALERTS_MIXED = 5;
 
+/** Questions about things that have happened, rather than what the rules say */
+const INCIDENT_WORDS =
+  /\b(incidents?|accidents?|hit|struck|strikes?|injur\w*|happened|near[- ]miss\w*|alerts?|crash\w*|collisions?|killed|fatal\w*|been|ever|examples?|lessons?|past)\b/i;
+
 export interface LibraryPage {
   docId: string;
   /** Document group the page belongs to (the alerts are one group) */
@@ -209,35 +213,53 @@ export function searchLibrary(
 
   scored.sort((a, b2) => b2.score - a.score);
 
+  // Alerts only fill part of the answer unless they are all that is being searched.
+  // When everything is searched, set aside room for the best-matching alerts first,
+  // so the standards (which have far more pages) can't crowd them out: more room for
+  // questions about incidents, a little for other questions when an alert matches well.
+  const alertsOnly = Boolean(allowed) && [...allowed!].every((id) => id === ALERTS_GROUP);
+  const reserved: IndexedPage[] = [];
+  if (!alertsOnly) {
+    const topDoc = scored.find((x) => x.page.group !== ALERTS_GROUP)?.score ?? 0;
+    const aboutIncidents = INCIDENT_WORDS.test(question);
+    const want = aboutIncidents ? MAX_ALERTS_MIXED : 2;
+    const minScore = topDoc * (aboutIncidents ? 0.25 : 0.6);
+    for (const { page, score } of scored) {
+      if (reserved.length >= want) break;
+      if (page.group === ALERTS_GROUP && score >= minScore) reserved.push(page);
+    }
+  }
+  const reservedWords = reserved.reduce((n, p) => n + p.text.split(/\s+/).length, 0);
+
+  const toResult = (page: IndexedPage): LibraryPage => ({
+    docId: page.docId,
+    group: page.group,
+    title: page.title,
+    shortTitle: page.shortTitle,
+    agency: page.agency,
+    status: page.status,
+    type: page.type,
+    page: page.page,
+    text: page.text,
+  });
+
   const out: LibraryPage[] = [];
   let words = 0;
   const perDoc = new Map<string, number>();
-  // Alerts only fill part of the answer unless they are all that is being searched
-  const alertsOnly = Boolean(allowed) && [...allowed!].every((id) => id === ALERTS_GROUP);
-  let alertCount = 0;
   for (const { page } of scored) {
-    if (out.length >= maxPages) break;
-    const isAlert = page.group === ALERTS_GROUP;
-    if (isAlert && !alertsOnly && alertCount >= MAX_ALERTS_MIXED) continue;
+    if (out.length >= maxPages - reserved.length) break;
+    // In a mixed search the alerts come only from the reserved set
+    if (page.group === ALERTS_GROUP && !alertsOnly) continue;
     // Spread results across documents: at most 4 pages from one document
     const used = perDoc.get(page.docId) || 0;
     if (used >= 4) continue;
     const w = page.text.split(/\s+/).length;
-    if (out.length > 0 && words + w > maxWords) continue;
+    if (out.length > 0 && words + w > maxWords - reservedWords) continue;
     words += w;
     perDoc.set(page.docId, used + 1);
-    if (isAlert) alertCount++;
-    out.push({
-      docId: page.docId,
-      group: page.group,
-      title: page.title,
-      shortTitle: page.shortTitle,
-      agency: page.agency,
-      status: page.status,
-      type: page.type,
-      page: page.page,
-      text: page.text,
-    });
+    out.push(toResult(page));
   }
+  // Alerts go after the standards
+  for (const page of reserved) out.push(toResult(page));
   return out;
 }

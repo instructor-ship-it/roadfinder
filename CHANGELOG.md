@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.43.1] - 2026-12-11
+
+### Fixed
+
+- AI Q&A left out the MRWA safety alerts when searching everything, so "Have traffic controllers been hit by vehicles?" got no incidents. Questions about incidents now include up to 5 matching alerts; other questions include one or two only when an alert matches closely
+
+---
+
 ## [1.43.0] - 2026-12-11
 
 ### Added

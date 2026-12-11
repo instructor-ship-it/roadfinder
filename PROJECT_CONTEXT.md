@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.43.0
+> **Current Version:** 1.43.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.43.0 (Current) - AI Q&A searches the MRWA Safety Alerts
+### 1.43.1 (Current) - Alerts found when searching everything
+
+- `searchLibrary` sets aside room for alerts before filling with standards pages: up to 5 alerts scoring ≥25% of the top document when the question uses incident words (`INCIDENT_WORDS`), otherwise up to 2 scoring ≥60%. Alerts are listed after the standards. Previously the standards' many pages crowded the alerts out
+
+### 1.43.0 - AI Q&A searches the MRWA Safety Alerts
 
 - `scripts/build-library-text.py` also writes `data/library-text/mrwa-banner-alerts.json` (one entry per alert: key fields + full text); `--alerts` rebuilds only that, and `banner_alerts.py add/reparse` run it
 - `library-search.ts`: pages carry `group`; selecting `mrwa-banner-alerts` picks every alert; alerts weighted ×0.75 and at most 5 per answer unless only alerts are searched
