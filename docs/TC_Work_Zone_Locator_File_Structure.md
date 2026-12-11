@@ -14,16 +14,17 @@ The TC Work Zone Locator is a Next.js 16 application built with the App Router a
 
 ## 2. Root Directory Structure
 
-| File/Directory | Purpose                  |
-| -------------- | ------------------------ |
-| `src/`         | Source code              |
-| `public/`      | Static assets            |
-| `docs/`        | Documentation            |
-| `scripts/`     | Build/utility scripts    |
-| `prisma/`      | Database schema          |
-| `package.json` | Dependencies and scripts |
-| `README.md`    | Project readme           |
-| `worklog.md`   | Development work log     |
+| File/Directory | Purpose                          |
+| -------------- | -------------------------------- |
+| `src/`         | Source code                      |
+| `public/`      | Static assets                    |
+| `docs/`        | Documentation                    |
+| `scripts/`     | Build/utility scripts            |
+| `data/`        | Library page text, banner alerts |
+| `e2e/`         | Playwright browser tests         |
+| `package.json` | Dependencies and scripts         |
+| `README.md`    | Project readme                   |
+| `worklog.md`   | Development work log             |
 
 ---
 

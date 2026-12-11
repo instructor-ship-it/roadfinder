@@ -65,3 +65,7 @@ UPDATE_GUIDE.md
 # Playwright output
 test-results/
 playwright-report/
+
+# Python cache
+__pycache__/
+*.pyc

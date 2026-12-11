@@ -1,10 +1,10 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.41.3
+> **Current Version:** 1.41.4
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
-> **Project Directory:** `/home/z/my-project/`
+> **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
 
 ---
 
@@ -18,7 +18,7 @@
 This is the TC Work Zone Locator project. The code is on GitHub.
 
 Run these commands to get the latest code:
-cd /home/z/my-project
+cd roadfinder
 rm -rf * .* 2>/dev/null || true
 git clone https://github.com/instructor-ship-it/roadfinder.git .
 bun install
@@ -448,7 +448,7 @@ bun run setup:pdf
 python3 scripts/create_user_manual_pdf.py
 ```
 
-PDF output is saved to `/home/z/my-project/download/`
+PDF output is saved to `download/` (git-ignored)
 
 See `scripts/README.md` for full documentation of available scripts.
 
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.41.3 (Current) - Offline on first visit; E2E tests fixed
+### 1.41.4 (Current) - Repository clean-up
+
+- Removed: `.config`, `.env`, `.accesslog`, `.stats`, `Caddyfile`, `mini-services/`, broken `roadfinder` gitlink, `examples/`, 25 root data dumps, duplicate PDFs in `download/` and root, 64 already-filed loose banner PDFs in `data/`, Prisma (`prisma/`, `src/lib/db.ts`, `db:*` scripts) and packages `@prisma/client`, `prisma`, `z-ai-web-dev-sdk`
+- Scripts use the project folder (`process.cwd()` / `Path(__file__)`) instead of `/home/z/my-project`
+
+### 1.41.3 - Offline on first visit; E2E tests fixed
 
 - **Offline on first visit:** `ServiceWorkerRegistration` posts `CACHE_URLS` (the page's already-loaded `/_next/static/` files + current path) once the service worker is ready; `sw.js` `cacheUrls()` stores them in `CACHE_NAME`. Before, files loaded before the worker took control weren't cached, so going offline right after a first visit gave an unstyled, non-working page. Cache names unchanged (no user caches cleared)
 - **E2E tests:** Main Roads WA routes (`/api/roads` regions, list, detail, POST lookup) are mocked with `e2e/fixtures/mrwa-mocks.ts` (`mockMrwaApis(page)` in each `beforeEach`) – the live MRWA service isn't reliable from CI. Mocks use `page.context().route()` and `playwright.config.ts` sets `PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS=1`, so requests through the service worker are caught while it stays active (offline tests need it). `/api/gps` mocks in gps-lookup.spec.ts also moved to `context.route`
@@ -1378,7 +1383,7 @@ See `scripts/README.md` for full documentation of available scripts.
   - Created comprehensive user manual (Word + PDF)
   - Covers all features including offline capability
   - Includes troubleshooting guide and quick reference
-  - Saved to `/home/z/my-project/download/`
+  - Saved to `download/`
 
 ### RC 1.2.1 - Override Zone Visual Indicator
 
@@ -1574,21 +1579,21 @@ Branches: `main` (default, deployed by Vercel); `master` is older and no longer 
 
 ## Documentation Files
 
-| File                                            | Description                        | Location                       |
-| ----------------------------------------------- | ---------------------------------- | ------------------------------ |
-| PROJECT_CONTEXT.md                              | Single source of truth (this file) | `/home/z/my-project/`          |
-| README.md                                       | Project overview, version history  | `/home/z/my-project/`          |
-| worklog.md                                      | Development history                | `/home/z/my-project/`          |
-| RC1_Test_Checklist.md                           | Testing checklist                  | `/home/z/my-project/`          |
-| TC_Work_Zone_Locator_User_Manual.pdf            | End-user documentation             | `/home/z/my-project/download/` |
-| TC_Work_Zone_Locator_User_Manual.docx           | End-user documentation (Word)      | `/home/z/my-project/download/` |
-| TC_Work_Zone_Locator_RC1_Documentation.docx     | Layout & Functionality             | `/home/z/my-project/docs/`     |
-| TC_Work_Zone_Locator_Data_Dictionary.docx       | Data structures                    | `/home/z/my-project/docs/`     |
-| TC_Work_Zone_Locator_File_Structure.docx        | Project structure                  | `/home/z/my-project/docs/`     |
-| TC_Work_Zone_Locator_Direction_Aware_Zones.docx | Bidirectional zones                | `/home/z/my-project/docs/`     |
-| TC_Work_Zone_Locator_Data_Sources.docx          | API sources                        | `/home/z/my-project/docs/`     |
-| TC_Work_Zone_Locator_Program_Logic.docx         | Function reference                 | `/home/z/my-project/docs/`     |
-| TC_Work_Zone_Locator_RC1.2.1_Supplement.docx    | RC 1.2.1 additions                 | `/home/z/my-project/docs/`     |
+| File                                            | Description                        | Location    |
+| ----------------------------------------------- | ---------------------------------- | ----------- |
+| PROJECT_CONTEXT.md                              | Single source of truth (this file) | repo root   |
+| README.md                                       | Project overview, version history  | repo root   |
+| worklog.md                                      | Development history                | repo root   |
+| RC1_Test_Checklist.md                           | Testing checklist                  | repo root   |
+| TC_Work_Zone_Locator_User_Manual.pdf            | End-user documentation             | `download/` |
+| TC_Work_Zone_Locator_User_Manual.docx           | End-user documentation (Word)      | `download/` |
+| TC_Work_Zone_Locator_RC1_Documentation.docx     | Layout & Functionality             | `docs/`     |
+| TC_Work_Zone_Locator_Data_Dictionary.docx       | Data structures                    | `docs/`     |
+| TC_Work_Zone_Locator_File_Structure.docx        | Project structure                  | `docs/`     |
+| TC_Work_Zone_Locator_Direction_Aware_Zones.docx | Bidirectional zones                | `docs/`     |
+| TC_Work_Zone_Locator_Data_Sources.docx          | API sources                        | `docs/`     |
+| TC_Work_Zone_Locator_Program_Logic.docx         | Function reference                 | `docs/`     |
+| TC_Work_Zone_Locator_RC1.2.1_Supplement.docx    | RC 1.2.1 additions                 | `docs/`     |
 
 ---
 

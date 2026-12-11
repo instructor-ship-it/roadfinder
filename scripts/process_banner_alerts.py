@@ -18,8 +18,9 @@ import pdfplumber
 from pathlib import Path
 from datetime import datetime
 
-RAW_DIR = Path("/home/z/my-project/upload/banner_alerts_raw/extracted")
-DATA_DIR = Path("/home/z/my-project/data/banner_alerts/pdf")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "upload" / "banner_alerts_raw" / "extracted"
+DATA_DIR = PROJECT_ROOT / "data" / "banner_alerts" / "pdf"
 INDEX_PATH = DATA_DIR / "index.json"
 
 # Ensure subdirectories exist

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.41.4] - 2026-12-11
+
+### Removed (repository clean-up)
+
+- z.ai sandbox leftovers: `.config` (storage settings incl. an access key ID), `.env` (local database path), `.accesslog`, `.stats`, `Caddyfile`, `mini-services/`, broken `roadfinder` submodule link
+- 25 unused top-level data dumps (`dataset_*.json`, `google_roads_*.json`, `osm_*.json`, `mrwa_*.json`, etc.) – not used by the app or scripts
+- ~200 MB of duplicate PDFs: library PDFs copied into `download/` and the root, and 64 loose banner-alert PDFs in `data/` already filed under `data/banner_alerts/` and `public/library/alerts-data/`
+- Unused database setup (Prisma schema, `src/lib/db.ts`, `db:*` scripts) and unused packages `@prisma/client`, `prisma`, `z-ai-web-dev-sdk`; `examples/websocket` (needed a package that was never installed)
+
+### Fixed
+
+- Scripts no longer use z.ai's `/home/z/my-project` path – they work from the project folder
+- Type check is now clean (the unused `db.ts` was the only error)
+
+---
+
 ## [1.41.3] - 2026-12-11
 
 ### Fixed

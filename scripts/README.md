@@ -24,21 +24,21 @@ To generate a PDF document, use the Python script:
 python3 scripts/create_user_manual_pdf.py
 ```
 
-The output will be saved to `/home/z/my-project/download/`
+The output will be saved to `download/` (in the project folder)
 
 ### Available Scripts
 
-| Script | Description |
-|--------|-------------|
-| `setup-pdf-skill.sh` | Installs reportlab for PDF generation |
-| `create_user_manual_pdf.py` | Generates User Manual PDF |
-| `create-user-manual.js` | Generates User Manual Word document |
-| `version-check.sh` | Checks version consistency across docs |
-| `download-roads.js` | Downloads road data from MRWA |
-| `download-signage.mjs` | Downloads signage data |
-| `generate-rc-docs.js` | Generates RC documentation |
-| `generate-rc121-doc.mjs` | Generates RC 1.2.1 supplement |
-| `update-*.mjs` | Various doc update scripts |
+| Script                      | Description                            |
+| --------------------------- | -------------------------------------- |
+| `setup-pdf-skill.sh`        | Installs reportlab for PDF generation  |
+| `create_user_manual_pdf.py` | Generates User Manual PDF              |
+| `create-user-manual.js`     | Generates User Manual Word document    |
+| `version-check.sh`          | Checks version consistency across docs |
+| `download-roads.js`         | Downloads road data from MRWA          |
+| `download-signage.mjs`      | Downloads signage data                 |
+| `generate-rc-docs.js`       | Generates RC documentation             |
+| `generate-rc121-doc.mjs`    | Generates RC 1.2.1 supplement          |
+| `update-*.mjs`              | Various doc update scripts             |
 
 ### PDF Generation from Markdown
 
@@ -57,4 +57,4 @@ To create a PDF from any markdown file, you can adapt the `create_user_manual_pd
 
 ---
 
-**Note:** PDF files are generated to `/home/z/my-project/download/` directory.
+**Note:** PDF files are generated to `download/` (in the project folder) directory.

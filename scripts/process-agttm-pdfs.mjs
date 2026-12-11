@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Run from the project root (paths below are relative to it)
 /**
  * Process AGTTM PDFs - Split into pages and generate previews
  */
@@ -7,7 +8,7 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 
-const AGTTM_DIR = '/home/z/my-project/public/library/standards/agttm';
+const AGTTM_DIR = `${process.cwd()}/public/library/standards/agttm`;
 const DENSITY = 150;
 const QUALITY = 85;
 
@@ -116,8 +117,8 @@ function createIndex(pdfPath, outputDir, pageCount, docId, title, agency, versio
     agency: agency,
     version: version,
     pages: pageCount,
-    path: outputDir.replace('/home/z/my-project/public', ''),
-    file: pdfPath.replace('/home/z/my-project/public', ''),
+    path: outputDir.replace(`${process.cwd()}/public`, ''),
+    file: pdfPath.replace(`${process.cwd()}/public`, ''),
     processed: new Date().toISOString(),
     pageFiles: []
   };
