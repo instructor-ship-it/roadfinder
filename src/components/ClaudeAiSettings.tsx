@@ -78,6 +78,7 @@ export function ClaudeAiSettings({ onChange, usageVersion = 0, onCreditChange }:
 
   useEffect(() => {
     const p = getCurrencyPrefs();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
     setPrefs(p);
     setRateInput(String(p.audPerUsd));
   }, []);
@@ -89,6 +90,7 @@ export function ClaudeAiSettings({ onChange, usageVersion = 0, onCreditChange }:
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
     setCredit(getCreditEstimate());
   }, [usageVersion]);
 
@@ -103,6 +105,7 @@ export function ClaudeAiSettings({ onChange, usageVersion = 0, onCreditChange }:
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
     setKey(getClaudeKey());
     setModel(getClaudeModel());
     fetchAiServerStatus().then((s) => {

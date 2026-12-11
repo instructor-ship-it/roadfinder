@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.44.2] - 2026-12-11
+
+### Changed
+
+- the 60 km/h accuracy question accepts any standard that states it
+- cleared all 57 code-checker warnings; the stricter React checks are errors again so new code is checked (deliberate cases are marked with a reason)
+- in-app links use the Next.js router instead of full page reloads (Library page turns, Event Logger close, Start Drive)
+- ESLint 9 → 10. TypeScript 7 held back – the Next.js lint rules don't support it yet
+- AfterCare page split into smaller files (no change to how it works)
+
+### Fixed
+
+- CLAUDE.md said the Claude key is stored in Vercel – it isn't; each phone sends its own
+
+---
+
 ## [1.44.1] - 2026-12-11
 
 ### Fixed

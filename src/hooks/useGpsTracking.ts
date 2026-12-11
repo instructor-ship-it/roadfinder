@@ -504,6 +504,7 @@ export function useGpsTracking(
         state.roadInfo.road_id
       );
 
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       setState((prev) => ({
         ...prev,
         speedLimit,

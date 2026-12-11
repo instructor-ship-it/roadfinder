@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -63,6 +63,7 @@ interface TgsCategory {
 type DrawerTab = 'toc' | 'tgs';
 
 export default function PageViewer() {
+  const router = useRouter();
   const params = useParams();
   const docId = params.docId as string;
   const pageNum = parseInt(params.pageNum as string, 10);
@@ -152,6 +153,7 @@ export default function PageViewer() {
 
   // Reset zoom when page changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
     setScale(1);
     setPosition({ x: 0, y: 0 });
   }, [pageNum]);
@@ -273,11 +275,11 @@ export default function PageViewer() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft' && hasPrev) {
-        window.location.href = `/library/${docId}/${pageNum - 1}`;
+        router.push(`/library/${docId}/${pageNum - 1}`);
       } else if (e.key === 'ArrowRight' && hasNext) {
-        window.location.href = `/library/${docId}/${pageNum + 1}`;
+        router.push(`/library/${docId}/${pageNum + 1}`);
       } else if (e.key === 'Escape') {
-        window.location.href = `/library/${docId}`;
+        router.push(`/library/${docId}`);
       } else if (e.key === '+' || e.key === '=') {
         zoomIn();
       } else if (e.key === '-') {
@@ -291,7 +293,7 @@ export default function PageViewer() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [docId, pageNum, hasPrev, hasNext, zoomIn, zoomOut, resetZoom, handlePrint]);
+  }, [docId, pageNum, hasPrev, hasNext, zoomIn, zoomOut, resetZoom, handlePrint, router]);
 
   // Double tap to zoom
   const lastTap = useRef<number>(0);
@@ -795,7 +797,7 @@ export default function PageViewer() {
             variant="outline"
             size="sm"
             disabled={!hasPrev}
-            onClick={() => (window.location.href = `/library/${docId}/${pageNum - 1}`)}
+            onClick={() => router.push(`/library/${docId}/${pageNum - 1}`)}
             className="bg-gray-700 border-gray-600 h-9 w-20"
           >
             ← Prev
@@ -811,7 +813,7 @@ export default function PageViewer() {
               onChange={(e) => {
                 const newPage = parseInt(e.target.value, 10);
                 if (newPage >= 1 && newPage <= totalPages) {
-                  window.location.href = `/library/${docId}/${newPage}`;
+                  router.push(`/library/${docId}/${newPage}`);
                 }
               }}
               className="w-12 text-center bg-gray-700 border border-gray-600 rounded px-1 py-1.5 text-sm"
@@ -823,7 +825,7 @@ export default function PageViewer() {
             variant="outline"
             size="sm"
             disabled={!hasNext}
-            onClick={() => (window.location.href = `/library/${docId}/${pageNum + 1}`)}
+            onClick={() => router.push(`/library/${docId}/${pageNum + 1}`)}
             className="bg-gray-700 border-gray-600 h-9 w-20"
           >
             Next →

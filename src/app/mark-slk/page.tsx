@@ -141,6 +141,7 @@ export default function MarkSlkPage() {
   const [eSide, setESide] = useState<SlkSide | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
     setState(getSlkMarksState());
     setLoaded(true);
   }, []);

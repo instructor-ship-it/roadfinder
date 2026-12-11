@@ -236,6 +236,7 @@ export default function SwmsBuilderPage() {
   // Generate entries when activities change
   useEffect(() => {
     if (swmsData && selectedActivities.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       generateEntries();
     } else {
       setSwmsEntries([]);

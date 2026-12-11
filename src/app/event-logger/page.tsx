@@ -3,15 +3,17 @@
 import { useState } from 'react';
 import { TrafficEventLoggerModal } from '@/components/TrafficEventLoggerModal';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function EventLoggerPage() {
+  const router = useRouter();
   const [open, setOpen] = useState(true);
 
   // When modal closes, go back home
   const handleOpenChange = (newOpen: boolean) => {
     setOpen(newOpen);
     if (!newOpen) {
-      window.location.href = '/';
+      router.push('/');
     }
   };
 

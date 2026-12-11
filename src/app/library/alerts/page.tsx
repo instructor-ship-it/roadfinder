@@ -158,6 +158,108 @@ function subcatLabel(key: string): string {
 }
 
 // ── Component ─────────────────────────────────────────────────────────
+// ── Sub-components (outside the page so React keeps them between renders) ────────────────────────────────────────────────
+const BannerBadge = ({ colour, size = 'sm' }: { colour: string; size?: 'sm' | 'lg' }) => {
+  const colours: Record<string, string> = {
+    red: 'bg-red-600 text-white',
+    amber: 'bg-amber-500 text-white',
+    grey: 'bg-gray-500 text-white',
+    blue: 'bg-blue-600 text-white',
+    purple: 'bg-purple-600 text-white',
+  };
+  const sizeClass = size === 'lg' ? 'px-3 py-1 text-sm' : 'px-2 py-0.5 text-xs';
+  return (
+    <span
+      className={`${colours[colour.toLowerCase()] || colours.grey} ${sizeClass} rounded font-medium`}
+    >
+      {colour}
+    </span>
+  );
+};
+
+const ConsequenceBadge = ({ level }: { level?: string }) => {
+  if (!level) return null;
+  const colours: Record<string, string> = {
+    minor: 'bg-green-900/50 text-green-400',
+    moderate: 'bg-amber-900/50 text-amber-400',
+    major: 'bg-red-900/50 text-red-400',
+    catastrophic: 'bg-red-800 text-red-200',
+  };
+  const colourClass = colours[level.toLowerCase()] || colours.moderate;
+  return <span className={`${colourClass} px-2 py-0.5 text-xs rounded`}>{level}</span>;
+};
+
+const TcRelevanceBadge = ({ tc }: { tc?: TcRelevance }) => {
+  if (!tc) return null;
+  const isDirect = tc.classification === 'direct';
+  return (
+    <span
+      className={`px-2 py-0.5 text-xs rounded font-medium ${
+        isDirect ? 'bg-emerald-900/50 text-emerald-400' : 'bg-gray-700 text-gray-400'
+      }`}
+    >
+      {isDirect ? 'Direct' : 'Indirect'}
+    </span>
+  );
+};
+
+const SubcatTag = ({ subcategory }: { subcategory?: string }) => {
+  if (!subcategory) return null;
+  const isDirect = DIRECT_SUBCATEGORIES.includes(subcategory);
+  return (
+    <span
+      className={`text-xs px-1.5 py-0.5 rounded ${
+        isDirect
+          ? 'bg-emerald-900/30 text-emerald-400/80 border border-emerald-800/40'
+          : 'bg-gray-800 text-gray-500 border border-gray-700/50'
+      }`}
+    >
+      {subcatLabel(subcategory)}
+    </span>
+  );
+};
+
+const PillarScoreVisual = ({ assessment }: { assessment?: ThreePillarsAssessment }) => {
+  if (!assessment) return null;
+  const score = assessment.relevance_score;
+  return (
+    <div className="flex items-center gap-1">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <div
+          key={i}
+          className={`w-2.5 h-2.5 rounded-sm ${i < score ? 'bg-cyan-400' : 'bg-gray-700'}`}
+        />
+      ))}
+      <span className="text-xs text-gray-500 ml-1">{score}/5</span>
+    </div>
+  );
+};
+
+const PillarDots = ({ assessment }: { assessment?: ThreePillarsAssessment }) => {
+  if (!assessment) return null;
+  return (
+    <div className="flex items-center gap-1.5 flex-wrap">
+      {PILLAR_META.map((p) => (
+        <div
+          key={p.key}
+          className={`flex items-center gap-0.5 text-xs ${
+            assessment.pillars[p.key] ? 'text-white' : 'text-gray-600'
+          }`}
+        >
+          <div
+            className={`w-1.5 h-1.5 rounded-full ${
+              assessment.pillars[p.key] ? p.color : 'bg-gray-700'
+            }`}
+          />
+          <span className={assessment.pillars[p.key] ? '' : 'line-through opacity-50'}>
+            {p.short}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 export default function AlertsPage() {
   const [alertData, setAlertData] = useState<AlertIndex | null>(null);
   const [loading, setLoading] = useState(true);
@@ -350,108 +452,6 @@ export default function AlertsPage() {
     ltiOnly ||
     activeOnly ||
     searchQuery !== '';
-
-  // ── Sub-components ────────────────────────────────────────────────
-  const BannerBadge = ({ colour, size = 'sm' }: { colour: string; size?: 'sm' | 'lg' }) => {
-    const colours: Record<string, string> = {
-      red: 'bg-red-600 text-white',
-      amber: 'bg-amber-500 text-white',
-      grey: 'bg-gray-500 text-white',
-      blue: 'bg-blue-600 text-white',
-      purple: 'bg-purple-600 text-white',
-    };
-    const sizeClass = size === 'lg' ? 'px-3 py-1 text-sm' : 'px-2 py-0.5 text-xs';
-    return (
-      <span
-        className={`${colours[colour.toLowerCase()] || colours.grey} ${sizeClass} rounded font-medium`}
-      >
-        {colour}
-      </span>
-    );
-  };
-
-  const ConsequenceBadge = ({ level }: { level?: string }) => {
-    if (!level) return null;
-    const colours: Record<string, string> = {
-      minor: 'bg-green-900/50 text-green-400',
-      moderate: 'bg-amber-900/50 text-amber-400',
-      major: 'bg-red-900/50 text-red-400',
-      catastrophic: 'bg-red-800 text-red-200',
-    };
-    const colourClass = colours[level.toLowerCase()] || colours.moderate;
-    return <span className={`${colourClass} px-2 py-0.5 text-xs rounded`}>{level}</span>;
-  };
-
-  const TcRelevanceBadge = ({ tc }: { tc?: TcRelevance }) => {
-    if (!tc) return null;
-    const isDirect = tc.classification === 'direct';
-    return (
-      <span
-        className={`px-2 py-0.5 text-xs rounded font-medium ${
-          isDirect ? 'bg-emerald-900/50 text-emerald-400' : 'bg-gray-700 text-gray-400'
-        }`}
-      >
-        {isDirect ? 'Direct' : 'Indirect'}
-      </span>
-    );
-  };
-
-  const SubcatTag = ({ subcategory }: { subcategory?: string }) => {
-    if (!subcategory) return null;
-    const isDirect = DIRECT_SUBCATEGORIES.includes(subcategory);
-    return (
-      <span
-        className={`text-xs px-1.5 py-0.5 rounded ${
-          isDirect
-            ? 'bg-emerald-900/30 text-emerald-400/80 border border-emerald-800/40'
-            : 'bg-gray-800 text-gray-500 border border-gray-700/50'
-        }`}
-      >
-        {subcatLabel(subcategory)}
-      </span>
-    );
-  };
-
-  const PillarScoreVisual = ({ assessment }: { assessment?: ThreePillarsAssessment }) => {
-    if (!assessment) return null;
-    const score = assessment.relevance_score;
-    return (
-      <div className="flex items-center gap-1">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <div
-            key={i}
-            className={`w-2.5 h-2.5 rounded-sm ${i < score ? 'bg-cyan-400' : 'bg-gray-700'}`}
-          />
-        ))}
-        <span className="text-xs text-gray-500 ml-1">{score}/5</span>
-      </div>
-    );
-  };
-
-  const PillarDots = ({ assessment }: { assessment?: ThreePillarsAssessment }) => {
-    if (!assessment) return null;
-    return (
-      <div className="flex items-center gap-1.5 flex-wrap">
-        {PILLAR_META.map((p) => (
-          <div
-            key={p.key}
-            className={`flex items-center gap-0.5 text-xs ${
-              assessment.pillars[p.key] ? 'text-white' : 'text-gray-600'
-            }`}
-          >
-            <div
-              className={`w-1.5 h-1.5 rounded-full ${
-                assessment.pillars[p.key] ? p.color : 'bg-gray-700'
-              }`}
-            />
-            <span className={assessment.pillars[p.key] ? '' : 'line-through opacity-50'}>
-              {p.short}
-            </span>
-          </div>
-        ))}
-      </div>
-    );
-  };
 
   // ── Available subcategories for current tcFilter ──────────────────
   const availableSubcats = useMemo(() => {

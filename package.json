@@ -1,6 +1,6 @@
 {
   "name": "tc-work-zone-locator",
-  "version": "1.44.1",
+  "version": "1.44.2",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -70,7 +70,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "adm-zip": "^0.6.1",
     "bun-types": "^1.4.5",
-    "eslint": "^9.39.5",
+    "eslint": "^10",
     "eslint-config-next": "^16.5.1",
     "husky": "^9.1.7",
     "jsdom": "^31.2.0",

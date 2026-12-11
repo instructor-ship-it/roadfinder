@@ -76,13 +76,6 @@ export function OfflineDataSection({
   const [datasetStats, setDatasetStats] = useState<DatasetStats[]>([]);
   const [mrwaStatus, setMrwaStatus] = useState<Record<string, number>>({});
 
-  // Check offline data status on mount
-  useEffect(() => {
-    checkOfflineStatus();
-    loadDatasetStats();
-    fetchMrwaStatus();
-  }, []);
-
   const checkOfflineStatus = async () => {
     try {
       const response = await fetch('/api/sync-data?check=true');
@@ -118,6 +111,14 @@ export function OfflineDataSection({
       console.warn('[OfflineDataSection] Failed to fetch MRWA status:', error);
     }
   };
+
+  // Check offline data status on mount
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
+    checkOfflineStatus();
+    loadDatasetStats();
+    fetchMrwaStatus();
+  }, []);
 
   const handleDownloadOfflineData = async () => {
     setIsDownloading(true);

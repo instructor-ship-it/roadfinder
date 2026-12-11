@@ -137,12 +137,6 @@ export default function OverridesMapPage() {
     }
   }, []);
 
-  // Load data on mount
-  useEffect(() => {
-    loadData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const loadData = async () => {
     setLoading(true);
     try {
@@ -245,6 +239,13 @@ export default function OverridesMapPage() {
     }
   };
 
+  // Load data on mount
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
+    loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Get unique roads from signs
   const roadOptions = useMemo(() => {
     const roadSet = new Set<string>();
@@ -342,6 +343,7 @@ export default function OverridesMapPage() {
   useEffect(() => {
     if (signMarkers.length > 0) {
       // Center on first sign
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       setMapCenter(signMarkers[0].position);
       setMapZoom(13);
     } else if (roadGeometry?.segments?.length) {

@@ -1,5 +1,7 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { EmergencyLocationModal } from '@/components/EmergencyLocationModal';
@@ -57,6 +59,7 @@ import {
 // saved-locations-db imports removed — used by useSavedLocations hook
 
 export default function Home() {
+  const router = useRouter();
   const {
     regions,
     selectedRegion,
@@ -65,6 +68,16 @@ export default function Home() {
     updateSelectedRegion,
     refreshRegions: fetchRegions,
   } = useRegions();
+  // Refs are declared before the callbacks below that use them
+  // Ref to track when we're restoring state (prevents fetchRoads from clearing selectedRoad)
+  const isRestoring = useRef(false);
+  // Ref to store pending restore params (to call getWorkZoneInfo after roads load)
+  const pendingRestoreParams = useRef<{
+    region: string;
+    roadId: string;
+    startSlk: string;
+    endSlk: string;
+  } | null>(null);
   const [selectedRoad, setSelectedRoad] = useState<string>('');
   const [startSlk, setStartSlk] = useState<string>('');
   const [endSlk, setEndSlk] = useState<string>('');
@@ -283,15 +296,6 @@ export default function Home() {
   const [showReportModal, setShowReportModal] = useState<boolean>(false);
   const [reportGenerating, setReportGenerating] = useState<boolean>(false);
 
-  // Ref to track when we're restoring state (prevents fetchRoads from clearing selectedRoad)
-  const isRestoring = useRef(false);
-  // Ref to store pending restore params (to call getWorkZoneInfo after roads load)
-  const pendingRestoreParams = useRef<{
-    region: string;
-    roadId: string;
-    startSlk: string;
-    endSlk: string;
-  } | null>(null);
   // State to trigger UI re-render during restore (hides inputs)
   const [isRestoringUI, setIsRestoringUI] = useState<boolean>(false);
 
@@ -302,6 +306,7 @@ export default function Home() {
       try {
         const params = JSON.parse(savedParams);
         isRestoring.current = true;
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
         setIsRestoringUI(true); // Trigger UI to hide inputs
 
         // Store params for later use (after roads load)
@@ -386,6 +391,7 @@ export default function Home() {
   useEffect(() => {
     if (selectedRoad) {
       const road = roads.find((r) => r.road_id === selectedRoad);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       setRoadInfo(road || null);
     } else {
       setRoadInfo(null);
@@ -602,7 +608,7 @@ export default function Home() {
       if (startSlk) params.set('slk', startSlk);
     }
     params.set('autostart', 'true');
-    window.location.href = `/drive?${params.toString()}`;
+    router.push(`/drive?${params.toString()}`);
   };
 
   return (

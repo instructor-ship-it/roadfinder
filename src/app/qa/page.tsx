@@ -143,6 +143,7 @@ export default function QaPage() {
 
     // Claude can be used if the server has a key or this phone has one
     fetchAiServerStatus().then((st) => setAiReady(st.serverKey || Boolean(getClaudeKey())));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
     setUsage(getAiUsage());
     fetch('/library/registry.json')
       .then((r) => (r.ok ? r.json() : null))

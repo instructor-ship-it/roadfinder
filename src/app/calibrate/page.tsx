@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { APP_VERSION } from '@/components/SettingsDrawer';
+import { useRouter } from 'next/navigation';
 
 // Calibration data types
 interface CalibrationCapture {
@@ -50,6 +51,7 @@ const DEFAULT_SETTINGS: CalibrationSettings = {
 // Version constant (imported from SettingsDrawer)
 
 export default function CalibratePage() {
+  const router = useRouter();
   const [isTracking, setIsTracking] = useState(false);
   const [currentPosition, setCurrentPosition] = useState<{
     lat: number;
@@ -554,7 +556,7 @@ export default function CalibratePage() {
 
         {/* Back Button */}
         <Button
-          onClick={() => (window.location.href = '/')}
+          onClick={() => router.push('/')}
           className="w-full h-12 bg-blue-800 hover:bg-blue-900"
         >
           ← Back to Work Zone Locator
