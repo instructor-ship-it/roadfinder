@@ -1,6 +1,6 @@
 {
   "name": "tc-work-zone-locator",
-  "version": "1.43.1",
+  "version": "1.43.2",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -21,6 +21,7 @@
     "typecheck": "tsc --noEmit",
     "prepare": "husky",
     "version-check": "bash scripts/version-check.sh",
+    "bump": "node scripts/bump-version.mjs",
     "docs-check": "bash scripts/version-check.sh && echo '✓ Documentation versions are in sync'",
     "setup:pdf": "pip install reportlab --break-system-packages 2>/dev/null || pip install reportlab --user",
     "download:roads": "node scripts/download-roads.js",

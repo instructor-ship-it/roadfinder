@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.43.2] - 2026-12-11
+
+### Added
+
+- `bun run bump` – sets the new version in every file and adds the CHANGELOG and history entries in one step (`scripts/bump-version.mjs`)
+
+### Changed
+
+- CLAUDE.md and scripts/README.md describe the new command
+
+---
+
 ## [1.43.1] - 2026-12-11
 
 ### Fixed
