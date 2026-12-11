@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.44.1
+> **Current Version:** 1.44.2
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,16 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.44.1 (Current) - Accuracy check uses its own Claude key
+### 1.44.2 (Current) - Code tidy-up
+
+- CLAUDE.md said the Claude key is stored in Vercel – it isn't; each phone sends its own
+- the 60 km/h accuracy question accepts any standard that states it
+- cleared all 57 code-checker warnings; the stricter React checks are errors again so new code is checked (deliberate cases are marked with a reason)
+- in-app links use the Next.js router instead of full page reloads (Library page turns, Event Logger close, Start Drive)
+- ESLint 9 → 10. TypeScript 7 held back – the Next.js lint rules don't support it yet
+- AfterCare page split into smaller files (no change to how it works)
+
+### 1.44.1 - Accuracy check uses its own Claude key
 
 - the Q&A accuracy check failed with "No Claude API key" – the app has no key of its own (each phone sends its user's key), so the check now sends the key from the GitHub secret CLAUDE_API_KEY
 
