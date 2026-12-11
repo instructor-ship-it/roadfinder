@@ -65,6 +65,27 @@
       "source": { "alertsAtLeast": 3 },
       "answer": ["(EQ#?\\s?\\d{5}|INC-\\d{4})"],
       "fact": "Several MRWA alerts report traffic controllers struck or nearly struck; the answer should cite them"
+    },
+    {
+      "id": "tmp-eoq-sight-distance",
+      "question": "For end of queue protection in the Wheatbelt TMP, what is the minimum sight distance to the Prepare to Stop signs?",
+      "source": { "docId": "mrwa-tmp-wheatbelt-0922-part1" },
+      "answer": ["2\\s?x\\s?'?D|twice|2\\s?×\\s?'?D"],
+      "fact": "Wheatbelt TMP Rev 7, TGS RF-023 and RF-044 note 1: sight distance to Prepare to Stop signs to be minimum 2x'D'm (TMP pages 163-164)"
+    },
+    {
+      "id": "tmp-stop-slow-without-ptcd",
+      "question": "Under the Wheatbelt TMP, how much stop/slow time in a 24 hour period is allowed without a portable traffic control device?",
+      "source": { "docId": "mrwa-tmp-wheatbelt-0922-part1", "page": 53 },
+      "answer": ["5\\s?min"],
+      "fact": "Wheatbelt TMP Rev 7 section 4.1.7: PTCDs are not required where the total cumulative stop-slow time over 24 hours is 5 minutes or less, based on a risk assessment"
+    },
+    {
+      "id": "tmp-inspection-setups",
+      "question": "Which TGS drawings in the Wheatbelt TMP are for inspection setups?",
+      "source": { "docId": "mrwa-tmp-wheatbelt-0922-part1" },
+      "answer": ["IN-00\\d"],
+      "fact": "Wheatbelt TMP Rev 7 adds inspection setups IN-001 to IN-006"
     }
   ]
 }

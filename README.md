@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.44.5-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.45.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -586,7 +586,15 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.44.5 (Current) - Live lookups keep working when Main Roads' map server is down
+### 1.45.0 (Current) - Wheatbelt TMP Rev 7
+
+- Wheatbelt non-complex TMP Rev 7 (July 2026 – July 2027) replaces Rev 6 – 394 pages, 249 TGS drawings incl. new IN (inspection) and IS (insets) series, in the Expanded Library, Document Library and AI Q&A
+- scripts/build-tmp.py rebuilds the TMP library files from a new revision and reports what changed
+- PDF viewer loads one page at a time for documents split into single-page files (the TMP)
+- AI Q&A treated the regional TMP as one project's plan; TGS drawing pages now carry their drawing number and title for search
+- TGS sign spacing table (MMS frame layouts) showed wrong D values – now AGTTM Part 3 Table 2.2 as printed on the TMP drawings
+
+### 1.44.5 - Live lookups keep working when Main Roads' map server is down
 
 - GPS "Get My Location" road lookup now falls back to Main Roads' ArcGIS Online copy of the road network (region and shire filled in from the app's road data)
 - work zone speed limits fall back to the app's speed zone data instead of showing Unknown

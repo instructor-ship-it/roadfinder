@@ -15,22 +15,22 @@ Read BOTH files. The .md has the full rules and explanations; the .json has the 
 
 14 sections covering the complete rule set:
 
-| Section | Topic                   | Key Rules                                                                      |
-| ------- | ----------------------- | ------------------------------------------------------------------------------ |
-| 1       | What is an MMS          | Modular sign frame, 1-3 plates, double-sided for reversible flow               |
-| 2       | Plate Count Rules       | Max 3 plates, NO BLANK PLATES, ROAD WORK AHEAD = 1 plate                       |
-| 3       | Approach Speed Frames   | Each speed step is a separate frame: Speed \| Symbolic \| REDUCE SPEED         |
-| 4       | Traffic Control Frames  | PREPARE TO STOP (triple) → STOP HERE WHEN DIRECTED (single)                    |
-| 5       | Departure Side          | Lowest speed frame gets reverse: Posted speed \| END ROAD WORK \| DRIVE SAFELY |
-| 6       | Sign Spacing            | D-values from AGTTM Part 3 Table 2.2 (110→200m, 100→175m, etc.)                |
-| 7       | Speed-Conditional Rules | ≥100: 300m + AHEAD signs. ≥80: 200m + REDUCE SPEED + EoQ. <80: shorter D       |
-| 8       | Reversible Flow         | Symmetrical layout, only lowest speed frame double-sided                       |
-| 9       | Worksite Speed          | >3.0m→60, 1.2-3.0m→60, <1.2m→40. Max 40km/h zone = 500m                        |
-| 10      | Frame Templates         | RF-047 (60km/h, 4 frames), RF-046 (40km/h, 5 frames), low-speed (3 frames)     |
-| 11      | MMS Codes               | REG-1/2, ADV-3/10/11/27/28/38/47/48/52A/79/82, TER-1/4                         |
-| 12      | Symbolic Signs          | Road Worker, Bat Man, Symbolic Control Device — when each is used              |
-| 13      | Common Mistakes         | 7 documented mistakes with correct/wrong examples                              |
-| 14      | Logic Flowchart         | Step-by-step decision tree for determining any MMS layout                      |
+| Section | Topic                   | Key Rules                                                                               |
+| ------- | ----------------------- | --------------------------------------------------------------------------------------- |
+| 1       | What is an MMS          | Modular sign frame, 1-3 plates, double-sided for reversible flow                        |
+| 2       | Plate Count Rules       | Max 3 plates, NO BLANK PLATES, ROAD WORK AHEAD = 1 plate                                |
+| 3       | Approach Speed Frames   | Each speed step is a separate frame: Speed \| Symbolic \| REDUCE SPEED                  |
+| 4       | Traffic Control Frames  | PREPARE TO STOP (triple) → STOP HERE WHEN DIRECTED (single)                             |
+| 5       | Departure Side          | Lowest speed frame gets reverse: Posted speed \| END ROAD WORK \| DRIVE SAFELY          |
+| 6       | Sign Spacing            | D-values from AGTTM Part 3 Table 2.2 (≤55→15m, 56–65→45m, >65→D = speed, e.g. 110→110m) |
+| 7       | Speed-Conditional Rules | ≥100: 300m + AHEAD signs. ≥80: 200m + REDUCE SPEED + EoQ. <80: shorter D                |
+| 8       | Reversible Flow         | Symmetrical layout, only lowest speed frame double-sided                                |
+| 9       | Worksite Speed          | >3.0m→60, 1.2-3.0m→60, <1.2m→40. Max 40km/h zone = 500m                                 |
+| 10      | Frame Templates         | RF-047 (60km/h, 4 frames), RF-046 (40km/h, 5 frames), low-speed (3 frames)              |
+| 11      | MMS Codes               | REG-1/2, ADV-3/10/11/27/28/38/47/48/52A/79/82, TER-1/4                                  |
+| 12      | Symbolic Signs          | Road Worker, Bat Man, Symbolic Control Device — when each is used                       |
+| 13      | Common Mistakes         | 7 documented mistakes with correct/wrong examples                                       |
+| 14      | Logic Flowchart         | Step-by-step decision tree for determining any MMS layout                               |
 
 ### MMS Frame Layouts (docs/MMS_Frame_Layouts.json)
 

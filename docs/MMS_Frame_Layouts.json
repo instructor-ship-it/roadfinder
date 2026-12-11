@@ -7,15 +7,15 @@
   },
   "spacingTable": {
     "source": "AGTTM Part 3 Table 2.2",
-    "description": "Distance 'D' by posted speed limit",
+    "description": "Distance 'D' by speed of traffic: 15 m at 55 km/h or less, 45 m at 56-65 km/h, equal to the speed in km/h above 65 (as printed on the TMP Rev 7 drawings, e.g. RF-046)",
     "values": [
-      { "postedSpeed_kmh": 110, "D_m": 200 },
-      { "postedSpeed_kmh": 100, "D_m": 175 },
-      { "postedSpeed_kmh": 80,  "D_m": 150 },
-      { "postedSpeed_kmh": 70,  "D_m": 120 },
-      { "postedSpeed_kmh": 65,  "D_m": 100 },
-      { "postedSpeed_kmh": 60,  "D_m": 80 },
-      { "postedSpeed_kmh": 55,  "D_m": 15, "note": "55 or less" }
+      { "postedSpeed_kmh": 110, "D_m": 110 },
+      { "postedSpeed_kmh": 100, "D_m": 100 },
+      { "postedSpeed_kmh": 90, "D_m": 90 },
+      { "postedSpeed_kmh": 80, "D_m": 80 },
+      { "postedSpeed_kmh": 70, "D_m": 70, "note": "66 or more: D = speed" },
+      { "postedSpeed_kmh": 60, "D_m": 45, "note": "56 to 65" },
+      { "postedSpeed_kmh": 55, "D_m": 15, "note": "55 or less" }
     ]
   },
   "worksiteSpeedRules": [
@@ -87,7 +87,7 @@
       "postedSpeed": "50-110 km/h",
       "worksiteSpeed": "40 km/h",
       "worksiteProximity": "within 1.2m",
-      "tmpPage": 312,
+      "tmpPage": 335,
       "drawingNo": "0922-01531-RF-046",
       "approachFrames": [
         {
@@ -154,7 +154,7 @@
       "postedSpeed": "70-110 km/h",
       "worksiteSpeed": "60 km/h",
       "worksiteProximity": "between 1.2m and 3.0m",
-      "tmpPage": 313,
+      "tmpPage": 336,
       "drawingNo": "0922-01531-RF-047",
       "approachFrames": [
         {
@@ -208,21 +208,37 @@
     }
   },
   "mmsCodeReference": [
-    { "code": "MMS-REG-1",  "type": "regulatory",   "description": "Speed sign (speed in red circle)" },
-    { "code": "MMS-REG-2",  "type": "regulatory",   "description": "END speed sign" },
-    { "code": "MMS-ADV-3",  "type": "advisory",     "description": "XX AHEAD advisory sign" },
-    { "code": "MMS-ADV-10", "type": "advisory",     "description": "Symbolic control device plate" },
-    { "code": "MMS-ADV-11", "type": "advisory",     "description": "Road work ahead plate" },
-    { "code": "MMS-ADV-27", "type": "advisory",     "description": "Do not overtake plate" },
-    { "code": "MMS-ADV-28", "type": "advisory",     "description": "Reduce speed plate" },
-    { "code": "MMS-ADV-38", "type": "advisory",     "description": "Drive slowly plate" },
-    { "code": "MMS-ADV-47", "type": "advisory",     "description": "Symbolic bat man / traffic controller" },
-    { "code": "MMS-ADV-48", "type": "advisory",     "description": "Symbolic portaboom" },
-    { "code": "MMS-ADV-52A","type": "advisory",     "description": "Symbolic control device (alternative)" },
-    { "code": "MMS-ADV-79", "type": "advisory",     "description": "Symbolic temporary signal" },
-    { "code": "MMS-ADV-82", "type": "advisory",     "description": "Prepare to stop / stop here when directed" },
-    { "code": "MMS-TER-1",  "type": "termination",  "description": "End road work" },
-    { "code": "MMS-TER-4",  "type": "termination",  "description": "End speed zone" }
+    {
+      "code": "MMS-REG-1",
+      "type": "regulatory",
+      "description": "Speed sign (speed in red circle)"
+    },
+    { "code": "MMS-REG-2", "type": "regulatory", "description": "END speed sign" },
+    { "code": "MMS-ADV-3", "type": "advisory", "description": "XX AHEAD advisory sign" },
+    { "code": "MMS-ADV-10", "type": "advisory", "description": "Symbolic control device plate" },
+    { "code": "MMS-ADV-11", "type": "advisory", "description": "Road work ahead plate" },
+    { "code": "MMS-ADV-27", "type": "advisory", "description": "Do not overtake plate" },
+    { "code": "MMS-ADV-28", "type": "advisory", "description": "Reduce speed plate" },
+    { "code": "MMS-ADV-38", "type": "advisory", "description": "Drive slowly plate" },
+    {
+      "code": "MMS-ADV-47",
+      "type": "advisory",
+      "description": "Symbolic bat man / traffic controller"
+    },
+    { "code": "MMS-ADV-48", "type": "advisory", "description": "Symbolic portaboom" },
+    {
+      "code": "MMS-ADV-52A",
+      "type": "advisory",
+      "description": "Symbolic control device (alternative)"
+    },
+    { "code": "MMS-ADV-79", "type": "advisory", "description": "Symbolic temporary signal" },
+    {
+      "code": "MMS-ADV-82",
+      "type": "advisory",
+      "description": "Prepare to stop / stop here when directed"
+    },
+    { "code": "MMS-TER-1", "type": "termination", "description": "End road work" },
+    { "code": "MMS-TER-4", "type": "termination", "description": "End speed zone" }
   ],
   "commonMistakes": [
     {

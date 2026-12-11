@@ -1,6 +1,6 @@
 {
   "title": "Non-Complex Traffic Management Arrangements - Wheatbelt Region (Part 2)",
-  "abstract": "Part 2 of the Non-Complex Traffic Management Arrangements for the Wheatbelt Region, continuing the Traffic Guidance Scheme (TGS) diagrams from Part 1. Contains additional TGS setups covering remaining scenarios for rural state roads in the Wheatbelt region. Together with Part 1, provides comprehensive coverage of standard traffic management arrangements for rural road environments in Western Australia.",
+  "abstract": "Part 2 of the Wheatbelt non-complex TMP Rev 7 (July 2026 to July 2027): pages 261 to 394 of the TMP, numbered 1 to 134 in this part. It continues the generic traffic guidance scheme drawings: the rest of the Class 2 mobile scenarios (MS2), Class 3 mobile scenarios (MS3), rail approach setups (RA), reversible flow setups (RF, including stop/slow and portable traffic control devices), short-term low-impact works (STLI), traffic holds (TH) and works off road (WR).\n\nEach drawing gives the posted and temporary speeds, sign spacing, devices and notes for its setup. Use it with Part 1, which holds the plan, the TGS register and the implementation levels.",
   "keywords": [
     "traffic management plan",
     "MRWA",
@@ -21,17 +21,47 @@
   ],
   "completeSections": [
     {
-      "sectionNumber": "F",
-      "sectionTitle": "Traffic Guidance Schemes (TGS Diagrams) - Continued",
-      "page": 291
+      "sectionNumber": "TGS MS2",
+      "sectionTitle": "Class 2 Mobile Scenarios (MS2-001 – MS2-026) – continued",
+      "page": 1
+    },
+    {
+      "sectionNumber": "TGS MS3",
+      "sectionTitle": "Class 3 Mobile Scenarios (MS3-001 – MS3-016)",
+      "page": 5
+    },
+    {
+      "sectionNumber": "TGS RA",
+      "sectionTitle": "Rail Approach Setups (RA-001 – RA-026)",
+      "page": 17
+    },
+    {
+      "sectionNumber": "TGS RF",
+      "sectionTitle": "Reversible Flow Setups (RF-001 – RF-051)",
+      "page": 35
+    },
+    {
+      "sectionNumber": "TGS STLI",
+      "sectionTitle": "Short Term Low Impact (STLI-001 – STLI-031)",
+      "page": 81
+    },
+    {
+      "sectionNumber": "TGS TH",
+      "sectionTitle": "Traffic Hold Setups (TH-001 – TH-012)",
+      "page": 108
+    },
+    {
+      "sectionNumber": "TGS WR",
+      "sectionTitle": "Works off Road Setups (WR-001 – WR-018)",
+      "page": 117
     }
   ],
-  "pages": 79,
-  "source": "repo",
+  "pages": 134,
+  "source": "TMP 0922-01531 Rev 7 (pages 261-394); sections from scripts/build-tmp.py",
   "tgsDiagramsReferenced": "Contains TGS diagrams from pages 291-369",
   "note": "Part 2 contains continuation of TGS diagrams from Part 1. These are graphical traffic guidance schemes rather than traditional document sections.",
   "documentId": "mrwa-tmp-wheatbelt-0922-part2",
-  "generatedAt": "2026-04-05T16:24:57.916580",
+  "generatedAt": "2026-12-12T07:27:33",
   "generatedBy": "Phase 1 Summary Generator v2.0",
   "version": "2.0",
   "keyRequirements": [
@@ -63,5 +93,6 @@
       "relevance": "essential"
     }
   ],
-  "lastProcessed": "2026-04-05T18:20:07.545Z"
+  "lastProcessed": "2026-04-05T18:20:07.545Z",
+  "pageOffsetNote": "Page numbers are within Part 2; add 260 for the TMP page number."
 }

@@ -80,12 +80,12 @@ export function tokenize(text: string): string[] {
 }
 
 /**
- * General guidance outranks one project's plan, and current documents
+ * General guidance outranks a regional TMP, and current documents
  * outrank drafts, superseded documents and other states' codes.
  */
 function documentWeight(p: { type: string; status: string; agency: string }): number {
   let w = 1;
-  if (p.type === 'traffic-management-plan') w *= 0.5; // one project's TMP
+  if (p.type === 'traffic-management-plan') w *= 0.8; // Main Roads' generic regional TMP (Wheatbelt)
   if (/superseded/i.test(p.status)) w *= 0.6;
   if (/draft/i.test(p.status)) w *= 0.85;
   if (/vicroads/i.test(p.agency)) w *= 0.8; // Victorian code

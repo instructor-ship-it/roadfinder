@@ -75,7 +75,7 @@ export default function TmpViewerPage() {
   const params = useParams();
   const region = params.region as string;
   const document = params.document as string;
-  
+
   const [toc, setToc] = useState<TocItem[]>([]);
   const [tmpData, setTmpData] = useState<TmpData | null>(null);
   const [selectedPage, setSelectedPage] = useState<number>(1);
@@ -107,14 +107,14 @@ export default function TmpViewerPage() {
           const tocData = await tocResponse.json();
           setToc(tocData);
         }
-        
+
         // Load catalog
         const catalogResponse = await fetch('/library/mrwa/tmp/catalog.json');
         if (catalogResponse.ok) {
           const catalogData = await catalogResponse.json();
           setTmpData(catalogData);
         }
-        
+
         // Load TGS Index
         const tgsResponse = await fetch('/library/mrwa/tmp/tgs-index.json');
         if (tgsResponse.ok) {
@@ -131,7 +131,7 @@ export default function TmpViewerPage() {
   }, []);
 
   const toggleSection = (section: string) => {
-    setExpandedSections(prev => {
+    setExpandedSections((prev) => {
       const next = new Set(prev);
       if (next.has(section)) {
         next.delete(section);
@@ -151,39 +151,39 @@ export default function TmpViewerPage() {
   };
 
   const goToPage = (page: number) => {
-    const pageCount = tmpData?.manifest.length || 369;
+    const pageCount = tmpData?.manifest.length || 1;
     setSelectedPage(Math.max(1, Math.min(pageCount, page)));
     setShowToc(false); // Close drawer on mobile
   };
 
   const nextPage = () => {
-    const pageCount = tmpData?.manifest.length || 369;
-    setSelectedPage(prev => Math.min(pageCount, prev + 1));
+    const pageCount = tmpData?.manifest.length || 1;
+    setSelectedPage((prev) => Math.min(pageCount, prev + 1));
   };
 
   const prevPage = () => {
-    setSelectedPage(prev => Math.max(1, prev - 1));
+    setSelectedPage((prev) => Math.max(1, prev - 1));
   };
 
   // Filter TOC by search
-  const filteredToc = toc.filter(item => {
+  const filteredToc = toc.filter((item) => {
     if (!tocSearch.trim()) return true;
     const query = tocSearch.toLowerCase();
     return (
       item.title.toLowerCase().includes(query) ||
       item.section.toLowerCase().includes(query) ||
       item.page.toString().includes(query) ||
-      (item.children?.some(child => 
-        child.title.toLowerCase().includes(query) ||
-        child.section.toLowerCase().includes(query)
-      ))
+      item.children?.some(
+        (child) =>
+          child.title.toLowerCase().includes(query) || child.section.toLowerCase().includes(query)
+      )
     );
   });
 
   const renderTocItem = (item: TocItem, depth: number = 0) => {
     const hasChildren = item.children && item.children.length > 0;
     const isExpanded = expandedSections.has(item.section);
-    
+
     return (
       <div key={item.section} className="select-none">
         <div
@@ -199,28 +199,26 @@ export default function TmpViewerPage() {
           }}
         >
           {hasChildren && (
-            <span className={`text-xs transition-transform shrink-0 ${isExpanded ? 'rotate-90' : ''}`}>
+            <span
+              className={`text-xs transition-transform shrink-0 ${isExpanded ? 'rotate-90' : ''}`}
+            >
               ▶
             </span>
           )}
           {!hasChildren && <span className="w-3 shrink-0" />}
-          
+
           <span className="text-xs text-gray-500 shrink-0 font-mono">{item.section}</span>
           <span className="text-sm truncate flex-1">{item.title}</span>
-          
-          {item.isTgs && (
-            <Badge className="bg-green-600 text-xs h-5 shrink-0">TGS</Badge>
-          )}
-          {item.isAppendix && (
-            <Badge className="bg-purple-600 text-xs h-5 shrink-0">App</Badge>
-          )}
-          
+
+          {item.isTgs && <Badge className="bg-green-600 text-xs h-5 shrink-0">TGS</Badge>}
+          {item.isAppendix && <Badge className="bg-purple-600 text-xs h-5 shrink-0">App</Badge>}
+
           <span className="text-xs text-gray-500 shrink-0 font-mono">p.{item.page}</span>
         </div>
-        
+
         {hasChildren && isExpanded && (
           <div className="border-l border-gray-700 ml-4">
-            {item.children!.map(child => renderTocItem(child, depth + 1))}
+            {item.children!.map((child) => renderTocItem(child, depth + 1))}
           </div>
         )}
       </div>
@@ -238,7 +236,7 @@ export default function TmpViewerPage() {
     );
   }
 
-  const pageCount = tmpData?.manifest.length || 369;
+  const pageCount = tmpData?.manifest.length || 1;
   const currentPageData = tmpData?.manifest[selectedPage - 1];
 
   return (
@@ -260,19 +258,17 @@ export default function TmpViewerPage() {
                 </Button>
               </Link>
               <div className="min-w-0 hidden sm:block">
-                <h1 className="text-sm font-bold text-blue-400 truncate">{tmpData?.document.title}</h1>
+                <h1 className="text-sm font-bold text-blue-400 truncate">
+                  {tmpData?.document.title}
+                </h1>
               </div>
             </div>
-            
+
             <div className="flex items-center gap-1 md:gap-2">
               {/* TOC Drawer Trigger */}
               <Drawer open={showToc} onOpenChange={setShowToc}>
                 <DrawerTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="bg-gray-700 border-gray-600 px-3"
-                  >
+                  <Button variant="outline" size="sm" className="bg-gray-700 border-gray-600 px-3">
                     📑 <span className="hidden sm:inline ml-1">Contents</span>
                   </Button>
                 </DrawerTrigger>
@@ -304,25 +300,25 @@ export default function TmpViewerPage() {
                     </div>
                     {/* Quick Links */}
                     <div className="flex flex-wrap gap-2 mt-3">
-                      <Button 
-                        size="sm" 
-                        variant="outline" 
+                      <Button
+                        size="sm"
+                        variant="outline"
                         className="text-xs border-gray-600 bg-gray-700 h-8"
                         onClick={() => goToPage(1)}
                       >
                         Cover
                       </Button>
-                      <Button 
-                        size="sm" 
-                        variant="outline" 
+                      <Button
+                        size="sm"
+                        variant="outline"
                         className="text-xs border-gray-600 bg-gray-700 h-8"
                         onClick={() => goToPage(8)}
                       >
                         Section 1
                       </Button>
-                      <Button 
-                        size="sm" 
-                        variant="outline" 
+                      <Button
+                        size="sm"
+                        variant="outline"
                         className={`text-xs h-8 ${tgsOnly ? 'border-green-500 bg-green-600 text-white' : 'border-green-700 bg-green-900/30 text-green-400'}`}
                         onClick={() => setTgsOnly(!tgsOnly)}
                       >
@@ -330,26 +326,35 @@ export default function TmpViewerPage() {
                       </Button>
                     </div>
                   </DrawerHeader>
-                  <div className="p-2 overflow-y-auto flex-1 overscroll-contain" style={{ maxHeight: 'calc(90vh - 200px)' }}>
+                  <div
+                    className="p-2 overflow-y-auto flex-1 overscroll-contain"
+                    style={{ maxHeight: 'calc(90vh - 200px)' }}
+                  >
                     {tgsOnly ? (
                       /* TGS Index View */
                       <div className="space-y-3">
-                        {tgsIndex.map(cat => (
+                        {tgsIndex.map((cat) => (
                           <div key={cat.category}>
                             <div className="text-xs font-bold text-gray-400 uppercase tracking-wider px-3 py-1.5 bg-gray-700/50 rounded mb-1">
                               {cat.categoryName} ({cat.category})
                             </div>
-                            {cat.entries.map(entry => (
+                            {cat.entries.map((entry) => (
                               <div
                                 key={entry.id}
                                 className={`flex items-center gap-2 py-2 px-3 rounded cursor-pointer hover:bg-gray-700/50 transition-colors touch-manipulation ${
-                                  selectedPage === entry.page ? 'bg-green-600/30 text-green-400' : 'text-gray-300'
+                                  selectedPage === entry.page
+                                    ? 'bg-green-600/30 text-green-400'
+                                    : 'text-gray-300'
                                 }`}
                                 onClick={() => goToPage(entry.page)}
                               >
-                                <span className="text-xs text-green-400 font-mono font-bold shrink-0 w-16">{entry.id}</span>
+                                <span className="text-xs text-green-400 font-mono font-bold shrink-0 w-16">
+                                  {entry.id}
+                                </span>
                                 <span className="text-sm truncate flex-1">{entry.title}</span>
-                                <span className="text-xs text-gray-500 shrink-0 font-mono">p.{entry.page}</span>
+                                <span className="text-xs text-gray-500 shrink-0 font-mono">
+                                  p.{entry.page}
+                                </span>
                               </div>
                             ))}
                           </div>
@@ -358,7 +363,7 @@ export default function TmpViewerPage() {
                     ) : (
                       /* Regular TOC View */
                       <>
-                        {filteredToc.map(item => renderTocItem(item))}
+                        {filteredToc.map((item) => renderTocItem(item))}
                         {filteredToc.length === 0 && tocSearch && (
                           <p className="text-gray-400 text-center py-8">No matching sections</p>
                         )}
@@ -374,23 +379,23 @@ export default function TmpViewerPage() {
                   </div>
                 </DrawerContent>
               </Drawer>
-              
+
               <Button
-                variant={showAllPages ? "default" : "outline"}
+                variant={showAllPages ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setShowAllPages(!showAllPages)}
-                className={`${showAllPages ? "bg-blue-600" : "bg-gray-700 border-gray-600"} px-3`}
+                className={`${showAllPages ? 'bg-blue-600' : 'bg-gray-700 border-gray-600'} px-3`}
               >
                 📄 <span className="hidden sm:inline ml-1">Pages</span>
               </Button>
             </div>
           </div>
-          
+
           {/* Document Title - Mobile */}
           <div className="sm:hidden mt-1">
             <h1 className="text-sm font-bold text-blue-400 truncate">{tmpData?.document.title}</h1>
           </div>
-          
+
           {/* Document Info Row */}
           <div className="flex items-center gap-3 mt-2 text-xs text-gray-500 overflow-x-auto pb-1">
             <span className="shrink-0">📍 {tmpData?.document.region}</span>
@@ -428,7 +433,9 @@ export default function TmpViewerPage() {
                     <div className="absolute bottom-0 left-0 right-0 bg-black/80 px-2 py-1.5">
                       {page.drawingId ? (
                         <>
-                          <div className="text-xs text-green-400 font-mono font-bold truncate">{page.drawingId}</div>
+                          <div className="text-xs text-green-400 font-mono font-bold truncate">
+                            {page.drawingId}
+                          </div>
                           <div className="text-xs text-white truncate">{page.drawingTitle}</div>
                         </>
                       ) : (
@@ -438,7 +445,9 @@ export default function TmpViewerPage() {
                     </div>
                     {page.has_tgs && page.drawingId && (
                       <div className="absolute top-1 right-1">
-                        <Badge className="bg-green-600 text-xs h-5 font-mono">{page.drawingId}</Badge>
+                        <Badge className="bg-green-600 text-xs h-5 font-mono">
+                          {page.drawingId}
+                        </Badge>
                       </div>
                     )}
                     {page.has_tgs && !page.drawingId && (
@@ -465,8 +474,12 @@ export default function TmpViewerPage() {
                   <div className="flex items-center justify-between gap-2">
                     {currentPageData?.drawingId ? (
                       <div className="flex-1 min-w-0">
-                        <div className="text-sm text-green-400 font-mono font-bold">{currentPageData.drawingId}</div>
-                        <div className="text-sm text-white truncate">{currentPageData.drawingTitle}</div>
+                        <div className="text-sm text-green-400 font-mono font-bold">
+                          {currentPageData.drawingId}
+                        </div>
+                        <div className="text-sm text-white truncate">
+                          {currentPageData.drawingTitle}
+                        </div>
                       </div>
                     ) : (
                       <span className="text-sm text-gray-300 truncate flex-1">
@@ -474,7 +487,9 @@ export default function TmpViewerPage() {
                       </span>
                     )}
                     {currentPageData?.has_tgs && currentPageData.drawingId && (
-                      <Badge className="bg-green-600 text-xs shrink-0 font-mono">{currentPageData.drawingId}</Badge>
+                      <Badge className="bg-green-600 text-xs shrink-0 font-mono">
+                        {currentPageData.drawingId}
+                      </Badge>
                     )}
                     {currentPageData?.has_tgs && !currentPageData?.drawingId && (
                       <Badge className="bg-green-600 text-xs shrink-0">TGS</Badge>
@@ -484,18 +499,25 @@ export default function TmpViewerPage() {
                   {currentPageData?.drawingId && (
                     <div className="flex flex-wrap gap-2 mt-1.5 text-xs">
                       {currentPageData.postedSpeed && (
-                        <span className="text-gray-400">Posted: <span className="text-white">{currentPageData.postedSpeed}</span></span>
+                        <span className="text-gray-400">
+                          Posted: <span className="text-white">{currentPageData.postedSpeed}</span>
+                        </span>
                       )}
                       {currentPageData.tempSpeed && (
-                        <span className="text-gray-400">Temp: <span className="text-yellow-400">{currentPageData.tempSpeed}</span></span>
+                        <span className="text-gray-400">
+                          Temp: <span className="text-yellow-400">{currentPageData.tempSpeed}</span>
+                        </span>
                       )}
                       {currentPageData.implementation && (
-                        <span className="text-gray-400">Impl: <span className="text-blue-400">{currentPageData.implementation}</span></span>
+                        <span className="text-gray-400">
+                          Impl:{' '}
+                          <span className="text-blue-400">{currentPageData.implementation}</span>
+                        </span>
                       )}
                     </div>
                   )}
                 </div>
-                
+
                 {/* Page Image */}
                 <div className="aspect-[3/4] bg-white">
                   <img
@@ -520,7 +542,7 @@ export default function TmpViewerPage() {
                 >
                   ← Prev
                 </Button>
-                
+
                 {/* Page Input */}
                 <div className="flex items-center gap-2">
                   <input
@@ -533,7 +555,7 @@ export default function TmpViewerPage() {
                   />
                   <span className="text-sm text-gray-400">/ {pageCount}</span>
                 </div>
-                
+
                 {/* Next Button */}
                 <Button
                   variant="outline"
@@ -545,7 +567,7 @@ export default function TmpViewerPage() {
                   Next →
                 </Button>
               </div>
-              
+
               {/* Open PDF Link */}
               <div className="text-center mt-2">
                 <Link
