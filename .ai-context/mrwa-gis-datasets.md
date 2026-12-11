@@ -101,3 +101,12 @@ MRWA uses SLK for linear referencing. Key fields:
 - `CWY` — carriageway (Left/Right/Full)
 - `ROAD` — MRWA road number (e.g. H001 = Great Northern Hwy)
 - `ROUTE_NE_ID` — network element ID
+
+## ArcGIS Online copy of the road network (fallback)
+
+`https://services2.arcgis.com/cHGEnmsJ165IBJRM/ArcGIS/rest/services/Road_Network_SLK_Search/FeatureServer/0`
+– Main Roads' m-aware road network on Esri's cloud (CC BY 4.0). Fields: OBJECTID, ROAD, ROAD_NAME,
+COMMON_USAGE_NAME, START_SLK, END_SLK, CWY (Left/Right/Single), START_TRUE_DIST, END_TRUE_DIST,
+NETWORK_TYPE ('State Road', 'Local Road', 'Miscellaneous Road', 'Proposed Road', 'Crossover',
+'Main Roads Controlled Path'), ROUTE_NE_ID. No RA_NAME. Max 1000 records per query. Used by
+`/api/roads` when gisservices.mainroads.wa.gov.au fails (it stalled in Dec 2026).

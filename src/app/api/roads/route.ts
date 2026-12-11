@@ -88,23 +88,56 @@ function sanitizeArcGISValue(value: string): string {
     .replace(/\*\//g, ''); // Remove block comment end
 }
 
+// Main Roads' own map server (gisservices.mainroads.wa.gov.au) has been unreliable – in
+// Dec 2026 it stalled even from WA. Main Roads publishes the same road network on Esri's
+// ArcGIS Online, so road-network queries fall back to that copy when their server fails.
+// The copy has ROAD, ROAD_NAME, START_SLK, END_SLK, CWY and NETWORK_TYPE but no RA_NAME
+// (region), so queries that filter on region can't fall back.
+const ROAD_NETWORK_COPY_URL =
+  'https://services2.arcgis.com/cHGEnmsJ165IBJRM/ArcGIS/rest/services/Road_Network_SLK_Search/FeatureServer/0/query';
+
+async function fetchJson(url: URL, timeoutMs: number): Promise<any> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url.toString(), { signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (data?.error) throw new Error(data.error.message || 'ArcGIS error');
+    return data;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 async function fetchArcGIS(
   params: Record<string, string>,
   baseUrl: string = STATE_ROAD_URL,
   timeoutMs = 5000
 ): Promise<any> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-
+  const url = new URL(baseUrl);
+  Object.entries(params).forEach(([key, value]) => url.searchParams.append(key, value));
   try {
-    const url = new URL(baseUrl);
-    Object.entries(params).forEach(([key, value]) => url.searchParams.append(key, value));
-    const response = await fetch(url.toString(), { signal: controller.signal });
-    clearTimeout(timeoutId);
-    return response.json();
-  } catch (e: any) {
-    clearTimeout(timeoutId);
-    throw e;
+    return await fetchJson(url, timeoutMs);
+  } catch (e) {
+    const isRoadNetwork = baseUrl === STATE_ROAD_URL || baseUrl === ALL_ROADS_URL;
+    if (!isRoadNetwork || /RA_NAME/.test(params.where || '')) throw e;
+    console.warn(
+      `Main Roads map server failed (${(e as Error).message}); using the ArcGIS Online copy`
+    );
+    const copy = new URL(ROAD_NETWORK_COPY_URL);
+    const fields = (params.outFields || '*')
+      .split(',')
+      .filter((f) => f.trim() !== 'RA_NAME')
+      .join(',');
+    const where =
+      baseUrl === STATE_ROAD_URL
+        ? `(${params.where}) AND NETWORK_TYPE = 'State Road' AND CWY <> 'Right'`
+        : `(${params.where}) AND CWY <> 'Right'`;
+    Object.entries({ ...params, where, outFields: fields || '*', outSR: '4326' }).forEach(
+      ([key, value]) => copy.searchParams.append(key, value)
+    );
+    return fetchJson(copy, 8000);
   }
 }
 
