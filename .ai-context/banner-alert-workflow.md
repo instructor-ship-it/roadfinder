@@ -1,95 +1,78 @@
-# Banner Alert Workflow Reference
+# Banner alert workflow
 
-## What Are Banner Alerts?
+## What banner alerts are
 
-MRWA issues formal workplace safety notifications called **Banner Alerts**. These are distributed via email to all Main Roads personnel and contracting organisations. They are NOT the same as live traffic alerts from the Travel Map API.
+MRWA safety notices, emailed to Main Roads personnel and contracting organisations. They are
+**not** the live traffic alerts from the Travel Map (those are in
+`docs/MRWA_Banner_Alerts_Library.md`).
 
-## Banner Colours & Severity
+| Colour       | Notice                 | When                                                                               |
+| ------------ | ---------------------- | ---------------------------------------------------------------------------------- |
+| Red          | Preliminary            | Serious incident, LTI, or near miss with high potential                            |
+| Amber        | Preliminary            | Significant incident or near miss                                                  |
+| Grey         | Final                  | After the ICAM investigation – contributing factors, corrective actions, learnings |
+| Blue, Purple | General / local advice | Safety advice with no incident (e.g. total fire ban rules, excavation signage)     |
 
-| Colour | Type | When Issued |
-|--------|------|-------------|
-| **Red** | Preliminary Notice | Serious incident, LTI, near miss with high potential |
-| **Amber** | Preliminary Notice | Significant incident, near miss |
-| **Grey** | Final Notice | After ICAM investigation — includes contributing factors, corrective actions, lessons learnt |
+Red/Amber and the later Grey for the same incident share an incident number:
 
-## Workflow
+- **EQSafe number** (5 digits, e.g. 36179) – alerts up to early 2026
+- **INC number** (e.g. INC-0279) – the newer system from 2026. Filenames write it many ways
+  (`INC0076`, `INC -0000174`); the script stores it as `INC-0076`.
 
-```
-Incident → Red/Amber Banner (preliminary) → ICAM Investigation → Grey Banner (final) → Archive
-```
+A few incidents changed numbering mid-investigation (Red has an EQSafe number, Grey an INC
+number). The script pairs these by matching descriptions; pairs it can't match are listed by
+hand in `MANUAL_PAIRS` in `scripts/banner_alerts.py`.
 
-- Red/Amber and Grey banners for the SAME incident share the **same EQSafe number**
-- Link them in `index.json` via `linked_red_banner` and `linked_grey_banner` fields
+## Where they live
 
-## How to Process a New PDF
+- `public/library/alerts-data/index.json` – the index the app reads (Alerts page and SWMS builder)
+- `public/library/alerts-data/{red,amber,grey,notice}/` – the PDFs, named
+  `YYYY-MM-DD_<number>_<Colour>-<Preliminary|Final|Notice>_<Description>.pdf`
+- `data/banner_alerts/inbox/` – new PDFs waiting to be filed
 
-### Method 1: Use the Script
-```bash
-python3 scripts/process_banner_alerts.py /path/to/new-alert.pdf
-```
-The script extracts text, parses all fields, renames the file, updates index.json, and outputs git commands.
+## Adding new alerts
 
-### Method 2: Manual Processing in Chat
-When the user sends a PDF in chat:
-1. Extract text with `pdftotext`
-2. Parse all standard fields (see field list below)
-3. Rename file: `YYYY-MM-DD_[EQSafe]_[Colour-Type]_[Brief-Description].pdf`
-4. Place in correct folder: `data/banner_alerts/pdf/{red,amber,grey}/`
-5. Update `data/banner_alerts/pdf/index.json` with full metadata
-6. Git add, commit, push
+1. Put the PDFs in `data/banner_alerts/inbox/`, keeping MRWA's file names (the script reads
+   the colour, number and date from them).
+2. `python3 scripts/banner_alerts.py add` – reads each PDF, files it, adds it to the index,
+   links Red ↔ Grey, and removes it from the inbox. It leaves a file in the inbox and says why
+   when it has no incident number, or when it's a _different_ file for an incident already filed
+   (compare the two and keep the corrected one).
+3. `python3 scripts/banner_alerts.py review` – lists new alerts whose TC relevance is only a
+   keyword guess. **Read each one** and set `alert.tc_relevance` in the index:
+   `{ "classification": "direct" | "indirect", "subcategory": "...", "reasoning": "one line" }`
+   (remove `"reviewed": false`).
+4. Commit the index, the new PDFs and the emptied inbox together.
 
-## Standard PDF Fields
+`python3 scripts/banner_alerts.py reparse` re-reads every filed PDF (after improving the
+parser). Hand-set `tc_relevance` is kept; links, statuses and dates are rebuilt.
 
-Every banner alert contains:
+## TC relevance
 
-| Field | Key in index.json |
-|-------|-------------------|
-| Date of Incident | `date_of_incident` |
-| Time of Incident | `time_of_incident` |
-| Directorate / Region | `directorates` |
-| Main Roads or Contractor | `main_roads_or_contractor` |
-| EQSafe Event Type | `event_type` |
-| EQSafe Incident Number | `eqsafe_number` |
-| Actual Consequence | `actual_consequence` |
-| Potential Consequence | `potential_consequence` |
-| Incident Short Description | `short_description` |
-| What Happened | Extracted into `work_activity`, `injury_type`, `key_details` |
-| Contributing Factors | `contributing_factors` (Grey only) |
-| Corrective Actions | `corrective_actions` (Grey only) |
-| Distribution Reference | `distribution_reference` |
-| Distribution Date | `distribution_date` |
+**Direct** – about the traffic control function itself:
+`tc_injured` (TC hurt on duty, incl. traffic escort wardens), `tm_breach` (1.2 m rule, working
+in a live lane, wrong or no TGS, TC in the live lane), `mop_breach` (member of public breaching
+or hitting the TC setup, running a stop/PTCD), `tm_setup` (setting up or removing TM under
+traffic), `tc_equipment` (TMA, follow-me / pilot vehicle, AWV, TC vehicle).
 
-## Additional Fields to Extract When Present
+**Indirect** – other road work safety incidents:
+`journey`, `vehicle_incident`, `manual_handling`, `slip_trip`, `equipment_tool`, `mechanical`,
+`environmental`, `fitness_for_duty`, `construction`, `utility_strike`, `road_furniture`,
+`security`.
 
-- `critical_risk_profile` — e.g. "Mobile Plant", "Vehicles and Driving"
-- `worksafe_notified` — true/false
-- `is_lti` — Lost Time Injury (detect from text)
-- `investigation_type` — "ICAM" or "ICAM Lite"
-- `investigation_status` — "Commenced" / "Completed"
-- `road` — if a road name is mentioned
-- `additional_learnings` — from Grey banners
+Advice notices (Blue/Purple) have no TC relevance and show under **Notices** in the app.
 
-## Consequence Levels
+## Fields the script extracts
 
-Low → Moderate → Major → Extreme
+From the table: date and time of incident, directorate/region, Main Roads or contractor,
+event type, actual and potential consequence, short description. From the body: "What
+happened" / "Executive summary" paragraphs (`key_details`), contributing factors, corrective
+actions, additional learnings. Also: critical risk profile, LTI/MTI, WorkSafe notified, ICAM
+type, distribution reference and date, first road named, and a keyword-based "3+1 pillars"
+score. When a PDF has no incident date the script uses the paired alert's date, or the date
+in the text, and marks it `date_estimated: true`.
 
-## Event Types Seen
+## Library at a glance (Dec 2026)
 
-- Injury / Illness
-- Lost Time Injury
-- Procedure Breach
-- Damage / Loss
-- Near Miss
-- Environmental
-
-## Duplicate Detection
-
-Check `index.json` before adding — match on `eqsafe_number` + `banner_colour`. The same EQSafe number can appear once in red AND once in grey (they're the same incident at different stages).
-
-## Current Library Stats (as of 2026-04-24)
-
-- 4 Red Banners (3 active, 1 pending Grey)
-- 3 Grey Banners (all closed)
-- 0 Amber Banners
-- Regions: Kimberley, Mid West-Gascoyne, Goldfields-Esperance, Great Southern, Wheatbelt
-- Most are Moderate/Moderate — two are Moderate/Major (57801, 57937)
+201 incident alerts (135 Red, 66 Grey; 59 direct, 142 indirect), 2 advice notices, 33
+Red ↔ Grey pairs. Incidents from March 2022 to September 2026.

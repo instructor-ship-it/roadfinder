@@ -41,7 +41,8 @@ interface BannerAlert {
   filename: string;
   folder: string;
   alert: {
-    eqsafe_number: number;
+    eqsafe_number: number | null;
+    incident_number?: string | null;
     banner_colour: string;
     short_description: string;
     work_activity?: string;
@@ -189,23 +190,22 @@ export default function SwmsBuilderPage() {
           );
 
         if (isMatch) {
+          // EQSafe number (older alerts) or INC number (2026 onwards)
+          const ref = a.eqsafe_number ? `EQ#${a.eqsafe_number}` : a.incident_number || 'Notice';
+          const key = `${alert.folder}-${a.eqsafe_number ?? a.incident_number ?? alert.filename}`;
+          const colour = a.banner_colour.toLowerCase();
           // Add contributing factors as hazards
           a.contributing_factors?.forEach((factor, i) => {
             entries.push({
-              id: `alert-${a.eqsafe_number}-factor-${i}`,
+              id: `alert-${key}-factor-${i}`,
               hazard: factor,
               consequence: a.potential_consequence || 'Serious injury or fatality',
-              riskRating:
-                a.banner_colour === 'red'
-                  ? 'High'
-                  : a.banner_colour === 'amber'
-                    ? 'Medium'
-                    : 'Medium',
+              riskRating: colour === 'red' ? 'High' : colour === 'amber' ? 'Medium' : 'Medium',
               controls:
                 a.corrective_actions?.join('; ') || 'Refer to banner alert corrective actions',
-              source: `Banner Alert EQ#${a.eqsafe_number} (${a.banner_colour}) — ${new Date(a.date_of_incident).toLocaleDateString()}`,
+              source: `Banner Alert ${ref} (${a.banner_colour}) — ${new Date(a.date_of_incident).toLocaleDateString()}`,
               sourceType: 'alert',
-              sourceRef: `eqsafe-${a.eqsafe_number}`,
+              sourceRef: `alert-${key}`,
               included: true,
             });
           });
@@ -214,14 +214,14 @@ export default function SwmsBuilderPage() {
           if (a.corrective_actions && a.corrective_actions.length > 0) {
             a.corrective_actions.forEach((action, i) => {
               entries.push({
-                id: `alert-${a.eqsafe_number}-action-${i}`,
+                id: `alert-${key}-action-${i}`,
                 hazard: `Incident: ${a.short_description}`,
                 consequence: a.potential_consequence || 'Serious injury or fatality',
-                riskRating: a.banner_colour === 'red' ? 'High' : 'Medium',
+                riskRating: colour === 'red' ? 'High' : 'Medium',
                 controls: action,
-                source: `Banner Alert EQ#${a.eqsafe_number} (${a.banner_colour}) — ${new Date(a.date_of_incident).toLocaleDateString()}`,
+                source: `Banner Alert ${ref} (${a.banner_colour}) — ${new Date(a.date_of_incident).toLocaleDateString()}`,
                 sourceType: 'alert',
-                sourceRef: `eqsafe-${a.eqsafe_number}`,
+                sourceRef: `alert-${key}`,
                 included: true,
               });
             });

@@ -277,7 +277,19 @@ export default function UserManualPage() {
       {
         id: 'tc-tools',
         title: '6. TC Tools',
-        keywords: ['tools', 'timer', 'counter', 'logger', 'traffic', 'cycle', 'event', 'mark', 'slk', 'sms', 'email'],
+        keywords: [
+          'tools',
+          'timer',
+          'counter',
+          'logger',
+          'traffic',
+          'cycle',
+          'event',
+          'mark',
+          'slk',
+          'sms',
+          'email',
+        ],
         content: `
         <h3 class="text-lg font-semibold text-cyan-400 mt-4 mb-2">Overview</h3>
         <p class="mb-3">TC Tools are specialized utilities for Traffic Controllers. Access them from the <strong>Tools</strong> button on the bottom bar, or from Settings → TC Tools section (expand the section first).</p>
@@ -402,13 +414,22 @@ export default function UserManualPage() {
           <li>Speed zone calculations</li>
           <li>Regulation clarifications</li>
         </ul>
-        <p class="text-sm text-gray-400 mb-3">Tip: You can configure your API key directly in the Q&A page by clicking "⚙️ API Key" in the Ask tab.</p>
+        <p class="text-sm text-gray-400 mb-3">Tip: Claude's model and API key are under ⚙️ More options on the Ask screen, or in Settings → AI Assistant (Claude).</p>
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">📖 Expanded Library</h3>
         <p class="mb-3">Access additional resources including industry guidelines, best practices, and reference materials.</p>
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">📋 TMP Documents</h3>
         <p class="mb-3">Browse TMP templates and examples organized by region. Useful for understanding requirements for different road authorities.</p>
+
+        <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">🚨 MRWA Safety Alerts</h3>
+        <p class="mb-2">Settings → Library → MRWA Alerts: over 200 Main Roads WA safety banner alerts (2022–2026).</p>
+        <ul class="list-disc list-inside space-y-1 mb-3">
+          <li><strong>Red / Amber</strong> – preliminary notice of an incident; <strong>Grey</strong> – final notice with contributing factors, corrective actions and lessons learnt; <strong>Notices</strong> – general safety advice</li>
+          <li>Incident number shown as EQ# (older alerts) or INC-#### (2026 onwards); a Red alert with a Grey follow-up is marked Closed and linked to it</li>
+          <li><strong>Direct TC</strong> filter shows incidents about traffic control itself (TC injured, TM breach, member of public in the work zone, TM setup, TC equipment)</li>
+          <li>Tap an alert for full details and the original PDF</li>
+        </ul>
       `,
       },
       {

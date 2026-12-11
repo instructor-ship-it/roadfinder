@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.41.4
+> **Current Version:** 1.42.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,17 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.41.4 (Current) - Repository clean-up
+### 1.42.0 (Current) - Banner alert library update; Claude prompts
+
+- **Banner alerts:** single home `public/library/alerts-data/` (old `data/banner_alerts/pdf/` copy and `upload/` raw files removed). 139 new alerts filed from the loose PDFs in `data/` → 203 total (135 Red, 66 Grey, 2 notices). Every incident alert has a hand-checked `tc_relevance` (59 direct, 142 indirect; new `security` subcategory). 33 Red ↔ Grey pairs, incl. EQSafe→INC pairs matched by description and `MANUAL_PAIRS`
+- **`scripts/banner_alerts.py`** (`add` / `reparse` / `review`) replaces `process_banner_alerts.py`: label-based table parsing for both layouts, clean bullet lists, INC numbers (`incident_number`), Blue/Purple notices (`folder: notice`, `status: info`), dates from the paired alert or text when missing (`date_estimated`)
+- **Alerts page:** shows EQ# or INC number, Notices filter, Blue/Purple badges, Advice status; date sort tolerates missing dates
+- **SWMS page:** supports INC numbers; Red alerts rated High (colour compare was case-sensitive)
+- **Prompts:** `CLAUDE.md` (project instructions), `docs/SESSION_PROMPTS.md`, refreshed `.ai-context/`; `SESSION_STARTER.md` and `CONTINUATION_PROMPT.md` removed; `REFACTORING_WORKORDER.md` archived in `docs/archive/`
+- **Scripts:** broken `update-direction`, `update-procedures`, `update-program-logic`, `update-sources` removed; `scripts/README.md` rewritten
+- **Branches:** `backup-stable-v1.41.3` created (= v1.41.3)
+
+### 1.41.4 - Repository clean-up
 
 - Removed: `.config`, `.env`, `.accesslog`, `.stats`, `Caddyfile`, `mini-services/`, broken `roadfinder` gitlink, `examples/`, 25 root data dumps, duplicate PDFs in `download/` and root, 64 already-filed loose banner PDFs in `data/`, Prisma (`prisma/`, `src/lib/db.ts`, `db:*` scripts) and packages `@prisma/client`, `prisma`, `z-ai-web-dev-sdk`
 - Scripts use the project folder (`process.cwd()` / `Path(__file__)`) instead of `/home/z/my-project`

@@ -1,60 +1,49 @@
-# TC Work Zone Locator - Scripts Directory
+# Scripts
 
-## PDF Generation Skill
+Run every script from the project folder (`roadfinder/`). None of them run as part of the
+app or the build – they are tools for keeping the data and documents up to date.
 
-The PDF generation skill allows creating PDF documents using Python's `reportlab` library.
+## Used regularly
 
-### Setup
+| Script                  | What it does                                                                                                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `banner_alerts.py`      | MRWA banner alert library: `add` files new PDFs from `data/banner_alerts/inbox/`, `reparse` re-reads them all, `review` lists alerts whose TC relevance needs checking |
+| `build-library-text.py` | Extracts page-by-page text from the library PDFs into `data/library-text/` for the AI Q&A. Re-run after adding or replacing library PDFs                               |
+| `version-check.sh`      | Checks the version number matches in package.json, SettingsDrawer, README, PROJECT_CONTEXT, worklog and the test checklist                                             |
+| `docs-sync-check.sh`    | Checks documentation is in step with the code (versions, TODOs, required doc files)                                                                                    |
 
-Run the setup command to install the required Python library:
+Python scripts need `pdftotext` (poppler-utils). Node scripts need `bun install` first.
 
-```bash
-bun run setup:pdf
-# or
-npm run setup:pdf
-# or directly
-pip install reportlab --break-system-packages
-```
+## Data downloads (run when MRWA or OpenStreetMap data needs refreshing)
 
-### Usage
+| Script                        | What it does                                                  |
+| ----------------------------- | ------------------------------------------------------------- |
+| `download-roads.js`           | All roads from MRWA Layer 17, by region                       |
+| `fix-multi-region-roads.js`   | Adds roads that cross region boundaries to each region's file |
+| `download-signage.mjs`        | Signage from the MRWA ArcGIS service                          |
+| `download-additional-data.js` | Other MRWA layers (rail crossings, regulatory signs, etc.)    |
+| `download-amenities.js`       | Amenities from OpenStreetMap (Overpass API)                   |
+| `download-whs-docs.js`        | WHS library documents                                         |
+| `update-tgs-titles.js`        | Fills in TGS diagram titles in the TMP index                  |
 
-To generate a PDF document, use the Python script:
+## Library processing
 
-```bash
-python3 scripts/create_user_manual_pdf.py
-```
+| Script                            | What it does                                           |
+| --------------------------------- | ------------------------------------------------------ |
+| `process-agttm-pdfs.mjs`          | Splits/indexes the AGTTM PDFs for the page viewer      |
+| `generate-extended-summaries.mjs` | Builds the extended AI summaries for library documents |
+| `process-summaries.mjs`           | Batch processor for those summaries                    |
+| `read-docx.mjs`                   | Prints the text of a Word document (for checking)      |
 
-The output will be saved to `download/` (in the project folder)
+## Word / PDF document generators (older)
 
-### Available Scripts
+These write Word or PDF copies of the project documents to `download/` (git-ignored). The
+Markdown files in `docs/` are the maintained versions; the `update-*.mjs` scripts contain
+content frozen at RC 1.2.1 (March 2026).
 
-| Script                      | Description                            |
-| --------------------------- | -------------------------------------- |
-| `setup-pdf-skill.sh`        | Installs reportlab for PDF generation  |
-| `create_user_manual_pdf.py` | Generates User Manual PDF              |
-| `create-user-manual.js`     | Generates User Manual Word document    |
-| `version-check.sh`          | Checks version consistency across docs |
-| `download-roads.js`         | Downloads road data from MRWA          |
-| `download-signage.mjs`      | Downloads signage data                 |
-| `generate-rc-docs.js`       | Generates RC documentation             |
-| `generate-rc121-doc.mjs`    | Generates RC 1.2.1 supplement          |
-| `update-*.mjs`              | Various doc update scripts             |
-
-### PDF Generation from Markdown
-
-To create a PDF from any markdown file, you can adapt the `create_user_manual_pdf.py` script:
-
-1. Read the markdown content
-2. Convert to PDF using reportlab
-3. Save to the download directory
-
-### Dependencies
-
-- Python 3.12+
-- reportlab (`pip install reportlab`)
-- pillow (installed with reportlab)
-- charset-normalizer (installed with reportlab)
-
----
-
-**Note:** PDF files are generated to `download/` (in the project folder) directory.
+| Script                                                                                                           | What it does                               |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `create-user-manual.js`, `generate-user-manual.mjs`                                                              | User Manual (Word)                         |
+| `generate-rc-docs.js`, `generate-rc121-doc.mjs`, `generate-data-sources-doc.js`                                  | Release documentation (Word)               |
+| `update-data-dict.mjs`, `update-docs.mjs`, `update-file-struct.mjs`, `update-glossary.mjs`, `update-rc1-doc.mjs` | RC 1.2.1 Word documents                    |
+| `setup-pdf-skill.sh`                                                                                             | Installs `reportlab` for Python PDF output |
