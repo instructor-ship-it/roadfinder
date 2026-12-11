@@ -55,13 +55,14 @@ for (const c of cases) {
     const missing = c.answer.filter((re) => !new RegExp(re, 'i').test(data.answer));
     const sources = (data.sources || []).map((s) => s.docId);
     const src = c.source || {};
-    const sourceOk = src.docId ? sources.some((d) => d.startsWith(src.docId)) : true;
+    const wanted = src.docIds || (src.docId ? [src.docId] : []);
+    const sourceOk = !wanted.length || sources.some((d) => wanted.some((w) => d.startsWith(w)));
     if (missing.length) {
       status = 'FAIL';
       detail = `answer is missing ${missing.join(', ')}`;
     } else if (!sourceOk) {
       status = 'WARN';
-      detail = `right answer, but ${src.docId} not among the cited sources`;
+      detail = `right answer, but ${wanted.join(' / ')} not among the cited sources`;
     }
     if (status !== 'PASS') detail += ` – answer began: "${data.answer.slice(0, 160).replace(/\s+/g, ' ')}…"`;
   } catch (e) {

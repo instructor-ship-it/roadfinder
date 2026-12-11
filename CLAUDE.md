@@ -44,8 +44,10 @@ changes in plain language, and say clearly when something needs his decision.
    `docs/` files, and the in-app manual (`src/app/manual/page.tsx`) for anything users see.
 5. **Check it on a phone-sized screen** (about 412 px wide) for UI changes. The app is dark
    themed; cards default to light text.
-6. **Secrets:** never commit keys or tokens. The Claude key lives in Vercel as
-   `ANTHROPIC_API_KEY`. `.env*` files are git-ignored.
+6. **Secrets:** never commit keys or tokens. The app has no Claude key of its own: each user
+   enters theirs in Settings and the phone sends it with each question. (`ANTHROPIC_API_KEY` in
+   Vercel would be used as a fallback, but it is deliberately not set – anyone could then spend
+   it.) The accuracy check uses the GitHub secret `CLAUDE_API_KEY`. `.env*` files are git-ignored.
 7. `.gitignore` ignores `*.py` – add Python scripts with `git add -f`.
 8. A pre-commit hook runs ESLint and Prettier on staged files.
 

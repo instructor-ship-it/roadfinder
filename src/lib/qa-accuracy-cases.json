@@ -1,5 +1,5 @@
 {
-  "_about": "Questions with known answers for checking the AI Q&A. Used by src/lib/qa-accuracy.test.ts (does the search find the page? – free, runs in CI) and scripts/qa-accuracy.mjs (does Claude give the right answer? – uses Claude credit, run by hand). Each answer was checked against the page named in 'source'. 'answer' items are regular expressions (case-insensitive); all must match. 'source.docId' matches the start of a document id; 'page' is optional; 'alertsAtLeast' asks for that many alerts in the search results.",
+  "_about": "Questions with known answers for checking the AI Q&A. Used by src/lib/qa-accuracy.test.ts (does the search find the page? – free, runs in CI) and scripts/qa-accuracy.mjs (does Claude give the right answer? – uses Claude credit, run by hand). Each answer was checked against the page named in 'source'. 'answer' items are regular expressions (case-insensitive); all must match. 'source.docId' matches the start of a document id ('docIds': any of several, when more than one document states the fact); 'page' is optional; 'alertsAtLeast' asks for that many alerts in the search results.",
   "cases": [
     {
       "id": "stop-slow-bat-size",
@@ -46,7 +46,9 @@
     {
       "id": "tc-max-speed",
       "question": "What is the maximum speed of traffic approaching a traffic controller?",
-      "source": { "docId": "ttm-update-part-8", "page": 98 },
+      "source": {
+        "docIds": ["ttm-update-part-8", "agttm-part-3", "agttm-part-7", "mrwa-cop-2025"]
+      },
       "answer": ["60\\s?km/?h"],
       "fact": "AGTTM Part 3 (Nov 2025 update): 60 km/h maximum on the approach to a traffic controller"
     },

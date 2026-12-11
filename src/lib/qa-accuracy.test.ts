@@ -10,7 +10,15 @@ describe('AI Q&A accuracy – search finds the answer page', () => {
   for (const c of cases.cases) {
     it(c.id, () => {
       const pages = searchLibrary(c.question);
-      const src = c.source as { docId?: string; page?: number; alertsAtLeast?: number };
+      const src = c.source as {
+        docId?: string;
+        docIds?: string[];
+        page?: number;
+        alertsAtLeast?: number;
+      };
+      if (src.docIds) {
+        expect(pages.some((p) => src.docIds!.some((d) => p.docId.startsWith(d)))).toBe(true);
+      }
       if (src.alertsAtLeast) {
         expect(pages.filter((p) => p.group === ALERTS_GROUP).length).toBeGreaterThanOrEqual(
           src.alertsAtLeast
