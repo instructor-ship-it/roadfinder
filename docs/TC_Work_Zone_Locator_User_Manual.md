@@ -1061,6 +1061,16 @@ The Expanded Library at `/library/expanded` provides access to additional docume
 
 The TMP Documents page at `/library/tmp` provides Traffic Management Plan documents organized by region. Browse available TMPs by selecting a region, then view individual documents with the TMP image viewer. Access it from Settings (☰) → Library → TMP Documents.
 
+### 11.9 MRWA Safety Alerts (Banner Alerts)
+
+Settings (☰) → Library → **MRWA Alerts** lists Main Roads WA safety banner alerts – over 200 incidents from 2022 to 2026.
+
+- **Red / Amber** – preliminary notice of an incident; **Grey** – the final notice after the investigation, with contributing factors, corrective actions and lessons learnt; **Notices** – general safety advice (Blue/Purple banners).
+- Each alert shows its incident number (EQSafe number, or INC number for 2026 alerts), date, consequence and region. A Red alert that has a Grey follow-up is marked **Closed** and linked to it.
+- **Direct TC / Indirect** filters show whether the incident is about traffic control itself (TC injured, TM breach, member of public in the work zone, TM setup, TC equipment) or a general road-work safety incident.
+- Tap an alert for the full details and the original PDF.
+- The **SWMS builder** uses the contributing factors and corrective actions from matching alerts as hazards and controls.
+
 ---
 
 ## 12. Traffic Counter - Vehicle Counting

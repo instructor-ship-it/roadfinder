@@ -39,7 +39,9 @@ interface BannerAlert {
   alert: {
     banner_colour: string;
     notice_type: string;
-    eqsafe_number: number;
+    eqsafe_number: number | null;
+    /** New incident numbers (2026 onwards), e.g. "INC-0279" */
+    incident_number?: string | null;
     date_of_incident: string;
     time_of_incident?: string;
     directorates?: string;
@@ -76,7 +78,17 @@ interface AlertIndex {
 }
 
 // ── Filter / Sort Types ───────────────────────────────────────────────
-type BannerFilter = 'all' | 'red' | 'amber' | 'grey';
+type BannerFilter = 'all' | 'red' | 'amber' | 'grey' | 'notice';
+
+/** EQSafe number (older alerts) or INC number (2026 onwards); empty for advice notices */
+function incidentLabel(a: {
+  eqsafe_number: number | null;
+  incident_number?: string | null;
+}): string {
+  if (a.eqsafe_number) return `EQ#${a.eqsafe_number}`;
+  if (a.incident_number) return a.incident_number;
+  return 'Notice';
+}
 type TcFilter = 'all' | 'direct' | 'indirect';
 type SortOption = 'newest' | 'oldest' | 'relevance_desc' | 'relevance_asc' | 'subcategory';
 type ViewMode = 'standard' | 'framework';
@@ -241,7 +253,8 @@ export default function AlertsPage() {
           a.injury_type?.toLowerCase().includes(q) ||
           a.road?.toLowerCase().includes(q) ||
           a.directorates?.toLowerCase().includes(q) ||
-          String(a.eqsafe_number).includes(q) ||
+          String(a.eqsafe_number ?? '').includes(q) ||
+          (a.incident_number ?? '').toLowerCase().includes(q) ||
           a.tc_relevance?.subcategory?.toLowerCase().includes(q) ||
           a.tc_relevance?.reasoning?.toLowerCase().includes(q) ||
           a.contributing_factors?.some((f) => f.toLowerCase().includes(q)) ||
@@ -254,9 +267,9 @@ export default function AlertsPage() {
     docs = [...docs].sort((a, b) => {
       switch (sortOption) {
         case 'newest':
-          return b.alert.date_of_incident.localeCompare(a.alert.date_of_incident);
+          return (b.alert.date_of_incident ?? '').localeCompare(a.alert.date_of_incident ?? '');
         case 'oldest':
-          return a.alert.date_of_incident.localeCompare(b.alert.date_of_incident);
+          return (a.alert.date_of_incident ?? '').localeCompare(b.alert.date_of_incident ?? '');
         case 'relevance_desc':
           return (
             (b.three_pillars_assessment?.relevance_score ?? 0) -
@@ -295,6 +308,7 @@ export default function AlertsPage() {
       red: alertData?.documents.filter((d) => d.folder === 'red').length || 0,
       amber: alertData?.documents.filter((d) => d.folder === 'amber').length || 0,
       grey: alertData?.documents.filter((d) => d.folder === 'grey').length || 0,
+      notice: alertData?.documents.filter((d) => d.folder === 'notice').length || 0,
       direct:
         alertData?.documents.filter((d) => d.alert.tc_relevance?.classification === 'direct')
           .length || 0,
@@ -311,7 +325,7 @@ export default function AlertsPage() {
   const openPdf = (doc: BannerAlert) => {
     const url = `/library/alerts-data/${doc.folder}/${doc.filename}`;
     setPdfUrl(url);
-    setPdfTitle(`EQSafe ${doc.alert.eqsafe_number}`);
+    setPdfTitle(incidentLabel(doc.alert));
     setShowPdf(true);
   };
 
@@ -343,6 +357,8 @@ export default function AlertsPage() {
       red: 'bg-red-600 text-white',
       amber: 'bg-amber-500 text-white',
       grey: 'bg-gray-500 text-white',
+      blue: 'bg-blue-600 text-white',
+      purple: 'bg-purple-600 text-white',
     };
     const sizeClass = size === 'lg' ? 'px-3 py-1 text-sm' : 'px-2 py-0.5 text-xs';
     return (
@@ -524,6 +540,7 @@ export default function AlertsPage() {
             { key: 'red' as BannerFilter, label: 'Red', icon: '🔴' },
             { key: 'amber' as BannerFilter, label: 'Amber', icon: '🟡' },
             { key: 'grey' as BannerFilter, label: 'Grey', icon: '⚪' },
+            { key: 'notice' as BannerFilter, label: 'Notices', icon: '🔵' },
           ].map(({ key, label, icon }) => (
             <button
               key={key}
@@ -696,7 +713,11 @@ export default function AlertsPage() {
                 ? 'border-l-red-500'
                 : a.banner_colour.toLowerCase() === 'amber'
                   ? 'border-l-amber-500'
-                  : 'border-l-gray-500';
+                  : a.banner_colour.toLowerCase() === 'blue'
+                    ? 'border-l-blue-500'
+                    : a.banner_colour.toLowerCase() === 'purple'
+                      ? 'border-l-purple-500'
+                      : 'border-l-gray-500';
 
             const tcRel = a.tc_relevance;
             const pillars = doc.three_pillars_assessment;
@@ -713,9 +734,7 @@ export default function AlertsPage() {
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2 flex-wrap">
                         <BannerBadge colour={a.banner_colour} />
-                        <span className="text-xs text-gray-400 font-mono">
-                          EQ#{a.eqsafe_number}
-                        </span>
+                        <span className="text-xs text-gray-400 font-mono">{incidentLabel(a)}</span>
                         <TcRelevanceBadge tc={tcRel} />
                         {a.is_lti && (
                           <span className="bg-red-900/50 text-red-400 px-1.5 py-0.5 text-xs rounded">
@@ -758,7 +777,11 @@ export default function AlertsPage() {
                             : 'bg-gray-800 text-gray-400'
                         }`}
                       >
-                        {doc.status === 'active' ? 'Active' : 'Closed'}
+                        {doc.status === 'active'
+                          ? 'Active'
+                          : doc.status === 'info'
+                            ? 'Advice'
+                            : 'Closed'}
                       </span>
                       {a.investigation_status && (
                         <span className="text-xs text-gray-500">
@@ -774,9 +797,7 @@ export default function AlertsPage() {
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div className="flex items-center gap-2 flex-wrap">
                         <BannerBadge colour={a.banner_colour} />
-                        <span className="text-xs text-gray-400 font-mono">
-                          EQ#{a.eqsafe_number}
-                        </span>
+                        <span className="text-xs text-gray-400 font-mono">{incidentLabel(a)}</span>
                         <TcRelevanceBadge tc={tcRel} />
                         {a.is_lti && (
                           <span className="bg-red-900/50 text-red-400 px-1.5 py-0.5 text-xs rounded">
@@ -1257,7 +1278,7 @@ export default function AlertsPage() {
               <div className="flex items-center gap-2">
                 <BannerBadge colour={selectedAlert.alert.banner_colour} size="lg" />
                 <span className="font-mono text-sm text-gray-300">
-                  EQ#{selectedAlert.alert.eqsafe_number}
+                  {incidentLabel(selectedAlert.alert)}
                 </span>
                 <TcRelevanceBadge tc={selectedAlert.alert.tc_relevance} />
               </div>
@@ -1505,7 +1526,7 @@ export default function AlertsPage() {
           isOpen={showPdf}
           onClose={() => setShowPdf(false)}
           pdfUrl={pdfUrl}
-          docId={`alert-${selectedAlert?.alert.eqsafe_number || 'unknown'}`}
+          docId={`alert-${selectedAlert?.alert.eqsafe_number || selectedAlert?.alert.incident_number || 'notice'}`}
           docTitle={pdfTitle}
         />
       )}

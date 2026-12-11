@@ -425,10 +425,10 @@ This guide covers common issues encountered when using or developing the TC Work
 
 **Solutions:**
 
-1. **Regenerate Types**
+1. **Reinstall dependencies**
 
    ```bash
-   bun run db:generate  # Regenerate Prisma types
+   bun install
    ```
 
 2. **Check Import Paths**
@@ -541,9 +541,8 @@ This guide covers common issues encountered when using or developing the TC Work
    - Monitor memory usage: `top` or `htop`
    - Increase available memory or optimize code
 
-3. **Database Connection**
-   - Check Prisma connection string
-   - Verify database is accessible from server
+3. **External services**
+   - The app has no database; check the MRWA, weather and Claude services are reachable from the server
 
 ---
 

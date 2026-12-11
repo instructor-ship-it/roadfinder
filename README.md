@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.41.3-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.42.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -586,7 +586,20 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.41.3 (Current) - Offline on first visit; E2E tests fixed
+### 1.42.0 (Current) - Banner alert library update; Claude prompts
+
+- **MRWA Alerts** now hold 201 incident alerts (was 64) plus 2 advice notices; fields re-read cleanly; every alert tagged Direct TC / Indirect; Red ↔ Grey pairs linked
+- 2026 INC incident numbers supported; new **Notices** filter for Blue/Purple advice notices
+- SWMS builder rates hazards from Red alerts High (was always Medium)
+- New `scripts/banner_alerts.py` (add / reparse / review) replaces `process_banner_alerts.py`; new alerts go in `data/banner_alerts/inbox/`
+- `CLAUDE.md` and `docs/SESSION_PROMPTS.md` replace the z.ai session prompts
+
+### 1.41.4 - Repository clean-up
+
+- Removed z.ai sandbox leftovers, unused data dumps, ~200 MB of duplicate PDFs and the unused database/z.ai packages
+- Scripts work from the project folder instead of z.ai's `/home/z/my-project`
+
+### 1.41.3 - Offline on first visit; E2E tests fixed
 
 - App now works offline straight after a first visit (page files stored as soon as the service worker is ready)
 - Browser (E2E) tests use mocked Main Roads WA data and run in CI again

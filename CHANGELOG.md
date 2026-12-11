@@ -7,6 +7,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.42.0] - 2026-12-11
+
+### Added
+
+- **139 more MRWA banner alerts** in the Alerts library (now 201 incident alerts from March 2022 to September 2026, plus 2 advice notices). Each one's Traffic Control relevance (Direct TC / Indirect and subcategory) was checked by reading it
+- **2026 INC incident numbers** (e.g. INC-0279) shown where the EQSafe number used to be
+- **Notices** filter for Blue/Purple general safety advice notices
+- `scripts/banner_alerts.py` – `add` files new alert PDFs from `data/banner_alerts/inbox/`, `reparse` re-reads every alert, `review` lists alerts whose TC relevance needs checking
+- `CLAUDE.md` (instructions Claude reads in every session) and `docs/SESSION_PROMPTS.md` (ready-made prompts)
+- "MRWA Safety Alerts" sections in the User Manual and in-app manual
+- `backup-stable-v1.41.3` branch – backup of the last stable release
+
+### Changed
+
+- All alert details re-read with a better parser: time, region, event type and consequence now filled for nearly every alert (were missing on most), no page footers or table rows mixed into the details, bullet lists split properly
+- Red ↔ Grey alerts for the same incident linked (33 pairs), including incidents whose number changed from EQSafe to INC
+- `.ai-context/` reference notes updated for the current setup
+
+### Fixed
+
+- Five alerts showed the date the notice was sent instead of the incident date
+- SWMS builder rated hazards from Red alerts "Medium" instead of "High"
+
+### Removed
+
+- Old `data/banner_alerts/pdf/` copy, `upload/` raw alert files and `scripts/process_banner_alerts.py` (replaced)
+- z.ai-era `SESSION_STARTER.md` and `CONTINUATION_PROMPT.md`; `REFACTORING_WORKORDER.md` moved to `docs/archive/` (all items done)
+- Four broken one-off Word generator scripts (`update-direction`, `update-procedures`, `update-program-logic`, `update-sources`)
+
+---
+
+## [1.41.4] - 2026-12-11
+
+### Removed (repository clean-up)
+
+- z.ai sandbox leftovers: `.config` (storage settings incl. an access key ID), `.env` (local database path), `.accesslog`, `.stats`, `Caddyfile`, `mini-services/`, broken `roadfinder` submodule link
+- 25 unused top-level data dumps (`dataset_*.json`, `google_roads_*.json`, `osm_*.json`, `mrwa_*.json`, etc.) – not used by the app or scripts
+- ~200 MB of duplicate PDFs: library PDFs copied into `download/` and the root, and 64 loose banner-alert PDFs in `data/` already filed under `data/banner_alerts/` and `public/library/alerts-data/`
+- Unused database setup (Prisma schema, `src/lib/db.ts`, `db:*` scripts) and unused packages `@prisma/client`, `prisma`, `z-ai-web-dev-sdk`; `examples/websocket` (needed a package that was never installed)
+
+### Fixed
+
+- Scripts no longer use z.ai's `/home/z/my-project` path – they work from the project folder
+- Type check is now clean (the unused `db.ts` was the only error)
+
+---
+
 ## [1.41.3] - 2026-12-11
 
 ### Fixed
