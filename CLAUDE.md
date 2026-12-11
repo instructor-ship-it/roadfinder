@@ -59,6 +59,8 @@ changes in plain language, and say clearly when something needs his decision.
   `python3 scripts/build-library-text.py --alerts` so the AI Q&A sees the update. Details:
   `.ai-context/banner-alert-workflow.md`.
 - **MRWA / OpenStreetMap data:** `bun run download:all` (see `scripts/README.md`).
+- **Package updates:** after updating `react-pdf`/`pdfjs-dist`, copy
+  `node_modules/pdfjs-dist/build/pdf.worker.min.mjs` to `public/pdfjs/` (a unit test checks).
 - **Claude prices** for the cost estimates are in `CLAUDE_PRICES_USD` in `src/lib/claude.ts`.
 
 ## Domain rules – don't guess

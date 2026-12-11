@@ -19,10 +19,7 @@ const nextConfig = {
     // Optimize barrel exports from these packages (reduces bundle size)
     optimizePackageImports: [
       'lucide-react',
-      'recharts',
-      'framer-motion',
       '@radix-ui/react-dialog',
-      '@radix-ui/react-dropdown-menu',
       '@radix-ui/react-select',
       '@radix-ui/react-tabs',
     ],

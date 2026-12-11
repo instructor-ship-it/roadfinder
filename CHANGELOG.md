@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.43.3] - 2026-12-11
+
+### Added
+
+- test that the PDF viewer's worker file matches the installed pdf.js version
+
+### Changed
+
+- Next.js 16.1 → 16.5, React 19.0 → 19.3, react-pdf 10 → 11 (PDF viewer, with the matching pdf.js 6.5 worker), lucide-react icons 0.525 → 1.90, and in-range updates of the other packages
+- test tools updated (Vitest 5, jsdom 31, jest-dom 8, Playwright 1.66, lint-staged 17)
+- three stricter React checks from the new lint rules are warnings for now (57 places in existing pages)
+
+### Removed
+
+- 30 packages and 32 interface components the app never used (charts, calendar, drag-and-drop, forms, sidebar, next-auth and others)
+
+---
+
 ## [1.43.2] - 2026-12-11
 
 ### Added
