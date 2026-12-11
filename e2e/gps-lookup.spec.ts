@@ -335,15 +335,18 @@ test.describe('GPS Current Location', () => {
     await expect(getLocationButton).toBeVisible({ timeout: 3000 });
     await getLocationButton.click();
 
-    // Should populate coordinates or show error
+    // Should populate coordinates or show an error. The position arrives a moment after the
+    // click (faster or slower depending on the server), so keep checking for up to 10 s.
     const latInput = page.getByPlaceholder('-31.638157');
-    const latValue = await latInput.inputValue().catch(() => '');
-    const errorVisible = await page
-      .locator('text=/Permission|denied|unavailable|Error/i')
-      .isVisible({ timeout: 5000 })
-      .catch(() => false);
-
-    expect(latValue !== '' || errorVisible).toBeTruthy();
+    const errorText = page.locator('text=/Permission|denied|unavailable|Error/i');
+    await expect
+      .poll(
+        async () =>
+          (await latInput.inputValue().catch(() => '')) !== '' ||
+          (await errorText.isVisible().catch(() => false)),
+        { timeout: 10000 }
+      )
+      .toBe(true);
   });
 
   test('should handle denied geolocation permission gracefully', async ({ page, context }) => {
