@@ -9,7 +9,12 @@ import {
   type ClaudeUsage,
   type ClaudeMessage,
 } from '@/lib/claude';
-import { searchLibrary, libraryAvailable, type LibraryPage } from '@/lib/library-search';
+import {
+  searchLibrary,
+  libraryAvailable,
+  ALERTS_GROUP,
+  type LibraryPage,
+} from '@/lib/library-search';
 
 /**
  * AI Q&A – answer a question from the document library using Claude
@@ -35,6 +40,7 @@ Rules:
 - If the excerpts do not answer the question, or only partly answer it, say so plainly. Say what is missing and which document would probably cover it. Do not fill gaps from general knowledge.
 - Where an MRWA document and an Austroads document (AGTTM, Quick Guide) differ, give the MRWA requirement first, because it applies on WA roads, and note the difference.
 - Treat documents marked draft as proposals, superseded documents as no longer in force, VicRoads documents as Victorian, and traffic management plans (TMP) as specific to that one project. Say so when you rely on them.
+- Excerpts from MRWA safety alerts (banner alerts) are reports of real incidents on Main Roads work, not requirements. Use them for what happened, why, and the actions and lessons Main Roads gave. Name the alert and its incident date (e.g. "EQ#56820, 17 Feb 2026 [S2]"). Don't present an alert's corrective action as a standard unless a standard excerpt says the same.
 - If excerpts conflict, show both and say which document each comes from.
 - Be practical and concise. Plain language. Use short paragraphs or a list for steps. Use a small table only when comparing values.
 - Do not add a sources list at the end – the app shows the sources.
@@ -59,7 +65,7 @@ async function suggestSearchTerms(
         role: 'user',
         content: `A traffic controller in Western Australia asked: "${question}"
 
-List 6-12 search words or short phrases that would appear in Australian temporary traffic management documents (Austroads AGTTM, Main Roads WA Code of Practice, WHS laws) on the pages that answer this. Include technical terms and synonyms (e.g. "taper", "lateral shift", "TGS", "traffic guidance scheme", "advance warning", "sign spacing").
+List 6-12 search words or short phrases that would appear in Australian temporary traffic management documents (Austroads AGTTM, Main Roads WA Code of Practice, WHS laws) on the pages that answer this, or in Main Roads WA safety incident alerts about it. Include technical terms and synonyms (e.g. "taper", "lateral shift", "TGS", "traffic guidance scheme", "advance warning", "sign spacing").
 
 Reply with only a JSON array of strings.`,
       },
@@ -187,6 +193,7 @@ export async function POST(request: Request) {
         title: p.title,
         page: p.page,
         url: `/library/viewer/${p.docId}/${p.page}`,
+        isAlert: p.group === ALERTS_GROUP,
       }))
       .filter((s) => cited.has(s.n));
 

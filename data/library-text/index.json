@@ -1,220 +1,226 @@
 {
- "documents": [
-  {
-   "id": "whs-act-2020",
-   "shortTitle": "WHS Act 2020",
-   "pages": 310,
-   "words": 73941
-  },
-  {
-   "id": "whs-general-regs-2022",
-   "shortTitle": "WHS General Regulations",
-   "pages": 607,
-   "words": 148152
-  },
-  {
-   "id": "osh-act-1984",
-   "shortTitle": "OSH Act 1984",
-   "pages": 154,
-   "words": 40994
-  },
-  {
-   "id": "whs-construction-cop",
-   "shortTitle": "Construction Work COP",
-   "pages": 55,
-   "words": 20451
-  },
-  {
-   "id": "worksafe-wa-cop-working-hours-2006",
-   "shortTitle": "Working Hours CoP",
-   "pages": 36,
-   "words": 12021
-  },
-  {
-   "id": "worksafe-wa-working-hours-risk-guidelines",
-   "shortTitle": "Working Hours Risk Tool",
-   "pages": 4,
-   "words": 1196
-  },
-  {
-   "id": "whs-workplace-traffic",
-   "shortTitle": "Workplace Traffic Guide",
-   "pages": 30,
-   "words": 8393
-  },
-  {
-   "id": "whs-swms-guide",
-   "shortTitle": "SWMS Information Sheet",
-   "pages": 12,
-   "words": 3972
-  },
-  {
-   "id": "whs-records-guide",
-   "shortTitle": "Records Management Guide",
-   "pages": 20,
-   "words": 4937
-  },
-  {
-   "id": "mrwa-cop-2025",
-   "shortTitle": "MRWA COP May 2025",
-   "pages": 155,
-   "words": 42072
-  },
-  {
-   "id": "mrwa-cop-2026-proposed",
-   "shortTitle": "COP March 2026 Proposed",
-   "pages": 12,
-   "words": 2617
-  },
-  {
-   "id": "mrwa-whs-controls",
-   "shortTitle": "WHS Control Standards",
-   "pages": 87,
-   "words": 47975
-  },
-  {
-   "id": "mrwa-tmp-wheatbelt-0922-part1",
-   "shortTitle": "TMP Wheatbelt Part 1",
-   "pages": 290,
-   "words": 168173
-  },
-  {
-   "id": "mrwa-tmp-wheatbelt-0922-part2",
-   "shortTitle": "TMP Wheatbelt Part 2",
-   "pages": 79,
-   "words": 71391
-  },
-  {
-   "id": "agttm-part-1",
-   "shortTitle": "AGTTM Part 1",
-   "pages": 29,
-   "words": 11937
-  },
-  {
-   "id": "agttm-part-2",
-   "shortTitle": "AGTTM Part 2",
-   "pages": 68,
-   "words": 24809
-  },
-  {
-   "id": "agttm-part-3",
-   "shortTitle": "AGTTM Part 3",
-   "pages": 117,
-   "words": 44806
-  },
-  {
-   "id": "agttm-part-4",
-   "shortTitle": "AGTTM Part 4",
-   "pages": 43,
-   "words": 15421
-  },
-  {
-   "id": "agttm-part-5",
-   "shortTitle": "AGTTM Part 5",
-   "pages": 57,
-   "words": 22885
-  },
-  {
-   "id": "agttm-part-6",
-   "shortTitle": "AGTTM Part 6",
-   "pages": 59,
-   "words": 18155
-  },
-  {
-   "id": "agttm-part-7",
-   "shortTitle": "AGTTM Part 7",
-   "pages": 41,
-   "words": 15417
-  },
-  {
-   "id": "agttm-part-8",
-   "shortTitle": "AGTTM Part 8",
-   "pages": 116,
-   "words": 37004
-  },
-  {
-   "id": "agttm-part-9",
-   "shortTitle": "AGTTM Part 9",
-   "pages": 76,
-   "words": 8011
-  },
-  {
-   "id": "agttm-part-10",
-   "shortTitle": "AGTTM Part 10",
-   "pages": 51,
-   "words": 19271
-  },
-  {
-   "id": "agrs-part-3-safe-speed",
-   "shortTitle": "AGRS Part 3 Safe Speed",
-   "pages": 76,
-   "words": 34286
-  },
-  {
-   "id": "qgttm-part-1",
-   "shortTitle": "QGTTM Part 1",
-   "pages": 9,
-   "words": 1352
-  },
-  {
-   "id": "qgttm-part-2",
-   "shortTitle": "QGTTM Part 2",
-   "pages": 18,
-   "words": 3656
-  },
-  {
-   "id": "qgttm-part-3",
-   "shortTitle": "QGTTM Part 3",
-   "pages": 125,
-   "words": 30525
-  },
-  {
-   "id": "vic-worksite-safety-cop",
-   "shortTitle": "VIC Worksite Safety CoP",
-   "pages": 20,
-   "words": 7344
-  },
-  {
-   "id": "qgttm-part-4",
-   "shortTitle": "QGTTM Part 4",
-   "pages": 12,
-   "words": 2349
-  },
-  {
-   "id": "qgttm-part-5",
-   "shortTitle": "QGTTM Part 5",
-   "pages": 40,
-   "words": 9861
-  },
-  {
-   "id": "qgttm-part-6",
-   "shortTitle": "QGTTM Part 6",
-   "pages": 13,
-   "words": 2282
-  },
-  {
-   "id": "qgttm-part-8",
-   "shortTitle": "QGTTM Part 8",
-   "pages": 25,
-   "words": 5487
-  },
-  {
-   "id": "ttm-update-part-8",
-   "shortTitle": "TTM Update",
-   "pages": 125,
-   "words": 31376
-  },
-  {
-   "id": "qgttm-part-9",
-   "shortTitle": "QGTTM Part 9",
-   "pages": 8,
-   "words": 984
-  },
-  {
-   "id": "qgttm-part-10",
-   "shortTitle": "QGTTM Part 10",
-   "pages": 9,
-   "words": 1368
-  }
- ]
+  "documents": [
+    {
+      "id": "whs-act-2020",
+      "shortTitle": "WHS Act 2020",
+      "pages": 310,
+      "words": 73941
+    },
+    {
+      "id": "whs-general-regs-2022",
+      "shortTitle": "WHS General Regulations",
+      "pages": 607,
+      "words": 148152
+    },
+    {
+      "id": "osh-act-1984",
+      "shortTitle": "OSH Act 1984",
+      "pages": 154,
+      "words": 40994
+    },
+    {
+      "id": "whs-construction-cop",
+      "shortTitle": "Construction Work COP",
+      "pages": 55,
+      "words": 20451
+    },
+    {
+      "id": "worksafe-wa-cop-working-hours-2006",
+      "shortTitle": "Working Hours CoP",
+      "pages": 36,
+      "words": 12021
+    },
+    {
+      "id": "worksafe-wa-working-hours-risk-guidelines",
+      "shortTitle": "Working Hours Risk Tool",
+      "pages": 4,
+      "words": 1196
+    },
+    {
+      "id": "whs-workplace-traffic",
+      "shortTitle": "Workplace Traffic Guide",
+      "pages": 30,
+      "words": 8393
+    },
+    {
+      "id": "whs-swms-guide",
+      "shortTitle": "SWMS Information Sheet",
+      "pages": 12,
+      "words": 3972
+    },
+    {
+      "id": "whs-records-guide",
+      "shortTitle": "Records Management Guide",
+      "pages": 20,
+      "words": 4937
+    },
+    {
+      "id": "mrwa-cop-2025",
+      "shortTitle": "MRWA COP May 2025",
+      "pages": 155,
+      "words": 42072
+    },
+    {
+      "id": "mrwa-cop-2026-proposed",
+      "shortTitle": "COP March 2026 Proposed",
+      "pages": 12,
+      "words": 2617
+    },
+    {
+      "id": "mrwa-whs-controls",
+      "shortTitle": "WHS Control Standards",
+      "pages": 87,
+      "words": 47975
+    },
+    {
+      "id": "mrwa-tmp-wheatbelt-0922-part1",
+      "shortTitle": "TMP Wheatbelt Part 1",
+      "pages": 290,
+      "words": 168173
+    },
+    {
+      "id": "mrwa-tmp-wheatbelt-0922-part2",
+      "shortTitle": "TMP Wheatbelt Part 2",
+      "pages": 79,
+      "words": 71391
+    },
+    {
+      "id": "agttm-part-1",
+      "shortTitle": "AGTTM Part 1",
+      "pages": 29,
+      "words": 11937
+    },
+    {
+      "id": "agttm-part-2",
+      "shortTitle": "AGTTM Part 2",
+      "pages": 68,
+      "words": 24809
+    },
+    {
+      "id": "agttm-part-3",
+      "shortTitle": "AGTTM Part 3",
+      "pages": 117,
+      "words": 44806
+    },
+    {
+      "id": "agttm-part-4",
+      "shortTitle": "AGTTM Part 4",
+      "pages": 43,
+      "words": 15421
+    },
+    {
+      "id": "agttm-part-5",
+      "shortTitle": "AGTTM Part 5",
+      "pages": 57,
+      "words": 22885
+    },
+    {
+      "id": "agttm-part-6",
+      "shortTitle": "AGTTM Part 6",
+      "pages": 59,
+      "words": 18155
+    },
+    {
+      "id": "agttm-part-7",
+      "shortTitle": "AGTTM Part 7",
+      "pages": 41,
+      "words": 15417
+    },
+    {
+      "id": "agttm-part-8",
+      "shortTitle": "AGTTM Part 8",
+      "pages": 116,
+      "words": 37004
+    },
+    {
+      "id": "agttm-part-9",
+      "shortTitle": "AGTTM Part 9",
+      "pages": 76,
+      "words": 8011
+    },
+    {
+      "id": "agttm-part-10",
+      "shortTitle": "AGTTM Part 10",
+      "pages": 51,
+      "words": 19271
+    },
+    {
+      "id": "agrs-part-3-safe-speed",
+      "shortTitle": "AGRS Part 3 Safe Speed",
+      "pages": 76,
+      "words": 34286
+    },
+    {
+      "id": "qgttm-part-1",
+      "shortTitle": "QGTTM Part 1",
+      "pages": 9,
+      "words": 1352
+    },
+    {
+      "id": "qgttm-part-2",
+      "shortTitle": "QGTTM Part 2",
+      "pages": 18,
+      "words": 3656
+    },
+    {
+      "id": "qgttm-part-3",
+      "shortTitle": "QGTTM Part 3",
+      "pages": 125,
+      "words": 30525
+    },
+    {
+      "id": "vic-worksite-safety-cop",
+      "shortTitle": "VIC Worksite Safety CoP",
+      "pages": 20,
+      "words": 7344
+    },
+    {
+      "id": "qgttm-part-4",
+      "shortTitle": "QGTTM Part 4",
+      "pages": 12,
+      "words": 2349
+    },
+    {
+      "id": "qgttm-part-5",
+      "shortTitle": "QGTTM Part 5",
+      "pages": 40,
+      "words": 9861
+    },
+    {
+      "id": "qgttm-part-6",
+      "shortTitle": "QGTTM Part 6",
+      "pages": 13,
+      "words": 2282
+    },
+    {
+      "id": "qgttm-part-8",
+      "shortTitle": "QGTTM Part 8",
+      "pages": 25,
+      "words": 5487
+    },
+    {
+      "id": "ttm-update-part-8",
+      "shortTitle": "TTM Update",
+      "pages": 125,
+      "words": 31376
+    },
+    {
+      "id": "qgttm-part-9",
+      "shortTitle": "QGTTM Part 9",
+      "pages": 8,
+      "words": 984
+    },
+    {
+      "id": "qgttm-part-10",
+      "shortTitle": "QGTTM Part 10",
+      "pages": 9,
+      "words": 1368
+    },
+    {
+      "id": "mrwa-banner-alerts",
+      "shortTitle": "MRWA Safety Alerts",
+      "pages": 203,
+      "words": 81007
+    }
+  ]
 }

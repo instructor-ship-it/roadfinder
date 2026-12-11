@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.42.1
+> **Current Version:** 1.43.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,14 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.42.1 (Current) - Corrected alert 56820
+### 1.43.0 (Current) - AI Q&A searches the MRWA Safety Alerts
+
+- `scripts/build-library-text.py` also writes `data/library-text/mrwa-banner-alerts.json` (one entry per alert: key fields + full text); `--alerts` rebuilds only that, and `banner_alerts.py add/reparse` run it
+- `library-search.ts`: pages carry `group`; selecting `mrwa-banner-alerts` picks every alert; alerts weighted ×0.75 and at most 5 per answer unless only alerts are searched
+- `/api/qa` lists "MRWA Safety Alerts" (category `safety-alerts`) as a selectable document; chat prompt tells Claude alerts are incident reports, not requirements
+- PDF viewer opens `alert-<file name>` ids from the alerts index; alert sources show without a page number
+
+### 1.42.1 - Corrected alert 56820
 
 - Grey alert EQSafe 56820 replaced with the later (18 May 2026) corrected copy – incident time 11:30 AM, was 10:45 AM. Inbox now empty
 
