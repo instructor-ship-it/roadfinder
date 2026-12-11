@@ -6,9 +6,10 @@
  */
 
 import { NextResponse } from 'next/server';
+import { MRWA_LAYERS, queryMrwa } from '@/lib/mrwa-arcgis';
 
-const INTERSECTIONS_URL =
-  'https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/6/query';
+// No online copy of this layer exists, so if Main Roads' server is down this fails (quickly)
+const INTERSECTIONS_URL = `${MRWA_LAYERS}/6/query`;
 
 interface IntersectionResult {
   nodeName: string;
@@ -69,8 +70,7 @@ export async function GET(request: Request) {
       resultRecordCount: '200',
     });
 
-    const response = await fetch(`${INTERSECTIONS_URL}?${params}`);
-    const result = await response.json();
+    const result = await queryMrwa(INTERSECTIONS_URL, Object.fromEntries(params), 6000);
 
     if (!result.features || result.features.length === 0) {
       return NextResponse.json({

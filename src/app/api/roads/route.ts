@@ -14,11 +14,8 @@ import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { roadIdSchema, regionSchema, slkSchema } from '@/lib/validation';
+import { STATE_ROAD_URL, ALL_ROADS_URL, queryMrwa, queryRoadNetwork } from '@/lib/mrwa-arcgis';
 
-const STATE_ROAD_URL =
-  'https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/24/query';
-const ALL_ROADS_URL =
-  'https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/17/query'; // Layer 17 has RA_NAME for all roads
 const SPEED_ZONE_URL =
   'https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/8/query';
 const PAVEMENT_URL =
@@ -88,57 +85,17 @@ function sanitizeArcGISValue(value: string): string {
     .replace(/\*\//g, ''); // Remove block comment end
 }
 
-// Main Roads' own map server (gisservices.mainroads.wa.gov.au) has been unreliable – in
-// Dec 2026 it stalled even from WA. Main Roads publishes the same road network on Esri's
-// ArcGIS Online, so road-network queries fall back to that copy when their server fails.
-// The copy has ROAD, ROAD_NAME, START_SLK, END_SLK, CWY and NETWORK_TYPE but no RA_NAME
-// (region), so queries that filter on region can't fall back.
-const ROAD_NETWORK_COPY_URL =
-  'https://services2.arcgis.com/cHGEnmsJ165IBJRM/ArcGIS/rest/services/Road_Network_SLK_Search/FeatureServer/0/query';
-
-async function fetchJson(url: URL, timeoutMs: number): Promise<any> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url.toString(), { signal: controller.signal });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    if (data?.error) throw new Error(data.error.message || 'ArcGIS error');
-    return data;
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
-
+// Road-network layers fall back to Main Roads' ArcGIS Online copy; other layers just fail
+// fast (see src/lib/mrwa-arcgis.ts)
 async function fetchArcGIS(
   params: Record<string, string>,
   baseUrl: string = STATE_ROAD_URL,
   timeoutMs = 5000
 ): Promise<any> {
-  const url = new URL(baseUrl);
-  Object.entries(params).forEach(([key, value]) => url.searchParams.append(key, value));
-  try {
-    return await fetchJson(url, timeoutMs);
-  } catch (e) {
-    const isRoadNetwork = baseUrl === STATE_ROAD_URL || baseUrl === ALL_ROADS_URL;
-    if (!isRoadNetwork || /RA_NAME/.test(params.where || '')) throw e;
-    console.warn(
-      `Main Roads map server failed (${(e as Error).message}); using the ArcGIS Online copy`
-    );
-    const copy = new URL(ROAD_NETWORK_COPY_URL);
-    const fields = (params.outFields || '*')
-      .split(',')
-      .filter((f) => f.trim() !== 'RA_NAME')
-      .join(',');
-    const where =
-      baseUrl === STATE_ROAD_URL
-        ? `(${params.where}) AND NETWORK_TYPE = 'State Road' AND CWY <> 'Right'`
-        : `(${params.where}) AND CWY <> 'Right'`;
-    Object.entries({ ...params, where, outFields: fields || '*', outSR: '4326' }).forEach(
-      ([key, value]) => copy.searchParams.append(key, value)
-    );
-    return fetchJson(copy, 8000);
+  if (baseUrl === STATE_ROAD_URL || baseUrl === ALL_ROADS_URL) {
+    return queryRoadNetwork(params, baseUrl, timeoutMs);
   }
+  return queryMrwa(baseUrl, params, timeoutMs);
 }
 
 function interpolateGpsFromGeometry(
@@ -190,7 +147,40 @@ function interpolateGpsFromGeometry(
   return { lat: path[path.length - 1][1], lon: path[path.length - 1][0] };
 }
 
-// Get speed limit for a specific road and SLK
+// Offline speed zones (public/data/speed-zones.json), used when Main Roads' server fails
+let offlineSpeedZones: Map<
+  string,
+  { start_slk: number; end_slk: number; speed_limit: number; carriageway: string }[]
+> | null = null;
+
+function loadOfflineSpeedZones() {
+  if (offlineSpeedZones) return offlineSpeedZones;
+  offlineSpeedZones = new Map();
+  try {
+    const filePath = path.join(process.cwd(), 'public', 'data', 'speed-zones.json');
+    const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    for (const z of data.speedZones || []) {
+      const list = offlineSpeedZones.get(z.road_id) || [];
+      list.push(z);
+      offlineSpeedZones.set(z.road_id, list);
+    }
+  } catch (e) {
+    console.error('Error loading offline speed zones:', e);
+  }
+  return offlineSpeedZones;
+}
+
+function offlineSpeedLimit(roadId: string, slk: number): { speed: string; cwy: string } {
+  const zones = loadOfflineSpeedZones().get(roadId) || [];
+  const zone =
+    zones.find((z) => slk >= z.start_slk && slk <= z.end_slk && z.carriageway !== 'Right') ||
+    zones.find((z) => slk >= z.start_slk && slk <= z.end_slk);
+  return zone
+    ? { speed: `${zone.speed_limit}km/h`, cwy: zone.carriageway || 'Unknown' } // same form as Main Roads ("110km/h")
+    : { speed: 'Unknown', cwy: 'Unknown' };
+}
+
+// Get speed limit for a specific road and SLK (Main Roads first, offline file if that fails)
 async function getSpeedLimit(roadId: string, slk: number): Promise<{ speed: string; cwy: string }> {
   try {
     const query = {
@@ -211,7 +201,7 @@ async function getSpeedLimit(roadId: string, slk: number): Promise<{ speed: stri
     }
     return { speed: 'Unknown', cwy: 'Unknown' };
   } catch {
-    return { speed: 'Unknown', cwy: 'Unknown' };
+    return offlineSpeedLimit(roadId, slk);
   }
 }
 

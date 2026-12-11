@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.44.4
+> **Current Version:** 1.44.5
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,10 +496,19 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.44.4 (Current) - Road lookups survive Main Roads' map server outages
+### 1.44.5 (Current) - Live lookups keep working when Main Roads' map server is down
+
+- GPS "Get My Location" road lookup now falls back to Main Roads' ArcGIS Online copy of the road network (region and shire filled in from the app's road data)
+- work zone speed limits fall back to the app's speed zone data instead of showing Unknown
+- once Main Roads' server fails, the app stops waiting on it for 3 minutes, so reports aren't held up by repeated 5-second time-outs
+- nearby intersections and traffic counts give up after 6 seconds instead of hanging (intersections have no backup source; traffic counts already use the app's own data)
+- `src/lib/mrwa-arcgis.ts`: `queryMrwa` (time limit; after a failure skips gisservices for 3 min), `queryRoadNetwork` (layers 24/17 → ArcGIS Online copy, RA_NAME/LG_NAME filled from `data/road-regions.json` by SLK range). Used by `/api/roads`, `/api/gps`, `/api/traffic`, `/api/nearest-intersections`. `getSpeedLimit` falls back to `public/data/speed-zones.json` ("NNkm/h", Left/Single preferred). Admin sync/download routes still call gisservices directly
+- `scripts/build-road-regions.mjs` → `data/road-regions.json` (1.8 MB; 69.5k roads, 8 regions, 141 LGs); traced into the functions via `outputFileTracingIncludes`
+
+### 1.44.4 - Road lookups survive Main Roads' map server outages
 
 - Saved Locations Map and AfterCare's GPS lookup failed ("Could not fetch coordinates") because Main Roads' own map server stalls. Road-network lookups now fall back to the copy Main Roads publishes on ArcGIS Online
-- `fetchArcGIS` in `src/app/api/roads/route.ts`: on failure of layers 24/17 at gisservices.mainroads.wa.gov.au, queries `services2.arcgis.com/cHGEnmsJ165IBJRM/.../Road_Network_SLK_Search/FeatureServer/0` (same ROAD/ROAD_NAME/START_SLK/END_SLK/CWY/NETWORK_TYPE fields, no RA_NAME; adds `CWY <> 'Right'`, `NETWORK_TYPE = 'State Road'` for layer 24, `outSR=4326`). Region (RA_NAME) queries can't fall back. Other routes calling gisservices (gps, nearest-intersections, traffic, speed zones, sync) have no fallback yet
+- `fetchArcGIS` in `src/app/api/roads/route.ts`: on failure of layers 24/17 at gisservices.mainroads.wa.gov.au, queries `services2.arcgis.com/cHGEnmsJ165IBJRM/.../Road_Network_SLK_Search/FeatureServer/0` (same ROAD/ROAD_NAME/START_SLK/END_SLK/CWY/NETWORK_TYPE fields, no RA_NAME; adds `CWY <> 'Right'`, `NETWORK_TYPE = 'State Road'` for layer 24, `outSR=4326`). Region (RA_NAME) queries can't fall back. (1.44.5 moved this into `src/lib/mrwa-arcgis.ts` for all routes)
 - 11 Dec 2026: the gisservices layer-24 query stalled from a WA phone too; moving Vercel to syd1 (1.44.3) didn't fix it
 
 ### 1.44.3 - Server runs in Sydney

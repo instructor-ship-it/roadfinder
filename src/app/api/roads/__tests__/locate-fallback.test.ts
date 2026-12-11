@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { GET } from '../route';
+import { resetMrwaStatus } from '@/lib/mrwa-arcgis';
 
 // One segment of H005 as Main Roads' ArcGIS Online copy returns it ([lon, lat] paths)
 const COPY_RESPONSE = {
@@ -18,7 +19,10 @@ const COPY_RESPONSE = {
   ],
 };
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  resetMrwaStatus();
+});
 
 describe('/api/roads locate', () => {
   it("uses Main Roads' ArcGIS Online copy when their map server fails", async () => {

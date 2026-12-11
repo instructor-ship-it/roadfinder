@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.44.5] - 2026-12-11
+
+### Changed
+
+- once Main Roads' server fails, the app stops waiting on it for 3 minutes, so reports aren't held up by repeated 5-second time-outs
+- nearby intersections and traffic counts give up after 6 seconds instead of hanging (intersections have no backup source; traffic counts already use the app's own data)
+
+### Fixed
+
+- GPS "Get My Location" road lookup now falls back to Main Roads' ArcGIS Online copy of the road network (region and shire filled in from the app's road data)
+- work zone speed limits fall back to the app's speed zone data instead of showing Unknown
+
+---
+
 ## [1.44.4] - 2026-12-11
 
 ### Fixed
