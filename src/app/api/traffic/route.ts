@@ -1,11 +1,9 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { MRWA_LAYERS, STATE_ROAD_URL, queryMrwa, queryRoadNetwork } from '@/lib/mrwa-arcgis';
 
-const STATE_ROAD_URL =
-  'https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/24/query';
-const TRAFFIC_URL =
-  'https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/27/query';
+const TRAFFIC_URL = `${MRWA_LAYERS}/27/query`;
 
 // Cache for offline traffic data
 let offlineTrafficData: Map<string, any> | null = null;
@@ -106,19 +104,11 @@ async function fetchArcGIS(
   params: Record<string, string>,
   timeoutMs = 5000
 ): Promise<any> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    const url = new URL(baseUrl);
-    Object.entries(params).forEach(([key, value]) => url.searchParams.append(key, value));
-    const response = await fetch(url.toString(), { signal: controller.signal });
-    clearTimeout(timeoutId);
-    return response.json();
-  } catch (e: any) {
-    clearTimeout(timeoutId);
-    throw e;
-  }
+  // Road lookups fall back to Main Roads' ArcGIS Online copy; traffic counts fail fast and
+  // the route uses the offline traffic file
+  return baseUrl === STATE_ROAD_URL
+    ? queryRoadNetwork(params, baseUrl, timeoutMs)
+    : queryMrwa(baseUrl, params, timeoutMs);
 }
 
 // Calculate distance between two points in km

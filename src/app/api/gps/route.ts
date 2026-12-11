@@ -12,9 +12,7 @@
 import { NextResponse } from 'next/server';
 import { haversineDistance } from '@/lib/utils';
 import { latitudeSchema, longitudeSchema } from '@/lib/validation';
-
-const ROAD_NETWORK_URL =
-  'https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/17/query'; // Layer 17 has RA_NAME for all roads
+import { ALL_ROADS_URL, queryRoadNetwork } from '@/lib/mrwa-arcgis';
 
 interface RoadResult {
   road_id: string;
@@ -49,11 +47,9 @@ function getRoadTypePriority(networkType: string | null, roadId: string): number
   return 4;
 }
 
+// Layer 17 (all roads, with RA_NAME); falls back to Main Roads' ArcGIS Online copy
 async function fetchArcGIS(params: Record<string, string>): Promise<any> {
-  const url = new URL(ROAD_NETWORK_URL);
-  Object.entries(params).forEach(([key, value]) => url.searchParams.append(key, value));
-  const response = await fetch(url.toString());
-  return response.json();
+  return queryRoadNetwork(params, ALL_ROADS_URL, 6000);
 }
 
 function calculateSlkForPoint(targetLon: number, targetLat: number, features: any[]): RoadResult[] {

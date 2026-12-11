@@ -60,7 +60,11 @@ changes in plain language, and say clearly when something needs his decision.
   `tc_relevance` (direct/indirect + subcategory + reasoning) by reading it, then
   `python3 scripts/build-library-text.py --alerts` so the AI Q&A sees the update. Details:
   `.ai-context/banner-alert-workflow.md`.
-- **MRWA / OpenStreetMap data:** `bun run download:all` (see `scripts/README.md`).
+- **MRWA / OpenStreetMap data:** `bun run download:all` (see `scripts/README.md`), then
+  `node scripts/build-road-regions.mjs`.
+- **Main Roads map server:** server routes call it through `src/lib/mrwa-arcgis.ts` (time limits,
+  skip-after-failure, fallback to Main Roads' ArcGIS Online copy of the road network, offline files
+  for speed zones/pavement/traffic). Use that module for any new Main Roads query.
 - **AI Q&A accuracy:** questions with known answers are in `src/lib/qa-accuracy-cases.json`.
   `src/lib/qa-accuracy.test.ts` (part of `bun run test`, free) checks the search finds each
   answer page; after changing the search, the prompt or the library, also run the full check

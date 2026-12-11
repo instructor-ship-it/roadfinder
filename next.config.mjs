@@ -7,12 +7,18 @@ const nextConfig = {
   // with the AI Q&A route so it can search the documents
   outputFileTracingIncludes: {
     '/api/ai/chat': ['./data/library-text/**/*'],
+    // Fallbacks when Main Roads' map server is down (src/lib/mrwa-arcgis.ts)
+    '/api/gps': ['./data/road-regions.json'],
+    '/api/roads': [
+      './data/road-regions.json',
+      './public/data/speed-zones.json',
+      './public/data/pavement-data.json',
+    ],
+    '/api/traffic': ['./data/road-regions.json', './public/data/traffic-data.json'],
   },
 
   // Allow cross-origin requests from preview environment
-  allowedDevOrigins: [
-    '.space.z.ai',
-  ],
+  allowedDevOrigins: ['.space.z.ai'],
 
   // Bundle optimization - reduce initial load time
   experimental: {

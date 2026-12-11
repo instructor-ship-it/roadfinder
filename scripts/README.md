@@ -5,14 +5,15 @@ app or the build – they are tools for keeping the data and documents up to dat
 
 ## Used regularly
 
-| Script                  | What it does                                                                                                                                                                                          |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `banner_alerts.py`      | MRWA banner alert library: `add` files new PDFs from `data/banner_alerts/inbox/`, `reparse` re-reads them all, `review` lists alerts whose TC relevance needs checking                                |
-| `build-library-text.py` | Extracts page-by-page text from the library PDFs and the banner alerts into `data/library-text/` for the AI Q&A. Re-run after adding or replacing library PDFs (`--alerts` for the alerts only)       |
-| `bump-version.mjs`      | `bun run bump <patch\|minor> "Title" "Fixed: …"` – sets the new version in every file, adds the CHANGELOG and history entries, then runs the version check (`--dry-run` to preview)                   |
-| `qa-accuracy.mjs`       | Asks the live AI Q&A the questions in `src/lib/qa-accuracy-cases.json` and checks the answers (needs `CLAUDE_API_KEY`; spends ~US$1 of Claude credit). Also on GitHub: Actions → "Q&A accuracy check" |
-| `version-check.sh`      | Checks the version number matches in package.json, SettingsDrawer, README, PROJECT_CONTEXT, worklog and the test checklist                                                                            |
-| `docs-sync-check.sh`    | Checks documentation is in step with the code (versions, TODOs, required doc files)                                                                                                                   |
+| Script                   | What it does                                                                                                                                                                                             |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `banner_alerts.py`       | MRWA banner alert library: `add` files new PDFs from `data/banner_alerts/inbox/`, `reparse` re-reads them all, `review` lists alerts whose TC relevance needs checking                                   |
+| `build-library-text.py`  | Extracts page-by-page text from the library PDFs and the banner alerts into `data/library-text/` for the AI Q&A. Re-run after adding or replacing library PDFs (`--alerts` for the alerts only)          |
+| `bump-version.mjs`       | `bun run bump <patch\|minor> "Title" "Fixed: …"` – sets the new version in every file, adds the CHANGELOG and history entries, then runs the version check (`--dry-run` to preview)                      |
+| `qa-accuracy.mjs`        | Asks the live AI Q&A the questions in `src/lib/qa-accuracy-cases.json` and checks the answers (needs `CLAUDE_API_KEY`; spends ~US$1 of Claude credit). Also on GitHub: Actions → "Q&A accuracy check"    |
+| `build-road-regions.mjs` | Builds `data/road-regions.json` (road → region and local government by SLK) from `public/data/roads-*.json`. The server uses it when Main Roads' map server is down. Re-run after `bun run download:all` |
+| `version-check.sh`       | Checks the version number matches in package.json, SettingsDrawer, README, PROJECT_CONTEXT, worklog and the test checklist                                                                               |
+| `docs-sync-check.sh`     | Checks documentation is in step with the code (versions, TODOs, required doc files)                                                                                                                      |
 
 Python scripts need `pdftotext` (poppler-utils). Node scripts need `bun install` first.
 
