@@ -228,6 +228,32 @@ test.describe('Work Zone Results Display', () => {
     }
   });
 
+  test('should show sign spacing for the posted speed', async ({ page }) => {
+    await selectRegion(page, 'Wheatbelt');
+    await selectFirstRoad(page);
+    await fillSlkValues(page, '100.00', '100.50');
+    await submitAndWait(page);
+
+    // Mocked site is 110 km/h: advance signs 110 m apart (AGTTM Part 3 Table 2.2),
+    // end of queue 220 m (MRWA CoP Table 12)
+    await page.getByRole('button', { name: /Sign Spacing/i }).click();
+    await expect(page.getByText('110 m apart')).toBeVisible();
+    await expect(page.getByText('220 m', { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'MRWA CoP Table 12' })).toBeVisible();
+  });
+
+  test('should open the AI Q&A about this site', async ({ page }) => {
+    await selectRegion(page, 'Wheatbelt');
+    await selectFirstRoad(page);
+    await fillSlkValues(page, '100.00', '100.50');
+    await submitAndWait(page);
+
+    await page.getByRole('button', { name: /Ask about this site/i }).click();
+    await page.waitForURL(/\/qa\?site=/);
+    await expect(page.getByText(/SLK 100\.00–100\.50/)).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText(/posted speed: True Left approach 110 km\/h/)).toBeVisible();
+  });
+
   test('should show traffic volume section', async ({ page }) => {
     await selectRegion(page, 'Wheatbelt');
     await selectFirstRoad(page);

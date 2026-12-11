@@ -1,4 +1,4 @@
-# TC Work Zone Locator - v1.44.5 Test Checklist
+# TC Work Zone Locator - v1.45.0 Test Checklist
 
 ## Pre-Test Setup
 

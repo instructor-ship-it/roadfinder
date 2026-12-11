@@ -162,6 +162,8 @@ export default function UserManualPage() {
           <li>Lane Direction Diagram (visual lane allocation with arrows)</li>
           <li>Road Width Breakdown (shoulders, lanes, total width)</li>
           <li>Traffic Volume (AADT, peak hour, heavy vehicles)</li>
+          <li>Sign Spacing (distances for the posted speed: advance warning signs, temporary speed limit signs, REDUCE SPEED, PREPARE TO STOP – each linked to its MRWA Code of Practice or AGTTM table)</li>
+          <li>🤖 Ask about this site – opens the AI Q&amp;A with the road, SLKs, lanes and speeds filled in, with suggested questions</li>
           <li>Signage Corridor (intersections, signs within ±700m)</li>
           <li>TC Positions (±100m from work zone)</li>
           <li>Weather (when online)</li>

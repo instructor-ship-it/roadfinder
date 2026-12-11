@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.44.5
+> **Current Version:** 1.45.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,15 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.44.5 (Current) - Live lookups keep working when Main Roads' map server is down
+### 1.45.0 (Current) - Sign spacing and Ask about this site
+
+- Sign Spacing section in the work zone results – minimum distances for the posted speed on each approach (advance warning signs, temporary speed limit signs with buffers, REDUCE SPEED, PREPARE TO STOP at the control point and before the end of the queue), each linked to its MRWA Code of Practice or AGTTM table
+- Ask about this site – opens the AI Q&A with the road, SLKs, lanes and speeds filled in and sent with the question, with suggested questions
+- `src/lib/sign-spacing.ts`: values read from the page images (AGTTM Part 3 p20 Table 2.2; MRWA CoP p45 Table 4, p61 Table 6, p66 Table 10, p68 Table 12 – viewer page numbers), pinned row by row in `src/lib/__tests__/sign-spacing.test.ts`. Speeds between table rows use the next row up (e.g. 55 → 60 row). Control-point spacing uses min(speed, 60) because AGTTM requires ≤60 km/h past a TC
+- `src/lib/site-context.ts` builds the one-line site description; `/qa?site=…` shows it and `/api/ai/chat` takes `siteContext` – added to the Claude prompt, not used for the page search
+- Noted, not changed: `src/lib/max-hold-time.ts` assumes PREPARE TO STOP 100 m behind the TC; MRWA CoP Table 10 gives 45 m at 60 km/h (Table 12 end-of-queue 90 m) – check before relying on max hold time
+
+### 1.44.5 - Live lookups keep working when Main Roads' map server is down
 
 - GPS "Get My Location" road lookup now falls back to Main Roads' ArcGIS Online copy of the road network (region and shire filled in from the app's road data)
 - work zone speed limits fall back to the app's speed zone data instead of showing Unknown

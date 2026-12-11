@@ -29,6 +29,8 @@ import { WorkZoneSummary } from '@/components/home/WorkZoneSummary';
 import { SignageCorridorSection } from '@/components/home/SignageCorridorSection';
 import { IntersectionsSection } from '@/components/home/IntersectionsSection';
 import { SpeedZoneLayoutSection } from '@/components/home/SpeedZoneLayoutSection';
+import { SignSpacingSection } from '@/components/home/SignSpacingSection';
+import { siteContextFor } from '@/lib/site-context';
 import { GenerateReportButton } from '@/components/home/GenerateReportButton';
 import { HomeHeader } from '@/components/home/HomeHeader';
 import { StartSlkTrackingButton } from '@/components/home/StartSlkTrackingButton';
@@ -780,6 +782,22 @@ export default function Home() {
               corridorMargin={0.85}
               defaultExpanded={sections.showSpeedZoneLayout}
             />
+
+            {/* Sign spacing for the posted speed (MRWA CoP / AGTTM tables) */}
+            <SectionErrorBoundary sectionName="Sign Spacing">
+              <SignSpacingSection
+                approachStart={result.speed_zones?.approach_start}
+                approachEnd={result.speed_zones?.approach_end}
+              />
+            </SectionErrorBoundary>
+
+            {/* Ask the AI Q&A about this site, with its details filled in */}
+            <Button
+              onClick={() => router.push(`/qa?site=${encodeURIComponent(siteContextFor(result))}`)}
+              className="w-full h-11 bg-cyan-700 hover:bg-cyan-600"
+            >
+              🤖 Ask about this site
+            </Button>
 
             {/* Intersecting Roads */}
             <IntersectionsSection

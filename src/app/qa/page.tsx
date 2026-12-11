@@ -71,6 +71,8 @@ export default function QaPage() {
   const [documents, setDocuments] = useState<SearchableDocument[]>([]);
   const [selectedDocs, setSelectedDocs] = useState<Set<string>>(new Set());
   const [question, setQuestion] = useState('');
+  // "Ask about this site" from the work zone report (?site=…): sent with each question
+  const [siteContext, setSiteContext] = useState('');
   const [generatedPrompt, setGeneratedPrompt] = useState<string | null>(null);
   const [loadingDocs, setLoadingDocs] = useState(true);
   const [savedQAs, setSavedQAs] = useState<QaEntry[]>([]);
@@ -145,6 +147,8 @@ export default function QaPage() {
     fetchAiServerStatus().then((st) => setAiReady(st.serverKey || Boolean(getClaudeKey())));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data that only exists in the browser (storage, database or network) once the page is showing
     setUsage(getAiUsage());
+    const site = new URLSearchParams(window.location.search).get('site');
+    if (site) setSiteContext(site.slice(0, 600));
     fetch('/library/registry.json')
       .then((r) => (r.ok ? r.json() : null))
       .then((reg) => {
@@ -243,6 +247,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
           model: getClaudeModel(),
           messages: [{ role: 'user', content: question }],
           docIds: Array.from(selectedDocs),
+          siteContext: siteContext || undefined,
         }),
       });
 
@@ -695,8 +700,37 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
             {/* Question */}
             <div className="bg-gray-800 rounded-lg p-4 border border-gray-700 space-y-3">
               <label htmlFor="qa-question" className="block text-base font-semibold text-white">
-                Ask a question
+                {siteContext ? 'Ask about this site' : 'Ask a question'}
               </label>
+              {siteContext && (
+                <div className="flex items-start gap-2 bg-gray-900 border border-cyan-800 rounded p-2">
+                  <span className="text-xs text-cyan-300 flex-1">📍 {siteContext}</span>
+                  <button
+                    onClick={() => setSiteContext('')}
+                    className="text-gray-400 hover:text-white text-sm px-1"
+                    aria-label="Stop asking about this site"
+                  >
+                    ✕
+                  </button>
+                </div>
+              )}
+              {siteContext && !question && (
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    'What signs and spacing do I need for a lane closure here?',
+                    'What do I need for traffic control (stop/slow) here?',
+                    'Do I need a speed reduction for workers here, and to what?',
+                  ].map((q) => (
+                    <button
+                      key={q}
+                      onClick={() => setQuestion(q)}
+                      className="text-xs text-left bg-gray-700 hover:bg-gray-600 text-gray-200 rounded px-2 py-1"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              )}
               <textarea
                 id="qa-question"
                 rows={3}
