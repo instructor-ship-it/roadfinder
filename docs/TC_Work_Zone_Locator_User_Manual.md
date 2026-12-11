@@ -1070,6 +1070,7 @@ Settings (☰) → Library → **MRWA Alerts** lists Main Roads WA safety banner
 - **Direct TC / Indirect** filters show whether the incident is about traffic control itself (TC injured, TM breach, member of public in the work zone, TM setup, TC equipment) or a general road-work safety incident.
 - Tap an alert for the full details and the original PDF.
 - The **SWMS builder** uses the contributing factors and corrective actions from matching alerts as hazards and controls.
+- The **AI Q&A** can answer questions about past incidents from the alerts (e.g. "Have traffic controllers been hit by vehicles?"). See 13.3.
 
 ---
 
@@ -1288,6 +1289,8 @@ Navigate to `/qa` from the Settings menu or Library page.
 3. Tap **Get answer** (answers can take up to a minute). To search only certain documents, open **More options** first
 4. Read the answer – each fact is followed by a reference such as [S1]
 5. Under **Sources**, tap a reference to open that document at that page and check it
+
+**MRWA Safety Alerts:** the AI Q&A also searches the Main Roads safety (banner) alerts, so you can ask about past incidents – what happened, why, and what Main Roads said to do. When searching everything, a few matching alerts are included alongside the standards. To search **only** the alerts, open **More options** and tick **MRWA Safety Alerts** (under SAFETY-ALERTS). Alerts are cited as e.g. "MRWA alert EQ#35211 (Grey)" – tap it to open the alert PDF. Alerts report incidents; they are not requirements.
 
 Under each answer the app shows how many tokens it used and roughly what it cost (in US dollars). **More options → Claude usage on this phone** shows today's, this month's and all-time totals. These are estimates for this phone only – the exact balance is at platform.claude.com → Settings → Billing.
 

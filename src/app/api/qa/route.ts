@@ -18,12 +18,20 @@ export async function GET() {
         category: doc.category,
       }));
 
+    // The MRWA safety alerts are searched as one group
+    // (text built by scripts/build-library-text.py into data/library-text/)
+    documents.push({
+      id: 'mrwa-banner-alerts',
+      title: 'MRWA Safety Alerts (banner alerts – past incidents)',
+      shortTitle: 'MRWA Safety Alerts',
+      category: 'safety-alerts',
+    });
+
     return NextResponse.json({
       success: true,
       documents,
-      total: documents.length
+      total: documents.length,
     });
-
   } catch (error) {
     console.error('Failed to load documents:', error);
     return NextResponse.json({ error: 'Failed to load documents' }, { status: 500 });

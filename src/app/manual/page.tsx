@@ -429,6 +429,7 @@ export default function UserManualPage() {
           <li>Incident number shown as EQ# (older alerts) or INC-#### (2026 onwards); a Red alert with a Grey follow-up is marked Closed and linked to it</li>
           <li><strong>Direct TC</strong> filter shows incidents about traffic control itself (TC injured, TM breach, member of public in the work zone, TM setup, TC equipment)</li>
           <li>Tap an alert for full details and the original PDF</li>
+          <li>The <strong>AI Q&amp;A</strong> can answer questions about past incidents from the alerts – tick <strong>MRWA Safety Alerts</strong> under More options to search only the alerts</li>
         </ul>
       `,
       },

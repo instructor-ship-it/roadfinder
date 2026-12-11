@@ -42,7 +42,10 @@ hand in `MANUAL_PAIRS` in `scripts/banner_alerts.py`.
    keyword guess. **Read each one** and set `alert.tc_relevance` in the index:
    `{ "classification": "direct" | "indirect", "subcategory": "...", "reasoning": "one line" }`
    (remove `"reviewed": false`).
-4. Commit the index, the new PDFs and the emptied inbox together.
+4. `python3 scripts/build-library-text.py --alerts` – rebuilds the alert text the AI Q&A
+   searches (`data/library-text/mrwa-banner-alerts.json`) so it has the new TC relevance.
+   (`add` and `reparse` already run this, but step 3 changes the index afterwards.)
+5. Commit the index, the new PDFs, `data/library-text/` and the emptied inbox together.
 
 `python3 scripts/banner_alerts.py reparse` re-reads every filed PDF (after improving the
 parser). Hand-set `tc_relevance` is kept; links, statuses and dates are rebuilt.

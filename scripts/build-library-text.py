@@ -9,9 +9,15 @@ data/library-text/<docId>.json, plus data/library-text/index.json.
 The /api/ai/chat route searches these pages to find the parts of the
 documents that answer a question, and sends only those pages to Claude.
 
+It also writes data/library-text/mrwa-banner-alerts.json: the MRWA safety
+(banner) alerts from public/library/alerts-data/, one entry per alert, so the
+AI Q&A can answer questions about past incidents ("MRWA Safety Alerts" option).
+
 Run again whenever documents are added to or replaced in the library:
 
-    python3 scripts/build-library-text.py
+    python3 scripts/build-library-text.py            # library + alerts
+    python3 scripts/build-library-text.py --alerts   # alerts only
+                                                     # (banner_alerts.py runs this)
 
 Requires: pdftotext (apt install poppler-utils / brew install poppler)
 """
@@ -25,6 +31,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, 'public', 'library', 'registry.json')
 OUT_DIR = os.path.join(ROOT, 'data', 'library-text')
+ALERTS_DIR = os.path.join(ROOT, 'public', 'library', 'alerts-data')
+ALERTS_GROUP = 'mrwa-banner-alerts'
 
 MIN_PAGE_CHARS = 40  # skip blank / image-only pages
 
@@ -49,10 +57,119 @@ def extract_pages(pdf_path: str) -> list[str]:
     return [clean(p) for p in result.stdout.split('\f')]
 
 
+def alert_doc_id(filename: str) -> str:
+    """Id the PDF viewer and Q&A use for one alert (file name without .pdf)."""
+    return 'alert-' + re.sub(r'\.pdf$', '', filename, flags=re.I)
+
+
+def alert_label(d: dict) -> str:
+    a = d['alert']
+    if a.get('eqsafe_number'):
+        return f"EQ#{a['eqsafe_number']}"
+    return a.get('incident_number') or 'Notice'
+
+
+def build_alerts() -> dict | None:
+    """Write data/library-text/mrwa-banner-alerts.json; return its index entry."""
+    try:
+        with open(os.path.join(ALERTS_DIR, 'index.json'), encoding='utf-8') as f:
+            alerts = json.load(f).get('documents', [])
+    except FileNotFoundError:
+        return None
+
+    status_words = {'active': 'active', 'closed': 'closed', 'info': 'advice'}
+    entries = []
+    for d in alerts:
+        a = d['alert']
+        pdf = os.path.join(ALERTS_DIR, d['folder'], d['filename'])
+        if not os.path.exists(pdf):
+            continue
+        body = '\n'.join(extract_pages(pdf))
+        # Drop the document-number / page footer lines
+        body = re.sub(r'^D\d{2}#\d+.*Page \d+ of \d+\s*$', '', body, flags=re.M).strip()
+        label = alert_label(d)
+        colour = a.get('banner_colour') or d['folder'].title()
+        notice = a.get('notice_type') or ''
+        desc = a.get('short_description') or ''
+        tc = a.get('tc_relevance') or {}
+        head = [
+            f"MRWA safety alert {label} – {colour} {notice}: {desc}",
+            f"Date of incident: {a.get('date_of_incident') or 'unknown'}"
+            + (' (estimated)' if a.get('date_estimated') else '')
+            + (f", time {a['time_of_incident']}" if a.get('time_of_incident') else ''),
+        ]
+        for key, name in (
+            ('road', 'Road'),
+            ('directorates', 'Region/directorate'),
+            ('work_activity', 'Work activity'),
+            ('event_type', 'Event type'),
+            ('actual_consequence', 'Actual consequence'),
+            ('potential_consequence', 'Potential consequence'),
+        ):
+            if a.get(key):
+                head.append(f'{name}: {a[key]}')
+        if tc.get('classification'):
+            head.append(
+                'Traffic control relevance: '
+                + ('direct' if tc['classification'] == 'direct' else 'indirect')
+                + (f" ({tc['subcategory'].replace('_', ' ')})" if tc.get('subcategory') else '')
+            )
+        head.append(f"Alert status: {status_words.get(d.get('status'), d.get('status') or '')}")
+        text = '\n'.join(head) + '\n\n' + body
+        if len(text) < MIN_PAGE_CHARS:
+            continue
+        date = a.get('date_of_incident') or ''
+        entries.append(
+            {
+                'page': 1,
+                'docId': alert_doc_id(d['filename']),
+                'title': f"MRWA safety alert {label} ({colour} {notice.lower()}) – {desc}, {date}".strip(),
+                'shortTitle': f'MRWA alert {label} ({colour})',
+                'status': f"{colour} {notice.lower()}, {status_words.get(d.get('status'), '')}".strip(', '),
+                'text': text,
+            }
+        )
+
+    record = {
+        'id': ALERTS_GROUP,
+        'title': 'MRWA Safety Alerts (banner alerts)',
+        'shortTitle': 'MRWA Safety Alerts',
+        'agency': 'Main Roads WA',
+        'category': 'safety-alerts',
+        'type': 'safety-alert',
+        'status': '',
+        'pages': entries,
+    }
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(os.path.join(OUT_DIR, f'{ALERTS_GROUP}.json'), 'w', encoding='utf-8') as f:
+        json.dump(record, f, ensure_ascii=False, separators=(',', ':'))
+    words = sum(len(e['text'].split()) for e in entries)
+    print(f'  {ALERTS_GROUP}: {len(entries)} alerts, {words} words')
+    return {'id': ALERTS_GROUP, 'shortTitle': record['shortTitle'], 'pages': len(entries), 'words': words}
+
+
+def write_index(entries: list[dict]) -> None:
+    with open(os.path.join(OUT_DIR, 'index.json'), 'w', encoding='utf-8') as f:
+        json.dump({'documents': entries}, f, ensure_ascii=False, indent=1)
+
+
 def main() -> int:
     if subprocess.run(['which', 'pdftotext'], capture_output=True).returncode != 0:
         print('pdftotext not found – install poppler-utils first', file=sys.stderr)
         return 1
+
+    if '--alerts' in sys.argv[1:]:
+        entry = build_alerts()
+        index_path = os.path.join(OUT_DIR, 'index.json')
+        try:
+            with open(index_path, encoding='utf-8') as f:
+                index = [e for e in json.load(f)['documents'] if e['id'] != ALERTS_GROUP]
+        except (FileNotFoundError, KeyError, ValueError):
+            index = []
+        if entry:
+            index.append(entry)
+        write_index(index)
+        return 0
 
     with open(REGISTRY, encoding='utf-8') as f:
         registry = json.load(f)
@@ -102,8 +219,10 @@ def main() -> int:
         )
         print(f'  {doc["id"]}: {len(kept)} pages, {words} words')
 
-    with open(os.path.join(OUT_DIR, 'index.json'), 'w', encoding='utf-8') as f:
-        json.dump({'documents': index}, f, ensure_ascii=False, indent=1)
+    alerts_entry = build_alerts()
+    if alerts_entry:
+        index.append(alerts_entry)
+    write_index(index)
 
     print(f'Done: {len(index)} documents written to data/library-text/')
     return 0

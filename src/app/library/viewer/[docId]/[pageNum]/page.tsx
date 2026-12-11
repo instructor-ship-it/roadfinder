@@ -47,6 +47,34 @@ interface DocumentSummary {
   pageOffsetNote?: string;
 }
 
+/** Look up an MRWA safety alert PDF by its Q&A id ("alert-" + file name without .pdf) */
+async function findAlert(docId: string): Promise<RegistryDocument | null> {
+  const res = await fetch('/library/alerts-data/index.json');
+  if (!res.ok) return null;
+  const data: {
+    documents: {
+      filename: string;
+      folder: string;
+      alert: {
+        eqsafe_number?: number | null;
+        incident_number?: string | null;
+        banner_colour?: string;
+        short_description?: string;
+      };
+    }[];
+  } = await res.json();
+  const entry = data.documents.find((d) => `alert-${d.filename.replace(/\.pdf$/i, '')}` === docId);
+  if (!entry) return null;
+  const a = entry.alert;
+  const label = a.eqsafe_number ? `EQ#${a.eqsafe_number}` : a.incident_number || 'Notice';
+  return {
+    id: docId,
+    title: `MRWA alert ${label} – ${a.short_description || ''}`,
+    shortTitle: `MRWA alert ${label} (${a.banner_colour || entry.folder})`,
+    file: `/library/alerts-data/${entry.folder}/${entry.filename}`,
+  };
+}
+
 export default function PdfViewer() {
   const params = useParams();
   const router = useRouter();
@@ -92,10 +120,15 @@ export default function PdfViewer() {
         const registryData: Registry = await registryResponse.json();
         setRegistry(registryData);
 
-        // Find document
-        const doc = registryData.documents.find((d) => d.id === docId);
+        // Find document – library documents are in the registry; MRWA safety
+        // alerts ("alert-<file name>", linked from AI Q&A answers) are in the alerts index
+        let doc = registryData.documents.find((d) => d.id === docId);
+        if (!doc && docId.startsWith('alert-')) doc = (await findAlert(docId)) ?? undefined;
         if (!doc) throw new Error('Document not found');
         setDocument(doc);
+
+        // Alerts have no section summary
+        if (docId.startsWith('alert-')) return;
 
         // Load summary if available
         try {

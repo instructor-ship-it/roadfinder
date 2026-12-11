@@ -54,6 +54,13 @@ interface SearchableDocument {
   category?: string;
 }
 
+/** "[S2] AGTTM Part 3, page 41" – alerts are short, so no page number */
+function sourceLabel(src: { n: number; docId?: string; shortTitle: string; page: number }): string {
+  return src.docId?.startsWith('alert-')
+    ? `[S${src.n}] ${src.shortTitle}`
+    : `[S${src.n}] ${src.shortTitle}, page ${src.page}`;
+}
+
 export default function QaPage() {
   const router = useRouter();
   const promptDialog = usePromptDialog();
@@ -264,6 +271,8 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
 
   // Link for a saved source, only if that document's PDF is in the library
   const savedSourceLink = (src: QaSource): string | null => {
+    // MRWA safety alerts open in the viewer from the alerts library
+    if (src.docId?.startsWith('alert-')) return `/library/viewer/${src.docId}/${src.page}`;
     if (!libraryFiles) return null;
     let docId = src.docId;
     if (!docId) {
@@ -276,7 +285,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
   const savedAnswerText = (qa: { answer: string; sources?: QaSource[] }): string => {
     const { text, sources } = splitAnswerSources(qa);
     if (!sources.length) return text;
-    const list = sources.map((src) => `[S${src.n}] ${src.shortTitle}, page ${src.page}`).join('\n');
+    const list = sources.map(sourceLabel).join('\n');
     return `${text}\n\n**Sources**\n${list}`;
   };
 
@@ -284,9 +293,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
   const answerWithSources = (): string => {
     if (!aiAnswer) return '';
     if (!aiSources.length) return aiAnswer;
-    const list = aiSources
-      .map((src) => `[S${src.n}] ${src.shortTitle}, page ${src.page}`)
-      .join('\n');
+    const list = aiSources.map(sourceLabel).join('\n');
     return `${aiAnswer}\n\n**Sources**\n${list}`;
   };
 
@@ -585,7 +592,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                                   <ul className="space-y-1">
                                     {sources.map((src) => {
                                       const link = savedSourceLink(src);
-                                      const label = `[S${src.n}] ${src.shortTitle}, page ${src.page}`;
+                                      const label = sourceLabel(src);
                                       return (
                                         <li key={src.n} className="text-xs">
                                           {link ? (
@@ -778,7 +785,7 @@ Save this to: \`public/library/qa-saved.json\` (append to the array)`;
                                   onClick={() => router.push(src.url)}
                                   className="text-cyan-400 hover:underline text-left"
                                 >
-                                  [S{src.n}] {src.shortTitle}, page {src.page}
+                                  {sourceLabel(src)}
                                 </button>
                               </li>
                             ))}

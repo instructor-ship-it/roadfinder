@@ -11,8 +11,16 @@
 import fs from 'fs';
 import path from 'path';
 
+/** Group id of the MRWA safety (banner) alerts – one search entry per alert */
+export const ALERTS_GROUP = 'mrwa-banner-alerts';
+
+/** Most alerts in one answer when other documents are searched too */
+const MAX_ALERTS_MIXED = 5;
+
 export interface LibraryPage {
   docId: string;
+  /** Document group the page belongs to (the alerts are one group) */
+  group: string;
   title: string;
   shortTitle: string;
   agency: string;
@@ -77,6 +85,7 @@ function documentWeight(p: { type: string; status: string; agency: string }): nu
   if (/superseded/i.test(p.status)) w *= 0.6;
   if (/draft/i.test(p.status)) w *= 0.85;
   if (/vicroads/i.test(p.agency)) w *= 0.8; // Victorian code
+  if (p.type === 'safety-alert') w *= 0.75; // incident reports, not requirements
   return w;
 }
 
@@ -99,18 +108,27 @@ function loadIndex(): LibraryIndex {
   for (const file of files) {
     try {
       const doc = JSON.parse(fs.readFileSync(path.join(TEXT_DIR, file), 'utf-8'));
-      for (const p of doc.pages as { page: number; text: string }[]) {
+      // A page may carry its own id and titles (the alerts file holds one entry per alert)
+      for (const p of doc.pages as {
+        page: number;
+        text: string;
+        docId?: string;
+        title?: string;
+        shortTitle?: string;
+        status?: string;
+      }[]) {
         const tokens = tokenize(p.text);
         const tf = new Map<string, number>();
         for (const t of tokens) tf.set(t, (tf.get(t) || 0) + 1);
         for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
         totalLength += tokens.length;
         pages.push({
-          docId: doc.id,
-          title: doc.title,
-          shortTitle: doc.shortTitle,
+          docId: p.docId || doc.id,
+          group: doc.id,
+          title: p.title || doc.title,
+          shortTitle: p.shortTitle || doc.shortTitle,
           agency: doc.agency || '',
-          status: doc.status || '',
+          status: p.status || doc.status || '',
           type: doc.type || '',
           page: p.page,
           text: p.text,
@@ -137,7 +155,7 @@ export function libraryAvailable(): boolean {
  *
  * @param question   The user's question
  * @param extraTerms Extra search words (e.g. technical terms suggested by Claude)
- * @param docIds     Limit to these documents (empty = all)
+ * @param docIds     Limit to these documents or groups (empty = all)
  * @param maxPages   Most pages to return
  * @param maxWords   Word budget across returned pages
  */
@@ -171,7 +189,7 @@ export function searchLibrary(
 
   const scored: { page: IndexedPage; score: number }[] = [];
   for (const page of index.pages) {
-    if (allowed && !allowed.has(page.docId)) continue;
+    if (allowed && !allowed.has(page.docId) && !allowed.has(page.group)) continue;
     let score = 0;
     for (const [term, w] of weights) {
       const f = page.tf.get(term);
@@ -194,8 +212,13 @@ export function searchLibrary(
   const out: LibraryPage[] = [];
   let words = 0;
   const perDoc = new Map<string, number>();
+  // Alerts only fill part of the answer unless they are all that is being searched
+  const alertsOnly = Boolean(allowed) && [...allowed!].every((id) => id === ALERTS_GROUP);
+  let alertCount = 0;
   for (const { page } of scored) {
     if (out.length >= maxPages) break;
+    const isAlert = page.group === ALERTS_GROUP;
+    if (isAlert && !alertsOnly && alertCount >= MAX_ALERTS_MIXED) continue;
     // Spread results across documents: at most 4 pages from one document
     const used = perDoc.get(page.docId) || 0;
     if (used >= 4) continue;
@@ -203,8 +226,10 @@ export function searchLibrary(
     if (out.length > 0 && words + w > maxWords) continue;
     words += w;
     perDoc.set(page.docId, used + 1);
+    if (isAlert) alertCount++;
     out.push({
       docId: page.docId,
+      group: page.group,
       title: page.title,
       shortTitle: page.shortTitle,
       agency: page.agency,

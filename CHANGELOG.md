@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.43.0] - 2026-12-11
+
+### Added
+
+- **AI Q&A searches the MRWA Safety Alerts.** Ask about past incidents (what happened, why, what Main Roads said to do) and Claude answers from the 203 banner alerts, citing each alert by number. When searching everything, up to 5 matching alerts are included alongside the standards
+- **MRWA Safety Alerts** option under Ask → More options, to search only the alerts
+- Cited alerts open in the PDF viewer, from new answers and saved ones
+
+### Changed
+
+- `scripts/banner_alerts.py add` and `reparse` refresh the alert text the AI Q&A searches
+
+---
+
 ## [1.42.1] - 2026-12-11
 
 ### Fixed

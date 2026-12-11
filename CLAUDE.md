@@ -21,7 +21,8 @@ changes in plain language, and say clearly when something needs his decision.
   (`offline-db/` IndexedDB, `claude.ts` Claude API, `library-search.ts` AI page search)
 - `public/` everything the app serves: `public/library/` documents (`registry.json` lists them),
   `public/library/alerts-data/` banner alerts, `public/data/` offline road data, `public/sw.js` service worker
-- `data/library-text/` page text of the library PDFs for the AI Q&A (built by a script)
+- `data/library-text/` page text of the library PDFs and the banner alerts for the AI Q&A
+  (built by `scripts/build-library-text.py`)
 - `data/banner_alerts/inbox/` new banner alert PDFs waiting to be filed
 - `docs/` project documentation · `.ai-context/` domain reference (MMS/TGS rules, banner alerts, MRWA GIS layers)
 - `e2e/` Playwright tests (MRWA calls are mocked in `e2e/fixtures/`) · `src/**/__tests__` unit tests (vitest)
@@ -53,7 +54,8 @@ changes in plain language, and say clearly when something needs his decision.
   run `python3 scripts/build-library-text.py` so the AI Q&A can search it.
 - **Banner alerts:** put PDFs in `data/banner_alerts/inbox/`, run
   `python3 scripts/banner_alerts.py add`, then `review` and set each new alert's
-  `tc_relevance` (direct/indirect + subcategory + reasoning) by reading it. Details:
+  `tc_relevance` (direct/indirect + subcategory + reasoning) by reading it, then
+  `python3 scripts/build-library-text.py --alerts` so the AI Q&A sees the update. Details:
   `.ai-context/banner-alert-workflow.md`.
 - **MRWA / OpenStreetMap data:** `bun run download:all` (see `scripts/README.md`).
 - **Claude prices** for the cost estimates are in `CLAUDE_PRICES_USD` in `src/lib/claude.ts`.

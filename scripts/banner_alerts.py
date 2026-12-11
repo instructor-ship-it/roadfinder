@@ -556,6 +556,11 @@ def suggest_tc(alert: dict) -> dict:
 # ─── Commands ─────────────────────────────────────────────────────────────────
 
 
+def refresh_qa_text() -> None:
+    """Rebuild the alert text the AI Q&A searches (data/library-text/)."""
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build-library-text.py"), "--alerts"], check=False)
+
+
 def cmd_add(paths: list[str]) -> None:
     sources: list[Path] = []
     for p in [Path(x) for x in paths] or [INBOX]:
@@ -605,6 +610,7 @@ def cmd_add(paths: list[str]) -> None:
         if INBOX in src.parents:
             src.unlink()
     save_index(idx)
+    refresh_qa_text()
     print(f"\nAdded {added}, skipped {skipped}. Run 'review' to check Traffic Control relevance of new alerts.")
 
 
@@ -620,6 +626,7 @@ def cmd_reparse() -> None:
         out.append(build_entry(pdf, d.get("original_filename") or d["filename"], existing=d))
     idx["documents"] = out
     save_index(idx)
+    refresh_qa_text()
     print(f"Re-read {len(out)} alerts.")
 
 
