@@ -110,6 +110,45 @@ function loadRoadRegions(): RoadRegions | null {
   return roadRegions;
 }
 
+let stateRoadNames: Record<string, string> | null = null;
+
+/**
+ * State roads (H…, M…) running through a region, with name and SLK range in that region,
+ * from the offline files data/road-regions.json and data/state-road-names.json
+ * (scripts/build-road-regions.mjs, scripts/build-road-list.mjs). For the road list when
+ * Main Roads' map server is down.
+ */
+export function stateRoadsInRegion(
+  region: string
+): { road_id: string; road_name: string; min_slk: number; max_slk: number; region: string }[] {
+  const data = loadRoadRegions();
+  if (!data) return [];
+  if (!stateRoadNames) {
+    try {
+      const file = path.join(process.cwd(), 'data', 'state-road-names.json');
+      stateRoadNames = JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+      stateRoadNames = {};
+    }
+  }
+  const idx = data.regions.indexOf(region);
+  if (idx < 0) return [];
+  const out = [];
+  for (const [id, ranges] of Object.entries(data.roads)) {
+    if (!/^[HM]/.test(id)) continue;
+    const mine = ranges.filter(([r]) => r === idx);
+    if (!mine.length) continue;
+    out.push({
+      road_id: id,
+      road_name: stateRoadNames![id] || id,
+      min_slk: Math.min(...mine.map((m) => m[2])),
+      max_slk: Math.max(...mine.map((m) => m[3])),
+      region,
+    });
+  }
+  return out.sort((a, b) => a.road_id.localeCompare(b.road_id, undefined, { numeric: true }));
+}
+
 /** Region and local government for a road at an SLK (or its first range if no SLK) */
 export function regionForRoad(
   roadId: string,

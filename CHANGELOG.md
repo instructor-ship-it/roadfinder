@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.46.1] - 2026-12-12
+
+### Fixed
+
+- the Road ID list was empty while Main Roads' map server is down – the region's State roads now come from the app's own road data (names, and SLK range within the region)
+- road and region lists wait up to 15 s (was 5 s) so the app's backup sources can answer
+
+---
+
 ## [1.46.0] - 2026-12-12
 
 ### Added
