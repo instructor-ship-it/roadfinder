@@ -559,9 +559,11 @@ export default function Home() {
     );
   };
 
+  // Settings → Export Report opens the same report as the Report button, so every report
+  // shows what the screen shows (the old separate text export left out most sections)
   const exportReport = async () => {
     if (!result) return;
-    await exportLookupReport(result, weather, traffic, crossRoads, places);
+    setShowReportModal(true);
   };
 
   // Generate work zone report (opens the report modal)
@@ -903,6 +905,7 @@ export default function Home() {
         selectedCountDetail={selectedCountDetail}
         corridorSpeedZones={corridorSpeedZones}
         windGustThreshold={windGustThreshold}
+        userTrafficOverride={userTrafficOverride}
         onOpenStreetView={openStreetView}
         onOpenGoogleMaps={openGoogleMaps}
       />

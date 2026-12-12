@@ -12,24 +12,18 @@ import type { CrossRoad, TrafficData, WorkZoneResult } from '@/types/shared';
 import type { TrafficCountRecord } from '@/lib/traffic-counter-storage';
 import { describeCountSite } from '@/lib/count-site';
 import { getClaudeKey, getClaudeModel, CLAUDE_MODEL_OPTIONS } from '@/lib/ai-settings';
+import {
+  aiKey,
+  readPrestartSettings,
+  recallAiSuggestion,
+  rememberAiSuggestion,
+  savePrestartSettings,
+  siteIntersections,
+  type AiSuggestion,
+} from '@/lib/report-sections';
 import { useHeavyVehicleType } from '@/hooks/useHeavyVehicleType';
 import { HEAVY_VEHICLE_TYPES, type HeavyVehicleType } from '@/lib/heavy-vehicles';
 
-interface AiSuggestion {
-  summary: string;
-  suggestions: {
-    id: string;
-    title: string;
-    page: number;
-    implementation: string | null;
-    role: string;
-    reason: string;
-  }[];
-  cautions: string[];
-  dropped: string[];
-  model: string;
-  costUsd: number;
-}
 import {
   buildPrestartPlan,
   CREW_POSITIONS,
@@ -62,8 +56,6 @@ function speedNumber(text: string | undefined): number | null {
   return m ? Number(m[1]) : null;
 }
 
-const STORE_KEY = 'prestart_settings';
-
 export function PrestartSection({
   result,
   traffic,
@@ -81,24 +73,16 @@ export function PrestartSection({
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
 
-  // Remember the last choices on this phone
+  // Remember the last choices on this phone (the report reads the same settings)
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- restores settings saved on this phone
-      if (saved?.crewPosition) setCrewPosition(saved.crewPosition);
-      if (saved?.laneSituation) setLaneSituation(saved.laneSituation);
-      if (saved?.tcSpacingM) setTcSpacingM(saved.tcSpacingM);
-    } catch {
-      // no saved settings
-    }
+    const saved = readPrestartSettings();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- restores settings saved on this phone
+    setCrewPosition(saved.crewPosition);
+    setLaneSituation(saved.laneSituation);
+    setTcSpacingM(saved.tcSpacingM);
   }, []);
   useEffect(() => {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify({ crewPosition, laneSituation, tcSpacingM }));
-    } catch {
-      // storage unavailable
-    }
+    savePrestartSettings({ crewPosition, laneSituation, tcSpacingM });
   }, [crewPosition, laneSituation, tcSpacingM]);
 
   // TMP drawing register and RF-046/047 frames (only when the card is opened)
@@ -125,15 +109,7 @@ export function PrestartSection({
     [traffic, userTrafficOverride]
   );
 
-  const toSite = (roads: CrossRoad[]) =>
-    roads
-      .filter((r) => r.name.toLowerCase() !== result.road_name.toLowerCase())
-      .map((r) => ({
-        name: r.name,
-        slk: r.intersectionSlk ?? result.work_zone.start_slk + parseFloat(r.distance),
-        roadType: r.roadType,
-        crashes: r.crashes,
-      }));
+  const toSite = (roads: CrossRoad[]) => siteIntersections(roads, result);
 
   const input = useMemo(
     () => ({
@@ -171,10 +147,10 @@ export function PrestartSection({
 
   // A new site or new choices make an earlier AI suggestion out of date
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- clears a stale suggestion when the inputs change
-    setAi(null);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- shows the suggestion made for these exact choices, else none
+    setAi(recallAiSuggestion(aiKey(result.road_id, result.work_zone.start_slk, input)));
     setAiError(null);
-  }, [input]);
+  }, [input, result.road_id, result.work_zone.start_slk]);
 
   const modelLabel =
     CLAUDE_MODEL_OPTIONS.find((m) => m.id === getClaudeModel())?.label || getClaudeModel();
@@ -205,7 +181,11 @@ export function PrestartSection({
       });
       const data = await res.json();
       if (!data.success) setAiError(data.error || 'Suggestion failed');
-      else setAi(data);
+      else {
+        setAi(data);
+        // The report includes it while these choices stay the same
+        rememberAiSuggestion(aiKey(result.road_id, result.work_zone.start_slk, input), data);
+      }
     } catch {
       setAiError('Could not reach the app – check your connection.');
     } finally {

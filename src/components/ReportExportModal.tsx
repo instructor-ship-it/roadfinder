@@ -34,6 +34,7 @@ export function ReportExportModal({
   selectedCountDetail,
   corridorSpeedZones,
   windGustThreshold,
+  userTrafficOverride,
 }: ReportExportModalProps) {
   // The WorkZoneReport component handles all the report generation internally
   // It opens a print window with the formatted report
@@ -53,6 +54,7 @@ export function ReportExportModal({
       selectedCountDetail={selectedCountDetail}
       corridorSpeedZones={corridorSpeedZones}
       windGustThreshold={windGustThreshold}
+      userTrafficOverride={userTrafficOverride}
     />
   );
 }

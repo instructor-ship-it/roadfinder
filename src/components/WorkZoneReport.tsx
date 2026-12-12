@@ -2,6 +2,16 @@
 
 import { HEAVY_VEHICLE_TYPES, heavyTypeFor, longVehicleRoute } from '@/lib/heavy-vehicles';
 import { describeCountSite } from '@/lib/count-site';
+import {
+  buildPrestartReport,
+  intersectionsHtml,
+  intersectionsText,
+  prestartHtml,
+  prestartText,
+  signSpacingHtml,
+  signSpacingText,
+} from '@/lib/report-sections';
+import type { FrameSpec, TgsEntry } from '@/lib/prestart';
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { APP_VERSION } from '@/components/SettingsDrawer';
@@ -142,6 +152,8 @@ export interface WorkZoneReportProps {
   selectedCountDetail: TrafficCountRecord | null;
   corridorSpeedZones: ParsedSpeedZone[];
   windGustThreshold: number;
+  /** The on-site count chosen on the screen (same as the Traffic section uses) */
+  userTrafficOverride?: TrafficCountRecord | null;
 }
 
 // ─── Helper Functions ───────────────────────────────────────────────────
@@ -174,12 +186,33 @@ export function WorkZoneReport({
   selectedCountDetail,
   corridorSpeedZones,
   windGustThreshold,
+  userTrafficOverride: screenTrafficOverride,
 }: WorkZoneReportProps) {
   const [reportContent, setReportContent] = useState<string>('');
   const [reportGenerating, setReportGenerating] = useState<boolean>(false);
 
-  // User traffic override - use selectedCountDetail if available
-  const userTrafficOverride = selectedCountDetail;
+  // On-site count in use on the screen (falls back to the count being viewed)
+  const userTrafficOverride = screenTrafficOverride ?? selectedCountDetail;
+
+  // TMP drawing register and RF-046/047 frames, for the Pre-start plan section
+  const [tmpIndex, setTmpIndex] = useState<{ category: string; entries: TgsEntry[] }[] | null>(
+    null
+  );
+  const [frameLayouts, setFrameLayouts] = useState<Record<string, { approachFrames: FrameSpec[] }>>(
+    {}
+  );
+  useEffect(() => {
+    if (tmpIndex) return;
+    Promise.all([
+      fetch('/library/mrwa/tmp/tgs-index.json').then((r) => r.json()),
+      fetch('/library/tgs-data/MMS_Frame_Layouts.json').then((r) => r.json()),
+    ])
+      .then(([idx, layouts]) => {
+        setTmpIndex(idx);
+        setFrameLayouts(layouts.frameLayouts || {});
+      })
+      .catch(() => setTmpIndex([]));
+  }, [tmpIndex]);
 
   // Generate the report
   const generateReport = useCallback(() => {
@@ -349,6 +382,35 @@ export function WorkZoneReport({
       }
     }
     lines.push('');
+
+    // === SIGN SPACING / PRE-START PLAN / INTERSECTIONS (same as the screen) ===
+    const prestart =
+      result && tmpIndex
+        ? buildPrestartReport({
+            result,
+            traffic,
+            userTrafficOverride,
+            crossRoads,
+            corridorIntersections,
+            index: tmpIndex,
+            frames: frameLayouts,
+          })
+        : null;
+    const rule = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+    if (result) {
+      lines.push(rule, '📏 SIGN SPACING', rule);
+      lines.push(
+        ...signSpacingText(result.speed_zones?.approach_start, result.speed_zones?.approach_end)
+      );
+      lines.push('');
+      lines.push(rule, '🧰 PRE-START PLAN', rule);
+      if (prestart) lines.push(...prestartText(prestart));
+      else lines.push('TMP drawing register not loaded – open the Pre-start plan on screen');
+      lines.push('');
+      lines.push(rule, '🔀 INTERSECTIONS', rule);
+      lines.push(...intersectionsText(result, crossRoads, corridorIntersections));
+      lines.push('');
+    }
 
     // === SIGNAGE CORRIDOR ===
     lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
@@ -715,23 +777,6 @@ export function WorkZoneReport({
       lines.push('No amenities data available');
     }
     lines.push('');
-
-    // === INTERSECTING ROADS ===
-    if (crossRoads && crossRoads.length > 0) {
-      lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-      lines.push('🔀 INTERSECTING ROADS IN TC ZONE');
-      lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-      crossRoads
-        .filter((road) => result && road.name.toLowerCase() !== result.road_name.toLowerCase())
-        .forEach((road) => {
-          lines.push(
-            `• ${road.name} (${road.roadType}) - ${road.distance} km from TC start${road.crashes && road.crashes !== 'No Crashes' ? ` – ${road.crashes}` : ''}`
-          );
-        });
-      lines.push('');
-      lines.push('⚠️ Consider TC coverage for these intersecting roads');
-      lines.push('');
-    }
 
     // === GOOGLE MAPS LINKS ===
     lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
@@ -1357,6 +1402,24 @@ export function WorkZoneReport({
     </div>
   </div>
 
+  ${
+    result
+      ? `
+  <!-- Sign Spacing -->
+  <h2>📏 Sign Spacing</h2>
+  <div class="section">${signSpacingHtml(result.speed_zones?.approach_start, result.speed_zones?.approach_end)}</div>
+
+  <!-- Pre-start plan -->
+  <h2>🧰 Pre-start Plan</h2>
+  <div class="section">${prestart ? prestartHtml(prestart) : '<p>TMP drawing register not loaded – open the Pre-start plan on screen.</p>'}</div>
+
+  <!-- Intersections -->
+  <h2>🔀 Intersections</h2>
+  <div class="section">${intersectionsHtml(result, crossRoads, corridorIntersections)}</div>
+  `
+      : ''
+  }
+
   <!-- Signage Corridor -->
   <h2>🚸 Signage in Corridor (±700m)</h2>
   <div class="section">
@@ -1787,37 +1850,6 @@ export function WorkZoneReport({
     </div>
   </div>
 
-  <!-- Intersecting Roads -->
-  ${
-    crossRoads &&
-    crossRoads.filter(
-      (road) => result && road.name.toLowerCase() !== result.road_name.toLowerCase()
-    ).length > 0
-      ? `
-  <h2>🔀 Intersecting Roads in TC Zone</h2>
-  <div class="section">
-    <table>
-      <tr><th>Road Name</th><th>Type</th><th>Distance</th></tr>
-      ${crossRoads
-        .filter((road) => result && road.name.toLowerCase() !== result.road_name.toLowerCase())
-        .map(
-          (road) => `
-        <tr>
-          <td>${road.name}</td>
-          <td>${road.roadType}</td>
-          <td>${road.distance} km from TC start</td>
-        </tr>
-        `
-        )
-        .join('')}
-    </table>
-    <div class="alert alert-warning" style="margin-top: 10px;">
-      ⚠️ Consider TC coverage for these intersecting roads
-    </div>
-  </div>
-  `
-      : ''
-  }
 
   <div class="footer">
     <p>Report generated by TC Work Zone Locator v${reportVersion}</p>
@@ -1844,6 +1876,8 @@ export function WorkZoneReport({
     userTrafficOverride,
     corridorSpeedZones,
     windGustThreshold,
+    tmpIndex,
+    frameLayouts,
   ]);
 
   // Track if report was generated for current open state
@@ -1920,10 +1954,20 @@ export function WorkZoneReport({
             <Button
               onClick={async () => {
                 // Try Web Share API first, fallback to clipboard
-                const shareData = {
+                // Share the report as a file where the phone allows it (e.g. straight into the
+                // Claude app or email), otherwise as text
+                const fileName = `Work Zone Report - ${result?.road_id || 'site'} SLK ${result?.work_zone?.start_slk?.toFixed(2) || ''}.txt`;
+                const file = new File([reportContent], fileName, { type: 'text/plain' });
+                const fileShare = {
+                  title: `Work Zone Report - ${result?.road_id || 'Unknown'}`,
+                  files: [file],
+                };
+                const textShare = {
                   title: `Work Zone Report - ${result?.road_id || 'Unknown'}`,
                   text: reportContent,
                 };
+                const shareData =
+                  navigator.canShare && navigator.canShare(fileShare) ? fileShare : textShare;
 
                 if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
                   try {
