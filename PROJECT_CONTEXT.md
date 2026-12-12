@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.47.0
+> **Current Version:** 1.48.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.47.0 (Current) - Nearest traffic count and RF-046/047 frames from TMP Rev 7
+### 1.48.0 (Current) - Pre-start plan
+
+- Pre-start plan card on the work zone screen – pick where the crew works, normal or overtaking lane and TC spacing; shows worksite speed, possible TMP Rev 7 drawings for a BWTM crew (static, day, PTCDs), TC spacing and hold time checks against the traffic count, what to be prepared for, the RF-046/047 sign load-out for both approaches, and Google Maps links
+
+### 1.47.0 - Nearest traffic count and RF-046/047 frames from TMP Rev 7
 
 - the traffic count used is the site closest to the work zone – each count site is placed at the cross road in its description (e.g. East of Berry Brow Rd) using Main Roads' intersections layer; screen and report show where it was taken, how far away and which direction, with a warning if it is more than 5 km away, 3+ years old or can't be placed
 - RF-046/047 sign frames on the TGS screen and in the frame rules now match the TMP Rev 7 drawings (80 | ROAD WORK AHEAD; 60 | ROAD WORK AHEAD | DRIVE SLOWLY on RF-046; lowest speed frame WORKERS symbolic | REDUCE SPEED; PREPARE TO STOP | symbolic control device | DO NOT OVERTAKE) and the MMS code list is corrected
