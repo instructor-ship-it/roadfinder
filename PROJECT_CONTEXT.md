@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.45.0
+> **Current Version:** 1.48.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,13 +496,53 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.45.0 (Current) - Sign spacing and Ask about this site
+### 1.48.0 (Current) - Pre-start plan
 
-- Sign Spacing section in the work zone results – minimum distances for the posted speed on each approach (advance warning signs, temporary speed limit signs with buffers, REDUCE SPEED, PREPARE TO STOP at the control point and before the end of the queue), each linked to its MRWA Code of Practice or AGTTM table
-- Ask about this site – opens the AI Q&A with the road, SLKs, lanes and speeds filled in and sent with the question, with suggested questions
-- `src/lib/sign-spacing.ts`: values read from the page images (AGTTM Part 3 p20 Table 2.2; MRWA CoP p45 Table 4, p61 Table 6, p66 Table 10, p68 Table 12 – viewer page numbers), pinned row by row in `src/lib/__tests__/sign-spacing.test.ts`. Speeds between table rows use the next row up (e.g. 55 → 60 row). Control-point spacing uses min(speed, 60) because AGTTM requires ≤60 km/h past a TC
-- `src/lib/site-context.ts` builds the one-line site description; `/qa?site=…` shows it and `/api/ai/chat` takes `siteContext` – added to the Claude prompt, not used for the page search
-- Noted, not changed: `src/lib/max-hold-time.ts` assumes PREPARE TO STOP 100 m behind the TC; MRWA CoP Table 10 gives 45 m at 60 km/h (Table 12 end-of-queue 90 m) – check before relying on max hold time
+- Pre-start plan card on the work zone screen – pick where the crew works, normal or overtaking lane and TC spacing; shows worksite speed, possible TMP Rev 7 drawings for a BWTM crew (static, day, PTCDs), TC spacing and hold time checks against the traffic count, what to be prepared for, the RF-046/047 sign load-out for both approaches, and Google Maps links
+- Intersection crash history (Main Roads' online layer) on screen and in the report; the pre-start plan flags casualty crashes near the site and where the road becomes or stops being a dual carriageway
+
+### 1.47.0 - Nearest traffic count and RF-046/047 frames from TMP Rev 7
+
+- the traffic count used is the site closest to the work zone – each count site is placed at the cross road in its description (e.g. East of Berry Brow Rd) using Main Roads' intersections layer; screen and report show where it was taken, how far away and which direction, with a warning if it is more than 5 km away, 3+ years old or can't be placed
+- RF-046/047 sign frames on the TGS screen and in the frame rules now match the TMP Rev 7 drawings (80 | ROAD WORK AHEAD; 60 | ROAD WORK AHEAD | DRIVE SLOWLY on RF-046; lowest speed frame WORKERS symbolic | REDUCE SPEED; PREPARE TO STOP | symbolic control device | DO NOT OVERTAKE) and the MMS code list is corrected
+
+### 1.46.2 - Traffic count site and intersection names when Main Roads is down
+
+- with Main Roads' server down, the work zone report used the first traffic count on the road (H005 at Northam showed 16,629 vehicles/day from a Perth site west of Kalamunda Rd) – it now uses a count site in the same shire (H005 SLK 100: Northam, ~6,800/day, 26% heavy) and says how it was matched
+- offline traffic data looked up some highways under the wrong road id (e.g. Great Northern Hwy as H001)
+- an intersection listed only under the work zone's own road name now shows Main Roads' description instead of the road's own name
+
+### 1.46.1 - Road list when Main Roads is down
+
+- the Road ID list was empty while Main Roads' map server is down – the region's State roads now come from the app's own road data (names, and SLK range within the region)
+- road and region lists wait up to 15 s (was 5 s) so the app's backup sources can answer
+
+### 1.46.0 - Intersections when Main Roads is down
+
+- work zone intersections (TC zone and signage corridor) and nearby intersections now fall back to Main Roads' online intersections layer when their map server is down – cross road name, State/Local road type, SLK worked out from the road line, and crash history
+- intersection lookups no longer wait without a time limit on Main Roads' map server
+
+### 1.45.1 - Code of Practice labelled March 2026
+
+- the library's MRWA Code of Practice was labelled May 2025 but the file is the March 2026 edition (checked against the copy from Main Roads) – now labelled March 2026; the Jan 2026 proposed updates are marked superseded
+
+### 1.45.0 - Wheatbelt TMP Rev 7
+
+- Wheatbelt non-complex TMP Rev 7 (July 2026 – July 2027) replaces Rev 6 – 394 pages, 249 TGS drawings incl. new IN (inspection) and IS (insets) series, in the Expanded Library, Document Library and AI Q&A
+- scripts/build-tmp.py rebuilds the TMP library files from a new revision and reports what changed
+- PDF viewer loads one page at a time for documents split into single-page files (the TMP)
+- AI Q&A treated the regional TMP as one project's plan; TGS drawing pages now carry their drawing number and title for search
+- TGS sign spacing table (MMS frame layouts) showed wrong D values – now AGTTM Part 3 Table 2.2 as printed on the TMP drawings
+
+Technical detail:
+
+- `public/library/mrwa/tmp/`: 394 single-page PDFs (`pages/`), webp previews (`preview/`), `catalog.json` (id `mrwa-tmp-0922-01531-rev7`), `toc.json` (sections + appendices A–F from the contents pages), `index.json`, `tgs-index.json` (15 series incl. IN, IS). Full PDF recompressed with qpdf (128 → 105 MB) and split into part 1 (pages 1–260, 50 MB) and part 2 (261–394, 55 MB). Rev 6 files removed.
+- `scripts/build-tmp.py`: drawing number/title from each title block (pdftotext -bbox), speeds and implementation from the section 7.1 register, guide/emergency names from tables 45/46; checks unique drawing numbers and reports register entries without a drawing (Rev 7: LS-011).
+- Registry entries keep their ids (`mrwa-tmp-wheatbelt-0922-part1/2`) and add `pageFiles` + `firstPage`; the viewer (`/library/viewer/[docId]/[pageNum]`) loads `src/lib/page-files.ts` → one page. Saved Q&A links to Rev 6 part 2 pages now point at different Rev 7 pages.
+- `build-library-text.py` prefixes each TGS drawing page with "TGS drawing XX-000: title (series). Posted speed … implementation …". TMP weight in `library-search.ts` 0.5 → 0.8; chat prompt describes the generic regional TMP. 3 new accuracy cases (tmp-*).
+- `MMS_Frame_Layouts.json` (docs + public): RF-046/047 TMP pages 312/313 → 335/336; spacingTable corrected.
+- Rev 6 → 7: added IN-001–006, IS-001–005, LC-034–039, LS-020, MS3-016, RA-021–026, STLI-030/031; LS-011 removed (still listed in the register); RF-024/025 implementation TMI with BWTM → TMI with 3 Months Experience. TMP quirks: register lists IS-001 twice (no IS-002), RF-046 register says 70–110 km/h but the drawing says 50–110, MS2-010 title block reads MS2-0010.
+- Not yet updated: `public/data/swms-data.json` cites "TMP Rev.6" risk register items; all 19 hazards are still in Rev 7 but some control wording differs.
 
 ### 1.44.5 - Live lookups keep working when Main Roads' map server is down
 

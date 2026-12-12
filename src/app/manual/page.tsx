@@ -161,7 +161,8 @@ export default function UserManualPage() {
           <li>Work Zone Summary (coordinates, carriageway type, lanes, road width, action buttons)</li>
           <li>Lane Direction Diagram (visual lane allocation with arrows)</li>
           <li>Road Width Breakdown (shoulders, lanes, total width)</li>
-          <li>Traffic Volume (AADT, peak hour, heavy vehicles)</li>
+          <li>Pre-start plan – choose where the crew will work (near the centre line, near the fog line or off road), normal or overtaking lane and the distance between TCs: shows the worksite speed, the possible Wheatbelt TMP drawings for a BWTM crew, checks the TC spacing and hold time against the traffic count, lists what to be prepared for (end of queue protection, intersections, old or distant counts) and the sign load-out for RF-046/047, with Google Maps links to check driveways and barriers</li>
+          <li>Traffic Volume (AADT, peak hour, heavy vehicles) – with where the count was taken and how far it is from the work zone; a warning shows if the count is more than 5 km away, 3 or more years old, or its location is unknown (then do an on-site count with the Traffic Counter)</li>
           <li>Sign Spacing (distances for the posted speed: advance warning signs, temporary speed limit signs, REDUCE SPEED, PREPARE TO STOP – each linked to its MRWA Code of Practice or AGTTM table)</li>
           <li>🤖 Ask about this site – opens the AI Q&amp;A with the road, SLKs, lanes and speeds filled in, with suggested questions</li>
           <li>Signage Corridor (intersections, signs within ±700m)</li>
@@ -422,7 +423,7 @@ export default function UserManualPage() {
         <p class="mb-3">Access additional resources including industry guidelines, best practices, and reference materials.</p>
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">📋 TMP Documents</h3>
-        <p class="mb-3">Browse TMP templates and examples organized by region. Useful for understanding requirements for different road authorities.</p>
+        <p class="mb-3">Browse TMPs by region. The Wheatbelt non-complex TMP is <strong>Rev 7 (July 2026 – July 2027)</strong>: 394 pages with 249 TGS drawings, including the new inspection setups (IN) and traffic management insets (IS). Open the TGS tab to filter drawings by series and implementation level. AI Q&A answers that use a TGS give its drawing number, and the source link opens just that page.</p>
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">🚨 MRWA Safety Alerts</h3>
         <p class="mb-2">Settings → Library → MRWA Alerts: over 200 Main Roads WA safety banner alerts (2022–2026).</p>
@@ -705,6 +706,7 @@ export default function UserManualPage() {
           <li>Signage Corridor: ±700m from work zone</li>
           <li>Intersections: ±100m from work zone</li>
         </ul>
+        <p class="text-sm mt-2">When Main Roads' map server is down, intersections come from Main Roads' online intersections layer instead: the cross road is shown as State Road or Local Road (without its road number) and its SLK is worked out from the road line.</p>
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">Keyboard Shortcuts (Drive Page)</h3>
         <ul class="list-disc list-inside space-y-1 text-sm">

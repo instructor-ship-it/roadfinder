@@ -38,6 +38,7 @@ import { RoadWidthBreakdown } from '@/components/home/RoadWidthBreakdown';
 import { LaneDirectionDiagram } from '@/components/home/LaneDirectionDiagram';
 import { WorkZoneForm } from '@/components/home/WorkZoneForm';
 import { TrafficVolumeSection } from '@/components/home/TrafficVolumeSection';
+import { PrestartSection } from '@/components/home/PrestartSection';
 import { useWorkZoneFetch } from '@/hooks/useWorkZoneFetch';
 import { useWorkZoneLookup } from '@/hooks/useWorkZoneLookup';
 import { WorkZoneReport } from '@/components/WorkZoneReport';
@@ -805,6 +806,17 @@ export default function Home() {
               roadName={result.road_name}
               defaultExpanded={sections.showIntersections}
             />
+
+            {/* Pre-start plan: drawing, load-out and problems to expect */}
+            <SectionErrorBoundary sectionName="Pre-start plan">
+              <PrestartSection
+                result={result}
+                traffic={traffic}
+                userTrafficOverride={userTrafficOverride}
+                crossRoads={crossRoads}
+                corridorIntersections={corridorIntersections}
+              />
+            </SectionErrorBoundary>
 
             {/* Signage Corridor Report */}
             {/* Signage Corridor */}

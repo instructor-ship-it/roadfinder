@@ -51,7 +51,7 @@ export function useRoads(
               // Online: Try API with timeout
               console.log('No offline roads data, falling back to online API');
               const controller = new AbortController();
-              const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+              const timeoutId = setTimeout(() => controller.abort(), 15000); // 15 s: Main Roads' server may time out (5 s) before the app's backup answers
 
               try {
                 const response = await fetch(
@@ -88,7 +88,7 @@ export function useRoads(
           } else {
             // Online: Try API with timeout
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+            const timeoutId = setTimeout(() => controller.abort(), 15000); // 15 s: Main Roads' server may time out (5 s) before the app's backup answers
 
             try {
               const response = await fetch(

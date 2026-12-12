@@ -3,301 +3,2251 @@
     "category": "IW",
     "categoryName": "Setup and Guidance Drawings",
     "entries": [
-      { "id": "IW-001", "title": "Taper Implementation – Cone Delineation", "page": 140, "implementation": "Guide" },
-      { "id": "IW-002", "title": "Signage Implementation – Multiple Scenarios", "page": 141, "implementation": "Guide" },
-      { "id": "IW-003", "title": "Chicane Implementation – Cone Delineation (1/2)", "page": 142, "implementation": "Guide" },
-      { "id": "IW-004", "title": "Chicane Implementation – Cone Delineation (2/2)", "page": 143, "implementation": "Guide" },
-      { "id": "IW-005", "title": "Signage Implementation – Multilane Road", "page": 144, "implementation": "Guide" },
-      { "id": "IW-006", "title": "Signage Implementation – Control of Access Environments", "page": 145, "implementation": "Guide" },
-      { "id": "IW-007", "title": "Opposing Traffic Within 1.2m – Taper Setup", "page": 146, "implementation": "Guide" },
-      { "id": "IW-008A", "title": "Continuous Signage Implementation – Scenario 1", "page": 147, "implementation": "Guide" },
-      { "id": "IW-008B", "title": "Continuous Signage Implementation – Scenario 2", "page": 148, "implementation": "Guide" },
-      { "id": "IW-008C", "title": "Continuous Signage Implementation – Scenario 3", "page": 149, "implementation": "Guide" },
-      { "id": "IW-009", "title": "Lane Closure Setup with Live Traffic Lane Switch", "page": 150, "implementation": "Guide" }
+      {
+        "id": "IW-001",
+        "title": "Taper implementation setup – Cone delineation",
+        "page": 146,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-002",
+        "title": "Signage implementation – Multi lane road",
+        "page": 147,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-003",
+        "title": "Chicane setup – Cone delineation (1/2)",
+        "page": 148,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-004",
+        "title": "Chicane setup – Cone delineation (2/2)",
+        "page": 149,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-005",
+        "title": "Control of access chicane – Implementation (1/2)",
+        "page": 150,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-006",
+        "title": "Control of access chicane – Implementation (2/2)",
+        "page": 151,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-007",
+        "title": "Taper setups – Opposing traffic within 1.2m",
+        "page": 152,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-008A",
+        "title": "Continuous signage implementation – TGS-IW-002 scenario 1",
+        "page": 153,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-008B",
+        "title": "Continuous signage implementation – TGS-IW-002 scenario 2",
+        "page": 154,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-008C",
+        "title": "Continuous signage implementation – TGS-IW-002 scenario 3",
+        "page": 155,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IW-009",
+        "title": "Merge taper – Switch implementation",
+        "page": 156,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      }
+    ]
+  },
+  {
+    "category": "IS",
+    "categoryName": "Traffic Management Insets",
+    "entries": [
+      {
+        "id": "IS-001",
+        "title": "Reverse flow insets (1/2)",
+        "page": 157,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IS-002",
+        "title": "Reverse flow insets (2/2)",
+        "page": 158,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IS-003",
+        "title": "Side road insets (1/2)",
+        "page": 159,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IS-004",
+        "title": "Side road insets (2/2)",
+        "page": 160,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IS-005",
+        "title": "Cyclist insets",
+        "page": 161,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "RF-Guide",
     "categoryName": "End of Queue Protection Guidance",
     "entries": [
-      { "id": "RF-022", "title": "End of Queue Protection Guidance", "page": 158, "implementation": "Guide" },
-      { "id": "RF-023", "title": "End of Queue Protection Guidance", "page": 159, "implementation": "Guide" },
-      { "id": "RF-044", "title": "End of Queue Protection Guidance", "page": 160, "implementation": "Guide" }
+      {
+        "id": "RF-022",
+        "title": "End of queue protection",
+        "page": 162,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-023",
+        "title": "End of queue protection",
+        "page": 163,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-044",
+        "title": "Lane closure – End of queue protection",
+        "page": 164,
+        "implementation": "Guide",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "EW",
     "categoryName": "Emergency Response Setups",
     "entries": [
-      { "id": "EW-000", "title": "Emergency Response Signage Table of Contents", "page": 161, "implementation": "Emergency Only" },
-      { "id": "EW-001", "title": "Minor 4-way Intersection Road Closure Point", "page": 162, "implementation": "Emergency Only" },
-      { "id": "EW-002", "title": "Minor 3-way Intersection Road Closure Point", "page": 163, "implementation": "Emergency Only" },
-      { "id": "EW-003", "title": "Major 4-way Intersection Road Closure Point", "page": 164, "implementation": "Emergency Only" },
-      { "id": "EW-004", "title": "Major 4-way Intersection Road Closure Point", "page": 165, "implementation": "Emergency Only" },
-      { "id": "EW-005", "title": "Reversible Flow – Two-way Road", "page": 166, "implementation": "Emergency Only" },
-      { "id": "EW-006", "title": "Lane Closure – Multilane Road", "page": 167, "implementation": "Emergency Only" },
-      { "id": "EW-007", "title": "Verge Works – Two-way Road", "page": 168, "implementation": "Emergency Only" },
-      { "id": "EW-008", "title": "Control of Access Highway/Freeway Road Closure Point", "page": 169, "implementation": "Emergency Only" },
-      { "id": "EW-009", "title": "Control of Access Highway/Freeway On-ramp Closure Point", "page": 170, "implementation": "Emergency Only" },
-      { "id": "EW-010", "title": "Control of Access Highway/Freeway Off-ramp Closure Point", "page": 171, "implementation": "Emergency Only" },
-      { "id": "EW-011", "title": "Minor 4-way Intersection Road Closure Point", "page": 172, "implementation": "Emergency Only" },
-      { "id": "EW-012", "title": "Minor 4-way Intersection with 40km/h – Road Closure Point", "page": 173, "implementation": "Emergency Only" },
-      { "id": "EW-013", "title": "Minor 4-way Intersection with 60km/h – Road Closure Point", "page": 174, "implementation": "Emergency Only" },
-      { "id": "EW-014", "title": "Minor 4-way Intersection with 40km/h – Pre-Closure Point", "page": 175, "implementation": "Emergency Only" },
-      { "id": "EW-015", "title": "Minor 4-way Intersection with 60km/h – Pre-Closure Point", "page": 176, "implementation": "Emergency Only" },
-      { "id": "EW-016", "title": "Verge Works with 40km/h and 60km/h Speed Reduction", "page": 177, "implementation": "Emergency Only" },
-      { "id": "EW-017", "title": "Shuttle Flow Scenarios with 40km/h Speed Reduction", "page": 178, "implementation": "Emergency Only" },
-      { "id": "EW-018", "title": "Road Closure Scenarios with 40km/h Speed Reduction", "page": 179, "implementation": "Emergency Only" },
-      { "id": "EW-019", "title": "Road Closure with 40km/h Speed Reduction with Detour", "page": 180, "implementation": "Emergency Only" },
-      { "id": "EW-020", "title": "Road Closure with 60km/h Speed Reduction with Detour", "page": 181, "implementation": "Emergency Only" }
+      {
+        "id": "EW-000",
+        "title": "Emergency Response Signage Table of Contents",
+        "page": 165,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-001",
+        "title": "Minor 4-way Intersection Road Closure Point",
+        "page": 166,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-002",
+        "title": "Minor 3-way Intersection Road Closure Point",
+        "page": 167,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-003",
+        "title": "Major 4-way Intersection Road Closure Point",
+        "page": 168,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-004",
+        "title": "Major 4-way Intersection Road Closure Point",
+        "page": 169,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-005",
+        "title": "Reversible Flow – Two-way Road",
+        "page": 170,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-006",
+        "title": "Lane Closure – Multilane Road",
+        "page": 171,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-007",
+        "title": "Verge Works – Two-way Road",
+        "page": 172,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-008",
+        "title": "Control of Access Highway / Freeway Road Closure Point",
+        "page": 173,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-009",
+        "title": "Control of Access Highway / Freeway Overpass On-ramp Closure Point",
+        "page": 174,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-010",
+        "title": "Control of Access Highway / Freeway Off-ramp Closure Point",
+        "page": 175,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-011",
+        "title": "Minor 4-way Intersection Road Closure Point",
+        "page": 176,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-012",
+        "title": "Minor 4-way Intersection with 40km/h Speed Reduction – Road Closure Point",
+        "page": 177,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-013",
+        "title": "Minor 4-way Intersection with 60km/h Speed Reduction – Road Closure Point",
+        "page": 178,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-014",
+        "title": "Minor 4-way Intersection with 40km/h Speed Reduction – Pre-Closure Point",
+        "page": 179,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-015",
+        "title": "Minor 4-way Intersection with 60km/h Speed Reduction – Pre-Closure Point",
+        "page": 180,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-016",
+        "title": "Verge Works with 40km/h and 60km/h Speed Reduction",
+        "page": 181,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-017",
+        "title": "Shuttle Flow Scenarios with 40km/h Speed Reduction",
+        "page": 182,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-018",
+        "title": "Road Closure Scenarios with 40km/h Speed Reduction",
+        "page": 183,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-019",
+        "title": "Road Closure Scenarios with 40km/h Speed Reduction with Detour",
+        "page": 184,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "EW-020",
+        "title": "Road Closure Scenarios with 60km/h Speed Reduction with Detour",
+        "page": 185,
+        "implementation": "Emergency Only",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "AC",
     "categoryName": "Aftercare Arrangements",
     "entries": [
-      { "id": "AC-001A", "title": "Unsealed single lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 182, "implementation": "TMI with BWTM" },
-      { "id": "AC-001B", "title": "Unsealed single lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 183, "implementation": "TMI with BWTM" },
-      { "id": "AC-002A", "title": "Unsealed dual lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 184, "implementation": "TMI with BWTM" },
-      { "id": "AC-002B", "title": "Unsealed dual lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 185, "implementation": "TMI with BWTM" },
-      { "id": "AC-003", "title": "Newly sealed single lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 186, "implementation": "TMI with BWTM" },
-      { "id": "AC-004", "title": "Newly sealed single lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 187, "implementation": "TMI with BWTM" },
-      { "id": "AC-005A", "title": "General aftercare single lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 188, "implementation": "TMI with BWTM" },
-      { "id": "AC-005B", "title": "General aftercare single lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 189, "implementation": "TMI with BWTM" },
-      { "id": "AC-006A", "title": "General aftercare single lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 190, "implementation": "TMI with BWTM" },
-      { "id": "AC-006B", "title": "General aftercare single lane roads", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 191, "implementation": "TMI with BWTM" },
-      { "id": "AC-007A", "title": "General aftercare single lane roads conditions", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 192, "implementation": "TMI with BWTM" },
-      { "id": "AC-007B", "title": "General aftercare single lane roads conditions", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 193, "implementation": "TMI with BWTM" },
-      { "id": "AC-008A", "title": "General aftercare dual lane roads conditions", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 194, "implementation": "TMI with BWTM" },
-      { "id": "AC-008B", "title": "General aftercare dual lane roads conditions", "postedSpeed": "Varies", "tempSpeed": "Varies", "page": 195, "implementation": "TMI with BWTM" }
+      {
+        "id": "AC-001A",
+        "title": "Unsealed single lane roads – Unsealed road - two way road – And temporary speed zones (1/2)",
+        "page": 186,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-001B",
+        "title": "Unsealed single lane roads – Unsealed road - two way road – And temporary speed zones (2/2)",
+        "page": 187,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-002A",
+        "title": "Unsealed dual lane roads – Unsealed road - one way road – And temporary speed zones (1/2)",
+        "page": 188,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-002B",
+        "title": "Unsealed dual lane roads – Unsealed road - one way road – And temporary speed zones (2/2)",
+        "page": 189,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-003",
+        "title": "Newly sealed single lane roads – Newly sealed road - two way road – No lines marked",
+        "page": 190,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-004",
+        "title": "Newly sealed single lane roads – Newly sealed road - one way road – No lines marked",
+        "page": 191,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-005A",
+        "title": "General aftercare single lane roads – General aftercare - two way road – And temporary speed zones (1/2)",
+        "page": 192,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-005B",
+        "title": "General aftercare single lane roads – General aftercare - two way road – And temporary speed zones (2/2)",
+        "page": 193,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-006A",
+        "title": "General aftercare single lane roads – General aftercare - one way road – And temporary speed zones (1/2)",
+        "page": 194,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-006B",
+        "title": "General aftercare single lane roads – Unsealed road - one way road – And temporary speed zones (2/2)",
+        "page": 195,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-007A",
+        "title": "General aftercare single lane roads conditions – General aftercare - two way road – And temporary speed zones (1/2)",
+        "page": 196,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-007B",
+        "title": "General aftercare single lane roads conditions – General aftercare - two way road – And temporary speed zones (2/2)",
+        "page": 197,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-008A",
+        "title": "General aftercare dual lane roads conditions – General aftercare - one way road – And temporary speed zones (1/2)",
+        "page": 198,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "AC-008B",
+        "title": "General aftercare dual lane roads conditions – General aftercare - one way road – And temporary speed zones (2/2)",
+        "page": 199,
+        "postedSpeed": "Varies",
+        "tempSpeed": "Varies",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      }
+    ]
+  },
+  {
+    "category": "IN",
+    "categoryName": "Inspection Setups",
+    "entries": [
+      {
+        "id": "IN-001",
+        "title": "Inspection works off road – No workers on foot",
+        "page": 200,
+        "postedSpeed": "-",
+        "tempSpeed": "As posted",
+        "implementation": "Inspection",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IN-002",
+        "title": "Inspection works off road – No workers on foot",
+        "page": 201,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "Inspection",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IN-003",
+        "title": "Constantly moving work area – In live traffic lane",
+        "page": 202,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "As posted",
+        "implementation": "Inspection",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IN-004",
+        "title": "Single lane closure – Inspection between 1.2m and 3.0m",
+        "page": 203,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Inspection",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IN-005",
+        "title": "Inspections within – Principal shared path",
+        "page": 204,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Inspection",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "IN-006",
+        "title": "Work between gaps in traffic – In live traffic lane",
+        "page": 205,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Inspection",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "LC",
     "categoryName": "Lane Closure Setups",
     "entries": [
-      { "id": "LC-001", "title": "Single lane closure", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 196, "implementation": "TMI with BWTM" },
-      { "id": "LC-002", "title": "Single lane closure", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 197, "implementation": "TMI with BWTM" },
-      { "id": "LC-003", "title": "Single lane closure", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 198, "implementation": "TMI with BWTM" },
-      { "id": "LC-006", "title": "Overtaking lane closure", "postedSpeed": "70-110km/h", "tempSpeed": "40km/h", "page": 199, "implementation": "TMI with BWTM" },
-      { "id": "LC-007", "title": "Overtaking lane closure", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 200, "implementation": "TMI with BWTM" },
-      { "id": "LC-008", "title": "Overtaking lane closure", "postedSpeed": "70-110km/h", "tempSpeed": "40km/h", "page": 201, "implementation": "Additional Planning & Approvals" },
-      { "id": "LC-009", "title": "Overtaking lane closure", "postedSpeed": "50-60km/h", "tempSpeed": "40km/h", "page": 202, "implementation": "Additional Planning & Approvals" },
-      { "id": "LC-010", "title": "Overtaking lane closure", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 203, "implementation": "Additional Planning & Approvals" },
-      { "id": "LC-011", "title": "Left turn pocket closure", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 204, "implementation": "TMI with BWTM" },
-      { "id": "LC-016", "title": "Overtaking lane closure – at start", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 205, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LC-017", "title": "Overtaking lane closure – at start", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 206, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LC-018", "title": "Overtaking lane closure – at start", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 207, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LC-019", "title": "Overtaking lane closure – at start", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 208, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LC-020", "title": "Overtaking lane closure – at end", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 209, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LC-021", "title": "Overtaking lane closure – at end", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 210, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LC-022", "title": "Overtaking lane closure – middle", "postedSpeed": "60-110km/h", "tempSpeed": "40km/h", "page": 211, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LC-023", "title": "Overtaking lane closure – middle", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 212, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LC-032", "title": "Partial left turn pocket closure", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 213, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LC-033", "title": "Median gore marking dual lane", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 214, "implementation": "TMI with 3 Months Experience" }
+      {
+        "id": "LC-001",
+        "title": "Single lane closure – Single lane closure – As posted speed zone",
+        "page": 206,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-002",
+        "title": "Single lane closure – Single lane closure – Work area within 1.2m",
+        "page": 207,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-003",
+        "title": "Single lane closure – Single lane closure – Work area between 1.2m and 3.0m",
+        "page": 208,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-006",
+        "title": "Overtaking lane closure – Overtaking lane closure – Work area within 1.2m",
+        "page": 209,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-007",
+        "title": "Overtaking lane closure – Overtaking lane closure – Work area between 1.2m and 3.0m",
+        "page": 210,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-008",
+        "title": "Overtaking lane closure – Overtaking lane closure – Work area within 1.2m",
+        "page": 211,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-009",
+        "title": "Overtaking lane closure – Overtaking lane closure – Work area within 1.2m",
+        "page": 212,
+        "postedSpeed": "50-60km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-010",
+        "title": "Overtaking lane closure – Overtaking lane closure – Work area between 1.2m and 3.0m",
+        "page": 213,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-011",
+        "title": "Left turn pocket closure – Left turn pocket closure – Work area within 1.2m",
+        "page": 214,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-016",
+        "title": "Overtaking lane closure – at start – Overtaking lane closure – Work area within 1.2m",
+        "page": 215,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-017",
+        "title": "Overtaking lane closure – at start – Overtaking lane closure – Work area between 1.2m and 3.0m",
+        "page": 216,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-018",
+        "title": "Overtaking lane closure – at start – Overtaking lane closure – Work area within 1.2m",
+        "page": 217,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-019",
+        "title": "Overtaking lane closure – at start – Overtaking lane closure – Work area between 1.2m and 3.0m",
+        "page": 218,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-020",
+        "title": "Overtaking lane closure – at end – Overtaking lane closure – Work area within 1.2m",
+        "page": 219,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-021",
+        "title": "Overtaking lane closure – at end – Overtaking lane closure – Work area between 1.2m and 3.0m",
+        "page": 220,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-022",
+        "title": "Overtaking lane closure – middle – Overtaking lane – Work area within 1.2m",
+        "page": 221,
+        "postedSpeed": "60-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-023",
+        "title": "Overtaking lane closure – middle – Overtaking lane – Work area between 1.2m & 3.0m",
+        "page": 222,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-032",
+        "title": "Partial left turn pocket closure – Left turn pocket closure – Work area within 1.2m",
+        "page": 223,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-033",
+        "title": "Median gore marking dual lane – Median gore marking - dual lane – Work area within 1.2m",
+        "page": 224,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-034",
+        "title": "Slip lane closure – Singe lane - slip lane works – Work area within 1.2m",
+        "page": 225,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-035",
+        "title": "Slip lane closure – Singe lane - slip lane works – Work area between 1.2 & 3.0m",
+        "page": 226,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-036",
+        "title": "Slip lane closure – Dual lane - slip lane works – Work area within 1.2m",
+        "page": 227,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-037",
+        "title": "Slip lane closure – Dual lane - slip lane works – Work area between 1.2m to 3.0m",
+        "page": 228,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-038",
+        "title": "Slip lane closure – Dual lane - slip lane works – Work area within 1.2m",
+        "page": 229,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LC-039",
+        "title": "Slip lane closure – Dual lane - slip lane works – Work area between 1.2m - 3.0m",
+        "page": 230,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "LS",
     "categoryName": "Lateral Shift Setups",
     "entries": [
-      { "id": "LS-001", "title": "Single lane road lateral shift", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 215, "implementation": "TMI with BWTM" },
-      { "id": "LS-002", "title": "Single lane road lateral shift", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 216, "implementation": "TMI with BWTM" },
-      { "id": "LS-003", "title": "Single lane road lateral shift", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 217, "implementation": "TMI with BWTM" },
-      { "id": "LS-004", "title": "Dual lane road lateral shift", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 218, "implementation": "TMI with BWTM" },
-      { "id": "LS-005", "title": "Dual lane road lateral shift", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 219, "implementation": "TMI with BWTM" },
-      { "id": "LS-006", "title": "Dual lane road lateral shift", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 220, "implementation": "TMI with BWTM" },
-      { "id": "LS-008", "title": "T-Junction turn pocket closure", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 221, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LS-009", "title": "T-Junction turn pocket closure", "postedSpeed": "50-70km/h", "tempSpeed": "40km/h", "page": 222, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LS-010", "title": "Median gore marking single lane", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 223, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LS-011", "title": "Median gore marking dual lane", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 224, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LS-012", "title": "T-Junction turn pocket closure", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 225, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LS-013", "title": "T-Junction turn pocket closure", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 226, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LS-014", "title": "T-Junction turn pocket closure", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 227, "implementation": "TMI with 3 Months Experience" },
-      { "id": "LS-015", "title": "T-Junction turn pocket closure", "postedSpeed": "50-110km/h", "tempSpeed": "40/60km/h", "page": 228, "implementation": "TMI with 3 Months Experience" }
+      {
+        "id": "LS-001",
+        "title": "Single lane road lateral shift – Two way road lateral shift – As posted speed limit",
+        "page": 231,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-002",
+        "title": "Single lane road lateral shift – Two way road lateral shift – Work area within 1.2m",
+        "page": 232,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-003",
+        "title": "Single lane road lateral shift – Two way road lateral shift – Work area between 1.2m and 3.0m",
+        "page": 233,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-004",
+        "title": "Dual lane road lateral shift – One way road lateral shift – As posted speed zone",
+        "page": 234,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-005",
+        "title": "Dual lane road lateral shift – One way road lateral shift – Workres within 1.2m",
+        "page": 235,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-006",
+        "title": "Dual lane road lateral shift – One way road lateral shift – Work area between 1.2m and 3.0m",
+        "page": 236,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-008",
+        "title": "T-Junction turn pocket closure – T-JUNCTION - turn pocket closure – Work area within 1.2m",
+        "page": 237,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-009",
+        "title": "T-Junction turn pocket closure – T-JUNCTION - turn pocket closure – Work area within 1.2m",
+        "page": 238,
+        "postedSpeed": "50-70km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-010",
+        "title": "Median gore marking single lane – Median gore marking - single lane – Work area within 1.2m",
+        "page": 239,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-012",
+        "title": "T-Junction turn pocket closure – T-JUNCTION - turn pocket closure – Work area within 1.2m",
+        "page": 240,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-013",
+        "title": "T-Junction turn pocket closure – T-JUNCTION - turn pocket closure – Work area between 1.2m & 3.0m",
+        "page": 241,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-014",
+        "title": "T-Junction turn pocket closure – T-JUNCTION - turn pocket closure – Work area between 1.2m & 3.0m",
+        "page": 242,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-015",
+        "title": "T-Junction turn pocket closure – T-JUNCTION - turn pocket closure – Work area adjacent to live traffic",
+        "page": 243,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40/60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "LS-020",
+        "title": "Access ramp lateral shift – Access ramp lateral shift – Work area between 1.2m - 3.0m",
+        "page": 244,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "MS2",
     "categoryName": "Class 2 Mobile Scenarios",
     "entries": [
-      { "id": "MS2-001", "title": "Mobile works off road", "postedSpeed": "-", "tempSpeed": "-", "page": 229, "implementation": "Independent Works Crew" },
-      { "id": "MS2-002", "title": "Emergency lane convoy", "postedSpeed": "-", "tempSpeed": "60km/h", "page": 230, "implementation": "Independent Works Crew" },
-      { "id": "MS2-003", "title": "Single lane closure convoy", "postedSpeed": "-", "tempSpeed": "60km/h", "page": 231, "implementation": "Independent Works Crew" },
-      { "id": "MS2-004", "title": "Multi lane closure convoy", "postedSpeed": "-", "tempSpeed": "60km/h", "page": 231, "implementation": "Independent Works Crew" },
-      { "id": "MS2-005", "title": "Single lane closure convoy", "postedSpeed": "-", "tempSpeed": "80km/h", "page": 233, "implementation": "Independent Works Crew" },
-      { "id": "MS2-006", "title": "Multi lane closure convoy", "postedSpeed": "-", "tempSpeed": "80km/h", "page": 234, "implementation": "Independent Works Crew" },
-      { "id": "MS2-007", "title": "Insufficient room in verge/median", "postedSpeed": "-", "tempSpeed": "60/80km/h", "page": 235, "implementation": "Independent Works Crew" },
-      { "id": "MS2-008", "title": "Single lane road convoy", "postedSpeed": "-", "tempSpeed": "60km/h", "page": 236, "implementation": "Independent Works Crew" },
-      { "id": "MS2-009", "title": "Single lane road convoy", "postedSpeed": "-", "tempSpeed": "60km/h", "page": 237, "implementation": "Independent Works Crew" },
-      { "id": "MS2-010", "title": "Single lane road convoy", "postedSpeed": "-", "tempSpeed": "80km/h", "page": 238, "implementation": "Independent Works Crew" },
-      { "id": "MS2-011", "title": "Single lane road convoy", "postedSpeed": "-", "tempSpeed": "80km/h", "page": 239, "implementation": "Independent Works Crew" },
-      { "id": "MS2-014", "title": "Dual lane road convoy", "postedSpeed": "-", "tempSpeed": "40km/h", "page": 240, "implementation": "Independent Works Crew" },
-      { "id": "MS2-015", "title": "Sweeper/kerbside collection", "postedSpeed": "-", "tempSpeed": "-", "page": 241, "implementation": "Independent Works Crew" },
-      { "id": "MS2-020", "title": "Controlled vehicle convoy", "postedSpeed": "-", "tempSpeed": "-", "page": 242, "implementation": "Independent Works Crew" },
-      { "id": "MS2-021", "title": "Emergency lane/verge convoy", "postedSpeed": "-", "tempSpeed": "-", "page": 243, "implementation": "Independent Works Crew" },
-      { "id": "MS2-022", "title": "Single lane closure convoy", "postedSpeed": "-", "tempSpeed": "-", "page": 243, "implementation": "Independent Works Crew" },
-      { "id": "MS2-023", "title": "Multi lane closure convoy", "postedSpeed": "-", "tempSpeed": "-", "page": 244, "implementation": "Independent Works Crew" },
-      { "id": "MS2-024", "title": "Insufficient room in verge/median", "postedSpeed": "-", "tempSpeed": "-", "page": 245, "implementation": "Independent Works Crew" },
-      { "id": "MS2-025", "title": "Single lane road convoy", "postedSpeed": "-", "tempSpeed": "-", "page": 247, "implementation": "Independent Works Crew" },
-      { "id": "MS2-026", "title": "Road Grader", "postedSpeed": "-", "tempSpeed": "-", "page": 248, "implementation": "Independent Works Crew" }
+      {
+        "id": "MS2-001",
+        "title": "Mobile works off road – Mobile works off road – No workers on foot",
+        "page": 245,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-002",
+        "title": "Emergency lane convoy – Emergency lane convoy 60km/h – Work vehicle between 1.2m and 3.0m",
+        "page": 246,
+        "postedSpeed": "-",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-003",
+        "title": "Single lane closure convoy – Single lane closure 60km/h – Work vehicle between 1.2m and 3.0m",
+        "page": 247,
+        "postedSpeed": "-",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-004",
+        "title": "Multi lane closure convoy – Multi lane closure convoy 60km/h – Work vehicle between 1.2m and 3.0m",
+        "page": 248,
+        "postedSpeed": "-",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-005",
+        "title": "Single lane closure convoy – Single lane closure 80km/h – Work vehicle greater than 3.0m",
+        "page": 249,
+        "postedSpeed": "-",
+        "tempSpeed": "80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-006",
+        "title": "Multi lane closure convoy – Multi lane closure convoy 80km/h – Work vehicle greater than 3.0m",
+        "page": 250,
+        "postedSpeed": "-",
+        "tempSpeed": "80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-007",
+        "title": "Insufficient room in verge/median – Mobile works convoy – Insufficient room in verge / median",
+        "page": 251,
+        "postedSpeed": "-",
+        "tempSpeed": "60/80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-008",
+        "title": "Single lane road convoy – Two way road 60km/h – Work vehicle between 1.2m and 3.0m",
+        "page": 252,
+        "postedSpeed": "-",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-009",
+        "title": "Single lane road convoy – Two way road 60km/h – Work vehicle between 1.2m and 3.0m",
+        "page": 253,
+        "postedSpeed": "-",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-010",
+        "title": "Single lane road convoy – Two way road 80km/h – Work vehicle greater than 3.0m",
+        "page": 254,
+        "postedSpeed": "-",
+        "tempSpeed": "80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-011",
+        "title": "Single lane road convoy – Two way road 80km/h – Work vehicle greater than 3.0m",
+        "page": 255,
+        "postedSpeed": "-",
+        "tempSpeed": "80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-014",
+        "title": "Dual lane road convoy – Dual lane road 40km/h – Work vehicle within 1.2m",
+        "page": 256,
+        "postedSpeed": "-",
+        "tempSpeed": "40km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-015",
+        "title": "Sweeper/kerbside collection – Kerbside collection – No workers on foot",
+        "page": 257,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-020",
+        "title": "Controlled vehicle convoy – Controlled vehicle convoy – At existing work areas",
+        "page": 258,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-021",
+        "title": "Emergency lane/verge convoy – Emergency lane convoy – Work vehicle within 1.2m",
+        "page": 259,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-022",
+        "title": "Single lane closure convoy – Single lane closure – Work vehicles only",
+        "page": 260,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-023",
+        "title": "Multi lane closure convoy – Multi lane closure convoy – Work vehicles only",
+        "page": 261,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-024",
+        "title": "Insufficient room in verge/median – Mobile works convoy – Insufficient room in verge / median",
+        "page": 262,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-025",
+        "title": "Single lane road convoy – Two way road – Work vehicles only",
+        "page": 263,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS2-026",
+        "title": "Road Grader – Road grader works – No workers on foot",
+        "page": 264,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "MS3",
     "categoryName": "Class 3 Mobile Scenarios",
     "entries": [
-      { "id": "MS3-001", "title": "Mobile works off road", "postedSpeed": "-", "tempSpeed": "-", "page": 249, "implementation": "Independent Works Crew" },
-      { "id": "MS3-002", "title": "Single lane closure convoy", "postedSpeed": "-", "tempSpeed": "40km/h", "page": 250, "implementation": "Independent Works Crew" },
-      { "id": "MS3-003", "title": "Single lane closure convoy", "postedSpeed": "-", "tempSpeed": "60km/h", "page": 251, "implementation": "Independent Works Crew" },
-      { "id": "MS3-004", "title": "Single lane closure convoy", "postedSpeed": "-", "tempSpeed": "80km/h", "page": 252, "implementation": "Independent Works Crew" },
-      { "id": "MS3-005", "title": "Multi lane closure convoy", "postedSpeed": "-", "tempSpeed": "40km/h", "page": 253, "implementation": "Independent Works Crew" },
-      { "id": "MS3-006", "title": "Multi lane closure convoy", "postedSpeed": "-", "tempSpeed": "80km/h", "page": 254, "implementation": "Independent Works Crew" },
-      { "id": "MS3-007", "title": "Insufficient room in verge/median", "postedSpeed": "-", "tempSpeed": "40/60/80km/h", "page": 255, "implementation": "Independent Works Crew" },
-      { "id": "MS3-008", "title": "Single lane road convoy", "postedSpeed": "-", "tempSpeed": "40km/h", "page": 256, "implementation": "Independent Works Crew" },
-      { "id": "MS3-009", "title": "Single lane road convoy", "postedSpeed": "-", "tempSpeed": "40km/h", "page": 257, "implementation": "Independent Works Crew" },
-      { "id": "MS3-010", "title": "Single lane road convoy", "postedSpeed": "-", "tempSpeed": "60km/h", "page": 258, "implementation": "Independent Works Crew" },
-      { "id": "MS3-011", "title": "Single lane road convoy", "postedSpeed": "-", "tempSpeed": "80km/h", "page": 259, "implementation": "Independent Works Crew" }
+      {
+        "id": "MS3-001",
+        "title": "Mobile works off road – Mobile works off road – Workers on foot",
+        "page": 265,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-002",
+        "title": "Single lane closure convoy – Single lane closure 40km/h – Work area within 1.2m",
+        "page": 266,
+        "postedSpeed": "-",
+        "tempSpeed": "40km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-003",
+        "title": "Single lane closure convoy – 60km/h workers off road – Work vehicle within 3.0m",
+        "page": 267,
+        "postedSpeed": "-",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-004",
+        "title": "Single lane closure convoy – 80km/h workers off road – Work vehicle greater than 3.0m",
+        "page": 268,
+        "postedSpeed": "-",
+        "tempSpeed": "80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-005",
+        "title": "Multi lane closure convoy – Double lane closure 40km/h – Workers within 1.2m",
+        "page": 269,
+        "postedSpeed": "-",
+        "tempSpeed": "40km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-006",
+        "title": "Multi lane closure convoy – 80km/h workers offroad – Work vehicles greater than 3.0m",
+        "page": 270,
+        "postedSpeed": "-",
+        "tempSpeed": "80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-007",
+        "title": "Insufficient room in verge/median – Mobile works convoy – Insufficient room in verge / median",
+        "page": 271,
+        "postedSpeed": "-",
+        "tempSpeed": "40/60/80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-008",
+        "title": "Single lane road convoy – Two way road 40km/h – Workers within 1.2m",
+        "page": 272,
+        "postedSpeed": "-",
+        "tempSpeed": "40km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-009",
+        "title": "Single lane road convoy – Two way road 40km/h – Workers within 1.2m",
+        "page": 273,
+        "postedSpeed": "-",
+        "tempSpeed": "40km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-010",
+        "title": "Single lane road convoy – 60km/h workers off road – Work vehicles within 3.0m",
+        "page": 274,
+        "postedSpeed": "-",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-011",
+        "title": "Single lane road convoy – 80km/h workers offroad – Work vehicle greater than 3.0m",
+        "page": 275,
+        "postedSpeed": "-",
+        "tempSpeed": "80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "MS3-016",
+        "title": "Kerbside Collection and Street Sweeping – Kerbside collection and street sweeping – Workers on foot",
+        "page": 276,
+        "postedSpeed": "-",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "RA",
     "categoryName": "Rail Approach Setups",
     "entries": [
-      { "id": "RA-001", "title": "Reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 260, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-002", "title": "Reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 261, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-003", "title": "Reversible flow – queuing protection", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 262, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-004", "title": "Reversible flow – queuing protection", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 263, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-009", "title": "Single lane roads traffic holds", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 264, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-010", "title": "Single lane roads traffic holds", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 265, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-015", "title": "Road closures", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 266, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-016", "title": "Road closures", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 267, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-017", "title": "Road closures", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 268, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-018", "title": "Road closures", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 269, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-019", "title": "Road closures", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 270, "implementation": "Additional Planning & Approvals" },
-      { "id": "RA-020", "title": "Road closures", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 271, "implementation": "Additional Planning & Approvals" }
+      {
+        "id": "RA-001",
+        "title": "Reversible flow – 'x' and 'rail' reinstatement – Work area within 1.2m",
+        "page": 277,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-002",
+        "title": "Reversible flow – 'x' and 'rail' reinstatement – Work area between 1.2m and 3.0m",
+        "page": 278,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-003",
+        "title": "Reversible flow – queuing protection – 'x' and 'rail' reinstatement – Work area within 1.2m",
+        "page": 279,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-004",
+        "title": "Reversible flow – queuing protection – 'x' and 'rail' reinstatement – Work area between 1.2m and 3.0m",
+        "page": 280,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-009",
+        "title": "Single lane roads traffic holds – Works within the rail reserve – Work area within 1.2m",
+        "page": 281,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-010",
+        "title": "Single lane roads traffic holds – Works within the rail reserve – Work area between 1.2m and 3.0m",
+        "page": 282,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-015",
+        "title": "Road closures – Works within the rail reserve – Work area within 1.2m",
+        "page": 283,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-016",
+        "title": "Road closures – Works within the rail reserve – Work area between 1.2m and 3.0m",
+        "page": 284,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-017",
+        "title": "Road closures – Works within the rail reserve – Work area within 1.2m",
+        "page": 285,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-018",
+        "title": "Road closures – Works within the rail reserve – Work area between 1.2m and 3.0m",
+        "page": 286,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-019",
+        "title": "Road closures – Works within the rail reserve – Work area within 1.2m",
+        "page": 287,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-020",
+        "title": "Road closures – Works within the rail reserve – Work area between 1.2m and 3.0m",
+        "page": 288,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-021",
+        "title": "Reversible flow – Rail corridor on side road – Reverse flow with a side road – Work area within 1.2m",
+        "page": 289,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-022",
+        "title": "Reversible flow – Rail corridor on side road – Reverse flow with a side road – Work area between 1.2m & 3.0m",
+        "page": 290,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-023",
+        "title": "Reversible flow – Rail corridor on side road – Reverse flow with a side road – Work area within 1.2m",
+        "page": 291,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-024",
+        "title": "Reversible flow – Rail corridor on side road – Reverse flow with a side road – Work area between 1.2m & 3.0m",
+        "page": 292,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-025",
+        "title": "Reversible flow – Rail corridor on side road – Reverse flow with a side road – Work area within 1.2m",
+        "page": 293,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RA-026",
+        "title": "Reversible flow – Rail corridor on side road – Reverse flow with a side road – Work area between 1.2m & 3.0m",
+        "page": 294,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Additional Planning & Approvals",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "RF",
     "categoryName": "Reversible Flow Setups",
     "entries": [
-      { "id": "RF-001", "title": "Single lane road reversible flow", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 272, "implementation": "TMI with BWTM" },
-      { "id": "RF-002", "title": "Single lane road reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 273, "implementation": "TMI with BWTM" },
-      { "id": "RF-003", "title": "Single lane road reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 274, "implementation": "TMI with BWTM" },
-      { "id": "RF-004", "title": "Reversible flow through roundabout", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 275, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-005", "title": "Single lane road reversible flow", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 276, "implementation": "TMI with BWTM" },
-      { "id": "RF-006", "title": "Single lane road reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 277, "implementation": "TMI with BWTM" },
-      { "id": "RF-007", "title": "Single lane road reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 278, "implementation": "TMI with BWTM" },
-      { "id": "RF-008", "title": "Single lane road shuttle flow", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 279, "implementation": "Independent Works Crew" },
-      { "id": "RF-009", "title": "Reversible flow with lane closure", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 280, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-010", "title": "Reversible flow with lane closure", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 281, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-011", "title": "3-way intersection reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 282, "implementation": "TMI with BWTM" },
-      { "id": "RF-012", "title": "3-way intersection reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 283, "implementation": "TMI with BWTM" },
-      { "id": "RF-013", "title": "Double lane road reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 284, "implementation": "TMI with BWTM" },
-      { "id": "RF-014", "title": "3-way intersection reversible flow", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 285, "implementation": "TMI with BWTM" },
-      { "id": "RF-015", "title": "3-way intersection reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 286, "implementation": "TMI with BWTM" },
-      { "id": "RF-017", "title": "Reversible flow in gore marking median", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 287, "implementation": "TMI with BWTM" },
-      { "id": "RF-018", "title": "Reversible flow in gore marking median", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 288, "implementation": "TMI with BWTM" },
-      { "id": "RF-019", "title": "Overtaking lane reversible flow – at end", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 289, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-020", "title": "Overtaking lane reversible flow – at end", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 290, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-021", "title": "Reversible flow through roundabout", "postedSpeed": "50-70km/h", "tempSpeed": "40km/h", "page": 291, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-024", "title": "Double lane road reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "40km/h", "page": 292, "implementation": "TMI with BWTM" },
-      { "id": "RF-025", "title": "Dual lane road reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 293, "implementation": "TMI with BWTM" },
-      { "id": "RF-026", "title": "3-way intersection reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 294, "implementation": "TMI with BWTM" },
-      { "id": "RF-027", "title": "3-way intersection reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 295, "implementation": "TMI with BWTM" },
-      { "id": "RF-028", "title": "3-way intersection reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 296, "implementation": "TMI with BWTM" },
-      { "id": "RF-029", "title": "Dual lane one direction reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 297, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-030", "title": "Dual lane one direction reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 298, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-031", "title": "Overtaking lane reversible flow – at end", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 299, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-032", "title": "Overtaking lane reversible flow – at end", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 300, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-033", "title": "Adjustable 40km/h section in reversible flow", "postedSpeed": "60-110km/h", "tempSpeed": "40km/h", "page": 301, "implementation": "TMI with BWTM" },
-      { "id": "RF-034", "title": "Adjustable 40km/h section in reversible flow", "postedSpeed": "60-110km/h", "tempSpeed": "40km/h", "page": 302, "implementation": "TMI with BWTM" },
-      { "id": "RF-035", "title": "4-way intersection reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 303, "implementation": "TMI with BWTM" },
-      { "id": "RF-036", "title": "4-way intersection reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 304, "implementation": "TMI with BWTM" },
-      { "id": "RF-037", "title": "4-way intersection reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 305, "implementation": "TMI with BWTM" },
-      { "id": "RF-038", "title": "4-way intersection reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 306, "implementation": "TMI with BWTM" },
-      { "id": "RF-040", "title": "Reversible flow with pilot vehicle", "postedSpeed": "60-110km/h", "tempSpeed": "40km/h", "page": 307, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-041", "title": "Reversible flow with pilot vehicle", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 308, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-042", "title": "Reversible flow with pilot vehicle", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 309, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-043", "title": "Reversible flow with pilot vehicle", "postedSpeed": "60-110km/h", "tempSpeed": "40km/h", "page": 310, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-045", "title": "3-way intersection reversible flow", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 311, "implementation": "TMI with BWTM" },
-      { "id": "RF-046", "title": "Single lane road reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "40km/h", "page": 312, "implementation": "TMI with BWTM" },
-      { "id": "RF-047", "title": "Single lane road reversible flow", "postedSpeed": "70-110km/h", "tempSpeed": "40km/h", "page": 313, "implementation": "TMI with BWTM" },
-      { "id": "RF-048", "title": "Overtaking lane reversible flow – at end", "postedSpeed": "70-110km/h", "tempSpeed": "40km/h", "page": 314, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-049", "title": "Overtaking lane reversible flow – at end", "postedSpeed": "70-110km/h", "tempSpeed": "40km/h", "page": 315, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-050", "title": "Overtaking lane reversible flow – at end", "postedSpeed": "70-110km/h", "tempSpeed": "40km/h", "page": 316, "implementation": "TMI with 3 Months Experience" },
-      { "id": "RF-051", "title": "Overtaking lane reversible flow – at end", "postedSpeed": "70-110km/h", "tempSpeed": "40km/h", "page": 317, "implementation": "TMI with 3 Months Experience" }
+      {
+        "id": "RF-001",
+        "title": "Single lane road reversible flow – Single lane road – As posted speed zone",
+        "page": 295,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-002",
+        "title": "Single lane road reversible flow – Single lane road with eoq – Work area within 1.2m",
+        "page": 296,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-003",
+        "title": "Single lane road reversible flow – Single lane road with eoq – Work area between 1.2m and 3.0m",
+        "page": 297,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-004",
+        "title": "Reversible flow through roundabout – Through roundabout – As posted speed zone",
+        "page": 298,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-005",
+        "title": "Single lane road reversible flow – Single lane road – As posted speed zone",
+        "page": 299,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-006",
+        "title": "Single lane road reversible flow – Single lane road – Work area within 1.2m",
+        "page": 300,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-007",
+        "title": "Single lane road reversible flow – Single lane road – Work area between 1.2m and 3.0m",
+        "page": 301,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-008",
+        "title": "Single lane road shuttle flow – Single lane road - shuttle flow – As posted speed zone",
+        "page": 302,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-009",
+        "title": "Reversible flow with lane closure – Overtaking lane – Work area within 1.2m",
+        "page": 303,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-010",
+        "title": "Reversible flow with lane closure – Overtaking lane – Work area between 1.2m and 3.0m",
+        "page": 304,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-011",
+        "title": "3-way intersection reversible flow – Single lane road – Work area between 1.2m and 3.0m",
+        "page": 305,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-012",
+        "title": "3-way intersection reversible flow – Single lane road – Work area between 1.2m and 3.0m",
+        "page": 306,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-013",
+        "title": "Double lane road reversible flow – Double lane road – Work area within 1.2m",
+        "page": 307,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-014",
+        "title": "3-way intersection reversible flow – Single lane road – As posted speed zone",
+        "page": 308,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-015",
+        "title": "3-way intersection reversible flow – Single lane road – Work area between 1.2m and 3.0m",
+        "page": 309,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-017",
+        "title": "Reversible flow in gore marking median – Single lane road – Work area within 1.2m",
+        "page": 310,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-018",
+        "title": "Reversible flow in gore marking median – Single lane road – Work area between 1.2m and 3.0m",
+        "page": 311,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-019",
+        "title": "Overtaking lane reversible flow – at end – Overtaking lane – Work area within 1.2m",
+        "page": 312,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-020",
+        "title": "Overtaking lane reversible flow – at end – Overtaking lane – Work area between 1.2m and 3.0m",
+        "page": 313,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-021",
+        "title": "Reversible flow through roundabout – Through roundabout – Work area within 1.2m",
+        "page": 314,
+        "postedSpeed": "50-70km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-024",
+        "title": "Double lane road reversible flow – Two lane barrier line separation – Work area within 1.2m",
+        "page": 315,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-025",
+        "title": "Dual lane road reversible flow – Two lane barrier line separation – Work area between 1.2m and 3.0m",
+        "page": 316,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-026",
+        "title": "3-way intersection reversible flow – Single lane road – Work area within 1.2m",
+        "page": 317,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-027",
+        "title": "3-way intersection reversible flow – Single lane road – Work area within 1.2m",
+        "page": 318,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-028",
+        "title": "3-way intersection reversible flow – Two lane barrier line separation – Work area within 1.2m",
+        "page": 319,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-029",
+        "title": "Dual lane one direction reversible flow – Overtaking lane – Work area within 1.2m",
+        "page": 320,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-030",
+        "title": "Dual lane one direction reversible flow – Overtaking lane – Work area between 1.2m and 3.0m",
+        "page": 321,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-031",
+        "title": "Overtaking lane reversible flow – at end – Overtaking lane – Work area within 1.2m",
+        "page": 322,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-032",
+        "title": "Overtaking lane reversible flow – at end – Overtaking lane – Work area between 1.2m and 3.0m",
+        "page": 323,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-033",
+        "title": "Adjustable 40km/h section in reversible flow – Single lane road – Work area within 1.2m",
+        "page": 324,
+        "postedSpeed": "60-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-034",
+        "title": "Adjustable 40km/h section in reversible flow – Single lane road – Work area within 1.2m",
+        "page": 325,
+        "postedSpeed": "60-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-035",
+        "title": "4-way intersection reversible flow – 4-way intersection – Work area within 1.2m",
+        "page": 326,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-036",
+        "title": "4-way intersection reversible flow – 4-way intersection – Work area within 1.2m",
+        "page": 327,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-037",
+        "title": "4-way intersection reversible flow – 4-way intersection – Work area between 1.2m and 3.0m",
+        "page": 328,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-038",
+        "title": "4-way intersection reversible flow – 4-way intersection – Work area between 1.2m and 3.0m",
+        "page": 329,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-040",
+        "title": "Reversible flow with pilot vehicle – Single lane road with pilot vehicle – Work area within 1.2m",
+        "page": 330,
+        "postedSpeed": "60-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-041",
+        "title": "Reversible flow with pilot vehicle – Single lane road with pilot vehicle – Work area within 1.2m",
+        "page": 331,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-042",
+        "title": "Reversible flow with pilot vehicle – Single lane road with pilot vehicle – Work area between 1.2m and 3.0m",
+        "page": 332,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-043",
+        "title": "Reversible flow with pilot vehicle – Single lane road with pilot vehicle – Work area within 1.2m",
+        "page": 333,
+        "postedSpeed": "60-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-045",
+        "title": "3-way intersection reversible flow – Two lane barrier line separation – Work area within 1.2m",
+        "page": 334,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-046",
+        "title": "Single lane road reversible flow – Single lane road without eoq – Work area within 1.2m",
+        "page": 335,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-047",
+        "title": "Single lane road reversible flow – Single lane road without eoq – Work area between 1.2m and 3.0m",
+        "page": 336,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-048",
+        "title": "Overtaking lane reversible flow – at end – Overtaking lane – Work area within 1.2m",
+        "page": 337,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-049",
+        "title": "Overtaking lane reversible flow – at end – Overtaking lane – Work area within 1.2m",
+        "page": 338,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-050",
+        "title": "Overtaking lane reversible flow – at end – Overtaking lane – Work area within 1.2m",
+        "page": 339,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "RF-051",
+        "title": "Overtaking lane reversible flow – at end – Overtaking lane – Work area within 1.2m",
+        "page": 340,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with 3 Months Experience",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "STLI",
     "categoryName": "Short Term Low Impact",
     "entries": [
-      { "id": "STLI-001", "title": "Works protected by specialist vehicle", "postedSpeed": "-", "tempSpeed": "-", "page": 318, "implementation": "TMI with BWTM" },
-      { "id": "STLI-002", "title": "Works protected by specialist vehicle – speed zone", "postedSpeed": "-", "tempSpeed": "-", "page": 318, "implementation": "TMI with BWTM" },
-      { "id": "STLI-003", "title": "Works between gaps in traffic", "postedSpeed": "-", "tempSpeed": "-", "page": 320, "implementation": "Independent Works Crew" },
-      { "id": "STLI-004", "title": "Short term works in traffic", "postedSpeed": "-", "tempSpeed": "-", "page": 321, "implementation": "Independent Works Crew" },
-      { "id": "STLI-005", "title": "Frequently changing work area – workers on foot", "postedSpeed": "-", "tempSpeed": "-", "page": 321, "implementation": "Independent Works Crew" },
-      { "id": "STLI-006", "title": "Frequently changing work area – plant", "postedSpeed": "-", "tempSpeed": "-", "page": 322, "implementation": "Independent Works Crew" },
-      { "id": "STLI-007", "title": "Frequently changing work area – workers on foot", "postedSpeed": "-", "tempSpeed": "-", "page": 322, "implementation": "Independent Works Crew" },
-      { "id": "STLI-008", "title": "Frequently changing work area – plant", "postedSpeed": "-", "tempSpeed": "-", "page": 323, "implementation": "Independent Works Crew" },
-      { "id": "STLI-009", "title": "Constantly moving work area", "postedSpeed": "-", "tempSpeed": "-", "page": 326, "implementation": "Independent Works Crew" },
-      { "id": "STLI-010", "title": "Constantly moving work area - plant", "postedSpeed": "-", "tempSpeed": "-", "page": 326, "implementation": "Independent Works Crew" },
-      { "id": "STLI-011", "title": "Constantly moving work area – significant curves", "postedSpeed": "-", "tempSpeed": "-", "page": 327, "implementation": "Independent Works Crew" },
-      { "id": "STLI-012", "title": "Shoulder, medians, verges and paths", "postedSpeed": "-", "tempSpeed": "-", "page": 329, "implementation": "Independent Works Crew" },
-      { "id": "STLI-013", "title": "Shoulder, medians, verges and paths - plant", "postedSpeed": "-", "tempSpeed": "-", "page": 330, "implementation": "Independent Works Crew" },
-      { "id": "STLI-014", "title": "Frequently changing work area – workers on foot (Outside of Lane)", "postedSpeed": "-", "tempSpeed": "-", "page": 331, "implementation": "Independent Works Crew" },
-      { "id": "STLI-015", "title": "Frequently changing work area – plant (Outside of Lane)", "postedSpeed": "-", "tempSpeed": "-", "page": 331, "implementation": "Independent Works Crew" },
-      { "id": "STLI-016", "title": "Shoulder, medians, verges and paths (Outside of Lane)", "postedSpeed": "-", "tempSpeed": "-", "page": 333, "implementation": "Independent Works Crew" },
-      { "id": "STLI-017", "title": "Shoulder, medians, verges and paths (Outside of Lane)", "postedSpeed": "-", "tempSpeed": "-", "page": 334, "implementation": "Independent Works Crew" },
-      { "id": "STLI-018", "title": "Shoulder, medians, verges and paths (Outside of Lane)", "postedSpeed": "-", "tempSpeed": "-", "page": 335, "implementation": "Independent Works Crew" },
-      { "id": "STLI-023", "title": "Bridge inspection from verge", "postedSpeed": "-", "tempSpeed": "-", "page": 336, "implementation": "Independent Works Crew" },
-      { "id": "STLI-024", "title": "Frequently changing work area – plant", "postedSpeed": "-", "tempSpeed": "-", "page": 337, "implementation": "Independent Works Crew" },
-      { "id": "STLI-025", "title": "Frequently changing work area – workers on foot", "postedSpeed": "-", "tempSpeed": "-", "page": 337, "implementation": "Independent Works Crew" },
-      { "id": "STLI-026", "title": "Frequently changing work area – plant", "postedSpeed": "-", "tempSpeed": "-", "page": 339, "implementation": "Independent Works Crew" },
-      { "id": "STLI-027", "title": "Frequently changing work area – workers on foot", "postedSpeed": "-", "tempSpeed": "-", "page": 339, "implementation": "Independent Works Crew" },
-      { "id": "STLI-028", "title": "Works protected by specialist vehicle", "postedSpeed": "-", "tempSpeed": "-", "page": 341, "implementation": "Independent Works Crew" },
-      { "id": "STLI-029", "title": "Works protected by specialist vehicle – speed zone", "postedSpeed": "-", "tempSpeed": "-", "page": 341, "implementation": "Independent Works Crew" }
+      {
+        "id": "STLI-001",
+        "title": "Works protected by specialist vehicle – Work protected – By specialist vehicle",
+        "page": 341,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-002",
+        "title": "Works protected by specialist vehicle – speed zone – Specialist vehicle – Temporary speed zone",
+        "page": 342,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-003",
+        "title": "Works between gaps in traffic – Work between gaps in traffic – In live traffic lane",
+        "page": 343,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-004",
+        "title": "Short term works in traffic – Short term works in traffic – In live traffic lane",
+        "page": 344,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-005",
+        "title": "Frequently changing work area – workers on foot – Frequently changing work area – In live traffic lane",
+        "page": 345,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-006",
+        "title": "Frequently changing work area – plant – Frequently changing work area – In live traffic lane",
+        "page": 346,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-007",
+        "title": "Frequently changing work area – workers on foot – Frequently changing work area – In live traffic lane",
+        "page": 347,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-008",
+        "title": "Frequently changing work area – plant – Frequently changing work area – In live traffic lane",
+        "page": 348,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-009",
+        "title": "Constantly moving work area – Constantly moving work area – In live traffic lane",
+        "page": 349,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-010",
+        "title": "Constantly moving work area - plant – Constantly moving work area – In live traffic lane",
+        "page": 350,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-011",
+        "title": "Constantly moving work area – significant curves – Constantly moving work area – In live traffic lane",
+        "page": 351,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-012",
+        "title": "Shoulder, medians, verges and paths – Shoulder, medians, verges and paths – Outside of traffic lanes",
+        "page": 352,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-013",
+        "title": "Shoulder, medians, verges and paths - plant – Shoulder, medians, verges and paths – Outside of traffic lanes",
+        "page": 353,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-014",
+        "title": "Frequently changing work area – workers on foot – Frequently changing work area – Outside of traffic lanes",
+        "page": 354,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-015",
+        "title": "Frequently changing work area – plant – Frequently changing work area – Outside of traffic lanes",
+        "page": 355,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-016",
+        "title": "Shoulder, medians, verges and paths – Shoulder, medians, verges and paths – Outside of traffic lanes",
+        "page": 356,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-017",
+        "title": "Shoulder, medians, verges and paths – Shoulder, medians, verges and paths – Outside of traffic lanes",
+        "page": 357,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-018",
+        "title": "Shoulder, medians, verges and paths – Shoulder, medians, verges and paths – Outside of traffic lanes",
+        "page": 358,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-023",
+        "title": "Bridge inspection from verge – Bridge inspection - verges – Outside of traffic lanes",
+        "page": 359,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-024",
+        "title": "Frequently changing work area – plant – Frequently changing work area – VMB vehicle advanced warning",
+        "page": 360,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-025",
+        "title": "Frequently changing work area – workers on foot – Frequently changing work area – VMB vehicle advanced warning",
+        "page": 361,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-026",
+        "title": "Frequently changing work area – plant – Frequently changing work area – VMB vehicle advanced warning",
+        "page": 362,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-027",
+        "title": "Frequently changing work area – workers on foot – Frequently changing work area – VMB vehicle advanced warning",
+        "page": 363,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-028",
+        "title": "Works protected by specialist vehicle – Work protected – By specialist vehicle",
+        "page": 364,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-029",
+        "title": "Works protected by specialist vehicle – speed zone – Specialist vehicle – Temporary speed zone",
+        "page": 365,
+        "postedSpeed": "-",
+        "tempSpeed": "-",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-030",
+        "title": "Works protected by specialist vehicle – speed zone – Two lane road 40km/h – Work vehicle within 1.2m",
+        "page": 366,
+        "postedSpeed": "-",
+        "tempSpeed": "40km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "STLI-031",
+        "title": "Works protected by specialist vehicle – speed zone – Two lane road 40km/h – Work vehicle between 1.2m & 3.0m",
+        "page": 367,
+        "postedSpeed": "-",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "TH",
     "categoryName": "Traffic Hold Setups",
     "entries": [
-      { "id": "TH-001", "title": "Dual lane road traffic holds", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 343, "implementation": "TMI with BWTM" },
-      { "id": "TH-002", "title": "Single lane road traffic holds", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 344, "implementation": "TMI with BWTM" },
-      { "id": "TH-003", "title": "Side road traffic holds", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 345, "implementation": "TMI with BWTM" },
-      { "id": "TH-004", "title": "Roundabout traffic holds", "postedSpeed": "50-70km/h", "tempSpeed": "40km/h", "page": 346, "implementation": "TMI with BWTM" },
-      { "id": "TH-008", "title": "Side road traffic holds", "postedSpeed": "≤60km/h", "tempSpeed": "40km/h", "page": 347, "implementation": "TMI with BWTM" },
-      { "id": "TH-009", "title": "3-way intersection Traffic Hold", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 348, "implementation": "TMI with BWTM" },
-      { "id": "TH-010", "title": "3-way intersection Traffic Hold", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 349, "implementation": "TMI with BWTM" },
-      { "id": "TH-011", "title": "4-way intersection Traffic Hold", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 350, "implementation": "TMI with BWTM" },
-      { "id": "TH-012", "title": "4-way intersection Traffic Hold", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 351, "implementation": "TMI with BWTM" }
+      {
+        "id": "TH-001",
+        "title": "Dual lane road traffic holds – Two lane road – Work area within 1.2m",
+        "page": 368,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "TH-002",
+        "title": "Single lane road traffic holds – Single lane road – Work area within 1.2m",
+        "page": 369,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "TH-003",
+        "title": "Side road traffic holds – Side road (low volume/speed) – As posted speed zone",
+        "page": 370,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "TH-004",
+        "title": "Roundabout traffic holds – Roundabout median works – Work area within 1.2m",
+        "page": 371,
+        "postedSpeed": "50-70km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "TH-008",
+        "title": "Side road traffic holds – Side road (low volume/speed) – Work area within 1.2m",
+        "page": 372,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "TH-009",
+        "title": "3-way intersection Traffic Hold – Works within a live lane – Work area within 1.2m",
+        "page": 373,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "TH-010",
+        "title": "3-way intersection Traffic Hold – Works within a live lane – Work area between 1.2m and 3.0m",
+        "page": 374,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "TH-011",
+        "title": "4-way intersection Traffic Hold – 4-way intersection – Work area within 1.2m",
+        "page": 375,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "TH-012",
+        "title": "4-way intersection Traffic Hold – 4-way intersection – Work area between 1.2m and 3.0m",
+        "page": 376,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      }
     ]
   },
   {
     "category": "WR",
     "categoryName": "Works off Road Setups",
     "entries": [
-      { "id": "WR-001", "title": "Single lane road works off road", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 352, "implementation": "Independent Works Crew" },
-      { "id": "WR-002", "title": "Single lane road works off road", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 353, "implementation": "Independent Works Crew" },
-      { "id": "WR-003", "title": "Single lane road works off road", "postedSpeed": "90-110km/h", "tempSpeed": "80km/h", "page": 354, "implementation": "Independent Works Crew" },
-      { "id": "WR-004", "title": "Dual lane road works off road", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 355, "implementation": "Independent Works Crew" },
-      { "id": "WR-005", "title": "Dual lane road works off road", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 356, "implementation": "Independent Works Crew" },
-      { "id": "WR-006", "title": "Dual lane road works off road", "postedSpeed": "90-110km/h", "tempSpeed": "80km/h", "page": 357, "implementation": "Independent Works Crew" },
-      { "id": "WR-007", "title": "Roundabout works off road", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 358, "implementation": "TMI with BWTM" },
-      { "id": "WR-008", "title": "Roundabout works off road", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 359, "implementation": "TMI with BWTM" },
-      { "id": "WR-009", "title": "Single lane road works off road", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 360, "implementation": "Independent Works Crew" },
-      { "id": "WR-010", "title": "Dual lane road works off road", "postedSpeed": "≤60km/h", "tempSpeed": "As posted", "page": 361, "implementation": "Independent Works Crew" },
-      { "id": "WR-011", "title": "Single lane road works off road", "postedSpeed": "30-80km/h", "tempSpeed": "As posted", "page": 362, "implementation": "Independent Works Crew" },
-      { "id": "WR-012", "title": "Dual lane road works off road", "postedSpeed": "30-80km/h", "tempSpeed": "As posted", "page": 363, "implementation": "Independent Works Crew" },
-      { "id": "WR-013", "title": "Single lane road works off road truck symbolics", "postedSpeed": "30-110km/h", "tempSpeed": "As posted", "page": 364, "implementation": "Independent Works Crew" },
-      { "id": "WR-014", "title": "Dual lane road works off road truck symbolics", "postedSpeed": "30-110km/h", "tempSpeed": "As posted", "page": 365, "implementation": "Independent Works Crew" },
-      { "id": "WR-015", "title": "Single lane Roundabout works off road", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 366, "implementation": "TMI with BWTM" },
-      { "id": "WR-016", "title": "Single lane Roundabout works off road", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 367, "implementation": "TMI with BWTM" },
-      { "id": "WR-017", "title": "Dual lane Roundabout works off road", "postedSpeed": "50-110km/h", "tempSpeed": "40km/h", "page": 368, "implementation": "TMI with BWTM" },
-      { "id": "WR-018", "title": "Dual lane Roundabout works off road", "postedSpeed": "70-110km/h", "tempSpeed": "60km/h", "page": 369, "implementation": "TMI with BWTM" }
+      {
+        "id": "WR-001",
+        "title": "Single lane road works off road – Single lane road – Work area within 1.2m",
+        "page": 377,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-002",
+        "title": "Single lane road works off road – Single lane road – Work area between 1.2m and 3.0m",
+        "page": 378,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-003",
+        "title": "Single lane road works off road – Single lane road – Work area greater than 3.0m",
+        "page": 379,
+        "postedSpeed": "90-110km/h",
+        "tempSpeed": "80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-004",
+        "title": "Dual lane road works off road – Double lane road – Work area within 1.2m",
+        "page": 380,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-005",
+        "title": "Dual lane road works off road – Double lane road – Work area between 1.2m and 3.0m",
+        "page": 381,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-006",
+        "title": "Dual lane road works off road – Double lane road – Work area greater than 3.0m",
+        "page": 382,
+        "postedSpeed": "90-110km/h",
+        "tempSpeed": "80km/h",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-007",
+        "title": "Roundabout works off road – On roundabout approach – Work area within 1.2m",
+        "page": 383,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-008",
+        "title": "Roundabout works off road – On roundabout approach – Work area between 1.2m and 3.0m",
+        "page": 384,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-009",
+        "title": "Single lane road works off road – Single lane road – As posted speed zone",
+        "page": 385,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-010",
+        "title": "Dual lane road works off road – Double lane road – As posted speed zone",
+        "page": 386,
+        "postedSpeed": "≤60km/h",
+        "tempSpeed": "As posted",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-011",
+        "title": "Single lane road works off road – Single lane road – As posted speed zone",
+        "page": 387,
+        "postedSpeed": "30-80km/h",
+        "tempSpeed": "As posted",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-012",
+        "title": "Dual lane road works off road – Double lane road – As posted speed zone",
+        "page": 388,
+        "postedSpeed": "30-80km/h",
+        "tempSpeed": "As posted",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-013",
+        "title": "Single lane road works off road truck symbolics – Single lane road – Truck ingress/egress",
+        "page": 389,
+        "postedSpeed": "30-110km/h",
+        "tempSpeed": "As posted",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-014",
+        "title": "Dual lane road works off road truck symbolics – Double lane road – Truck ingress/egress",
+        "page": 390,
+        "postedSpeed": "30-110km/h",
+        "tempSpeed": "As posted",
+        "implementation": "Independent Works Crew",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-015",
+        "title": "Single lane Roundabout works off road – Within roundabout – Work area within 1.2m",
+        "page": 391,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-016",
+        "title": "Single lane Roundabout works off road – Within roundabout – Work area between 1.2m and 3.0m",
+        "page": 392,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-017",
+        "title": "Dual lane Roundabout works off road – Within roundabout – Work area within 1.2m",
+        "page": 393,
+        "postedSpeed": "50-110km/h",
+        "tempSpeed": "40km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      },
+      {
+        "id": "WR-018",
+        "title": "Dual lane Roundabout works off road – Within roundabout – Work area between 1.2m and 3.0m",
+        "page": 394,
+        "postedSpeed": "70-110km/h",
+        "tempSpeed": "60km/h",
+        "implementation": "TMI with BWTM",
+        "drawingDate": "2026 JUL"
+      }
     ]
   }
 ]

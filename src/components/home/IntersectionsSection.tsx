@@ -69,6 +69,9 @@ export function IntersectionsSection({
                     <div>
                       <span className="font-medium">{road.name}</span>
                       <span className="text-xs text-gray-500 ml-2">({road.roadType})</span>
+                      {road.crashes && road.crashes !== 'No Crashes' && (
+                        <span className="block text-xs text-amber-400">⚠️ {road.crashes}</span>
+                      )}
                     </div>
                   </div>
                   <div className="text-right">

@@ -1077,6 +1077,8 @@ The Expanded Library at `/library/expanded` provides access to additional docume
 
 The TMP Documents page at `/library/tmp` provides Traffic Management Plan documents organized by region. Browse available TMPs by selecting a region, then view individual documents with the TMP image viewer. Access it from Settings (☰) → Library → TMP Documents.
 
+The Wheatbelt non-complex TMP is **Rev 7 (July 2026 – July 2027)**: 394 pages and 249 TGS drawings. Rev 7 added the inspection setups (IN-001 to IN-006), traffic management insets (IS-001 to IS-005) and new lane closure, lateral shift, Class 3 mobile, rail approach and short-term low-impact drawings. The TGS tab lists every drawing by series with its posted and temporary speed and implementation level. In the Document Library the TMP is still two downloads (Part 1: pages 1–260, Part 2: pages 261–394) because GitHub limits files to 100 MB; the page viewer and AI Q&A source links load one page at a time.
+
 ### 11.9 MRWA Safety Alerts (Banner Alerts)
 
 Settings (☰) → Library → **MRWA Alerts** lists Main Roads WA safety banner alerts – over 200 incidents from 2022 to 2026.

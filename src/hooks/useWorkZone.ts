@@ -54,6 +54,7 @@ export interface CrossRoad {
   lat: number;
   lon: number;
   distance_m?: number;
+  crashes?: string;
 }
 
 export interface PlacesData {

@@ -110,3 +110,20 @@ COMMON_USAGE_NAME, START_SLK, END_SLK, CWY (Left/Right/Single), START_TRUE_DIST,
 NETWORK_TYPE ('State Road', 'Local Road', 'Miscellaneous Road', 'Proposed Road', 'Crossover',
 'Main Roads Controlled Path'), ROUTE_NE_ID. No RA_NAME. Max 1000 records per query. Used by
 `/api/roads` when gisservices.mainroads.wa.gov.au fails (it stalled in Dec 2026).
+
+## ArcGIS Online intersections layer (fallback for layer 6)
+
+`https://services2.arcgis.com/cHGEnmsJ165IBJRM/ArcGIS/rest/services/Intersection_Roads_Layer_Info/FeatureServer/0`
+– points, WGS 84, 233,260 rows (Wheatbelt 28,929), last edited Oct 2026. One row per road at each
+intersection (a crossroads has two rows with the same INT_NO). Fields: INT_NO, ROAD and INT_ROAD
+(road NAMES in capitals, e.g. 'GREAT EASTERN HWY' – not road numbers), INTERSECTION_DESC
+('GREAT EASTERN HWY & MOORINE ROCK RD'), LATITUDE, LONGITUDE, INTERSECTION_AUTHORITY
+('State : State' / 'State : Local' / 'Local : Local'), LG_NAME, REGION_NAME, REBO_GROUP,
+Crash_Type, Crash_Type_Description. No SLKs (worked out from the road geometry). Max 1000 per query.
+Used by `src/lib/intersections-copy.ts` for `/api/intersections` and `/api/nearest-intersections`
+when gisservices fails.
+
+Also used by `src/lib/traffic-sites.ts`: the offline traffic counts (`public/data/traffic-data.json`)
+have no coordinates, only descriptions like "East of Berry Brow Rd"; each site is placed at the
+intersection of the counted road with that cross road (ROAD = road name, REGION_NAME = region),
+so `/api/traffic` can pick the count closest to the work zone.

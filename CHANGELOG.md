@@ -7,12 +7,78 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [1.45.0] - 2026-12-11
+## [1.48.0] - 2026-12-12
 
 ### Added
 
-- Sign Spacing section in the work zone results – minimum distances for the posted speed on each approach (advance warning signs, temporary speed limit signs with buffers, REDUCE SPEED, PREPARE TO STOP at the control point and before the end of the queue), each linked to its MRWA Code of Practice or AGTTM table
-- Ask about this site – opens the AI Q&A with the road, SLKs, lanes and speeds filled in and sent with the question, with suggested questions
+- Pre-start plan card on the work zone screen – pick where the crew works, normal or overtaking lane and TC spacing; shows worksite speed, possible TMP Rev 7 drawings for a BWTM crew (static, day, PTCDs), TC spacing and hold time checks against the traffic count, what to be prepared for, the RF-046/047 sign load-out for both approaches, and Google Maps links
+- Intersection crash history (Main Roads' online layer) on screen and in the report; the pre-start plan flags casualty crashes near the site and where the road becomes or stops being a dual carriageway
+
+---
+
+## [1.47.0] - 2026-12-12
+
+### Added
+
+- the traffic count used is the site closest to the work zone – each count site is placed at the cross road in its description (e.g. East of Berry Brow Rd) using Main Roads' intersections layer; screen and report show where it was taken, how far away and which direction, with a warning if it is more than 5 km away, 3+ years old or can't be placed
+
+### Fixed
+
+- RF-046/047 sign frames on the TGS screen and in the frame rules now match the TMP Rev 7 drawings (80 | ROAD WORK AHEAD; 60 | ROAD WORK AHEAD | DRIVE SLOWLY on RF-046; lowest speed frame WORKERS symbolic | REDUCE SPEED; PREPARE TO STOP | symbolic control device | DO NOT OVERTAKE) and the MMS code list is corrected
+
+---
+
+## [1.46.2] - 2026-12-12
+
+### Fixed
+
+- with Main Roads' server down, the work zone report used the first traffic count on the road (H005 at Northam showed 16,629 vehicles/day from a Perth site west of Kalamunda Rd) – it now uses a count site in the same shire (H005 SLK 100: Northam, ~6,800/day, 26% heavy) and says how it was matched
+- offline traffic data looked up some highways under the wrong road id (e.g. Great Northern Hwy as H001)
+- an intersection listed only under the work zone's own road name now shows Main Roads' description instead of the road's own name
+
+---
+
+## [1.46.1] - 2026-12-12
+
+### Fixed
+
+- the Road ID list was empty while Main Roads' map server is down – the region's State roads now come from the app's own road data (names, and SLK range within the region)
+- road and region lists wait up to 15 s (was 5 s) so the app's backup sources can answer
+
+---
+
+## [1.46.0] - 2026-12-12
+
+### Added
+
+- work zone intersections (TC zone and signage corridor) and nearby intersections now fall back to Main Roads' online intersections layer when their map server is down – cross road name, State/Local road type, SLK worked out from the road line, and crash history
+
+### Fixed
+
+- intersection lookups no longer wait without a time limit on Main Roads' map server
+
+---
+
+## [1.45.1] - 2026-12-12
+
+### Fixed
+
+- the library's MRWA Code of Practice was labelled May 2025 but the file is the March 2026 edition (checked against the copy from Main Roads) – now labelled March 2026; the Jan 2026 proposed updates are marked superseded
+
+---
+
+## [1.45.0] - 2026-12-12
+
+### Added
+
+- Wheatbelt non-complex TMP Rev 7 (July 2026 – July 2027) replaces Rev 6 – 394 pages, 249 TGS drawings incl. new IN (inspection) and IS (insets) series, in the Expanded Library, Document Library and AI Q&A
+- scripts/build-tmp.py rebuilds the TMP library files from a new revision and reports what changed
+- PDF viewer loads one page at a time for documents split into single-page files (the TMP)
+
+### Fixed
+
+- AI Q&A treated the regional TMP as one project's plan; TGS drawing pages now carry their drawing number and title for search
+- TGS sign spacing table (MMS frame layouts) showed wrong D values – now AGTTM Part 3 Table 2.2 as printed on the TMP drawings
 
 ---
 

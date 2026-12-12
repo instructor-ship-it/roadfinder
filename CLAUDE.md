@@ -55,16 +55,23 @@ changes in plain language, and say clearly when something needs his decision.
 
 - **Library documents:** add the PDF under `public/library/`, add it to `registry.json`, then
   run `python3 scripts/build-library-text.py` so the AI Q&A can search it.
+- **New TMP revision:** `python3 scripts/build-tmp.py --pdf <TMP.pdf> --revision N --effective "Month YYYY" --expiry "Month YYYY"`
+  rebuilds `public/library/mrwa/tmp/` (single pages, previews, catalog, contents, TGS index) and prints
+  what changed against the old TGS index and anything to check. Then split the full PDF into parts
+  under 100 MB (qpdf), update the two `mrwa-tmp-wheatbelt-0922-part*` registry entries (file, pages,
+  `firstPage`, version), check TMP page numbers in `MMS_Frame_Layouts.json` and run
+  `python3 scripts/build-library-text.py`.
 - **Banner alerts:** put PDFs in `data/banner_alerts/inbox/`, run
   `python3 scripts/banner_alerts.py add`, then `review` and set each new alert's
   `tc_relevance` (direct/indirect + subcategory + reasoning) by reading it, then
   `python3 scripts/build-library-text.py --alerts` so the AI Q&A sees the update. Details:
   `.ai-context/banner-alert-workflow.md`.
 - **MRWA / OpenStreetMap data:** `bun run download:all` (see `scripts/README.md`), then
-  `node scripts/build-road-regions.mjs`.
+  `node scripts/build-road-regions.mjs` and `node scripts/build-road-list.mjs` (the road list
+  used when Main Roads' map server is down).
 - **Main Roads map server:** server routes call it through `src/lib/mrwa-arcgis.ts` (time limits,
-  skip-after-failure, fallback to Main Roads' ArcGIS Online copy of the road network, offline files
-  for speed zones/pavement/traffic). Use that module for any new Main Roads query.
+  skip-after-failure, fallback to Main Roads' ArcGIS Online copy of the road network and its
+  online intersections layer (`intersections-copy.ts`), offline files for speed zones/pavement/traffic). Use that module for any new Main Roads query.
 - **AI Q&A accuracy:** questions with known answers are in `src/lib/qa-accuracy-cases.json`.
   `src/lib/qa-accuracy.test.ts` (part of `bun run test`, free) checks the search finds each
   answer page; after changing the search, the prompt or the library, also run the full check

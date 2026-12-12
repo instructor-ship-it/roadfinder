@@ -1,5 +1,6 @@
 'use client';
 
+import { describeCountSite } from '@/lib/count-site';
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { APP_VERSION } from '@/components/SettingsDrawer';
@@ -122,6 +123,7 @@ interface CrossRoad {
   roadType: string;
   googleMapsUrl: string;
   intersectionSlk?: number;
+  crashes?: string;
 }
 
 export interface WorkZoneReportProps {
@@ -407,7 +409,9 @@ export function WorkZoneReport({
         nearbyIntersections.forEach((road) => {
           const slk =
             road.intersectionSlk ?? parseFloat(road.distance) + (result?.work_zone?.start_slk || 0);
-          lines.push(`  • SLK ${slk.toFixed(2)}: ${road.name} (${road.roadType})`);
+          lines.push(
+            `  • SLK ${slk.toFixed(2)}: ${road.name} (${road.roadType})${road.crashes && road.crashes !== 'No Crashes' ? ` – ${road.crashes}` : ''}`
+          );
         });
       }
 
@@ -492,8 +496,10 @@ export function WorkZoneReport({
       lines.push(`  Peak Hour:      ${traffic.peak_hour_volume || 'N/A'} vehicles/hour (both dir)`);
       lines.push(`  Heavy Vehicles: ${traffic.heavy_vehicle_percent}%`);
       lines.push(`  Data Year:      ${traffic.aadt_year}`);
-      if (traffic.distance_to_site !== undefined) {
-        lines.push(`  Count Site:     ${traffic.distance_to_site} km from work zone`);
+      const site = describeCountSite(traffic);
+      if (site) {
+        lines.push(`  Count Site:     ${site.text}`);
+        for (const w of site.warnings) lines.push(`  ⚠️ ${w}`);
       }
       lines.push(`  Source:         ${traffic.source}`);
     } else {
@@ -702,7 +708,9 @@ export function WorkZoneReport({
       crossRoads
         .filter((road) => result && road.name.toLowerCase() !== result.road_name.toLowerCase())
         .forEach((road) => {
-          lines.push(`• ${road.name} (${road.roadType}) - ${road.distance} km from TC start`);
+          lines.push(
+            `• ${road.name} (${road.roadType}) - ${road.distance} km from TC start${road.crashes && road.crashes !== 'No Crashes' ? ` – ${road.crashes}` : ''}`
+          );
         });
       lines.push('');
       lines.push('⚠️ Consider TC coverage for these intersecting roads');
@@ -1569,6 +1577,14 @@ export function WorkZoneReport({
         <div class="stat-value">${traffic.aadt_year}</div>
       </div>
     </div>
+    ${(() => {
+      const site = describeCountSite(traffic);
+      return site
+        ? `<p style="margin-top: 8px; font-size: 11px;">📍 Count site: ${site.text}</p>${site.warnings
+            .map((w) => `<p style="color: #b45309; font-size: 11px;">⚠️ ${w}</p>`)
+            .join('')}`
+        : '';
+    })()}
     <p style="color: #6b7280; margin-top: 8px; font-size: 10px;">Source: ${traffic.source}</p>
     ${
       userTrafficOverride

@@ -68,6 +68,7 @@ export interface CrossRoad {
   roadType: string;
   googleMapsUrl: string;
   intersectionSlk?: number;
+  crashes?: string;
 }
 
 interface WorkZoneResult {
@@ -224,12 +225,13 @@ export function useWorkZoneFetch({
 
   // Fetch traffic data
   const fetchTraffic = useCallback(
-    async (roadId: string, lat?: number, lon?: number) => {
+    async (roadId: string, lat?: number, lon?: number, slk?: number) => {
       try {
         let url = `/api/traffic?road_id=${roadId}`;
         if (lat && lon) {
           url += `&lat=${lat}&lon=${lon}`;
         }
+        if (slk !== undefined && !isNaN(slk)) url += `&slk=${slk}`;
         const response = await fetch(url);
         const data = await response.json();
         if (response.ok) {

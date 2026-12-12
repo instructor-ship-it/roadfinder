@@ -26,7 +26,7 @@ interface UseWorkZoneLookupParams {
   fetchSpeedLimit: (roadId: string, slk: number) => Promise<void>;
   fetchSignageCorridor: (roadId: string, startSlk: number, endSlk?: number) => Promise<void>;
   fetchWeather: (lat: number, lon: number) => Promise<void>;
-  fetchTraffic: (roadId: string, lat: number, lon: number) => Promise<void>;
+  fetchTraffic: (roadId: string, lat: number, lon: number, slk?: number) => Promise<void>;
   fetchPlaces: (lat: number, lon: number) => Promise<void>;
   fetchWarnings: () => Promise<void>;
   fetchCrossRoads: (data: WorkZoneResult) => Promise<void>;
@@ -193,7 +193,13 @@ export function useWorkZoneLookup({
         if (data.midpoint) {
           fetchWeather(data.midpoint.lat, data.midpoint.lon);
           fetchWarnings(); // BOM weather warnings for WA
-          fetchTraffic(roadId, data.midpoint.lat, data.midpoint.lon);
+          {
+            // SLK at the middle of the work zone: picks the count site's shire when the
+            // offline traffic data (which has no site locations) is used
+            const s0 = parseFloat(startSlkVal);
+            const s1 = endSlkValue ? parseFloat(endSlkValue) : s0;
+            fetchTraffic(roadId, data.midpoint.lat, data.midpoint.lon, (s0 + s1) / 2);
+          }
           fetchPlaces(data.midpoint.lat, data.midpoint.lon);
         }
         // Look up user-saved traffic counts for this road near the work zone

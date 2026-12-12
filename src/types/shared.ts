@@ -83,7 +83,16 @@ export interface TrafficData {
   peak_hour_volume_weekday?: number;
   heavy_vehicle_weekday_pct?: number;
   source: string;
-  distance_to_site?: number;
+  distance_to_site?: number | null;
+  /** The count used: where it was taken and how far from the work zone */
+  count_site?: {
+    location: string;
+    year: string;
+    distance_km: number | null;
+    direction: string | null;
+    located: boolean;
+    matched_by: string | null;
+  } | null;
   nearest_sites?: Array<{
     site_no: string;
     location: string;
@@ -570,6 +579,8 @@ export interface CrossRoad {
   roadType: string;
   googleMapsUrl: string;
   intersectionSlk?: number; // SLK of intersection on main road (from MRWA Layer 6)
+  /** Crash history from Main Roads' online intersections layer, e.g. "Casualty Crashes" */
+  crashes?: string;
 }
 
 /**

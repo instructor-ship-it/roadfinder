@@ -24,6 +24,9 @@ export const STATE_ROAD_URL = `${MRWA_LAYERS}/24/query`;
 export const ALL_ROADS_URL = `${MRWA_LAYERS}/17/query`;
 export const ROAD_NETWORK_COPY_URL =
   'https://services2.arcgis.com/cHGEnmsJ165IBJRM/ArcGIS/rest/services/Road_Network_SLK_Search/FeatureServer/0/query';
+/** Main Roads' online (ArcGIS Online) intersections layer – names, authority, crash type, no SLKs */
+export const INTERSECTIONS_COPY_URL =
+  'https://services2.arcgis.com/cHGEnmsJ165IBJRM/ArcGIS/rest/services/Intersection_Roads_Layer_Info/FeatureServer/0/query';
 
 /** How long to skip Main Roads' server after it fails */
 const SKIP_AFTER_FAILURE_MS = 3 * 60 * 1000;
@@ -57,6 +60,15 @@ function withParams(baseUrl: string, params: Record<string, string>): string {
   const url = new URL(baseUrl);
   Object.entries(params).forEach(([key, value]) => url.searchParams.append(key, value));
   return url.toString();
+}
+
+/** Query any ArcGIS layer with a time limit (throws on failure or an ArcGIS error) */
+export async function fetchArcgisJson(
+  baseUrl: string,
+  params: Record<string, string>,
+  timeoutMs = 8000
+): Promise<any> {
+  return fetchJson(withParams(baseUrl, params), timeoutMs);
 }
 
 /**
@@ -96,6 +108,50 @@ function loadRoadRegions(): RoadRegions | null {
     roadRegions = null;
   }
   return roadRegions;
+}
+
+let stateRoadNames: Record<string, string> | null = null;
+
+/** Name of a State road (H…, M…) from data/state-road-names.json, e.g. H005 → Great Eastern Hwy */
+export function stateRoadName(roadId: string): string | null {
+  if (!stateRoadNames) {
+    try {
+      const file = path.join(process.cwd(), 'data', 'state-road-names.json');
+      stateRoadNames = JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+      stateRoadNames = {};
+    }
+  }
+  return stateRoadNames![roadId] || null;
+}
+
+/**
+ * State roads (H…, M…) running through a region, with name and SLK range in that region,
+ * from the offline files data/road-regions.json and data/state-road-names.json
+ * (scripts/build-road-regions.mjs, scripts/build-road-list.mjs). For the road list when
+ * Main Roads' map server is down.
+ */
+export function stateRoadsInRegion(
+  region: string
+): { road_id: string; road_name: string; min_slk: number; max_slk: number; region: string }[] {
+  const data = loadRoadRegions();
+  if (!data) return [];
+  const idx = data.regions.indexOf(region);
+  if (idx < 0) return [];
+  const out = [];
+  for (const [id, ranges] of Object.entries(data.roads)) {
+    if (!/^[HM]/.test(id)) continue;
+    const mine = ranges.filter(([r]) => r === idx);
+    if (!mine.length) continue;
+    out.push({
+      road_id: id,
+      road_name: stateRoadName(id) || id,
+      min_slk: Math.min(...mine.map((m) => m[2])),
+      max_slk: Math.max(...mine.map((m) => m[3])),
+      region,
+    });
+  }
+  return out.sort((a, b) => a.road_id.localeCompare(b.road_id, undefined, { numeric: true }));
 }
 
 /** Region and local government for a road at an SLK (or its first range if no SLK) */

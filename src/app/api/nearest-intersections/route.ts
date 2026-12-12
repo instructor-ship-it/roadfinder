@@ -7,8 +7,9 @@
 
 import { NextResponse } from 'next/server';
 import { MRWA_LAYERS, queryMrwa } from '@/lib/mrwa-arcgis';
+import { queryIntersectionsCopy } from '@/lib/intersections-copy';
 
-// No online copy of this layer exists, so if Main Roads' server is down this fails (quickly)
+// Main Roads' layer 6; if their server is down, their online intersections layer is used
 const INTERSECTIONS_URL = `${MRWA_LAYERS}/6/query`;
 
 interface IntersectionResult {
@@ -70,7 +71,20 @@ export async function GET(request: Request) {
       resultRecordCount: '200',
     });
 
-    const result = await queryMrwa(INTERSECTIONS_URL, Object.fromEntries(params), 6000);
+    let result: any;
+    try {
+      result = await queryMrwa(INTERSECTIONS_URL, Object.fromEntries(params), 6000);
+    } catch {
+      // Main Roads' map server down: same shape from the online layer
+      // (NODE_DESCR = Main Roads' intersection description)
+      const copy = await queryIntersectionsCopy({ minLon, minLat, maxLon, maxLat });
+      result = {
+        features: copy.map((c) => ({
+          attributes: { NODE_DESCR: c.description, NODE_TYPE: c.authority },
+          geometry: { x: c.lon, y: c.lat },
+        })),
+      };
+    }
 
     if (!result.features || result.features.length === 0) {
       return NextResponse.json({

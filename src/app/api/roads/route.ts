@@ -14,7 +14,14 @@ import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { roadIdSchema, regionSchema, slkSchema } from '@/lib/validation';
-import { STATE_ROAD_URL, ALL_ROADS_URL, queryMrwa, queryRoadNetwork } from '@/lib/mrwa-arcgis';
+import {
+  STATE_ROAD_URL,
+  ALL_ROADS_URL,
+  mrwaRecentlyFailed,
+  queryMrwa,
+  queryRoadNetwork,
+  stateRoadsInRegion,
+} from '@/lib/mrwa-arcgis';
 
 const SPEED_ZONE_URL =
   'https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/8/query';
@@ -372,7 +379,24 @@ export async function GET(request: Request) {
         orderByFields: 'ROAD',
       };
 
-      const result = await fetchArcGIS(query);
+      // Main Roads' server known to be down: answer straight from the app's own data
+      if (region && region.trim() !== '' && mrwaRecentlyFailed()) {
+        const roads = stateRoadsInRegion(region.trim());
+        if (roads.length) return NextResponse.json({ roads, source: 'offline' });
+      }
+
+      let result: any;
+      try {
+        result = await fetchArcGIS(query);
+      } catch (e) {
+        // Main Roads' map server down: the online copy has no region field, so use the
+        // app's own road/region data
+        if (region && region.trim() !== '') {
+          const roads = stateRoadsInRegion(region.trim());
+          if (roads.length) return NextResponse.json({ roads, source: 'offline' });
+        }
+        throw e;
+      }
 
       if (!result.features) {
         return NextResponse.json({ error: 'Failed to fetch roads' }, { status: 500 });

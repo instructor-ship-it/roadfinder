@@ -148,6 +148,37 @@ def build_alerts() -> dict | None:
     return {'id': ALERTS_GROUP, 'shortTitle': record['shortTitle'], 'pages': len(entries), 'words': words}
 
 
+def tgs_headings() -> dict[int, str]:
+    """TMP page number → a heading naming the TGS drawing on that page.
+
+    The text of a drawing page is scattered sign labels, so the AI search could not tell
+    which drawing it was. The heading (from catalog.json, built by build-tmp.py) gives the
+    drawing number, title, series, speeds and implementation level.
+    """
+    base = os.path.join(ROOT, 'public', 'library', 'mrwa', 'tmp')
+    try:
+        with open(os.path.join(base, 'catalog.json'), encoding='utf-8') as f:
+            manifest = json.load(f)['manifest']
+        with open(os.path.join(base, 'tgs-index.json'), encoding='utf-8') as f:
+            series = {c['category']: c['categoryName'] for c in json.load(f)}
+    except (FileNotFoundError, KeyError, ValueError):
+        return {}
+    out = {}
+    for m in manifest:
+        if not m.get('drawingId'):
+            continue
+        parts = [f"TGS drawing {m['drawingId']}: {m.get('drawingTitle', '')}"
+                 f" ({series.get(m.get('category'), m.get('category', ''))})"]
+        if m.get('postedSpeed') not in (None, '', '-'):
+            parts.append(f"Posted speed {m['postedSpeed']}")
+        if m.get('tempSpeed') not in (None, '', '-'):
+            parts.append(f"temporary speed {m['tempSpeed']}")
+        if m.get('implementation'):
+            parts.append(f"implementation: {m['implementation']}")
+        out[m['num']] = '. '.join(parts) + '.'
+    return out
+
+
 def write_index(entries: list[dict]) -> None:
     with open(os.path.join(OUT_DIR, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump({'documents': entries}, f, ensure_ascii=False, indent=1)
@@ -176,6 +207,7 @@ def main() -> int:
 
     os.makedirs(OUT_DIR, exist_ok=True)
     index = []
+    headings = tgs_headings()
 
     for doc in registry.get('documents', []):
         file = doc.get('file')
@@ -186,6 +218,12 @@ def main() -> int:
             continue
 
         pages = extract_pages(pdf_path)
+        if doc.get('category') == 'mrwa-tmp' and headings:
+            first = doc.get('firstPage', 1)
+            pages = [
+                f'{headings[first + i]}\n{text}' if first + i in headings and text else text
+                for i, text in enumerate(pages)
+            ]
         kept = [
             {'page': i + 1, 'text': text}
             for i, text in enumerate(pages)
