@@ -94,12 +94,19 @@ export async function POST(request: Request) {
       model: requestedModel,
       messages,
       docIds,
+      siteContext: rawSite,
     } = body as {
       apiKey?: string;
       model?: string;
       messages?: ClaudeMessage[];
       docIds?: string[];
+      /** "Ask about this site": road, SLKs, speeds etc. from the work zone report */
+      siteContext?: string;
     };
+    // Site details help Claude pick the right table rows; they are not used for the search,
+    // where a road name would only add noise
+    const siteContext =
+      typeof rawSite === 'string' ? rawSite.replace(/\s+/g, ' ').trim().slice(0, 600) : '';
 
     if (!Array.isArray(messages) || messages.length === 0) {
       return NextResponse.json(
@@ -159,7 +166,11 @@ export async function POST(request: Request) {
 
     const userTurn: ClaudeMessage = {
       role: 'user',
-      content: `Document excerpts:\n\n${excerpts}\n\n===\n\nQuestion: ${question}`,
+      content: `Document excerpts:\n\n${excerpts}\n\n===\n\n${
+        siteContext
+          ? `The question is about this site (from the app's work zone report): ${siteContext}\nUse these details to pick the right figures (e.g. the row for this speed), and say which you used.\n\n`
+          : ''
+      }Question: ${question}`,
     };
     // Earlier turns of the conversation (must start with a user turn)
     const priorTurns = history.slice(0, lastUserIdx);

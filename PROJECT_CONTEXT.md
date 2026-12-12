@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.48.0
+> **Current Version:** 1.49.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,14 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.48.0 (Current) - Pre-start plan
+### 1.49.0 (Current) - Sign spacing and Ask about this site
+
+- Sign Spacing section in the work zone results – minimum distances for the posted speed on each approach (advance warning signs, temporary speed limit signs with buffers, REDUCE SPEED, PREPARE TO STOP at the control point and before the end of the queue), each linked to its MRWA Code of Practice (March 2026) or AGTTM table
+- Ask about this site – opens the AI Q&A with the road, SLKs, lanes and speeds filled in and sent with the question, with suggested questions
+
+Technical detail: tables in `src/lib/sign-spacing.ts` were read from page images of the library Code of Practice file (which is the March 2026 edition – Table 4 p45, 6 p61, 10 p66, 12 p68) and AGTTM Part 3 Table 2.2. `siteContext` (max 600 chars, `src/lib/site-context.ts`) goes to the Claude prompt only, not the search. Note: `max-hold-time.ts` keeps PREPARE TO STOP at a fixed 100 m (John's standard on 110 km/h roads), while Table 10 gives the minimum (e.g. 45 m at 60 km/h); the Sign Spacing section shows the Table 10 minimum.
+
+### 1.48.0 - Pre-start plan
 
 - Pre-start plan card on the work zone screen – pick where the crew works, normal or overtaking lane and TC spacing; shows worksite speed, possible TMP Rev 7 drawings for a BWTM crew (static, day, PTCDs), TC spacing and hold time checks against the traffic count, what to be prepared for, the RF-046/047 sign load-out for both approaches, and Google Maps links
 - Intersection crash history (Main Roads' online layer) on screen and in the report; the pre-start plan flags casualty crashes near the site and where the road becomes or stops being a dual carriageway

@@ -163,6 +163,8 @@ export default function UserManualPage() {
           <li>Road Width Breakdown (shoulders, lanes, total width)</li>
           <li>Pre-start plan – choose where the crew will work (near the centre line, near the fog line or off road), normal or overtaking lane and the distance between TCs: shows the worksite speed, the possible Wheatbelt TMP drawings for a BWTM crew, checks the TC spacing and hold time against the traffic count, lists what to be prepared for (end of queue protection, intersections, old or distant counts) and the sign load-out for RF-046/047, with Google Maps links to check driveways and barriers</li>
           <li>Traffic Volume (AADT, peak hour, heavy vehicles) – with where the count was taken and how far it is from the work zone; a warning shows if the count is more than 5 km away, 3 or more years old, or its location is unknown (then do an on-site count with the Traffic Counter)</li>
+          <li>Sign Spacing (distances for the posted speed: advance warning signs, temporary speed limit signs, REDUCE SPEED, PREPARE TO STOP – each linked to its MRWA Code of Practice or AGTTM table)</li>
+          <li>🤖 Ask about this site – opens the AI Q&amp;A with the road, SLKs, lanes and speeds filled in, with suggested questions</li>
           <li>Signage Corridor (intersections, signs within ±700m)</li>
           <li>TC Positions (±100m from work zone)</li>
           <li>Weather (when online)</li>

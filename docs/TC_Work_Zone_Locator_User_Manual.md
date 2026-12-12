@@ -284,6 +284,22 @@ Tap "Find by GPS Location" to auto-fill the road and SLK based on your current p
 - Lane count and road width
 - Navigation buttons (Maps, Street View, Track)
 
+**Sign Spacing:**
+
+Minimum distances for the posted speed on each approach (True Left / True Right), each with a link that opens the table it comes from:
+
+- Advance warning signs – AGTTM Part 3 Table 2.2 (same in the Nov 2025 update)
+- Temporary speed limit signs for each lower speed, including 80/60 km/h buffers – MRWA CoP Table 6
+- REDUCE SPEED sign, when reducing by 30 km/h or more from over 60 km/h – MRWA CoP Table 4
+- PREPARE TO STOP / Traffic Controller sign before STOP HERE (at the 60 km/h required past a TC) – MRWA CoP Table 10
+- PREPARE TO STOP before the end of the queue – MRWA CoP Table 12
+
+These are minimums for a typical site. The job's TGS/TMP takes precedence, and within 200 m after a speed change use the higher speed (AGTTM Part 3 Figure 2.2).
+
+**🤖 Ask about this site:**
+
+Opens the AI Q&A with the site's details (road, SLKs, road type, carriageway, lanes, posted speeds) shown at the top and sent with your question, so the answer uses the right figures for this site. Pick a suggested question or type your own; tap ✕ to ask without the site details.
+
 **Lane Direction Diagram:**
 
 Visual diagram showing lane allocation with arrows:
