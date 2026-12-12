@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.45.1] - 2026-12-12
+
+### Fixed
+
+- the library's MRWA Code of Practice was labelled May 2025 but the file is the March 2026 edition (checked against the copy from Main Roads) – now labelled March 2026; the Jan 2026 proposed updates are marked superseded
+
+---
+
+## [1.45.0] - 2026-12-12
+
+### Added
+
+- Wheatbelt non-complex TMP Rev 7 (July 2026 – July 2027) replaces Rev 6 – 394 pages, 249 TGS drawings incl. new IN (inspection) and IS (insets) series, in the Expanded Library, Document Library and AI Q&A
+- scripts/build-tmp.py rebuilds the TMP library files from a new revision and reports what changed
+- PDF viewer loads one page at a time for documents split into single-page files (the TMP)
+
+### Fixed
+
+- AI Q&A treated the regional TMP as one project's plan; TGS drawing pages now carry their drawing number and title for search
+- TGS sign spacing table (MMS frame layouts) showed wrong D values – now AGTTM Part 3 Table 2.2 as printed on the TMP drawings
+
+---
+
 ## [1.44.5] - 2026-12-11
 
 ### Changed

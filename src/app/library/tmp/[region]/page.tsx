@@ -22,7 +22,7 @@ const regionLabels: Record<string, string> = {
 export default function TmpRegionPage() {
   const params = useParams();
   const region = params.region as string;
-  
+
   const [tmps, setTmps] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -35,16 +35,19 @@ export default function TmpRegionPage() {
           const response = await fetch('/library/mrwa/tmp/catalog.json');
           if (response.ok) {
             const data = await response.json();
-            setTmps([{
-              id: 'tmp-0922-01531-rev6',
-              title: data.document.title,
-              subtitle: data.document.subtitle,
-              revision: data.document.revision,
-              pages: data.document.pages_total,
-              tgsCount: data.document.tgs_count,
-              effective: data.document.effective_date,
-              expiry: data.document.expiry_date,
-            }]);
+            setTmps([
+              {
+                // e.g. 'tmp-0922-01531-rev7' – taken from the catalogue so a new revision needs no code change
+                id: String(data.document.id).replace(/^mrwa-/, ''),
+                title: data.document.title,
+                subtitle: data.document.subtitle,
+                revision: data.document.revision,
+                pages: data.document.pages_total,
+                tgsCount: data.document.tgs_count,
+                effective: data.document.effective_date,
+                expiry: data.document.expiry_date,
+              },
+            ]);
           }
         }
       } catch (error) {
@@ -89,9 +92,7 @@ export default function TmpRegionPage() {
               </Button>
             </Link>
           </div>
-          <h1 className="text-2xl font-bold">
-            🛣️ {regionLabels[region] || region} TMPs
-          </h1>
+          <h1 className="text-2xl font-bold">🛣️ {regionLabels[region] || region} TMPs</h1>
           <p className="text-gray-400 mt-1">
             Traffic Management Plans for the {regionLabels[region] || region} region
           </p>
@@ -126,12 +127,12 @@ export default function TmpRegionPage() {
                           <span>📋 Revision {tmp.revision}</span>
                           <span>📄 {tmp.pages} pages</span>
                           <span>🚧 {tmp.tgsCount} TGS diagrams</span>
-                          <span>📅 {tmp.effective} - {tmp.expiry}</span>
+                          <span>
+                            📅 {tmp.effective} - {tmp.expiry}
+                          </span>
                         </div>
                       </div>
-                      <div className="text-blue-400 text-sm">
-                        View →
-                      </div>
+                      <div className="text-blue-400 text-sm">View →</div>
                     </div>
                   </CardContent>
                 </Card>

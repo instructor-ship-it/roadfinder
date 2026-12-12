@@ -55,6 +55,12 @@ changes in plain language, and say clearly when something needs his decision.
 
 - **Library documents:** add the PDF under `public/library/`, add it to `registry.json`, then
   run `python3 scripts/build-library-text.py` so the AI Q&A can search it.
+- **New TMP revision:** `python3 scripts/build-tmp.py --pdf <TMP.pdf> --revision N --effective "Month YYYY" --expiry "Month YYYY"`
+  rebuilds `public/library/mrwa/tmp/` (single pages, previews, catalog, contents, TGS index) and prints
+  what changed against the old TGS index and anything to check. Then split the full PDF into parts
+  under 100 MB (qpdf), update the two `mrwa-tmp-wheatbelt-0922-part*` registry entries (file, pages,
+  `firstPage`, version), check TMP page numbers in `MMS_Frame_Layouts.json` and run
+  `python3 scripts/build-library-text.py`.
 - **Banner alerts:** put PDFs in `data/banner_alerts/inbox/`, run
   `python3 scripts/banner_alerts.py add`, then `review` and set each new alert's
   `tc_relevance` (direct/indirect + subcategory + reasoning) by reading it, then

@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.44.5
+> **Current Version:** 1.45.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,29 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.44.5 (Current) - Live lookups keep working when Main Roads' map server is down
+### 1.45.1 (Current) - Code of Practice labelled March 2026
+
+- the library's MRWA Code of Practice was labelled May 2025 but the file is the March 2026 edition (checked against the copy from Main Roads) – now labelled March 2026; the Jan 2026 proposed updates are marked superseded
+
+### 1.45.0 - Wheatbelt TMP Rev 7
+
+- Wheatbelt non-complex TMP Rev 7 (July 2026 – July 2027) replaces Rev 6 – 394 pages, 249 TGS drawings incl. new IN (inspection) and IS (insets) series, in the Expanded Library, Document Library and AI Q&A
+- scripts/build-tmp.py rebuilds the TMP library files from a new revision and reports what changed
+- PDF viewer loads one page at a time for documents split into single-page files (the TMP)
+- AI Q&A treated the regional TMP as one project's plan; TGS drawing pages now carry their drawing number and title for search
+- TGS sign spacing table (MMS frame layouts) showed wrong D values – now AGTTM Part 3 Table 2.2 as printed on the TMP drawings
+
+Technical detail:
+
+- `public/library/mrwa/tmp/`: 394 single-page PDFs (`pages/`), webp previews (`preview/`), `catalog.json` (id `mrwa-tmp-0922-01531-rev7`), `toc.json` (sections + appendices A–F from the contents pages), `index.json`, `tgs-index.json` (15 series incl. IN, IS). Full PDF recompressed with qpdf (128 → 105 MB) and split into part 1 (pages 1–260, 50 MB) and part 2 (261–394, 55 MB). Rev 6 files removed.
+- `scripts/build-tmp.py`: drawing number/title from each title block (pdftotext -bbox), speeds and implementation from the section 7.1 register, guide/emergency names from tables 45/46; checks unique drawing numbers and reports register entries without a drawing (Rev 7: LS-011).
+- Registry entries keep their ids (`mrwa-tmp-wheatbelt-0922-part1/2`) and add `pageFiles` + `firstPage`; the viewer (`/library/viewer/[docId]/[pageNum]`) loads `src/lib/page-files.ts` → one page. Saved Q&A links to Rev 6 part 2 pages now point at different Rev 7 pages.
+- `build-library-text.py` prefixes each TGS drawing page with "TGS drawing XX-000: title (series). Posted speed … implementation …". TMP weight in `library-search.ts` 0.5 → 0.8; chat prompt describes the generic regional TMP. 3 new accuracy cases (tmp-*).
+- `MMS_Frame_Layouts.json` (docs + public): RF-046/047 TMP pages 312/313 → 335/336; spacingTable corrected.
+- Rev 6 → 7: added IN-001–006, IS-001–005, LC-034–039, LS-020, MS3-016, RA-021–026, STLI-030/031; LS-011 removed (still listed in the register); RF-024/025 implementation TMI with BWTM → TMI with 3 Months Experience. TMP quirks: register lists IS-001 twice (no IS-002), RF-046 register says 70–110 km/h but the drawing says 50–110, MS2-010 title block reads MS2-0010.
+- Not yet updated: `public/data/swms-data.json` cites "TMP Rev.6" risk register items; all 19 hazards are still in Rev 7 but some control wording differs.
+
+### 1.44.5 - Live lookups keep working when Main Roads' map server is down
 
 - GPS "Get My Location" road lookup now falls back to Main Roads' ArcGIS Online copy of the road network (region and shire filled in from the app's road data)
 - work zone speed limits fall back to the app's speed zone data instead of showing Unknown

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { singlePageFile } from '@/lib/page-files';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
@@ -28,6 +29,13 @@ interface RegistryDocument {
   file?: string;
   url?: string;
   pages?: number;
+  /**
+   * One PDF per page, e.g. "/library/mrwa/tmp/pages/page-{nnn}.pdf" ({nnn} = page number with 3
+   * digits). The viewer then loads only the page shown instead of the whole document – the
+   * TMP is over 100 MB. firstPage is where this document starts in that numbering (TMP part 2).
+   */
+  pageFiles?: string;
+  firstPage?: number;
 }
 
 interface Registry {
@@ -160,6 +168,11 @@ export default function PdfViewer() {
   const getPdfUrl = (): string | null => {
     if (!document) return null;
 
+    // Documents split into single-page PDFs: load just this page
+    if (document.pageFiles) {
+      return singlePageFile(document.pageFiles, pageNum, document.firstPage);
+    }
+
     // Local files are served directly
     if (document.file) {
       return document.file;
@@ -183,7 +196,8 @@ export default function PdfViewer() {
 
   // Handle document load success
   const onDocumentLoadSuccess = ({ numPages }: { numPages: number }) => {
-    setNumPages(numPages);
+    // A single-page file always has 1 page – the document's page count is in the registry
+    setNumPages(document?.pageFiles ? document.pages || 1 : numPages);
     setLoading(false);
   };
 
@@ -607,7 +621,7 @@ export default function PdfViewer() {
               }
             >
               <Page
-                pageNumber={pageNum}
+                pageNumber={document?.pageFiles ? 1 : pageNum}
                 renderTextLayer={false}
                 renderAnnotationLayer={false}
                 onRenderSuccess={onPageRenderSuccess}

@@ -1,6 +1,6 @@
 {
   "title": "Non-Complex Traffic Management Arrangements - Wheatbelt Region (Part 1)",
-  "abstract": "Pre-approved traffic guidance schemes (TGS) for non-complex traffic management arrangements on state roads in the Wheatbelt region of Western Australia. This document provides standardized TGS diagrams organized into six categories: Setup and Guidance (IW), Lane Closures (LC), Lateral Shifts (LS), Reversible Flow (RF), Emergency Setups (EW), and Aftercare (AC). Each diagram includes speed zone requirements, signage schedules, and implementation notes specifically adapted for rural road environments.",
+  "abstract": "This Traffic Management Plan (Rev 7, July 2026 to July 2027) provides Main Roads' generic, pre-approved traffic guidance schemes for non-complex traffic management on state roads in the Wheatbelt region of Western Australia. It is used by accredited traffic management personnel within the limits set by each drawing's implementation level (Independent Works Crew, TMI with 3 Months Experience, TMI with BWTM, or Additional Planning & Approvals).\n\nPart 1 holds the plan itself – scope, risk register, traffic assessment, road users, night works, shadow vehicles, temporary traffic management requirements, safety plan, implementation (including the approved TGS register in section 7.1), emergency arrangements, monitoring and approvals – then the appendices (notification of road works, variation to standards, record forms, the TGS selection checklist) and the drawings from page 146: setup and guidance drawings (IW), traffic management insets (IS), end-of-queue guidance (RF-022/023/044), emergency setups (EW), aftercare (AC), inspection setups (IN), lane closures (LC), lateral shifts (LS) and the first Class 2 mobile scenarios (MS2).\n\nRev 7 (June 2026) was a major update to match the latest MRWA Code of Practice and added inspection setups, traffic management insets and new lane closure, lateral shift, rail approach and short-term low-impact drawings.",
   "keywords": [
     "traffic management plan",
     "MRWA",
@@ -65,7 +65,7 @@
     {
       "sectionNumber": "2.5",
       "sectionTitle": "Project Representatives",
-      "page": 14
+      "page": 15
     },
     {
       "sectionNumber": "3",
@@ -85,563 +85,303 @@
     {
       "sectionNumber": "3.3",
       "sectionTitle": "Site-Specific Risk Register",
-      "page": 44
-    },
-    {
-      "sectionNumber": "3.3.1",
-      "sectionTitle": "Risk Considerations",
-      "page": 44
+      "page": 46
     },
     {
       "sectionNumber": "4",
       "sectionTitle": "Traffic Management Planning and Assessment",
-      "page": 47
+      "page": 49
     },
     {
       "sectionNumber": "4.1",
       "sectionTitle": "Traffic Assessment and Analysis",
-      "page": 47
-    },
-    {
-      "sectionNumber": "4.1.1",
-      "sectionTitle": "Traffic and Speed Data",
-      "page": 47
-    },
-    {
-      "sectionNumber": "4.1.2",
-      "sectionTitle": "Traffic Flow Analysis",
-      "page": 47
-    },
-    {
-      "sectionNumber": "4.1.3",
-      "sectionTitle": "Temporary Speed Zones",
       "page": 49
-    },
-    {
-      "sectionNumber": "4.1.4",
-      "sectionTitle": "Existing Traffic signals",
-      "page": 49
-    },
-    {
-      "sectionNumber": "4.1.5",
-      "sectionTitle": "Impact on Adjoining Road Network",
-      "page": 49
-    },
-    {
-      "sectionNumber": "4.1.6",
-      "sectionTitle": "End of Queue Treatment",
-      "page": 50
-    },
-    {
-      "sectionNumber": "4.1.7",
-      "sectionTitle": "Portable Traffic Control Devices",
-      "page": 51
-    },
-    {
-      "sectionNumber": "4.1.8",
-      "sectionTitle": "Speed Management",
-      "page": 51
-    },
-    {
-      "sectionNumber": "4.1.9",
-      "sectionTitle": "Excavations or Above Ground Hazards",
-      "page": 52
     },
     {
       "sectionNumber": "4.2",
       "sectionTitle": "Road Users",
-      "page": 53
-    },
-    {
-      "sectionNumber": "4.2.1",
-      "sectionTitle": "Pedestrians",
-      "page": 53
-    },
-    {
-      "sectionNumber": "4.2.2",
-      "sectionTitle": "Cyclists",
-      "page": 53
-    },
-    {
-      "sectionNumber": "4.2.3",
-      "sectionTitle": "Public Transport",
-      "page": 54
-    },
-    {
-      "sectionNumber": "4.2.4",
-      "sectionTitle": "Heavy and Oversized Vehicles and Loads",
-      "page": 54
-    },
-    {
-      "sectionNumber": "4.2.5",
-      "sectionTitle": "Existing Parking Facilities",
-      "page": 54
-    },
-    {
-      "sectionNumber": "4.2.6",
-      "sectionTitle": "Access to Adjoining Properties/Business",
-      "page": 54
-    },
-    {
-      "sectionNumber": "4.2.7",
-      "sectionTitle": "Rail Crossings",
       "page": 55
-    },
-    {
-      "sectionNumber": "4.2.8",
-      "sectionTitle": "School Crossings",
-      "page": 55
-    },
-    {
-      "sectionNumber": "4.2.9",
-      "sectionTitle": "Special Events and Other Works",
-      "page": 55
-    },
-    {
-      "sectionNumber": "4.2.10",
-      "sectionTitle": "Emergency Vehicle Access",
-      "page": 56
     },
     {
       "sectionNumber": "4.3",
-      "sectionTitle": "Night Works Provisions",
-      "page": 56
+      "sectionTitle": "Night Time Provisions",
+      "page": 59
     },
     {
       "sectionNumber": "4.4",
       "sectionTitle": "Road Safety Barriers",
-      "page": 56
+      "page": 60
     },
     {
       "sectionNumber": "4.5",
       "sectionTitle": "Shadow Vehicles",
-      "page": 56
-    },
-    {
-      "sectionNumber": "4.5.1",
-      "sectionTitle": "Truck Mounted Attenuators",
-      "page": 58
+      "page": 60
     },
     {
       "sectionNumber": "4.6",
       "sectionTitle": "Consultation and Communication/Notification",
-      "page": 60
-    },
-    {
-      "sectionNumber": "4.6.1",
-      "sectionTitle": "Other Agencies",
-      "page": 60
-    },
-    {
-      "sectionNumber": "4.6.2",
-      "sectionTitle": "Public",
-      "page": 60
+      "page": 63
     },
     {
       "sectionNumber": "4.7",
-      "sectionTitle": "Temporary Pavement Markings",
-      "page": 60
-    },
-    {
-      "sectionNumber": "4.8",
       "sectionTitle": "Temporary Traffic Management Requirements",
-      "page": 62
-    },
-    {
-      "sectionNumber": "4.8.1",
-      "sectionTitle": "Short Term Low Impact Setups",
-      "page": 62
-    },
-    {
-      "sectionNumber": "4.8.2",
-      "sectionTitle": "Class 2 Mobile Convoys",
-      "page": 74
-    },
-    {
-      "sectionNumber": "4.8.3",
-      "sectionTitle": "Class 3 Mobile Convoys",
-      "page": 76
+      "page": 64
     },
     {
       "sectionNumber": "5",
       "sectionTitle": "Site Assessment",
-      "page": 79
+      "page": 81
     },
     {
       "sectionNumber": "5.1",
       "sectionTitle": "Provision to Address Environmental Conditions",
-      "page": 79
-    },
-    {
-      "sectionNumber": "5.1.2",
-      "sectionTitle": "Sun Glare",
-      "page": 79
-    },
-    {
-      "sectionNumber": "5.1.3",
-      "sectionTitle": "Fog/Dust/Smoke",
-      "page": 80
-    },
-    {
-      "sectionNumber": "5.1.4",
-      "sectionTitle": "Road Geometry, Terrain, Vegetation and Structures",
-      "page": 80
+      "page": 81
     },
     {
       "sectionNumber": "5.2",
       "sectionTitle": "Existing Traffic and Advertising Signage",
-      "page": 80
+      "page": 82
     },
     {
       "sectionNumber": "6",
       "sectionTitle": "Safety Plan",
-      "page": 81
+      "page": 83
     },
     {
       "sectionNumber": "6.1",
-      "sectionTitle": "Occupational Safety and Health",
-      "page": 81
+      "sectionTitle": "Work health and safety",
+      "page": 83
     },
     {
       "sectionNumber": "6.2",
       "sectionTitle": "Roles and Responsibilities",
-      "page": 81
-    },
-    {
-      "sectionNumber": "6.2.1",
-      "sectionTitle": "Responsibilities",
-      "page": 81
-    },
-    {
-      "sectionNumber": "6.2.2",
-      "sectionTitle": "Roles",
-      "page": 82
+      "page": 83
     },
     {
       "sectionNumber": "6.3",
       "sectionTitle": "Personal Protective Equipment",
-      "page": 85
+      "page": 87
     },
     {
       "sectionNumber": "6.4",
       "sectionTitle": "Plant and Equipment",
-      "page": 85
+      "page": 87
     },
     {
       "sectionNumber": "6.5",
       "sectionTitle": "Trip Hazards",
-      "page": 86
+      "page": 88
     },
     {
       "sectionNumber": "7",
       "sectionTitle": "Implementation",
-      "page": 87
+      "page": 89
     },
     {
       "sectionNumber": "7.1",
       "sectionTitle": "Traffic Guidance Schemes",
-      "page": 87
-    },
-    {
-      "sectionNumber": "7.1.1",
-      "sectionTitle": "Independent Works Crew",
-      "page": 88
-    },
-    {
-      "sectionNumber": "7.1.2",
-      "sectionTitle": "TMI with BWTM",
-      "page": 88
-    },
-    {
-      "sectionNumber": "7.1.3",
-      "sectionTitle": "TMI with 3 Months Experience",
-      "page": 88
-    },
-    {
-      "sectionNumber": "7.1.4",
-      "sectionTitle": "Additional Planning & Approvals",
-      "page": 88
-    },
-    {
-      "sectionNumber": "7.1.5",
-      "sectionTitle": "Setup and Guidance Drawings",
-      "page": 88
-    },
-    {
-      "sectionNumber": "7.1.6",
-      "sectionTitle": "Traffic Management Setups to be used in Emergency Scenarios Only",
       "page": 89
-    },
-    {
-      "sectionNumber": "7.1.7",
-      "sectionTitle": "Non-Complex Drawings List",
-      "page": 90
     },
     {
       "sectionNumber": "7.2",
       "sectionTitle": "Sequence and Staging",
-      "page": 98
-    },
-    {
-      "sectionNumber": "7.2.1",
-      "sectionTitle": "Traffic Guidance Schemes Installation General",
-      "page": 98
-    },
-    {
-      "sectionNumber": "7.2.2",
-      "sectionTitle": "Typical Installation Principles",
-      "page": 98
-    },
-    {
-      "sectionNumber": "7.2.3",
-      "sectionTitle": "Installation Process",
-      "page": 99
-    },
-    {
-      "sectionNumber": "7.2.4",
-      "sectionTitle": "Placement of Signs and Devices",
-      "page": 99
-    },
-    {
-      "sectionNumber": "7.2.5",
-      "sectionTitle": "Traffic Guidance Schemes Removal General",
-      "page": 100
-    },
-    {
-      "sectionNumber": "7.2.6",
-      "sectionTitle": "Typical Removal Principles",
-      "page": 100
-    },
-    {
-      "sectionNumber": "7.2.7",
-      "sectionTitle": "Removal Process",
-      "page": 101
-    },
-    {
-      "sectionNumber": "7.2.8",
-      "sectionTitle": "Removal Order for Signs and Devices",
       "page": 101
     },
     {
       "sectionNumber": "7.3",
       "sectionTitle": "Traffic Control Devices",
-      "page": 101
-    },
-    {
-      "sectionNumber": "7.3.1",
-      "sectionTitle": "Requirements for Signs",
-      "page": 101
-    },
-    {
-      "sectionNumber": "7.3.2",
-      "sectionTitle": "Tolerances on Positioning of Signs and Devices",
-      "page": 103
-    },
-    {
-      "sectionNumber": "7.3.3",
-      "sectionTitle": "Flashing Arrow Signs",
-      "page": 103
-    },
-    {
-      "sectionNumber": "7.3.4",
-      "sectionTitle": "Delineation and Edge Clearance",
       "page": 104
-    },
-    {
-      "sectionNumber": "7.3.5",
-      "sectionTitle": "Variable Message Signs",
-      "page": 105
     },
     {
       "sectionNumber": "7.4",
       "sectionTitle": "Site Access for Works Vehicles",
-      "page": 106
+      "page": 110
     },
     {
       "sectionNumber": "7.5",
       "sectionTitle": "Communicating Traffic Management Plan Requirements",
-      "page": 107
+      "page": 111
     },
     {
       "sectionNumber": "8",
       "sectionTitle": "Emergency Arrangements and Contingencies",
-      "page": 108
+      "page": 113
     },
     {
       "sectionNumber": "8.1",
       "sectionTitle": "Traffic Incident Procedures",
-      "page": 108
-    },
-    {
-      "sectionNumber": "8.1.1",
-      "sectionTitle": "Serious Injury or Fatality",
-      "page": 108
-    },
-    {
-      "sectionNumber": "8.1.2",
-      "sectionTitle": "Minor Incident or Vehicle Break Down within Site",
-      "page": 108
+      "page": 113
     },
     {
       "sectionNumber": "8.2",
       "sectionTitle": "Emergency Services",
-      "page": 109
+      "page": 114
     },
     {
       "sectionNumber": "8.3",
       "sectionTitle": "Dangerous Goods",
-      "page": 109
+      "page": 114
     },
     {
       "sectionNumber": "8.4",
       "sectionTitle": "Damage to Services",
-      "page": 109
+      "page": 114
     },
     {
       "sectionNumber": "8.5",
       "sectionTitle": "Failure of Services",
-      "page": 109
-    },
-    {
-      "sectionNumber": "8.5.1",
-      "sectionTitle": "Failure of Traffic Signals",
-      "page": 109
-    },
-    {
-      "sectionNumber": "8.5.2",
-      "sectionTitle": "Failure of Street Lighting",
-      "page": 109
-    },
-    {
-      "sectionNumber": "8.5.3",
-      "sectionTitle": "Failure of Power",
-      "page": 109
+      "page": 114
     },
     {
       "sectionNumber": "8.6",
       "sectionTitle": "Emergency Contacts",
-      "page": 110
+      "page": 115
     },
     {
       "sectionNumber": "9",
       "sectionTitle": "Monitoring and Measurement",
-      "page": 111
+      "page": 116
     },
     {
       "sectionNumber": "9.1",
       "sectionTitle": "Daily Inspections",
-      "page": 111
-    },
-    {
-      "sectionNumber": "9.1.1",
-      "sectionTitle": "Before works start",
-      "page": 111
-    },
-    {
-      "sectionNumber": "9.1.2",
-      "sectionTitle": "During work hours",
-      "page": 112
-    },
-    {
-      "sectionNumber": "9.1.3",
-      "sectionTitle": "Closing down each day",
-      "page": 112
-    },
-    {
-      "sectionNumber": "9.1.4",
-      "sectionTitle": "After hours",
-      "page": 112
+      "page": 116
     },
     {
       "sectionNumber": "9.2",
       "sectionTitle": "Traffic Management Plan Audits and Inspections",
-      "page": 112
+      "page": 117
     },
     {
       "sectionNumber": "9.3",
       "sectionTitle": "Records",
-      "page": 113
+      "page": 118
     },
     {
       "sectionNumber": "9.4",
       "sectionTitle": "Public Feedback",
-      "page": 113
+      "page": 118
     },
     {
       "sectionNumber": "10",
       "sectionTitle": "Management Review and Approvals",
-      "page": 114
+      "page": 119
     },
     {
       "sectionNumber": "10.1",
       "sectionTitle": "Traffic Management Plan Review and Improvement",
-      "page": 114
+      "page": 119
     },
     {
       "sectionNumber": "10.2",
       "sectionTitle": "Variations",
-      "page": 114
+      "page": 119
     },
     {
       "sectionNumber": "10.3",
       "sectionTitle": "Approvals, Authorisations and Permits",
-      "page": 114
+      "page": 119
     },
     {
       "sectionNumber": "A",
       "sectionTitle": "Appendix A - Notification of Road Works",
-      "page": 115
+      "page": 120
     },
     {
       "sectionNumber": "B",
       "sectionTitle": "Appendix B - Variation to Standards Form",
-      "page": 118
+      "page": 123
     },
     {
       "sectionNumber": "B.1",
       "sectionTitle": "Variation to the Standard Template",
-      "page": 118
+      "page": 123
     },
     {
       "sectionNumber": "B.2",
       "sectionTitle": "Generic TGS Variations to the Standards",
-      "page": 121
+      "page": 126
     },
     {
       "sectionNumber": "C",
       "sectionTitle": "Appendix C - Sample Records Forms",
-      "page": 125
+      "page": 131
     },
     {
       "sectionNumber": "C.1",
       "sectionTitle": "Incident Report Form",
-      "page": 129
-    },
-    {
-      "sectionNumber": "C.2",
-      "sectionTitle": "Onsite Traffic Guidance Scheme Selection Checklist",
-      "page": 132
+      "page": 135
     },
     {
       "sectionNumber": "D",
       "sectionTitle": "Appendix D - Traffic Analysis and Volume Count",
-      "page": 137
-    },
-    {
-      "sectionNumber": "E",
-      "sectionTitle": "Appendix E - Roadway Access Authorisation Permit",
       "page": 138
     },
     {
-      "sectionNumber": "F",
-      "sectionTitle": "Appendix F - Generic Traffic Guidance Scheme (TGS Diagrams)",
+      "sectionNumber": "E",
+      "sectionTitle": "Appendix E - Roadway Access Authorisation Permit and Stakeholder Consultation Evidence",
       "page": 139
+    },
+    {
+      "sectionNumber": "F",
+      "sectionTitle": "Appendix F - Generic Traffic Guidance Scheme",
+      "page": 140
+    },
+    {
+      "sectionNumber": "F.1",
+      "sectionTitle": "Non-Complex Traffic Guidance Scheme Selection Checklist",
+      "page": 140
+    },
+    {
+      "sectionNumber": "TGS IW",
+      "sectionTitle": "Setup and Guidance Drawings (IW-001 – IW-009)",
+      "page": 146
+    },
+    {
+      "sectionNumber": "TGS IS",
+      "sectionTitle": "Traffic Management Insets (IS-001 – IS-005)",
+      "page": 157
+    },
+    {
+      "sectionNumber": "TGS RF-Guide",
+      "sectionTitle": "End of Queue Protection Guidance (RF-022 – RF-044)",
+      "page": 162
+    },
+    {
+      "sectionNumber": "TGS EW",
+      "sectionTitle": "Emergency Response Setups (EW-000 – EW-020)",
+      "page": 165
+    },
+    {
+      "sectionNumber": "TGS AC",
+      "sectionTitle": "Aftercare Arrangements (AC-001A – AC-008B)",
+      "page": 186
+    },
+    {
+      "sectionNumber": "TGS IN",
+      "sectionTitle": "Inspection Setups (IN-001 – IN-006)",
+      "page": 200
+    },
+    {
+      "sectionNumber": "TGS LC",
+      "sectionTitle": "Lane Closure Setups (LC-001 – LC-039)",
+      "page": 206
+    },
+    {
+      "sectionNumber": "TGS LS",
+      "sectionTitle": "Lateral Shift Setups (LS-001 – LS-020)",
+      "page": 231
+    },
+    {
+      "sectionNumber": "TGS MS2",
+      "sectionTitle": "Class 2 Mobile Scenarios (MS2-001 – MS2-026)",
+      "page": 245
     }
   ],
-  "pages": 290,
-  "source": "repo",
+  "pages": 260,
+  "source": "TMP 0922-01531 Rev 7 (pages 1-260); sections from scripts/build-tmp.py",
   "documentId": "mrwa-tmp-wheatbelt-0922-part1",
-  "generatedAt": "2026-04-05T16:24:57.916580",
+  "generatedAt": "2026-12-12T07:27:33",
   "generatedBy": "Phase 1 Summary Generator v2.0",
   "version": "2.0",
   "keyRequirements": [

@@ -420,7 +420,7 @@ export default function UserManualPage() {
         <p class="mb-3">Access additional resources including industry guidelines, best practices, and reference materials.</p>
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">📋 TMP Documents</h3>
-        <p class="mb-3">Browse TMP templates and examples organized by region. Useful for understanding requirements for different road authorities.</p>
+        <p class="mb-3">Browse TMPs by region. The Wheatbelt non-complex TMP is <strong>Rev 7 (July 2026 – July 2027)</strong>: 394 pages with 249 TGS drawings, including the new inspection setups (IN) and traffic management insets (IS). Open the TGS tab to filter drawings by series and implementation level. AI Q&A answers that use a TGS give its drawing number, and the source link opens just that page.</p>
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">🚨 MRWA Safety Alerts</h3>
         <p class="mb-2">Settings → Library → MRWA Alerts: over 200 Main Roads WA safety banner alerts (2022–2026).</p>
