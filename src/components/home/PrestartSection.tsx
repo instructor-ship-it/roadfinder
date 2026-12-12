@@ -11,11 +11,29 @@ import Link from 'next/link';
 import type { CrossRoad, TrafficData, WorkZoneResult } from '@/types/shared';
 import type { TrafficCountRecord } from '@/lib/traffic-counter-storage';
 import { describeCountSite } from '@/lib/count-site';
+import { getClaudeKey, getClaudeModel, CLAUDE_MODEL_OPTIONS } from '@/lib/ai-settings';
+
+interface AiSuggestion {
+  summary: string;
+  suggestions: {
+    id: string;
+    title: string;
+    page: number;
+    implementation: string | null;
+    role: string;
+    reason: string;
+  }[];
+  cautions: string[];
+  dropped: string[];
+  model: string;
+  costUsd: number;
+}
 import {
   buildPrestartPlan,
   CREW_POSITIONS,
   LANE_SITUATIONS,
   loadOut,
+  siteFactsForAi,
   type CrewPosition,
   type FrameSpec,
   type LaneSituation,
@@ -57,6 +75,9 @@ export function PrestartSection({
   const [tcSpacingM, setTcSpacingM] = useState(100);
   const [index, setIndex] = useState<{ category: string; entries: TgsEntry[] }[] | null>(null);
   const [frames, setFrames] = useState<Record<string, { approachFrames: FrameSpec[] }>>({});
+  const [ai, setAi] = useState<AiSuggestion | null>(null);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
 
   // Remember the last choices on this phone
   useEffect(() => {
@@ -95,7 +116,11 @@ export function PrestartSection({
   const lanes = result.pavement?.lanes ?? null;
   const vphBothDir = userTrafficOverride?.vph_combined ?? traffic?.peak_hour_volume ?? null;
   const heavyPct = userTrafficOverride?.heavy_percentage ?? traffic?.heavy_vehicle_percent ?? null;
-  const countSite = userTrafficOverride ? null : describeCountSite(traffic);
+  // Memoised: a new object each render would make the inputs look changed and clear the AI result
+  const countSite = useMemo(
+    () => (userTrafficOverride ? null : describeCountSite(traffic)),
+    [traffic, userTrafficOverride]
+  );
 
   const toSite = (roads: CrossRoad[]) =>
     roads
@@ -107,29 +132,22 @@ export function PrestartSection({
         crashes: r.crashes,
       }));
 
-  const plan = useMemo(
-    () =>
-      index
-        ? buildPrestartPlan(
-            {
-              postedSpeed: posted,
-              lanes,
-              crewPosition,
-              laneSituation,
-              tcSpacingM,
-              workAreaM: 50,
-              vphBothDir,
-              heavyPct,
-              intersectionsInSite: toSite(crossRoads),
-              intersectionsInCorridor: toSite(corridorIntersections),
-              countWarnings: countSite?.warnings || [],
-            },
-            index
-          )
-        : null,
+  const input = useMemo(
+    () => ({
+      postedSpeed: posted,
+      lanes,
+      crewPosition,
+      laneSituation,
+      tcSpacingM,
+      workAreaM: 50,
+      vphBothDir,
+      heavyPct,
+      intersectionsInSite: toSite(crossRoads),
+      intersectionsInCorridor: toSite(corridorIntersections),
+      countWarnings: countSite?.warnings || [],
+    }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- toSite only reads the listed values
     [
-      index,
       posted,
       lanes,
       crewPosition,
@@ -142,6 +160,51 @@ export function PrestartSection({
       countSite,
     ]
   );
+  const plan = useMemo(() => (index ? buildPrestartPlan(input, index) : null), [index, input]);
+
+  // A new site or new choices make an earlier AI suggestion out of date
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- clears a stale suggestion when the inputs change
+    setAi(null);
+    setAiError(null);
+  }, [input]);
+
+  const modelLabel =
+    CLAUDE_MODEL_OPTIONS.find((m) => m.id === getClaudeModel())?.label || getClaudeModel();
+
+  async function suggestTgs() {
+    if (!plan) return;
+    setAiLoading(true);
+    setAiError(null);
+    try {
+      const site = siteFactsForAi({
+        road: `${result.road_id} ${result.road_name}`,
+        startSlk: result.work_zone.start_slk,
+        endSlk: result.work_zone.end_slk,
+        carriageway: result.carriageway,
+        input,
+        countText: countSite?.text,
+        onSiteCount: !!userTrafficOverride,
+        ruleDrawings: plan.drawings.map((d) => d.id),
+      });
+      const res = await fetch('/api/ai/suggest-tgs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          apiKey: getClaudeKey() || undefined,
+          model: getClaudeModel(),
+          site,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) setAiError(data.error || 'Suggestion failed');
+      else setAi(data);
+    } catch {
+      setAiError('Could not reach the app – check your connection.');
+    } finally {
+      setAiLoading(false);
+    }
+  }
 
   const withFrames = plan?.drawings.find((d) => frames[d.id]?.approachFrames);
   const loadList = withFrames
@@ -248,6 +311,60 @@ export function PrestartSection({
                 </ul>
                 {plan.drawingNote && (
                   <p className="text-xs text-gray-400 mt-1">{plan.drawingNote}</p>
+                )}
+              </div>
+
+              <div className="border border-purple-800/60 rounded p-3 bg-purple-950/20">
+                <button
+                  onClick={suggestTgs}
+                  disabled={aiLoading}
+                  className="w-full bg-purple-700 hover:bg-purple-600 disabled:opacity-60 rounded px-3 py-2 text-sm font-semibold text-white"
+                >
+                  {aiLoading ? '🤖 Thinking…' : '🤖 Suggest TGS with AI'}
+                </button>
+                <p className="text-[11px] text-gray-400 mt-1">
+                  Uses your Claude key and the model chosen in AI Q&amp;A ({modelLabel}).
+                </p>
+                {aiError && <p className="text-red-400 text-xs mt-2">{aiError}</p>}
+                {ai && (
+                  <div className="mt-3 space-y-2">
+                    {ai.summary && <p className="text-gray-200">{ai.summary}</p>}
+                    <ol className="space-y-2 list-decimal list-inside">
+                      {ai.suggestions.map((sug) => (
+                        <li key={sug.id}>
+                          <Link
+                            href={tmpPageUrl(sug.page)}
+                            className="text-cyan-400 underline font-semibold"
+                          >
+                            {sug.id}
+                          </Link>{' '}
+                          <span
+                            className={`text-[10px] uppercase rounded px-1 ${sug.role === 'best' ? 'bg-green-800 text-green-100' : sug.role === 'also needed' ? 'bg-blue-800 text-blue-100' : 'bg-gray-700 text-gray-200'}`}
+                          >
+                            {sug.role}
+                          </span>
+                          <span className="block text-xs text-gray-400">{sug.title}</span>
+                          <span className="block text-xs text-gray-200">{sug.reason}</span>
+                        </li>
+                      ))}
+                    </ol>
+                    {ai.cautions.length > 0 && (
+                      <ul className="space-y-1">
+                        {ai.cautions.map((c) => (
+                          <li key={c} className="text-amber-300 text-xs">
+                            ⚠️ {c}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {ai.dropped.length > 0 && (
+                      <p className="text-[11px] text-gray-500">Left out: {ai.dropped.join('; ')}</p>
+                    )}
+                    <p className="text-[11px] text-gray-500">
+                      AI suggestion ({ai.model}, about US${ai.costUsd.toFixed(3)}) – check the
+                      drawing before using it.
+                    </p>
+                  </div>
                 )}
               </div>
 

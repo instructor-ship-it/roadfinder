@@ -275,3 +275,39 @@ export function buildPrestartPlan(
     prepareFor,
   };
 }
+
+/** Plain-text site facts for the AI TGS suggestion (POST /api/ai/suggest-tgs) */
+export function siteFactsForAi(f: {
+  road: string;
+  startSlk: number;
+  endSlk: number;
+  carriageway?: string;
+  input: PrestartInput;
+  countText?: string | null;
+  onSiteCount?: boolean;
+  ruleDrawings: string[];
+}): string {
+  const i = f.input;
+  const label = <T extends string>(list: { value: T; label: string }[], v: T) =>
+    list.find((o) => o.value === v)?.label || v;
+  const lines = [
+    `Road: ${f.road}, SLK ${f.startSlk.toFixed(3)}${f.endSlk !== f.startSlk ? ` to ${f.endSlk.toFixed(3)}` : ''}`,
+    `Posted speed: ${i.postedSpeed ?? 'unknown'} km/h`,
+    `Lanes: ${i.lanes ?? 'unknown'}${f.carriageway ? `, carriageway ${f.carriageway}` : ''}`,
+    `Crew works: ${label(CREW_POSITIONS, i.crewPosition)}`,
+    `Lane situation: ${label(LANE_SITUATIONS, i.laneSituation)}`,
+    `Distance between TCs: ${i.tcSpacingM} m; work area about ${i.workAreaM} m`,
+    i.vphBothDir
+      ? `Traffic: ${i.vphBothDir} vehicles/hour both directions, ${i.heavyPct ?? '?'}% heavy (${f.onSiteCount ? 'on-site count' : `MRWA count${f.countText ? `: ${f.countText}` : ''}`})`
+      : 'Traffic: unknown',
+    i.intersectionsInSite.length
+      ? `Between the TCs: ${i.intersectionsInSite.map((x) => `${x.name} (${x.roadType || 'road'}) SLK ${x.slk.toFixed(2)}`).join('; ')}`
+      : 'Between the TCs: no intersections recorded',
+    i.intersectionsInCorridor.length
+      ? `Within ±700 m: ${i.intersectionsInCorridor.map((x) => `${x.name} SLK ${x.slk.toFixed(2)}${x.crashes && x.crashes !== 'No Crashes' ? ` (${x.crashes})` : ''}`).join('; ')}`
+      : 'Within ±700 m: no intersections recorded',
+    `Drawings the app's rules already matched: ${f.ruleDrawings.join(', ') || 'none'}`,
+  ];
+  if (i.countWarnings.length) lines.push(`Data warnings: ${i.countWarnings.join('; ')}`);
+  return lines.join('\n');
+}

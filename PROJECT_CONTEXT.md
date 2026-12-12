@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.49.0
+> **Current Version:** 1.50.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.49.0 (Current) - Sign spacing and Ask about this site
+### 1.50.0 (Current) - Suggest TGS with AI
+
+- 🤖 Suggest TGS with AI on the Pre-start plan – sends the site facts and crew choices with the whole TMP Rev 7 drawing register and its selection checklist (Appendix F) to Claude, using the phone's key and the model chosen in AI Q&A; shows the best drawing, alternatives and drawings also needed (e.g. end of queue guidance, side road insets) with reasons, cautions and the cost; drawing numbers not in the register, or not for a BWTM crew, are left out
+
+### 1.49.0 - Sign spacing and Ask about this site
 
 - Sign Spacing section in the work zone results – minimum distances for the posted speed on each approach (advance warning signs, temporary speed limit signs with buffers, REDUCE SPEED, PREPARE TO STOP at the control point and before the end of the queue), each linked to its MRWA Code of Practice (March 2026) or AGTTM table
 - Ask about this site – opens the AI Q&A with the road, SLKs, lanes and speeds filled in and sent with the question, with suggested questions

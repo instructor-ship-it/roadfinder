@@ -7,6 +7,11 @@ const nextConfig = {
   // with the AI Q&A route so it can search the documents
   outputFileTracingIncludes: {
     '/api/ai/chat': ['./data/library-text/**/*'],
+    // TGS suggestions: the TMP drawing register and selection checklist text
+    '/api/ai/suggest-tgs': [
+      './public/library/mrwa/tmp/tgs-index.json',
+      './data/library-text/mrwa-tmp-wheatbelt-0922-part1.json',
+    ],
     // Fallbacks when Main Roads' map server is down (src/lib/mrwa-arcgis.ts)
     '/api/gps': ['./data/road-regions.json'],
     '/api/roads': [
@@ -15,8 +20,11 @@ const nextConfig = {
       './public/data/speed-zones.json',
       './public/data/pavement-data.json',
     ],
-    '/api/traffic': ['./data/road-regions.json',
-      './data/state-road-names.json', './public/data/traffic-data.json'],
+    '/api/traffic': [
+      './data/road-regions.json',
+      './data/state-road-names.json',
+      './public/data/traffic-data.json',
+    ],
   },
 
   // Allow cross-origin requests from preview environment
