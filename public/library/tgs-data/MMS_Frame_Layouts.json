@@ -136,7 +136,7 @@
           "frameType": "double",
           "hasReverseSide": false,
           "mmsCodes": ["MMS-REG-1", "MMS-ADV-38"],
-          "note": "Posted >= 100 km/h only. Drawn with a plain yellow slot beside the two plates – check with the AWTM"
+          "note": "Posted >= 100 km/h only. Third slot is a plain yellow panel – Rev 7 replaced the DRIVE SLOWLY plate here with blank yellow"
         },
         {
           "id": "F2",
@@ -206,7 +206,7 @@
           "frameType": "double",
           "hasReverseSide": false,
           "mmsCodes": ["MMS-REG-1", "MMS-ADV-38"],
-          "note": "Posted >= 100 km/h only. Drawn with a plain yellow slot beside the two plates – check with the AWTM"
+          "note": "Posted >= 100 km/h only. Third slot is a plain yellow panel – Rev 7 replaced the DRIVE SLOWLY plate here with blank yellow"
         },
         {
           "id": "F2",

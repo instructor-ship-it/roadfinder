@@ -64,9 +64,9 @@ RULE 3.4: PATTERN
 - The first speed frame carries ROAD WORK AHEAD
 - On RF-046 the middle (60) frame adds DRIVE SLOWLY
 - The LOWEST speed frame always carries the WORKERS symbolic and REDUCE SPEED
-- NOTE: on both drawings the 80 frame is drawn with a plain yellow slot beside
-  ROAD WORK AHEAD and the 80 – check on site/with the AWTM whether that is a blank
-  plate or the frame's backing (see RULE 2.5)
+- NOTE: on both drawings the 80 frame's third slot is a plain yellow panel. Rev 7
+  replaced the DRIVE SLOWLY plate there with a blank yellow panel (confirmed by John,
+  Dec 2026) – an exception to RULE 2.5 as drawn by Main Roads
 
 RULE 3.5: SPEED REDUCTION IS REGULATORY
 
