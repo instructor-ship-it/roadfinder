@@ -56,6 +56,7 @@ export interface SiteIntersection {
   name: string;
   slk: number;
   roadType?: string;
+  crashes?: string;
 }
 
 export interface PrestartInput {
@@ -145,7 +146,9 @@ export function candidateDrawings(
     };
   }
   const single = rf.filter((e) => /^Single lane road reversible flow/i.test(e.title));
-  const withIntersections = input.intersectionsInSite.length
+  const withIntersections = input.intersectionsInSite.some(
+    (i) => !/\b(START|END) DUAL\b/i.test(i.name)
+  )
     ? rf.filter((e) => /intersection reversible flow/i.test(e.title))
     : [];
   return {
@@ -236,12 +239,25 @@ export function buildPrestartPlan(
     prepareFor.push(
       '40 km/h zone may exceed its 500 m maximum – shorten the site or step the speed'
     );
-  for (const i of input.intersectionsInSite)
+  // Start/end of a dual carriageway (Main Roads node names "… - START DUAL" / "… - END DUAL")
+  const layoutChanges = input.intersectionsInCorridor.filter((i) =>
+    /\b(START|END) DUAL\b/i.test(i.name)
+  );
+  for (const c of layoutChanges)
+    prepareFor.push(
+      `Road ${/START/i.test(c.name) ? 'becomes dual carriageway' : 'returns to single carriageway'} at SLK ${c.slk.toFixed(2)} – the layout and drawing may change there`
+    );
+  const isJunction = (i: SiteIntersection) => !/\b(START|END) DUAL\b/i.test(i.name);
+  // Recorded crashes at intersections near the site
+  for (const i of input.intersectionsInCorridor.filter(isJunction))
+    if (i.crashes && /casualty|fatal|serious/i.test(i.crashes))
+      prepareFor.push(`${i.crashes} recorded at ${i.name} (SLK ${i.slk.toFixed(2)})`);
+  for (const i of input.intersectionsInSite.filter(isJunction))
     prepareFor.push(
       `Intersection between the TCs: ${i.name}${i.roadType ? ` (${i.roadType})` : ''} at SLK ${i.slk.toFixed(2)} – side road signs and control (IS-003/IS-004)`
     );
   const corridorOnly = input.intersectionsInCorridor.filter(
-    (c) => !input.intersectionsInSite.some((s) => s.name === c.name)
+    (c) => isJunction(c) && !input.intersectionsInSite.some((s) => s.name === c.name)
   );
   for (const i of corridorOnly)
     prepareFor.push(

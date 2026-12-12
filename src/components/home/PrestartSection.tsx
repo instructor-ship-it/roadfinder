@@ -104,6 +104,7 @@ export function PrestartSection({
         name: r.name,
         slk: r.intersectionSlk ?? result.work_zone.start_slk + parseFloat(r.distance),
         roadType: r.roadType,
+        crashes: r.crashes,
       }));
 
   const plan = useMemo(

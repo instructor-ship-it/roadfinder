@@ -96,6 +96,25 @@ describe('pre-start plan', () => {
     expect(ids(plan).some((id) => ['RF-026', 'RF-035'].includes(id))).toBe(true);
   });
 
+  it('flags dual carriageway changes and casualty crashes near the site', () => {
+    const plan = buildPrestartPlan(
+      {
+        ...base,
+        intersectionsInCorridor: [
+          { name: 'GREAT EASTERN HWY - START DUAL', slk: 100.56 },
+          { name: 'Yilgarn Av Slip Rd', slk: 100.9, crashes: 'Casualty Crashes' },
+          { name: 'Yilgarn Av', slk: 100.839, crashes: 'Property Damage Crashes Only' },
+        ],
+      },
+      index
+    );
+    const text = plan.prepareFor.join('\n');
+    expect(text).toMatch(/becomes dual carriageway at SLK 100.56/);
+    expect(text).toMatch(/Casualty Crashes recorded at Yilgarn Av Slip Rd/);
+    expect(text).not.toMatch(/Property Damage Crashes Only recorded/);
+    expect(text).not.toMatch(/signage corridor: GREAT EASTERN HWY - START DUAL/);
+  });
+
   it('builds the RF-046 load-out for both approaches', () => {
     const list = loadOut(layouts['RF-046'].approachFrames, 110, 'RF-046', '110');
     const get = (k: string) => list.find((l) => l.item === k)?.count;

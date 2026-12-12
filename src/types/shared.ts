@@ -579,6 +579,8 @@ export interface CrossRoad {
   roadType: string;
   googleMapsUrl: string;
   intersectionSlk?: number; // SLK of intersection on main road (from MRWA Layer 6)
+  /** Crash history from Main Roads' online intersections layer, e.g. "Casualty Crashes" */
+  crashes?: string;
 }
 
 /**

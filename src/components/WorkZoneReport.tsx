@@ -123,6 +123,7 @@ interface CrossRoad {
   roadType: string;
   googleMapsUrl: string;
   intersectionSlk?: number;
+  crashes?: string;
 }
 
 export interface WorkZoneReportProps {
@@ -408,7 +409,9 @@ export function WorkZoneReport({
         nearbyIntersections.forEach((road) => {
           const slk =
             road.intersectionSlk ?? parseFloat(road.distance) + (result?.work_zone?.start_slk || 0);
-          lines.push(`  • SLK ${slk.toFixed(2)}: ${road.name} (${road.roadType})`);
+          lines.push(
+            `  • SLK ${slk.toFixed(2)}: ${road.name} (${road.roadType})${road.crashes && road.crashes !== 'No Crashes' ? ` – ${road.crashes}` : ''}`
+          );
         });
       }
 
@@ -705,7 +708,9 @@ export function WorkZoneReport({
       crossRoads
         .filter((road) => result && road.name.toLowerCase() !== result.road_name.toLowerCase())
         .forEach((road) => {
-          lines.push(`• ${road.name} (${road.roadType}) - ${road.distance} km from TC start`);
+          lines.push(
+            `• ${road.name} (${road.roadType}) - ${road.distance} km from TC start${road.crashes && road.crashes !== 'No Crashes' ? ` – ${road.crashes}` : ''}`
+          );
         });
       lines.push('');
       lines.push('⚠️ Consider TC coverage for these intersecting roads');
