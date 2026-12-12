@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.50.0
+> **Current Version:** 1.50.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.50.0 (Current) - Suggest TGS with AI
+### 1.50.1 (Current) - Heavy vehicle adjustment the right way round
+
+- with more than 10% heavy vehicles the app cut the traffic volume by 20% (e.g. 39 → 31 vph), which made roads look quieter and allowed longer shuttle sections. CoP 6.11 lowers the allowable LANE volumes by 20% instead – lane capacity now compares traffic ÷ 0.8 with the normal limits, and the shuttle flow maximum (Table 15) uses the actual volume
+
+### 1.50.0 - Suggest TGS with AI
 
 - 🤖 Suggest TGS with AI on the Pre-start plan – sends the site facts and crew choices with the whole TMP Rev 7 drawing register and its selection checklist (Appendix F) to Claude, using the phone's key and the model chosen in AI Q&A; shows the best drawing, alternatives and drawings also needed (e.g. end of queue guidance, side road insets) with reasons, cautions and the cost; drawing numbers not in the register, or not for a BWTM crew, are left out
 

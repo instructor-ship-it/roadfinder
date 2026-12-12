@@ -88,3 +88,16 @@ describe('placing count sites', () => {
     expect(direction(-31.631, 116.7105, -31.64, 116.68)).toBe('west');
   });
 });
+
+import { heavyAdjustedVphForLanes, getShuttleFlowLength } from '../traffic-calculations';
+
+describe('heavy vehicles (CoP 6.11)', () => {
+  it('lowers the lane limits, not the traffic', () => {
+    // 900 vph one direction with 26% heavy: compared as 1125 against the 1000 limit → 2 lanes needed
+    expect(heavyAdjustedVphForLanes(900, 26)).toBe(1125);
+    expect(heavyAdjustedVphForLanes(900, 8)).toBe(900);
+  });
+  it('uses the actual volume for shuttle length (Table 15)', () => {
+    expect(getShuttleFlowLength(678).length).toBe('100m');
+  });
+});

@@ -42,12 +42,23 @@ export function getLaneCapacity(vph: number): string {
 }
 
 /**
- * Apply heavy vehicle reduction factor.
- * MRWA COP: >10% heavy vehicles → 20% reduction.
+ * Heavy vehicle adjustment for LANE CAPACITY (MRWA CoP 6.11 / AGTTM).
  *
- * @param heavyVehiclePercent - Heavy vehicle percentage (0-100)
- * @returns Reduction factor (0.8 or 1.0)
+ * CoP 6.11: the allowable volumes in the lane table are "reduced by 20% if the volume of heavy
+ * vehicles exceeds 10% and the road is downward, level or easy upgrade" (40% on a sustained
+ * upgrade > 5%). So the LIMIT goes down – the traffic is not reduced. Comparing traffic ÷ 0.8
+ * with the normal limit is the same check. (Before Dec 2026 the app multiplied the traffic by
+ * 0.8, which made busy roads with many trucks look lighter.)
+ *
+ * The shuttle flow table (CoP Table 15) has no heavy vehicle adjustment – use the actual volume.
+ *
+ * @returns 0.8 when heavy vehicles exceed 10%, else 1 (the factor applied to the LIMIT)
  */
 export function getHeavyVehicleReductionFactor(heavyVehiclePercent: number): number {
   return heavyVehiclePercent > 10 ? 0.8 : 1;
+}
+
+/** Traffic to compare with the normal lane limits: vph ÷ 0.8 when heavy vehicles exceed 10% */
+export function heavyAdjustedVphForLanes(vph: number, heavyVehiclePercent: number): number {
+  return Math.round(vph / getHeavyVehicleReductionFactor(heavyVehiclePercent));
 }
