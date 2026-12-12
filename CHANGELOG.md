@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.50.1] - 2026-12-12
+
+### Fixed
+
+- with more than 10% heavy vehicles the app cut the traffic volume by 20% (e.g. 39 → 31 vph), which made roads look quieter and allowed longer shuttle sections. CoP 6.11 lowers the allowable LANE volumes by 20% instead – lane capacity now compares traffic ÷ 0.8 with the normal limits, and the shuttle flow maximum (Table 15) uses the actual volume
+
+---
+
 ## [1.50.0] - 2026-12-12
 
 ### Added

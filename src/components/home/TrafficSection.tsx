@@ -32,10 +32,11 @@ export function TrafficSection({ traffic, showTraffic, onToggle, tcLengthM }: Tr
   // Apply reduction factor for heavy vehicles >10%
   const heavyPct = traffic.heavy_vehicle_percent || 0;
   const reductionFactor = heavyPct > 10 ? 0.8 : 1;
-  const reducedVph = Math.round(vphBothDir * reductionFactor);
+  // Shuttle flow (Table 15) uses the actual volume; the heavy vehicle 20% only lowers lane limits
+  const reducedVph = vphBothDir;
 
   const shuttleFlow = getShuttleFlowLength(reducedVph);
-  const laneCapacity = getLaneCapacity(Math.round(vphOneDir * reductionFactor));
+  const laneCapacity = getLaneCapacity(Math.round(vphOneDir / reductionFactor));
 
   // Maximum Hold Time calculation (use weekday data preferentially)
   const peakVphWeekday = traffic.peak_hour_volume_weekday || traffic.peak_hour_volume || 0;

@@ -252,9 +252,10 @@ export function TrafficVolumeSection({
     }
 
     const reductionFactor = heavyPct > 10 ? 0.8 : 1;
-    const reducedVph = Math.round(vphBothDir * reductionFactor);
+    // Shuttle flow (Table 15) uses the actual volume; the heavy vehicle 20% only lowers lane limits
+    const reducedVph = vphBothDir;
     const shuttleFlow = getShuttleFlowLength(reducedVph);
-    const laneCapacity = getLaneCapacity(Math.round(vphOneDir * reductionFactor));
+    const laneCapacity = getLaneCapacity(Math.round(vphOneDir / reductionFactor));
     const maxHold = calculateMaxHoldTime(vphOneDir, heavyPct);
 
     return {
@@ -282,9 +283,10 @@ export function TrafficVolumeSection({
         : vphOneDir * 2;
     const heavyPct = primaryCount.heavy_percentage || 0;
     const reductionFactor = heavyPct > 10 ? 0.8 : 1;
-    const reducedVph = Math.round(vphBothDir * reductionFactor);
+    // Shuttle flow (Table 15) uses the actual volume; the heavy vehicle 20% only lowers lane limits
+    const reducedVph = vphBothDir;
     const shuttleFlow = getShuttleFlowLength(reducedVph);
-    const laneCapacity = getLaneCapacity(Math.round(vphOneDir * reductionFactor));
+    const laneCapacity = getLaneCapacity(Math.round(vphOneDir / reductionFactor));
     const maxHold = calculateMaxHoldTime(vphOneDir, heavyPct);
 
     return {
@@ -432,7 +434,7 @@ export function TrafficVolumeSection({
                     <p className="font-medium text-white">{vphBothDir.toLocaleString()}</p>
                     {heavyPct > 10 && (
                       <p className="text-xs text-amber-400">
-                        → {reducedVph.toLocaleString()} (reduced)
+                        &gt;10% heavy: lane limits 20% lower (CoP 6.11)
                       </p>
                     )}
                   </div>
@@ -468,7 +470,8 @@ export function TrafficVolumeSection({
                   )}
                   {heavyPct > 10 && (
                     <p className="text-xs text-amber-400 mt-1">
-                      ⚠️ Heavy vehicles &gt;10%: 20% volume reduction applied
+                      ⚠️ Heavy vehicles &gt;10% ({heavyPct}%) – allow for slower clearing of the
+                      single lane; lane capacity limits are 20% lower (CoP 6.11)
                     </p>
                   )}
                   <p className="text-xs text-gray-500 mt-2">

@@ -546,15 +546,16 @@ export function WorkZoneReport({
     lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
     if (effectiveVphBothDir > 0) {
+      // CoP 6.11: >10% heavy vehicles lowers the LANE limits by 20% (traffic ÷ 0.8 against the
+      // normal limits). The shuttle flow table uses the actual volume.
       const reductionFactor = effectiveHeavyPct > 10 ? 0.8 : 1;
-      const reducedVph = Math.round(effectiveVphBothDir * reductionFactor);
+      const reducedVph = effectiveVphBothDir;
 
       lines.push(`Effective VPH (both dir):  ${effectiveVphBothDir}`);
       lines.push(`Effective VPH (one dir):   ${effectiveVphOneDir}`);
       lines.push(`Heavy Vehicle %:           ${effectiveHeavyPct}%`);
       if (effectiveHeavyPct > 10) {
-        lines.push(`Heavy Reduction Factor:   ×${reductionFactor} (>10% heavy vehicles)`);
-        lines.push(`Reduced VPH (both dir):   ${reducedVph}`);
+        lines.push(`Heavy vehicles >10%:      lane limits 20% lower (CoP 6.11)`);
       }
       lines.push('');
 
@@ -585,8 +586,10 @@ export function WorkZoneReport({
         if (v <= 3000) return '3 lanes';
         return '4+ lanes';
       };
-      const reducedOneDir = Math.round(effectiveVphOneDir * reductionFactor);
-      lines.push(`Lane Capacity (one dir):  ${getLaneCap(reducedOneDir)} (${reducedOneDir} VPH)`);
+      const reducedOneDir = Math.round(effectiveVphOneDir / reductionFactor);
+      lines.push(
+        `Lane Capacity (one dir):  ${getLaneCap(reducedOneDir)} (${effectiveVphOneDir} VPH${reductionFactor < 1 ? `, ${reducedOneDir} with heavy vehicles allowed for` : ''})`
+      );
       lines.push('');
 
       // Max hold time
@@ -1640,8 +1643,9 @@ export function WorkZoneReport({
       effectiveVphBothDir > 0
         ? (() => {
             const rf = effectiveHeavyPct > 10 ? 0.8 : 1;
-            const rv = Math.round(effectiveVphBothDir * rf);
-            const rod = Math.round(effectiveVphOneDir * rf);
+            // Shuttle table: actual volume. Lane limits: 20% lower with >10% heavy (CoP 6.11)
+            const rv = effectiveVphBothDir;
+            const rod = Math.round(effectiveVphOneDir / rf);
             const sl = (() => {
               if (rv >= 701) return '70m';
               if (rv >= 601) return '100m';
@@ -1666,18 +1670,18 @@ export function WorkZoneReport({
     <div class="grid">
       <div class="stat">
         <div class="stat-label">Effective VPH (both)</div>
-        <div class="stat-value">${effectiveVphBothDir}${effectiveHeavyPct > 10 ? `<span style="font-size:10px;color:#fbbf24;"> → ${rv}</span>` : ''}</div>
-        <p style="font-size: 10px; color: #6b7280;">${effectiveHeavyPct > 10 ? `×${rf} heavy reduction` : 'no reduction'}</p>
+        <div class="stat-value">${effectiveVphBothDir}</div>
+        <p style="font-size: 10px; color: #6b7280;">both directions</p>
       </div>
       <div class="stat">
         <div class="stat-label">Effective VPH (one)</div>
-        <div class="stat-value">${effectiveVphOneDir}${effectiveHeavyPct > 10 ? `<span style="font-size:10px;color:#fbbf24;"> → ${rod}</span>` : ''}</div>
+        <div class="stat-value">${effectiveVphOneDir}</div>
         <p style="font-size: 10px; color: #6b7280;">per direction</p>
       </div>
       <div class="stat">
         <div class="stat-label">Heavy Vehicle %</div>
         <div class="stat-value">${effectiveHeavyPct}%</div>
-        ${effectiveHeavyPct > 10 ? '<p style="font-size: 10px; color: #fbbf24;">⚠️ >10% — 20% reduction applied</p>' : ''}
+        ${effectiveHeavyPct > 10 ? '<p style="font-size: 10px; color: #fbbf24;">⚠️ >10% – lane limits 20% lower (CoP 6.11)</p>' : ''}
       </div>
       <div class="stat">
         <div class="stat-label">Lane Capacity</div>
