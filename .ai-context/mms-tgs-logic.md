@@ -79,21 +79,23 @@ Each entry has: id, title, postedSpeed, tempSpeed, page, implementation level
 
 ## Quick Reference: Frame Layouts
 
-### RF-047 (60 km/h worksite, 1.2-3.0m from lane)
+Checked against the Wheatbelt TMP Rev 7 drawings (July 2026). D = AGTTM Part 3 Table 2.2.
+
+### RF-047 (60 km/h worksite, 1.2-3.0m from lane) – TMP page 336
 
 ```
-F1: 80 | ROAD WORK AHEAD | DRIVE SLOWLY         (triple, ~1000m)
-F2: 60 | ROAD WORKER SYMBOLIC | REDUCE SPEED     (triple, ~800m) ← reverse: 110 | END ROAD WORK | DRIVE SAFELY
-F3: PREPARE TO STOP | BAT MAN SYMBOLIC | DO NOT OVERTAKE  (triple, ~300m)
-F4: STOP HERE WHEN DIRECTED                       (single, at TC)
+F1: 80 | ROAD WORK AHEAD                          (posted >= 100 only; 300 m to F2)
+F2: 60 | WORKERS symbolic | REDUCE SPEED         ← reverse: END ROAD WORK | DRIVE SAFELY | speed
+F3: PREPARE TO STOP | SYMBOLIC CONTROL DEVICE | DO NOT OVERTAKE   (D after F2)
+F4: STOP HERE WHEN DIRECTED                       (single, D min 30 m after F3, 6 m before control)
 ```
 
-### RF-046 (40 km/h worksite, within 1.2m)
+### RF-046 (40 km/h worksite, within 1.2m) – TMP page 335
 
 ```
-F1: 80 | ROAD WORK AHEAD | DRIVE SLOWLY         (triple)
-F2: 60 | ROAD WORKER SYMBOLIC | REDUCE SPEED     (triple)
-F3: 40 | SYMBOLIC CONTROL DEVICE | REDUCE SPEED  (triple) ← reverse: 110 | END ROAD WORK | DRIVE SAFELY
-F4: PREPARE TO STOP | BAT MAN SYMBOLIC | DO NOT OVERTAKE  (triple)
-F5: STOP HERE WHEN DIRECTED                       (single)
+F1: 80 | ROAD WORK AHEAD                          (posted >= 100 only; 300 m to F2)
+F2: 60 | ROAD WORK AHEAD | DRIVE SLOWLY          (posted >= 80 only; 200 m to F3)
+F3: 40 | WORKERS symbolic | REDUCE SPEED         ← reverse: END ROAD WORK | DRIVE SAFELY | speed
+F4: PREPARE TO STOP | SYMBOLIC CONTROL DEVICE | DO NOT OVERTAKE   (D after F3)
+F5: STOP HERE WHEN DIRECTED                       (single, D min 30 m after F4, 6 m before control)
 ```

@@ -9,6 +9,7 @@
 
 'use client';
 
+import { describeCountSite } from '@/lib/count-site';
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -545,6 +546,9 @@ export function TrafficVolumeSection({
     overrideActive,
   } = mrwaCalculations;
 
+  // Where the MRWA count was taken and how far from the work zone (with warnings)
+  const countSite = describeCountSite(traffic);
+
   return (
     <div className="bg-gray-800 rounded-lg">
       <button
@@ -699,6 +703,17 @@ export function TrafficVolumeSection({
                   📊 New Count
                 </Button>
               </Link>
+            </div>
+          )}
+
+          {countSite && (
+            <div className="mt-3 text-xs">
+              <p className="text-cyan-400">📍 Count site: {countSite.text}</p>
+              {countSite.warnings.map((w) => (
+                <p key={w} className="text-amber-400 mt-1">
+                  ⚠️ {w}
+                </p>
+              ))}
             </div>
           )}
 
