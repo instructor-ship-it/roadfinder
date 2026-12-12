@@ -167,6 +167,9 @@ export default function UserManualPage() {
           <li>Sign Spacing (distances for the posted speed: advance warning signs, temporary speed limit signs, REDUCE SPEED, PREPARE TO STOP – each linked to its MRWA Code of Practice or AGTTM table)</li>
           <li>🤖 Ask about this site – opens the AI Q&amp;A with the road, SLKs, lanes and speeds filled in, with suggested questions</li>
           <li>Signage Corridor (intersections, signs within ±700m)</li>
+          </ul>
+        <p class="mb-3"><strong>📋 Report</strong> (the Report button, or Settings → Export Report) shows what the screen shows: summary, speed zones, TC positions, Sign Spacing, the Pre-start plan with the choices you made on the card (crew position, lanes, heavy vehicle type, distance between TCs), the AI TGS suggestion if you ran it for those choices, intersections (or "None found"), signage, weather, traffic with the count site, and amenities. <strong>Share / Copy</strong> sends the report as a file where the phone allows it – e.g. straight into the Claude app or an email – otherwise as text. Print gives a PDF.</p>
+        <ul class="list-disc list-inside space-y-1 mb-3">
           <li>TC Positions (±100m from work zone)</li>
           <li>Weather (when online)</li>
           <li>Nearby Amenities (when online)</li>

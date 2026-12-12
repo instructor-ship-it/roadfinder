@@ -2,14 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import {
-  SOURCES,
-  type SpacingSource,
-  parseSpeed,
-  siteSpacing,
-  reduceSpeedSignNeeded,
-  controlPointWarningSpacing,
-} from '@/lib/sign-spacing';
+import { type SpacingSource } from '@/lib/sign-spacing';
+import { SIGN_SPACING_NOTE, signSpacingApproaches, type SpacingRow } from '@/lib/report-sections';
 
 interface SignSpacingSectionProps {
   /** Posted speed on the approach from the start (traffic travelling True Left) */
@@ -55,59 +49,13 @@ function Row({
   );
 }
 
-function ApproachSpacing({ speed, heading }: { speed: number; heading: string }) {
-  const s = siteSpacing(speed);
-  const tcSpeed = Math.min(speed, 60);
+function ApproachSpacing({ heading, rows }: { heading: string; rows: SpacingRow[] }) {
   return (
     <div className="mb-4 last:mb-0">
       <h4 className="text-xs font-semibold uppercase text-gray-400 mb-1">{heading}</h4>
-
-      <Row
-        label="Advance warning signs"
-        value={`${s.advanceSign} m apart`}
-        note={`First sign ${s.advanceSign} m from the hazard; a single sign goes at ${s.advanceSign * 2} m`}
-        source={SOURCES.table22}
-      />
-
-      {s.speedLimitSigns.map((r) => {
-        const steps = [
-          r.l1 ? `80 zone ${r.l1} m` : null,
-          r.l2 ? `60 zone ${r.l2} m` : null,
-          `${r.worksSpeed} sign ${r.l3} m before the hazard`,
-        ].filter(Boolean);
-        return (
-          <Row
-            key={r.worksSpeed}
-            label={`Speed limit ${speed} → ${r.worksSpeed}`}
-            value={`${r.l3} m`}
-            note={steps.join(', then ')}
-            source={SOURCES.table6}
-          />
-        );
-      })}
-
-      {s.speedLimitSigns.some((r) => reduceSpeedSignNeeded(speed, r.worksSpeed)) && (
-        <Row
-          label="REDUCE SPEED sign"
-          value={`${s.reduceSpeed} m`}
-          note={`Before the lowest speed zone, when reducing by 30 km/h or more`}
-          source={SOURCES.table4}
-        />
-      )}
-
-      <Row
-        label="Traffic control: PREPARE TO STOP"
-        value={`${controlPointWarningSpacing(tcSpeed)} m`}
-        note={`With the Traffic Controller sign, before STOP HERE${speed > 60 ? ' (at the 60 km/h required past a TC)' : ''}`}
-        source={SOURCES.table10}
-      />
-
-      <Row
-        label="End of queue: PREPARE TO STOP"
-        value={`${s.endOfQueue} m`}
-        note="Before the end of the queue (over 70 km/h, or short sight distance)"
-        source={SOURCES.table12}
-      />
+      {rows.map((r) => (
+        <Row key={r.label} label={r.label} value={r.value} note={r.note} source={r.source} />
+      ))}
     </div>
   );
 }
@@ -118,17 +66,8 @@ export function SignSpacingSection({
   defaultExpanded = false,
 }: SignSpacingSectionProps) {
   const [open, setOpen] = useState(defaultExpanded);
-  const left = parseSpeed(approachStart);
-  const right = parseSpeed(approachEnd);
-  const approaches =
-    left && right && left !== right
-      ? [
-          { speed: left, heading: `True Left approach – ${left} km/h` },
-          { speed: right, heading: `True Right approach – ${right} km/h` },
-        ]
-      : left || right
-        ? [{ speed: (left || right)!, heading: `Approach speed – ${left || right} km/h` }]
-        : [];
+  // Same rows as the report (src/lib/report-sections.ts)
+  const approaches = signSpacingApproaches(approachStart, approachEnd);
 
   return (
     <div className="bg-gray-800 rounded-lg">
@@ -148,14 +87,10 @@ export function SignSpacingSection({
             </p>
           ) : (
             approaches.map((a) => (
-              <ApproachSpacing key={a.heading} speed={a.speed} heading={a.heading} />
+              <ApproachSpacing key={a.heading} heading={a.heading} rows={a.rows} />
             ))
           )}
-          <p className="text-xs text-gray-500 mt-3">
-            Minimum distances for a typical site, from the posted speed. The TGS/TMP for the job
-            takes precedence, and a risk assessment may change them. Within 200 m after a speed
-            change, use the higher speed (AGTTM Part 3 Figure 2.2). Tap a table to check it.
-          </p>
+          <p className="text-xs text-gray-500 mt-3">{SIGN_SPACING_NOTE} Tap a table to check it.</p>
         </div>
       )}
     </div>

@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.51.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.52.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -586,7 +586,13 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.51.0 (Current) - Vehicle lengths and triple road trains
+### 1.52.0 (Current) - Report shows what the screen shows
+
+- the work zone report left out Sign Spacing, the Pre-start plan and the AI TGS suggestion, ignored the choices made on the Pre-start card, used the count being viewed instead of the on-site count in use, and dropped intersections when there was no signage data
+- report sections Sign Spacing, Pre-start Plan (choices, worksite speed, drawings, checks, be prepared for, load-out, AI suggestion if run for those choices) and Intersections (between the TCs and in the corridor, 'None found' when empty) – built from the same code as the screen
+- Settings → Export Report opens the same report; Share / Copy shares the report as a file where the phone allows it (e.g. into the Claude app)
+
+### 1.51.0 - Vehicle lengths and triple road trains
 
 - queue length and maximum hold time used 6 m per car and 20 m per truck; they now use MRWA CoP Table 11 lengths plus the 3 m gap (car 8.5 m, truck 22 m), so queues grow about 25-40% faster than the app showed
 - 'Heavy vehicles here are mostly' choice (trucks, RAV, road trains, triples 53.5 m, quads 60 m) in the Traffic section and Pre-start plan, remembered per road and used for hold times, the report and the AI TGS suggestion
