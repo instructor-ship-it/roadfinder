@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.51.0] - 2026-12-12
+
+### Added
+
+- 'Heavy vehicles here are mostly' choice (trucks, RAV, road trains, triples 53.5 m, quads 60 m) in the Traffic section and Pre-start plan, remembered per road and used for hold times, the report and the AI TGS suggestion
+- Great Northern Hwy (H006) SLK 30-256, Muchea to Wubin: defaults to triples and warns about the 53.5 m triple road train trial until 31 Dec 2026, with clearance time and turning room warnings
+
+### Fixed
+
+- queue length and maximum hold time used 6 m per car and 20 m per truck; they now use MRWA CoP Table 11 lengths plus the 3 m gap (car 8.5 m, truck 22 m), so queues grow about 25-40% faster than the app showed
+
+---
+
 ## [1.50.1] - 2026-12-12
 
 ### Fixed

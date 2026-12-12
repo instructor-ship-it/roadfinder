@@ -1,5 +1,6 @@
 'use client';
 
+import { HEAVY_VEHICLE_TYPES, heavyTypeFor, longVehicleRoute } from '@/lib/heavy-vehicles';
 import { describeCountSite } from '@/lib/count-site';
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
@@ -489,6 +490,16 @@ export function WorkZoneReport({
       if (userTrafficOverride) return userTrafficOverride.heavy_percentage || 0;
       return traffic?.heavy_vehicle_percent || 0;
     })();
+    // Main heavy vehicle type on this road (saved on the phone / known long-vehicle route)
+    const reportHeavyType = result
+      ? heavyTypeFor(result.road_id, result.work_zone.start_slk)
+      : 'truck';
+    const reportHeavyLabel =
+      HEAVY_VEHICLE_TYPES.find((t) => t.value === reportHeavyType)?.label ||
+      'Trucks / buses (19 m)';
+    const reportLongRoute = result
+      ? longVehicleRoute(result.road_id, result.work_zone.start_slk)
+      : null;
 
     if (traffic) {
       lines.push('Historical Data (MRWA):');
@@ -593,8 +604,10 @@ export function WorkZoneReport({
       lines.push('');
 
       // Max hold time
-      const maxHold = calculateMaxHoldTime(effectiveVphOneDir, effectiveHeavyPct);
+      const maxHold = calculateMaxHoldTime(effectiveVphOneDir, effectiveHeavyPct, reportHeavyType);
       if (maxHold) {
+        lines.push(`Heavy vehicles counted as: ${reportHeavyLabel} (CoP Table 11 + 3 m gap)`);
+        if (reportLongRoute) lines.push(`🚛 ${reportLongRoute.note}`);
         lines.push(`Maximum Hold Time:        ${maxHold.maxHoldTimeMinutes} min`);
         lines.push(
           `Recommended Stop:        ${maxHold.recommendedStopMinutes} min${maxHold.belowMinimum ? ' (exceeds max!)' : ''}`
@@ -1665,7 +1678,7 @@ export function WorkZoneReport({
               if (rod <= 3000) return '3 lanes';
               return '4+ lanes';
             })();
-            const mh = calculateMaxHoldTime(effectiveVphOneDir, effectiveHeavyPct);
+            const mh = calculateMaxHoldTime(effectiveVphOneDir, effectiveHeavyPct, reportHeavyType);
             return `
     <div class="grid">
       <div class="stat">
@@ -1701,7 +1714,7 @@ export function WorkZoneReport({
       <div class="stat">
         <div class="stat-label">Max Hold Time</div>
         <div class="stat-value">${mh.maxHoldTimeMinutes} min</div>
-        <p style="font-size: 10px; color: #6b7280;">queue ${mh.queueGrowthRate}m/min</p>
+        <p style="font-size: 10px; color: #6b7280;">queue ${mh.queueGrowthRate}m/min · heavy as ${reportHeavyLabel}</p>${reportLongRoute ? `<p style="font-size: 10px; color: #b45309;">🚛 ${reportLongRoute.note}</p>` : ''}
       </div>
       <div class="stat">
         <div class="stat-label">Recommended Stop</div>

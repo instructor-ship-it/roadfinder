@@ -11,6 +11,7 @@
 
 import { getShuttleFlowLength } from './traffic-calculations';
 import { calculateMaxHoldTime, PREPARE_TO_STOP_DISTANCE_M } from './max-hold-time';
+import { HEAVY_VEHICLE_TYPES, type HeavyVehicleType } from './heavy-vehicles';
 
 export type CrewPosition = 'within-1.2' | '1.2-3.0' | 'over-3.0';
 export type LaneSituation = 'normal' | 'in-overtaking' | 'opposite-overtaking';
@@ -74,6 +75,10 @@ export interface PrestartInput {
   intersectionsInCorridor: SiteIntersection[];
   /** Count site warnings from describeCountSite */
   countWarnings: string[];
+  /** Main heavy vehicle type on this road (queue length, CoP Table 11) */
+  heavyType?: HeavyVehicleType;
+  /** Known long-vehicle route note, e.g. the H006 triples trial */
+  longVehicleNote?: string | null;
 }
 
 export interface PrestartPlan {
@@ -214,13 +219,20 @@ export function buildPrestartPlan(
         `(CoP Table 15)` +
         (max.risk ? ' – this row exceeds AGTTM: risk assessment needed' : ''),
     });
-    const hold = calculateMaxHoldTime(Math.round(input.vphBothDir / 2), input.heavyPct || 0);
+    const heavyType = input.heavyType || 'truck';
+    const heavyLabel = HEAVY_VEHICLE_TYPES.find((t) => t.value === heavyType)?.label || 'trucks';
+    const hold = calculateMaxHoldTime(
+      Math.round(input.vphBothDir / 2),
+      input.heavyPct || 0,
+      heavyType
+    );
     if (hold) {
       checks.push({
         ok: hold.maxHoldTimeMinutes >= 2,
         text:
           `Maximum hold about ${hold.maxHoldTimeMinutes} min before the queue reaches PREPARE TO STOP ` +
-          `(${PREPARE_TO_STOP_DISTANCE_M} m); queue grows about ${hold.queueGrowthRate} m/min`,
+          `(${PREPARE_TO_STOP_DISTANCE_M} m); queue grows about ${hold.queueGrowthRate} m/min ` +
+          `(heavy vehicles counted as ${heavyLabel.toLowerCase()}, CoP Table 11)`,
       });
       if (hold.maxHoldTimeMinutes < 2)
         prepareFor.push(
@@ -231,6 +243,13 @@ export function buildPrestartPlan(
     prepareFor.push('No traffic volume – do an on-site count before setting hold times');
   }
 
+  if (input.longVehicleNote) prepareFor.push(input.longVehicleNote);
+  if (input.heavyType === 'triple' || input.heavyType === 'quad') {
+    const len = input.heavyType === 'triple' ? 53.5 : 60;
+    prepareFor.push(
+      `${len} m combinations: each takes about ${len + 3} m of queue; allow longer clearing time through the single lane and check turning room at intersections and accesses`
+    );
+  }
   if (input.postedSpeed !== null && input.postedSpeed >= 80)
     prepareFor.push(
       `Posted ${input.postedSpeed} km/h: end of queue protection must be implemented (RF-022, 023, 044)`
@@ -297,6 +316,7 @@ export function siteFactsForAi(f: {
     `Crew works: ${label(CREW_POSITIONS, i.crewPosition)}`,
     `Lane situation: ${label(LANE_SITUATIONS, i.laneSituation)}`,
     `Distance between TCs: ${i.tcSpacingM} m; work area about ${i.workAreaM} m`,
+    `Heavy vehicles mostly: ${HEAVY_VEHICLE_TYPES.find((t) => t.value === (i.heavyType || 'truck'))?.label}${i.longVehicleNote ? ` – ${i.longVehicleNote}` : ''}`,
     i.vphBothDir
       ? `Traffic: ${i.vphBothDir} vehicles/hour both directions, ${i.heavyPct ?? '?'}% heavy (${f.onSiteCount ? 'on-site count' : `MRWA count${f.countText ? `: ${f.countText}` : ''}`})`
       : 'Traffic: unknown',
