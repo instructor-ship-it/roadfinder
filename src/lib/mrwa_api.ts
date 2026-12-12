@@ -16,6 +16,8 @@
 
 // API endpoints
 import { haversineDistanceKm } from './utils';
+import { mrwaRecentlyFailed, queryMrwa } from './mrwa-arcgis';
+import { findIntersectionsFromCopy } from './intersections-copy';
 
 const STATE_ROAD_URL =
   'https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/24/query';
@@ -38,6 +40,12 @@ export interface IntersectionNode {
   connectedRoadId?: string;
   lat: number;
   lon: number;
+  /** From the online intersections layer: "State Road" / "Local Road" */
+  crossRoadType?: string;
+  /** Main Roads' intersection description, e.g. "SOUTH COAST HWY & NORWOOD RD" */
+  description?: string;
+  /** Crash history at the intersection, e.g. "No Crashes" */
+  crashes?: string;
 }
 
 export interface IntersectingRoad {
@@ -82,6 +90,8 @@ export interface TcZoneResult {
   };
   intersectingRoads: IntersectingRoad[];
   intersectionNodes: IntersectionNode[];
+  /** 'online-copy' when Main Roads' map server was down and the online layers were used */
+  source?: string;
 }
 
 export interface GpsResult {
@@ -96,11 +106,9 @@ export interface GpsResult {
 // CORE FUNCTIONS
 // ============================================================
 
+/** Main Roads query with a time limit; throws (and marks the server as down) on failure */
 async function fetchArcGIS(baseUrl: string, params: Record<string, string>): Promise<any> {
-  const url = new URL(baseUrl);
-  Object.entries(params).forEach(([key, value]) => url.searchParams.append(key, value));
-  const response = await fetch(url.toString());
-  return response.json();
+  return queryMrwa(baseUrl, params, 6000);
 }
 
 function getGeometryBounds(features: any[]): {
@@ -376,6 +384,23 @@ export async function findIntersectingRoads(
   slkStart: number,
   slkEnd?: number,
   range: number = 0.1 // Default ±100m (TC zone), use 0.7 for signage corridor
+): Promise<TcZoneResult | null> {
+  // Main Roads' map server down: use Main Roads' online intersections layer instead
+  if (mrwaRecentlyFailed()) return findIntersectionsFromCopy(roadId, slkStart, slkEnd, range);
+  try {
+    return await findIntersectingRoadsMrwa(roadId, slkStart, slkEnd, range);
+  } catch (e) {
+    if (!mrwaRecentlyFailed()) throw e;
+    console.warn('[Intersections] Main Roads server failed – using the online intersections layer');
+    return findIntersectionsFromCopy(roadId, slkStart, slkEnd, range);
+  }
+}
+
+async function findIntersectingRoadsMrwa(
+  roadId: string,
+  slkStart: number,
+  slkEnd: number | undefined,
+  range: number
 ): Promise<TcZoneResult | null> {
   // Calculate TC Zone boundaries
   // TC Zone extends `range` km before work zone start and `range` km after work zone end

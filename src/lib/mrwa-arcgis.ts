@@ -24,6 +24,9 @@ export const STATE_ROAD_URL = `${MRWA_LAYERS}/24/query`;
 export const ALL_ROADS_URL = `${MRWA_LAYERS}/17/query`;
 export const ROAD_NETWORK_COPY_URL =
   'https://services2.arcgis.com/cHGEnmsJ165IBJRM/ArcGIS/rest/services/Road_Network_SLK_Search/FeatureServer/0/query';
+/** Main Roads' online (ArcGIS Online) intersections layer – names, authority, crash type, no SLKs */
+export const INTERSECTIONS_COPY_URL =
+  'https://services2.arcgis.com/cHGEnmsJ165IBJRM/ArcGIS/rest/services/Intersection_Roads_Layer_Info/FeatureServer/0/query';
 
 /** How long to skip Main Roads' server after it fails */
 const SKIP_AFTER_FAILURE_MS = 3 * 60 * 1000;
@@ -57,6 +60,15 @@ function withParams(baseUrl: string, params: Record<string, string>): string {
   const url = new URL(baseUrl);
   Object.entries(params).forEach(([key, value]) => url.searchParams.append(key, value));
   return url.toString();
+}
+
+/** Query any ArcGIS layer with a time limit (throws on failure or an ArcGIS error) */
+export async function fetchArcgisJson(
+  baseUrl: string,
+  params: Record<string, string>,
+  timeoutMs = 8000
+): Promise<any> {
+  return fetchJson(withParams(baseUrl, params), timeoutMs);
 }
 
 /**

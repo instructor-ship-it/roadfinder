@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.45.1
+> **Current Version:** 1.46.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.45.1 (Current) - Code of Practice labelled March 2026
+### 1.46.0 (Current) - Intersections when Main Roads is down
+
+- work zone intersections (TC zone and signage corridor) and nearby intersections now fall back to Main Roads' online intersections layer when their map server is down – cross road name, State/Local road type, SLK worked out from the road line, and crash history
+- intersection lookups no longer wait without a time limit on Main Roads' map server
+
+### 1.45.1 - Code of Practice labelled March 2026
 
 - the library's MRWA Code of Practice was labelled May 2025 but the file is the March 2026 edition (checked against the copy from Main Roads) – now labelled March 2026; the Jan 2026 proposed updates are marked superseded
 

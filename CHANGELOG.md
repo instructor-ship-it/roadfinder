@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.46.0] - 2026-12-12
+
+### Added
+
+- work zone intersections (TC zone and signage corridor) and nearby intersections now fall back to Main Roads' online intersections layer when their map server is down – cross road name, State/Local road type, SLK worked out from the road line, and crash history
+
+### Fixed
+
+- intersection lookups no longer wait without a time limit on Main Roads' map server
+
+---
+
 ## [1.45.1] - 2026-12-12
 
 ### Fixed

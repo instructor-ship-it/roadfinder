@@ -703,6 +703,7 @@ export default function UserManualPage() {
           <li>Signage Corridor: ±700m from work zone</li>
           <li>Intersections: ±100m from work zone</li>
         </ul>
+        <p class="text-sm mt-2">When Main Roads' map server is down, intersections come from Main Roads' online intersections layer instead: the cross road is shown as State Road or Local Road (without its road number) and its SLK is worked out from the road line.</p>
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">Keyboard Shortcuts (Drive Page)</h3>
         <ul class="list-disc list-inside space-y-1 text-sm">
