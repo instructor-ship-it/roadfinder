@@ -24,6 +24,7 @@ interface FramePlate {
   frameType: string;
   hasReverseSide: boolean;
   mmsCodes: string[];
+  note?: string;
   reverseSide?: {
     plate1: string;
     plate2: string;
@@ -61,9 +62,10 @@ interface MmsFrameData {
   worksiteSpeedRules: WorksiteSpeedRule[];
   speedFrameTemplate: {
     description: string;
-    firstSpeedFrame: { plate1: string; plate2: string; plate3: string; mmsCodes: string[] };
-    subsequentSpeedFrame: { plate1: string; plate2: string; plate3: string; mmsCodes: string[] };
-  };
+  } & Record<
+    string,
+    string | { plate1: string; plate2: string | null; plate3: string | null; mmsCodes: string[] }
+  >;
   trafficControlFrames: Array<{
     position: string;
     plate1: string;
@@ -138,13 +140,14 @@ export default function TgsPage() {
               key={i}
               className="flex-1 bg-gray-700 border border-gray-600 rounded p-2 text-center min-w-0"
             >
-              <p className="text-xs text-white font-medium truncate">{plate}</p>
+              <p className="text-xs text-white font-medium break-words leading-tight">{plate}</p>
               {frame.mmsCodes[i] && (
                 <p className="text-[10px] text-gray-400 mt-0.5 font-mono">{frame.mmsCodes[i]}</p>
               )}
             </div>
           ))}
       </div>
+      {frame.note && <p className="text-[10px] text-amber-300 mt-1">{frame.note}</p>}
       {frame.hasReverseSide && frame.reverseSide && (
         <div className="mt-2 border-t border-dashed border-gray-600 pt-2">
           <p className="text-[10px] text-gray-500 mb-1">Reverse side (departure)</p>
@@ -156,7 +159,7 @@ export default function TgsPage() {
                   key={i}
                   className="flex-1 bg-gray-700/50 border border-gray-600/50 rounded p-1.5 text-center min-w-0"
                 >
-                  <p className="text-[10px] text-gray-300 truncate">{plate}</p>
+                  <p className="text-[10px] text-gray-300 break-words leading-tight">{plate}</p>
                 </div>
               ))}
           </div>
@@ -396,48 +399,43 @@ export default function TgsPage() {
                 <div className="bg-gray-900 border border-gray-800 rounded-lg p-3">
                   <h3 className="text-sm font-medium text-cyan-400 mb-3">Speed Frame Templates</h3>
 
+                  <p className="text-xs text-gray-400 mb-2">
+                    {data.speedFrameTemplate.description}
+                  </p>
                   <div className="space-y-4">
-                    <div>
-                      <p className="text-xs text-gray-400 mb-2">First Speed Frame</p>
-                      <div className="flex gap-1">
-                        {[
-                          data.speedFrameTemplate.firstSpeedFrame.plate1,
-                          data.speedFrameTemplate.firstSpeedFrame.plate2,
-                          data.speedFrameTemplate.firstSpeedFrame.plate3,
-                        ].map((plate, i) => (
-                          <div
-                            key={i}
-                            className="flex-1 bg-gray-800 border border-gray-700 rounded p-2 text-center"
-                          >
-                            <p className="text-xs text-white">{plate}</p>
-                            <p className="text-[10px] text-gray-500 font-mono mt-0.5">
-                              {data.speedFrameTemplate.firstSpeedFrame.mmsCodes[i]}
-                            </p>
+                    {Object.entries(data.speedFrameTemplate)
+                      .filter(([, t]) => typeof t === 'object')
+                      .map(([key, t]) => {
+                        const tpl = t as {
+                          plate1: string;
+                          plate2: string | null;
+                          plate3: string | null;
+                          mmsCodes: string[];
+                        };
+                        const label = key
+                          .replace(/([A-Z])/g, ' $1')
+                          .replace(/^./, (c) => c.toUpperCase());
+                        return (
+                          <div key={key}>
+                            <p className="text-xs text-gray-400 mb-2">{label}</p>
+                            <div className="flex gap-1">
+                              {[tpl.plate1, tpl.plate2, tpl.plate3]
+                                .filter((plate) => plate !== null)
+                                .map((plate, i) => (
+                                  <div
+                                    key={i}
+                                    className="flex-1 bg-gray-800 border border-gray-700 rounded p-2 text-center"
+                                  >
+                                    <p className="text-xs text-white">{plate}</p>
+                                    <p className="text-[10px] text-gray-500 font-mono mt-0.5">
+                                      {tpl.mmsCodes[i]}
+                                    </p>
+                                  </div>
+                                ))}
+                            </div>
                           </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <p className="text-xs text-gray-400 mb-2">Subsequent Speed Frames</p>
-                      <div className="flex gap-1">
-                        {[
-                          data.speedFrameTemplate.subsequentSpeedFrame.plate1,
-                          data.speedFrameTemplate.subsequentSpeedFrame.plate2,
-                          data.speedFrameTemplate.subsequentSpeedFrame.plate3,
-                        ].map((plate, i) => (
-                          <div
-                            key={i}
-                            className="flex-1 bg-gray-800 border border-gray-700 rounded p-2 text-center"
-                          >
-                            <p className="text-xs text-white">{plate}</p>
-                            <p className="text-[10px] text-gray-500 font-mono mt-0.5">
-                              {data.speedFrameTemplate.subsequentSpeedFrame.mmsCodes[i]}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                        );
+                      })}
                   </div>
                 </div>
 

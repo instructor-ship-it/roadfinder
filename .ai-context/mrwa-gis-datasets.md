@@ -122,3 +122,8 @@ intersection (a crossroads has two rows with the same INT_NO). Fields: INT_NO, R
 Crash_Type, Crash_Type_Description. No SLKs (worked out from the road geometry). Max 1000 per query.
 Used by `src/lib/intersections-copy.ts` for `/api/intersections` and `/api/nearest-intersections`
 when gisservices fails.
+
+Also used by `src/lib/traffic-sites.ts`: the offline traffic counts (`public/data/traffic-data.json`)
+have no coordinates, only descriptions like "East of Berry Brow Rd"; each site is placed at the
+intersection of the counted road with that cross road (ROAD = road name, REGION_NAME = region),
+so `/api/traffic` can pick the count closest to the work zone.

@@ -161,7 +161,7 @@ export default function UserManualPage() {
           <li>Work Zone Summary (coordinates, carriageway type, lanes, road width, action buttons)</li>
           <li>Lane Direction Diagram (visual lane allocation with arrows)</li>
           <li>Road Width Breakdown (shoulders, lanes, total width)</li>
-          <li>Traffic Volume (AADT, peak hour, heavy vehicles)</li>
+          <li>Traffic Volume (AADT, peak hour, heavy vehicles) – with where the count was taken and how far it is from the work zone; a warning shows if the count is more than 5 km away, 3 or more years old, or its location is unknown (then do an on-site count with the Traffic Counter)</li>
           <li>Signage Corridor (intersections, signs within ±700m)</li>
           <li>TC Positions (±100m from work zone)</li>
           <li>Weather (when online)</li>

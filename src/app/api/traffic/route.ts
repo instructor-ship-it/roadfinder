@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { direction, distanceKm, intersectionsOnRoad, locateSite } from '@/lib/traffic-sites';
 import {
   MRWA_LAYERS,
   STATE_ROAD_URL,
@@ -132,7 +133,7 @@ function calcDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number):
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function getOfflineTrafficResponse(
+async function getOfflineTrafficResponse(
   roadId: string,
   targetLat: number | null,
   targetLon: number | null,
@@ -184,11 +185,41 @@ function getOfflineTrafficResponse(
   // Without this the first site on the road was used (H005 at Northam got a Perth count).
   let pool = sites;
   let match = 'road';
+  let located = false;
   const hasCoords = sites.some((x: any) => x.distance_km !== null);
+  const { region, lg } = slk !== null ? regionForRoad(roadId, slk) : { region: null, lg: null };
   if (hasCoords) {
     sites.sort((a: any, b: any) => (a.distance_km ?? Infinity) - (b.distance_km ?? Infinity));
-  } else if (slk !== null) {
-    const { region, lg } = regionForRoad(roadId, slk);
+  } else if (targetLat && targetLon && roadData.road_name) {
+    // Place each site at the cross road named in its description (Main Roads' online
+    // intersections layer) and take the one closest to the work zone
+    try {
+      const points = await intersectionsOnRoad(roadData.road_name, region);
+      for (const site of sites) {
+        if (region && site.region && site.region !== region) continue;
+        const at = locateSite(site.location || '', points, { lat: targetLat, lon: targetLon });
+        if (!at) continue;
+        site.lat = at.lat;
+        site.lon = at.lon;
+        site.distance_km = Math.round(distanceKm(targetLat, targetLon, at.lat, at.lon) * 10) / 10;
+        site.direction = direction(targetLat, targetLon, at.lat, at.lon);
+        site.located_at = at.crossRoad;
+      }
+    } catch (e) {
+      console.warn('[Traffic] Could not place count sites:', e);
+    }
+    const placed = sites.filter((x: any) => x.distance_km !== null);
+    if (placed.length) {
+      located = true;
+      match = 'nearest located site';
+      pool = placed.sort(
+        (a: any, b: any) =>
+          a.distance_km - b.distance_km || String(b.year || '').localeCompare(String(a.year || ''))
+      );
+    }
+  }
+  if (!hasCoords && !located && slk !== null) {
+    // Couldn't place the sites: same shire as the work zone, else same region
     const inLg = lg ? sites.filter((x: any) => x.local_government === lg) : [];
     const inRegion = region ? sites.filter((x: any) => x.region === region) : [];
     if (inLg.length) {
@@ -199,7 +230,7 @@ function getOfflineTrafficResponse(
       match = `region: ${region}`;
     }
   }
-  if (!hasCoords) {
+  if (!hasCoords && !located) {
     pool = [...pool].sort(
       (a: any, b: any) =>
         String(b.year || '').localeCompare(String(a.year || '')) || (b.aadt || 0) - (a.aadt || 0)
@@ -225,13 +256,25 @@ function getOfflineTrafficResponse(
       ? Math.round(heavyWeekdayOffline * 10) / 10
       : null,
     source: closest?.location
-      ? `Offline: MRWA Traffic (${closest.location}${hasCoords ? '' : `, matched by ${match}`})`
+      ? `Offline: MRWA Traffic (${closest.location}${hasCoords || located ? '' : `, matched by ${match}`})`
       : 'Offline: MRWA Traffic Data',
-    distance_to_site: closest?.distance_km || null,
+    distance_to_site: closest?.distance_km ?? null,
+    count_site: closest
+      ? {
+          location: closest.location,
+          year: closest.year,
+          distance_km: closest.distance_km ?? null,
+          direction: closest.direction ?? null,
+          located,
+          matched_by: hasCoords || located ? null : match,
+        }
+      : null,
     total_sites: sites.length,
     nearest_sites: (hasCoords ? sites : pool).slice(0, 5),
+    note: located
+      ? 'Count site placed at the cross road named in its description (Main Roads intersections layer) – approximate.'
+      : 'Data loaded from offline storage.',
     yearly_summaries: [],
-    note: 'Data loaded from offline storage.',
     offline: true,
   };
 }
@@ -267,7 +310,9 @@ export async function GET(request: Request) {
 
       if (!roadResult.features || roadResult.features.length === 0) {
         // Fall back to offline data
-        return NextResponse.json(getOfflineTrafficResponse(roadId, targetLat, targetLon, slk));
+        return NextResponse.json(
+          await getOfflineTrafficResponse(roadId, targetLat, targetLon, slk)
+        );
       }
 
       const roadName = roadResult.features[0].attributes.ROAD_NAME;
@@ -287,7 +332,9 @@ export async function GET(request: Request) {
 
       if (!trafficResult.features || trafficResult.features.length === 0) {
         // Fall back to offline data
-        return NextResponse.json(getOfflineTrafficResponse(roadId, targetLat, targetLon, slk));
+        return NextResponse.json(
+          await getOfflineTrafficResponse(roadId, targetLat, targetLon, slk)
+        );
       }
 
       // Process all sites
@@ -371,10 +418,10 @@ export async function GET(request: Request) {
     } catch (error) {
       console.error('Traffic API error, falling back to offline:', error);
       // Fall back to offline data
-      return NextResponse.json(getOfflineTrafficResponse(roadId, targetLat, targetLon, slk));
+      return NextResponse.json(await getOfflineTrafficResponse(roadId, targetLat, targetLon, slk));
     }
   }
 
   // Offline mode
-  return NextResponse.json(getOfflineTrafficResponse(roadId, targetLat, targetLon, slk));
+  return NextResponse.json(await getOfflineTrafficResponse(roadId, targetLat, targetLon, slk));
 }

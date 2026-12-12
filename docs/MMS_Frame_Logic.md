@@ -37,60 +37,59 @@ RULE 2.5: NO BLANK PLATES — never leave an empty slot in a frame
 SECTION 3: APPROACH SIDE — SPEED REDUCTION FRAMES
 ===============================================================================
 
-The approach side reduces speed from the posted speed down to the worksite speed
-in steps. Each speed reduction gets its own frame.
+Checked against the Wheatbelt TMP Rev 7 drawings RF-046 (TMP page 335) and RF-047
+(page 336), July 2026. (Corrected Dec 2026 – earlier versions of this section put
+DRIVE SLOWLY on the 80 frame, the worker symbolic on the 60 frame and the control
+device on the 40 frame, and had several MMS codes swapped.)
 
 RULE 3.1: SPEED STEP SEQUENCE
 
-- Speed reduces in steps, NOT a single jump
-- Typical steps: Posted -> 80 -> 60 -> 40 (as needed)
-- Each step is a separate frame
-- The number of frames depends on how low the worksite speed goes
+- Speed reduces in steps: Posted -> 80 -> 60 -> 40 (as needed), one frame per step
+- The 80 step is used only on posted speeds >= 100 km/h (300 m before the next frame)
+- On RF-046 the 60 step is used only on posted speeds >= 80 km/h (200 m before the 40)
 
-RULE 3.2: SPEED FRAME CONTENT (each speed reduction frame)
-For EVERY speed reduction frame:
-Plate 1 (top): The speed number (e.g. 80, 60, 40) — REGULATORY
-Plate 2 (middle): Symbolic/Advisory plate (varies by position)
-Plate 3 (bottom): REDUCE SPEED
+RULE 3.2: FRAMES AS DRAWN ON RF-046 (40 km/h worksite, work within 1.2 m)
 
-Examples:
-Frame for 80: 80 | ROAD WORK AHEAD | DRIVE SLOWLY
-Frame for 60: 60 | ROAD WORKER SYMBOLIC | REDUCE SPEED
-Frame for 40: 40 | SYMBOLIC CONTROL DEVICE| REDUCE SPEED
+F1 | 80 (MMS-REG-1) | ROAD WORK AHEAD (MMS-ADV-38) [posted >= 100 only]
+F2 | 60 (MMS-REG-1) | ROAD WORK AHEAD (MMS-ADV-38) | DRIVE SLOWLY (MMS-ADV-11) [posted >= 80 only]
+F3 | 40 (MMS-REG-1) | WORKERS symbolic (MMS-ADV-52A) | REDUCE SPEED (MMS-ADV-28) <- lowest speed frame
 
-RULE 3.3: FIRST SPEED FRAME (highest reduction, e.g. 80)
-Plate 1: 80
-Plate 2: ROAD WORK AHEAD
-Plate 3: DRIVE SLOWLY
-Note: This is the first frame drivers encounter — it warns AND reduces speed
+RULE 3.3: FRAMES AS DRAWN ON RF-047 (60 km/h worksite, work 1.2 m – 3.0 m)
 
-RULE 3.4: SUBSEQUENT SPEED FRAMES (60, 40, etc.)
-Plate 1: Speed number
-Plate 2: Symbolic sign appropriate to that zone - 60 frame: ROAD WORKER SYMBOLIC (workers present) - 40 frame: SYMBOLIC CONTROL DEVICE (traffic control ahead)
-Plate 3: REDUCE SPEED
+F1 | 80 (MMS-REG-1) | ROAD WORK AHEAD (MMS-ADV-38) [posted >= 100 only]
+F2 | 60 (MMS-REG-1) | WORKERS symbolic (MMS-ADV-52A) | REDUCE SPEED (MMS-ADV-28) <- lowest speed frame
+
+RULE 3.4: PATTERN
+
+- The first speed frame carries ROAD WORK AHEAD
+- On RF-046 the middle (60) frame adds DRIVE SLOWLY
+- The LOWEST speed frame always carries the WORKERS symbolic and REDUCE SPEED
+- NOTE: on both drawings the 80 frame is drawn with a plain yellow slot beside
+  ROAD WORK AHEAD and the 80 – check on site/with the AWTM whether that is a blank
+  plate or the frame's backing (see RULE 2.5)
 
 RULE 3.5: SPEED REDUCTION IS REGULATORY
 
 - A speed sign in a red circle is REGULATORY — it legally changes the limit
 - An "XX AHEAD" sign is ADVISORY — it warns of a speed zone coming
 - "XX AHEAD" always appears BEFORE the actual "XX" regulatory sign
+- RF-046/047: on default speed roads the 80 sign may be replaced with 60 AHEAD (MMS-ADV-3)
 
 ===============================================================================
 SECTION 4: APPROACH SIDE — TRAFFIC CONTROL FRAMES
 ===============================================================================
 
-After the speed reduction frames, traffic control frames instruct drivers at the
-worksite entry point.
+RULE 4.1: PREPARE TO STOP FRAME (second-to-last approach frame), triple
+Plate 1: PREPARE TO STOP (MMS-ADV-27)
+Plate 2: SYMBOLIC CONTROL DEVICE – the symbol for the control actually used:
+traffic controller (MMS-ADV-47), portaboom/PTCD (MMS-ADV-79) or
+temporary signals (MMS-ADV-48) ("refer to traffic control procedures")
+Plate 3: DO NOT OVERTAKE (MMS-ADV-10)
+Placed 'D' m after the lowest speed frame.
 
-RULE 4.1: PREPARE TO STOP FRAME (second-to-last approach frame)
-Plate 1 (top): PREPARE TO STOP
-Plate 2 (middle): BAT MAN SYMBOLIC (traffic controller with stop/slow bat)
-Plate 3 (bottom): DO NOT OVERTAKE
-This is ALWAYS a triple frame
-
-RULE 4.2: STOP HERE WHEN DIRECTED FRAME (last approach frame)
-Single plate: STOP HERE WHEN DIRECTED
-This is ALWAYS a single frame
+RULE 4.2: STOP HERE WHEN DIRECTED (MMS-ADV-82), single frame, last approach frame
+Placed 'D' m (minimum 30 m) after the PREPARE TO STOP frame, 6 m before the
+control point. With temporary signals: STOP HERE ON RED SIGNAL (R6-6).
 
 RULE 4.3: These two frames always appear together and in this order
 
@@ -103,10 +102,9 @@ RULE 5.1: THE LOWEST SPEED FRAME CARRIES DEPARTURE MESSAGING ON ITS REVERSE
 - This is the ONLY frame that needs a reverse side in most cases
 - It marks the boundary between worksite speed and return to normal
 
-RULE 5.2: DEPARTURE SIDE CONTENT
-Plate 1 (top): Posted speed (e.g. 110) — returns to original speed
-Plate 2 (middle): END ROAD WORK
-Plate 3 (bottom): DRIVE SAFELY
+RULE 5.2: DEPARTURE SIDE CONTENT (RF-046/047 Rev 7)
+END ROAD WORK (MMS-TER-4) | DRIVE SAFELY (MMS-TER-1) | speed sign (MMS-REG-1):
+"reinstate existing speed limit, or END 40 / END 60 (MMS-REG-2) for default speed roads"
 
 RULE 5.3: WHY THE LOWEST SPEED FRAME?
 
@@ -135,11 +133,11 @@ Wheatbelt TMP Rev 7 drawings, e.g. RF-046)
 | (Corrected Dec 2026: earlier versions of this file listed 110→200m, 100→175m, |
 | 80→150m, 70→120m, 65→100m, 60→80m, which is not what Table 2.2 says.)         |
 
-RULE 6.2: FRAME SPACING — APPROACH SIDE
-F1 to F2: 300m (only on posted >= 100 km/h)
-F1 to F2: 200m (only on posted >= 80 km/h)
-Subsequent gaps: D metres per AGTTM Table 2.2
-F(n-1) to last: D metres (minimum 30m)
+RULE 6.2: FRAME SPACING — APPROACH SIDE (RF-046/047 Rev 7)
+RF-046: 80 --300 m-- 60 --200 m-- 40 --D-- PREPARE TO STOP --D (min 30 m)-- STOP HERE --6 m-- control
+RF-047: 80 --300 m-- 60 --D-- PREPARE TO STOP --D (min 30 m)-- STOP HERE --6 m-- control
+(the 300 m step only on posted >= 100 km/h; on RF-046 the 200 m step only on posted >= 80)
+then TC taper, 30 m buffer, work area.
 
 RULE 6.3: TOLERANCES
 
@@ -158,21 +156,19 @@ SECTION 7: SPEED-CONDITIONAL RULES
 
 RULE 7.1: ON POSTED SPEED >= 100 km/h
 
-- 300m spacing between first two speed frames (instead of 200m)
-- "XX AHEAD" advisory sign required before the worksite speed sign
-- PREPARE TO STOP required at 300m from traffic control point
+- 80 frame used, 300 m before the 60 frame
 
 RULE 7.2: ON POSTED SPEED >= 80 km/h
 
-- 200m spacing between first two speed frames
-- REDUCE SPEED plate required
-- End of Queue protection mandatory (refer RF-022, 023, 044)
+- End of queue protection MUST be implemented (RF-046/047 note: "must be implemented on
+  all roads with a posted speed of 80 km/h or greater", refer RF-022, 023 and 044)
+- RF-046: 60 frame used, 200 m before the 40 frame
 
-RULE 7.3: ON POSTED SPEED < 80 km/h
+RULE 7.3: NOT VERIFIED
 
-- Shorter D-spacing per Table 2.2
-- No REDUCE SPEED plate required
-- No End of Queue protection required
+- Earlier versions said "PREPARE TO STOP 300 m from the control point" on >= 100 km/h and
+  "no REDUCE SPEED below 80 km/h". Neither is shown on RF-046/047 – check the drawing for
+  the setup before relying on them.
 
 RULE 7.4: "XX AHEAD" SIGNS
 
@@ -229,87 +225,65 @@ SECTION 10: COMPLETE FRAME TEMPLATES BY SCENARIO
 ===============================================================================
 
 --- SCENARIO A: 110 km/h posted, 60 km/h worksite, between 1.2m and 3.0m ---
-Reference: RF-047
+Reference: RF-047 (TMP Rev 7 page 336)
 
-APPROACH:
-F1 | 80 | ROAD WORK AHEAD | DRIVE SLOWLY | Triple
-F2 | 60 | ROAD WORKER SYMBOLIC | REDUCE SPEED | Triple <-- departure reverse
-F3 | PREPARE TO STOP | BAT MAN SYMBOLIC | DO NOT OVERTAKE | Triple
-F4 | STOP HERE WHEN DIRECTED | | Single
+F1 | 80 | ROAD WORK AHEAD | Double
+F2 | 60 | WORKERS symbolic | REDUCE SPEED | Triple <-- reverse: END ROAD WORK | DRIVE SAFELY | speed
+F3 | PREPARE TO STOP | SYMBOLIC CONTROL DEVICE | DO NOT OVERTAKE | Triple
+F4 | STOP HERE WHEN DIRECTED | Single
 
-DEPARTURE (reverse of F2 only):
-F2 reverse | 110 | END ROAD WORK | DRIVE SAFELY | Triple
-
-SPACING: F1--300m--F2--D--F3--D(min30m)--F4
+SPACING: F1--300m--F2--D--F3--D(min30m)--F4--6m--control point
 
 --- SCENARIO B: 110 km/h posted, 40 km/h worksite, within 1.2m ---
-Reference: RF-046
+Reference: RF-046 (TMP Rev 7 page 335)
 
-APPROACH:
-F1 | 80 | ROAD WORK AHEAD | DRIVE SLOWLY | Triple
-F2 | 60 | ROAD WORKER SYMBOLIC | REDUCE SPEED | Triple
-F3 | 40 | SYMBOLIC CONTROL DEVICE | REDUCE SPEED | Triple <-- departure reverse
-F4 | PREPARE TO STOP | BAT MAN SYMBOLIC | DO NOT OVERTAKE | Triple
-F5 | STOP HERE WHEN DIRECTED | | Single
+F1 | 80 | ROAD WORK AHEAD | Double
+F2 | 60 | ROAD WORK AHEAD | DRIVE SLOWLY | Triple
+F3 | 40 | WORKERS symbolic | REDUCE SPEED | Triple <-- reverse: END ROAD WORK | DRIVE SAFELY | speed
+F4 | PREPARE TO STOP | SYMBOLIC CONTROL DEVICE | DO NOT OVERTAKE | Triple
+F5 | STOP HERE WHEN DIRECTED | Single
 
-DEPARTURE (reverse of F3 only):
-F3 reverse | 110 | END ROAD WORK | DRIVE SAFELY | Triple
+SPACING: F1--300m--F2--200m--F3--D--F4--D(min30m)--F5--6m--control point
 
-SPACING: F1--300m--F2--200m--F3--D--F4--D(min30m)--F5
-
---- SCENARIO C: Lower speed roads (<=60 km/h posted) ---
-Reference: RF-001, RF-005
-
-APPROACH:
-F1 | AS POSTED | ROAD WORK AHEAD | DRIVE SLOWLY | Triple
-F2 | PREPARE TO STOP | BAT MAN SYMBOLIC | DO NOT OVERTAKE | Triple
-F3 | STOP HERE WHEN DIRECTED | | Single
-
-SPACING: Shorter D values per Table 2.2
+(Earlier versions had a Scenario C for <= 60 km/h roads citing RF-001/RF-005 – not
+checked against Rev 7, removed.)
 
 ===============================================================================
 SECTION 11: QUICK REFERENCE — MMS CODES
 ===============================================================================
 
-| CODE        | DESCRIPTION                                          |
-| ----------- | ---------------------------------------------------- |
-| MMS-REG-1   | Regulatory speed sign (speed in red circle)          |
-| MMS-REG-2   | Regulatory END speed sign                            |
-| MMS-ADV-3   | Advisory "XX AHEAD" sign                             |
-| MMS-ADV-10  | Advisory — symbolic control device plate             |
-| MMS-ADV-11  | Advisory — road work ahead plate                     |
-| MMS-ADV-27  | Advisory — do not overtake plate                     |
-| MMS-ADV-28  | Advisory — reduce speed plate                        |
-| MMS-ADV-38  | Advisory — drive slowly plate                        |
-| MMS-ADV-47  | Advisory — symbolic bat man / traffic controller     |
-| MMS-ADV-48  | Advisory — symbolic portaboom                        |
-| MMS-ADV-52A | Advisory — symbolic control device (alternative)     |
-| MMS-ADV-79  | Advisory — symbolic temporary signal                 |
-| MMS-ADV-82  | Advisory — prepare to stop / stop here when directed |
-| MMS-TER-1   | Termination — end road work                          |
-| MMS-TER-4   | Termination — end speed zone                         |
+| CODE        | DESCRIPTION (as labelled on RF-046/047 Rev 7) |
+| ----------- | --------------------------------------------- |
+| MMS-REG-1   | Regulatory speed sign (speed in red circle)   |
+| MMS-REG-2   | END speed sign (END 40 / END 60)              |
+| MMS-ADV-3   | "60 AHEAD" advisory                           |
+| MMS-ADV-10  | DO NOT OVERTAKE                               |
+| MMS-ADV-11  | DRIVE SLOWLY                                  |
+| MMS-ADV-27  | PREPARE TO STOP                               |
+| MMS-ADV-28  | REDUCE SPEED                                  |
+| MMS-ADV-38  | ROAD WORK AHEAD                               |
+| MMS-ADV-47  | Symbolic traffic controller (manual control)  |
+| MMS-ADV-48  | Symbolic traffic signals (temporary signals)  |
+| MMS-ADV-52A | Symbolic workers                              |
+| MMS-ADV-79  | Symbolic portaboom / PTCD                     |
+| MMS-ADV-82  | STOP HERE WHEN DIRECTED                       |
+| MMS-TER-1   | DRIVE SAFELY                                  |
+| MMS-TER-4   | END ROAD WORK                                 |
 
 ===============================================================================
 SECTION 12: PICTOGRAPHIC / SYMBOLIC SIGNS
 ===============================================================================
 
-ROAD WORKER SYMBOLIC:
+WORKERS SYMBOLIC (MMS-ADV-52A):
 
-- Pictograph of worker with shovel (TW-series)
-- Warns that workers are present in the worksite
-- Appears on the 60 km/h speed frame
-
-BAT MAN SYMBOLIC:
-
-- Pictograph of traffic controller holding stop/slow bat
-- Indicates manual traffic control ahead
-- Appears on the PREPARE TO STOP frame
+- Pictograph of a worker with shovel
+- On the LOWEST speed frame, with REDUCE SPEED (40 frame on RF-046, 60 frame on RF-047)
 
 SYMBOLIC CONTROL DEVICE:
 
-- Generic pictograph for traffic control device
-- Represents PTCD, portaboom, or signals
-- Appears on the 40 km/h speed frame
+- The symbol for the control in use: traffic controller (MMS-ADV-47), portaboom/PTCD
+  (MMS-ADV-79) or temporary signals (MMS-ADV-48)
+- On the PREPARE TO STOP frame
 
 ===============================================================================
 SECTION 13: COMMON MISTAKES TO AVOID
@@ -319,9 +293,9 @@ MISTAKE 1: Splitting "ROAD WORK AHEAD" into two plates
 CORRECT: One plate saying "ROAD WORK AHEAD"
 WRONG: Two plates "ROAD WORK" + "AHEAD"
 
-MISTAKE 2: Putting STOP HERE WHEN DIRECTED and DO NOT OVERTAKE on separate frames
-CORRECT: Combine on one frame with PREPARE TO STOP (triple frame)
-WRONG: STOP HERE WHEN DIRECTED on its own frame + DO NOT OVERTAKE on another
+MISTAKE 2: Putting DO NOT OVERTAKE on its own frame
+CORRECT: DO NOT OVERTAKE is plate 3 of the PREPARE TO STOP frame; STOP HERE WHEN DIRECTED
+is a separate single frame D m (min 30 m) further on
 
 MISTAKE 3: Placing the regulatory 60 sign BEFORE the "60 AHEAD" advisory
 CORRECT: "60 AHEAD" comes first (advisory), then the regulatory 60 sign
@@ -336,8 +310,8 @@ CORRECT: Match frame size to plate count (single/double/triple)
 WRONG: Triple frame with only 2 plates and 1 blank slot
 
 MISTAKE 6: Forgetting REDUCE SPEED on the lowest speed frame
-CORRECT: Every speed frame has REDUCE SPEED on plate 3
-WRONG: Only putting REDUCE SPEED on some speed frames
+CORRECT: The lowest speed frame has WORKERS symbolic + REDUCE SPEED (RF-046/047)
+WRONG: REDUCE SPEED on the 80 frame, or missing from the lowest frame
 
 MISTAKE 7: Spacing two separate frames at the same position
 CORRECT: Combine signs at the same position into one multi-plate frame
@@ -358,28 +332,26 @@ v
 < 1.2m → worksite speed = 40 km/h
 |
 v
-[3] Build speed reduction frames (Section 3)
-Posted → 80 (always first step if posted >= 80)
-Then → 60 (if worksite speed is 60 or 40)
-Then → 40 (if worksite speed is 40)
-Each frame: Speed | Symbolic | REDUCE SPEED
-First frame: 80 | ROAD WORK AHEAD | DRIVE SLOWLY
+[3] Build speed reduction frames (Section 3, as RF-046/047)
+80 | ROAD WORK AHEAD (posted >= 100 only)
+60 | ROAD WORK AHEAD | DRIVE SLOWLY (40 km/h worksite, posted >= 80)
+lowest | WORKERS symbolic | REDUCE SPEED
 |
 v
 [4] Add traffic control frames (Section 4)
-PREPARE TO STOP | BAT MAN SYMBOLIC | DO NOT OVERTAKE (triple)
+PREPARE TO STOP | SYMBOLIC CONTROL DEVICE | DO NOT OVERTAKE (triple)
 STOP HERE WHEN DIRECTED (single)
 |
 v
 [5] Add departure messaging (Section 5)
-Reverse of lowest speed frame: Posted speed | END ROAD WORK | DRIVE SAFELY
+Reverse of lowest speed frame: END ROAD WORK | DRIVE SAFELY | speed (reinstate / END xx)
 |
 v
 [6] Apply spacing rules (Section 6-7) >= 100 km/h: 300m between first two frames >= 80 km/h: 200m between first two frames
 Remaining: D-spacing per Table 2.2
 |
 v
-[7] Apply conditional rules (Section 7) >= 100 km/h: Add "XX AHEAD" advisory >= 80 km/h: Add REDUCE SPEED plates, End of Queue protection
+[7] Apply conditional rules (Section 7): >= 80 km/h: end of queue protection (RF-022/023/044)
 |
 v
 DONE — Frame layout complete
