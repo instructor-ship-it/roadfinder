@@ -10,6 +10,8 @@
 'use client';
 
 import { describeCountSite } from '@/lib/count-site';
+import { useHeavyVehicleType } from '@/hooks/useHeavyVehicleType';
+import { HEAVY_VEHICLE_TYPES, type HeavyVehicleType } from '@/lib/heavy-vehicles';
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -220,6 +222,8 @@ export function TrafficVolumeSection({
   defaultExpanded = true,
 }: TrafficVolumeSectionProps) {
   const [showTraffic, setShowTraffic] = useState(defaultExpanded);
+  const heavy = useHeavyVehicleType(selectedRoad, parseFloat(startSlk) || 0);
+  const heavyType: HeavyVehicleType = heavy.type;
 
   const countTrafficUrl = selectedRoad
     ? `/traffic-counter?road_id=${selectedRoad}&road_name=${encodeURIComponent(roadName)}&slk=${startSlk}&region=${encodeURIComponent(selectedRegion)}`
@@ -256,7 +260,7 @@ export function TrafficVolumeSection({
     const reducedVph = vphBothDir;
     const shuttleFlow = getShuttleFlowLength(reducedVph);
     const laneCapacity = getLaneCapacity(Math.round(vphOneDir / reductionFactor));
-    const maxHold = calculateMaxHoldTime(vphOneDir, heavyPct);
+    const maxHold = calculateMaxHoldTime(vphOneDir, heavyPct, heavyType);
 
     return {
       vphBothDir,
@@ -269,7 +273,7 @@ export function TrafficVolumeSection({
       maxHold,
       overrideActive,
     };
-  }, [traffic, userTrafficOverride]);
+  }, [traffic, userTrafficOverride, heavyType]);
 
   // Calculate traffic values for user count (no MRWA data)
   const userCountCalculations = useMemo(() => {
@@ -287,7 +291,7 @@ export function TrafficVolumeSection({
     const reducedVph = vphBothDir;
     const shuttleFlow = getShuttleFlowLength(reducedVph);
     const laneCapacity = getLaneCapacity(Math.round(vphOneDir / reductionFactor));
-    const maxHold = calculateMaxHoldTime(vphOneDir, heavyPct);
+    const maxHold = calculateMaxHoldTime(vphOneDir, heavyPct, heavyType);
 
     return {
       primaryCount,
@@ -300,7 +304,7 @@ export function TrafficVolumeSection({
       laneCapacity,
       maxHold,
     };
-  }, [userTrafficCounts]);
+  }, [userTrafficCounts, heavyType]);
 
   // STATE 3: No data at all
   if (!hasRealTrafficData && userTrafficCounts.length === 0) {
@@ -708,6 +712,24 @@ export function TrafficVolumeSection({
               </Link>
             </div>
           )}
+
+          <div className="mt-3 text-xs">
+            <label className="text-gray-400">
+              Heavy vehicles here are mostly (for queue length, CoP Table 11):
+              <select
+                className="mt-1 w-full bg-gray-900 border border-gray-700 rounded px-2 py-1 text-white"
+                value={heavyType}
+                onChange={(e) => heavy.setType(e.target.value as HeavyVehicleType)}
+              >
+                {HEAVY_VEHICLE_TYPES.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {heavy.route && <p className="text-amber-400 mt-1">🚛 {heavy.route.note}</p>}
+          </div>
 
           {countSite && (
             <div className="mt-3 text-xs">

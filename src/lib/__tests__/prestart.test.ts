@@ -128,3 +128,23 @@ describe('pre-start plan', () => {
     expect(slower.find((l) => l.item === '80 speed sign')).toBeUndefined();
   });
 });
+
+describe('long vehicle routes', () => {
+  it('knows the Great Northern Hwy triples trial until 31 Dec 2026', async () => {
+    const { longVehicleRoute } = await import('../heavy-vehicles');
+    expect(longVehicleRoute('H006', 100, new Date('2026-12-12'))?.type).toBe('triple');
+    expect(longVehicleRoute('H006', 100, new Date('2027-01-01'))).toBeNull();
+    expect(longVehicleRoute('H005', 100, new Date('2026-12-12'))).toBeNull();
+  });
+
+  it('warns about triples in the pre-start plan', () => {
+    const plan = buildPrestartPlan(
+      { ...base, heavyType: 'triple', longVehicleNote: '🚛 trial' },
+      index
+    );
+    expect(plan.prepareFor.join(' ')).toMatch(/53.5 m combinations: each takes about 56.5 m/);
+    expect(plan.checks.find((c) => /Maximum hold/.test(c.text))?.text).toMatch(
+      /triple road trains/
+    );
+  });
+});

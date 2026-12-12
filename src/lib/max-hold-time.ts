@@ -7,9 +7,17 @@
 export const PREPARE_TO_STOP_DISTANCE_M = 100;
 export const ADV_QUEUE_WARNING_DISTANCE_M = 300;
 
-// Vehicle sizes (body + stopped gap)
-const LIGHT_VEHICLE_LENGTH_M = 6.0;
-const HEAVY_VEHICLE_LENGTH_M = 20.0;
+import {
+  CAR_LENGTH_M,
+  QUEUE_GAP_M,
+  heavyVehicleLengthM,
+  type HeavyVehicleType,
+} from './heavy-vehicles';
+
+// Vehicle space in a queue: MRWA CoP 6.8.2 Table 11 length + 3 m between vehicles
+// (car 5.5 + 3 = 8.5 m; truck 19 + 3 = 22 m; triple road train 53.5 + 3 = 56.5 m).
+// Before Dec 2026 the app used 6 m and 20 m, which understated queues by about 30%.
+const LIGHT_VEHICLE_LENGTH_M = CAR_LENGTH_M + QUEUE_GAP_M;
 
 export interface MaxHoldTimeResult {
   maxHoldTimeMinutes: number;
@@ -25,9 +33,11 @@ export interface MaxHoldTimeResult {
 
 export function calculateMaxHoldTime(
   vphPerDirection: number,
-  heavyPercent: number
+  heavyPercent: number,
+  heavyType: HeavyVehicleType = 'truck'
 ): MaxHoldTimeResult | null {
   if (vphPerDirection <= 0) return null;
+  const HEAVY_VEHICLE_LENGTH_M = heavyVehicleLengthM(heavyType) + QUEUE_GAP_M;
 
   const lightPct = (100 - heavyPercent) / 100;
   const heavyPct = heavyPercent / 100;

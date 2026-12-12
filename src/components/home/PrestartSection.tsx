@@ -12,6 +12,8 @@ import type { CrossRoad, TrafficData, WorkZoneResult } from '@/types/shared';
 import type { TrafficCountRecord } from '@/lib/traffic-counter-storage';
 import { describeCountSite } from '@/lib/count-site';
 import { getClaudeKey, getClaudeModel, CLAUDE_MODEL_OPTIONS } from '@/lib/ai-settings';
+import { useHeavyVehicleType } from '@/hooks/useHeavyVehicleType';
+import { HEAVY_VEHICLE_TYPES, type HeavyVehicleType } from '@/lib/heavy-vehicles';
 
 interface AiSuggestion {
   summary: string;
@@ -113,6 +115,7 @@ export function PrestartSection({
   }, [open, index]);
 
   const posted = speedNumber(result.speed_zones?.work_zone_start);
+  const heavy = useHeavyVehicleType(result.road_id, result.work_zone.start_slk);
   const lanes = result.pavement?.lanes ?? null;
   const vphBothDir = userTrafficOverride?.vph_combined ?? traffic?.peak_hour_volume ?? null;
   const heavyPct = userTrafficOverride?.heavy_percentage ?? traffic?.heavy_vehicle_percent ?? null;
@@ -145,6 +148,8 @@ export function PrestartSection({
       intersectionsInSite: toSite(crossRoads),
       intersectionsInCorridor: toSite(corridorIntersections),
       countWarnings: countSite?.warnings || [],
+      heavyType: heavy.type,
+      longVehicleNote: heavy.route ? `🚛 ${heavy.route.note}` : null,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- toSite only reads the listed values
     [
@@ -158,6 +163,8 @@ export function PrestartSection({
       crossRoads,
       corridorIntersections,
       countSite,
+      heavy.type,
+      heavy.route,
     ]
   );
   const plan = useMemo(() => (index ? buildPrestartPlan(input, index) : null), [index, input]);
@@ -262,6 +269,20 @@ export function PrestartSection({
                 {LANE_SITUATIONS.map((o) => (
                   <option key={o.value} value={o.value}>
                     {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-xs text-gray-400">
+              Heavy vehicles here are mostly
+              <select
+                className={select}
+                value={heavy.type}
+                onChange={(e) => heavy.setType(e.target.value as HeavyVehicleType)}
+              >
+                {HEAVY_VEHICLE_TYPES.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
                   </option>
                 ))}
               </select>
