@@ -67,7 +67,8 @@ changes in plain language, and say clearly when something needs his decision.
   `python3 scripts/build-library-text.py --alerts` so the AI Q&A sees the update. Details:
   `.ai-context/banner-alert-workflow.md`.
 - **MRWA / OpenStreetMap data:** `bun run download:all` (see `scripts/README.md`), then
-  `node scripts/build-road-regions.mjs`.
+  `node scripts/build-road-regions.mjs` and `node scripts/build-road-list.mjs` (the road list
+  used when Main Roads' map server is down).
 - **Main Roads map server:** server routes call it through `src/lib/mrwa-arcgis.ts` (time limits,
   skip-after-failure, fallback to Main Roads' ArcGIS Online copy of the road network and its
   online intersections layer (`intersections-copy.ts`), offline files for speed zones/pavement/traffic). Use that module for any new Main Roads query.

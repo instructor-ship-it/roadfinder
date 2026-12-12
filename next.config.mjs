@@ -11,6 +11,7 @@ const nextConfig = {
     '/api/gps': ['./data/road-regions.json'],
     '/api/roads': [
       './data/road-regions.json',
+      './data/state-road-names.json',
       './public/data/speed-zones.json',
       './public/data/pavement-data.json',
     ],
