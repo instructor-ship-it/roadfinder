@@ -68,6 +68,7 @@ export interface CrossRoad {
   roadType: string;
   googleMapsUrl: string;
   intersectionSlk?: number;
+  crashes?: string;
 }
 
 interface WorkZoneResult {
