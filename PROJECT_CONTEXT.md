@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.46.1
+> **Current Version:** 1.46.2
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,13 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.46.1 (Current) - Road list when Main Roads is down
+### 1.46.2 (Current) - Traffic count site and intersection names when Main Roads is down
+
+- with Main Roads' server down, the work zone report used the first traffic count on the road (H005 at Northam showed 16,629 vehicles/day from a Perth site west of Kalamunda Rd) – it now uses a count site in the same shire (H005 SLK 100: Northam, ~6,800/day, 26% heavy) and says how it was matched
+- offline traffic data looked up some highways under the wrong road id (e.g. Great Northern Hwy as H001)
+- an intersection listed only under the work zone's own road name now shows Main Roads' description instead of the road's own name
+
+### 1.46.1 - Road list when Main Roads is down
 
 - the Road ID list was empty while Main Roads' map server is down – the region's State roads now come from the app's own road data (names, and SLK range within the region)
 - road and region lists wait up to 15 s (was 5 s) so the app's backup sources can answer

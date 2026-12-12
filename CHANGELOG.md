@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.46.2] - 2026-12-12
+
+### Fixed
+
+- with Main Roads' server down, the work zone report used the first traffic count on the road (H005 at Northam showed 16,629 vehicles/day from a Perth site west of Kalamunda Rd) – it now uses a count site in the same shire (H005 SLK 100: Northam, ~6,800/day, 26% heavy) and says how it was matched
+- offline traffic data looked up some highways under the wrong road id (e.g. Great Northern Hwy as H001)
+- an intersection listed only under the work zone's own road name now shows Main Roads' description instead of the road's own name
+
+---
+
 ## [1.46.1] - 2026-12-12
 
 ### Fixed

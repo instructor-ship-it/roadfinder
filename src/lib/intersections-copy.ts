@@ -188,6 +188,9 @@ export function normaliseRoadName(name: string): string {
 export function crossRoadName(rec: CopyIntersection, refRoadName: string): string {
   const ref = normaliseRoadName(refRoadName);
   const others = rec.roads.filter((r) => normaliseRoadName(r) !== ref);
+  // Only the reference road named (e.g. a junction with its own slip lane or old alignment):
+  // Main Roads' description says more
+  if (!others.length && rec.description) return rec.description;
   const names = others.length && others.length < rec.roads.length ? others : rec.roads;
   const title = (s: string) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
   return names.length ? names.map(title).join(' / ') : rec.description;

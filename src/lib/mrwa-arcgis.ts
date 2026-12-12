@@ -112,6 +112,19 @@ function loadRoadRegions(): RoadRegions | null {
 
 let stateRoadNames: Record<string, string> | null = null;
 
+/** Name of a State road (H…, M…) from data/state-road-names.json, e.g. H005 → Great Eastern Hwy */
+export function stateRoadName(roadId: string): string | null {
+  if (!stateRoadNames) {
+    try {
+      const file = path.join(process.cwd(), 'data', 'state-road-names.json');
+      stateRoadNames = JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+      stateRoadNames = {};
+    }
+  }
+  return stateRoadNames![roadId] || null;
+}
+
 /**
  * State roads (H…, M…) running through a region, with name and SLK range in that region,
  * from the offline files data/road-regions.json and data/state-road-names.json
@@ -123,14 +136,6 @@ export function stateRoadsInRegion(
 ): { road_id: string; road_name: string; min_slk: number; max_slk: number; region: string }[] {
   const data = loadRoadRegions();
   if (!data) return [];
-  if (!stateRoadNames) {
-    try {
-      const file = path.join(process.cwd(), 'data', 'state-road-names.json');
-      stateRoadNames = JSON.parse(fs.readFileSync(file, 'utf8'));
-    } catch {
-      stateRoadNames = {};
-    }
-  }
   const idx = data.regions.indexOf(region);
   if (idx < 0) return [];
   const out = [];
@@ -140,7 +145,7 @@ export function stateRoadsInRegion(
     if (!mine.length) continue;
     out.push({
       road_id: id,
-      road_name: stateRoadNames![id] || id,
+      road_name: stateRoadName(id) || id,
       min_slk: Math.min(...mine.map((m) => m[2])),
       max_slk: Math.max(...mine.map((m) => m[3])),
       region,
