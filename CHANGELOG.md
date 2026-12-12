@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.45.1] - 2026-12-12
+
+### Fixed
+
+- the library's MRWA Code of Practice was labelled May 2025 but the file is the March 2026 edition (checked against the copy from Main Roads) – now labelled March 2026; the Jan 2026 proposed updates are marked superseded
+
+---
+
 ## [1.45.0] - 2026-12-12
 
 ### Added
