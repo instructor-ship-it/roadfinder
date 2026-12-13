@@ -1,10 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import SpeedZoneLayout from '@/components/SpeedZoneLayout';
+import { getSpeedZoneSource } from '@/lib/offline-db';
 import type { SignageItem, ParsedSpeedZone } from '@/lib/offline-db';
+import { speedZoneSourceNote } from '@/lib/mrwa-speed';
 
 interface SpeedZoneLayoutSectionProps {
+  roadId?: string;
   workZoneStart: number;
   workZoneEnd: number;
   signageCorridor: SignageItem[];
@@ -15,6 +18,7 @@ interface SpeedZoneLayoutSectionProps {
 }
 
 export function SpeedZoneLayoutSection({
+  roadId,
   workZoneStart,
   workZoneEnd,
   signageCorridor,
@@ -24,6 +28,13 @@ export function SpeedZoneLayoutSection({
   defaultExpanded = true,
 }: SpeedZoneLayoutSectionProps) {
   const [showSpeedZoneLayout, setShowSpeedZoneLayout] = useState(defaultExpanded);
+  // Where the speed zones came from (set by the lookup that produced speedZones)
+  const sourceNote = useMemo(() => {
+    const source = roadId ? getSpeedZoneSource(roadId) : null;
+    return source ? speedZoneSourceNote(source.origin, source.dataDate) : null;
+    // speedZones changes after each lookup, which is when the source is set
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roadId, speedZones]);
 
   return (
     <div className="bg-gray-800 rounded-lg">
@@ -43,6 +54,7 @@ export function SpeedZoneLayoutSection({
             speedZones={speedZones}
             intersections={intersections}
             corridorMargin={corridorMargin}
+            sourceNote={sourceNote}
           />
         </div>
       )}

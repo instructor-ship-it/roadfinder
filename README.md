@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.52.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.53.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -586,7 +586,12 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.52.0 (Current) - Report shows what the screen shows
+### 1.53.0 (Current) - Speed zones fetched when the phone has none
+
+- Speed Zone Layout showed '?110' and 'No MRWA speed zones loaded' on phones without downloaded offline data – the phone now fetches that road's speed zones (Main Roads, or the app's copy while Main Roads is down) and saves them for offline use
+- note under the Speed Zone Layout saying where the speeds came from, or why there are none (no zones for the road, or no signal)
+
+### 1.52.0 - Report shows what the screen shows
 
 - the work zone report left out Sign Spacing, the Pre-start plan and the AI TGS suggestion, ignored the choices made on the Pre-start card, used the count being viewed instead of the on-site count in use, and dropped intersections when there was no signage data
 - report sections Sign Spacing, Pre-start Plan (choices, worksite speed, drawings, checks, be prepared for, load-out, AI suggestion if run for those choices) and Intersections (between the TCs and in the corridor, 'None found' when empty) – built from the same code as the screen

@@ -14,6 +14,7 @@ import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { roadIdSchema, regionSchema, slkSchema } from '@/lib/validation';
+import { parseMrwaSpeed } from '@/lib/mrwa-speed';
 import {
   STATE_ROAD_URL,
   ALL_ROADS_URL,
@@ -187,6 +188,78 @@ function offlineSpeedLimit(roadId: string, slk: number): { speed: string; cwy: s
     : { speed: 'Unknown', cwy: 'Unknown' };
 }
 
+// Date of the app's own copy of the Main Roads data (public/data/metadata.json)
+let offlineDataDate: string | null | undefined;
+function loadOfflineDataDate(): string | null {
+  if (offlineDataDate !== undefined) return offlineDataDate;
+  try {
+    const filePath = path.join(process.cwd(), 'public', 'data', 'metadata.json');
+    offlineDataDate = JSON.parse(fs.readFileSync(filePath, 'utf8')).download_date || null;
+  } catch {
+    offlineDataDate = null;
+  }
+  return offlineDataDate ?? null;
+}
+
+interface RoadSpeedZone {
+  road_id: string;
+  road_name: string;
+  start_slk: number;
+  end_slk: number;
+  speed_limit: number;
+  carriageway: string;
+  is_default?: boolean;
+}
+
+async function roadSpeedZones(roadId: string): Promise<{
+  road_id: string;
+  source: 'mrwa' | 'app-copy';
+  data_date: string | null;
+  zones: RoadSpeedZone[];
+}> {
+  try {
+    const result = await fetchArcGIS(
+      {
+        where: `ROAD = '${sanitizeArcGISValue(roadId)}'`,
+        outFields: 'ROAD,ROAD_NAME,START_SLK,END_SLK,SPEED_LIMIT,CWY',
+        returnGeometry: 'false',
+        resultRecordCount: '2000',
+        f: 'json',
+      },
+      SPEED_ZONE_URL
+    );
+    const zones: RoadSpeedZone[] = [];
+    for (const f of result.features || []) {
+      const a = f.attributes || {};
+      const speed = parseMrwaSpeed(a.SPEED_LIMIT);
+      if (!speed || typeof a.START_SLK !== 'number' || typeof a.END_SLK !== 'number') continue;
+      zones.push({
+        road_id: roadId,
+        road_name: a.ROAD_NAME || '',
+        start_slk: a.START_SLK,
+        end_slk: a.END_SLK,
+        speed_limit: speed.speed,
+        carriageway: a.CWY || 'Single',
+        ...(speed.isDefault ? { is_default: true } : {}),
+      });
+    }
+    if (zones.length > 0) {
+      return { road_id: roadId, source: 'mrwa', data_date: new Date().toISOString(), zones };
+    }
+  } catch {
+    // Main Roads unavailable: use the app's copy below
+  }
+  const zones = (loadOfflineSpeedZones().get(roadId) || []).map((z: any) => ({
+    road_id: roadId,
+    road_name: z.road_name || '',
+    start_slk: z.start_slk,
+    end_slk: z.end_slk,
+    speed_limit: z.speed_limit,
+    carriageway: z.carriageway || 'Single',
+  }));
+  return { road_id: roadId, source: 'app-copy', data_date: loadOfflineDataDate(), zones };
+}
+
 // Get speed limit for a specific road and SLK (Main Roads first, offline file if that fails)
 async function getSpeedLimit(roadId: string, slk: number): Promise<{ speed: string; cwy: string }> {
   try {
@@ -315,6 +388,16 @@ async function getPavementData(
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const action = searchParams.get('action');
+
+  // SPEEDZONES: all speed zones for one road, for phones that have none saved.
+  // Main Roads first; the app's own copy (public/data/speed-zones.json) if that fails.
+  if (action === 'speedzones') {
+    const parsed = roadIdSchema.safeParse(searchParams.get('road_id') || '');
+    if (!parsed.success) {
+      return NextResponse.json({ error: 'Invalid road_id' }, { status: 400 });
+    }
+    return NextResponse.json(await roadSpeedZones(parsed.data));
+  }
 
   // REGIONS: Get list of available regions
   if (action === 'regions') {

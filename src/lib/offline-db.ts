@@ -69,6 +69,7 @@ export {
   getSpeedOverridesMetadata,
   signsToSpeedZones,
   getSpeedZones,
+  getSpeedZoneSource,
   getSpeedLimitForDirection,
   getSpeedSignsNearSlk,
   getSpeedZoneCorrections,

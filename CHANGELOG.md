@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.53.0] - 2026-12-13
+
+### Added
+
+- note under the Speed Zone Layout saying where the speeds came from, or why there are none (no zones for the road, or no signal)
+
+### Fixed
+
+- Speed Zone Layout showed '?110' and 'No MRWA speed zones loaded' on phones without downloaded offline data – the phone now fetches that road's speed zones (Main Roads, or the app's copy while Main Roads is down) and saves them for offline use
+
+---
+
 ## [1.52.0] - 2026-12-12
 
 ### Added

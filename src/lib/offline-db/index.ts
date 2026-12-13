@@ -73,6 +73,7 @@ export {
   signsToSpeedZones,
   // Speed zones
   getSpeedZones,
+  getSpeedZoneSource,
   getSpeedLimitForDirection,
   getSpeedSignsNearSlk,
   // Speed zone corrections
