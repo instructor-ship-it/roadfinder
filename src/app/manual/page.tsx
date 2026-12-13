@@ -276,6 +276,7 @@ export default function UserManualPage() {
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">Speed Zone Lookahead</h3>
         <p class="mb-3">The app warns you before reaching speed zone changes. Amber border appears when approaching a speed decrease. Shows upcoming speed limit with distance countdown.</p>
+        <p class="mb-3"><strong>Where the speeds come from:</strong> the Speed Zone Layout, GPS speed and Drive use speed zones saved on the phone. If the phone has none for a road (offline data not downloaded), the app fetches that road's zones once – from Main Roads, or from the app's own copy of the Main Roads data when Main Roads is down – and saves them, so the road works offline afterwards. A note under the Speed Zone Layout says where the speeds came from, or why there are none (e.g. no signal). The app's copy can be older than recent Main Roads changes: check the signs on site.</p>
 
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">Speed Display Toggle</h3>
         <p class="mb-3">In Settings → Preferences, you can toggle "Speed Display" to show or hide the current speed and posted speed limit during SLK tracking. Defaults to OFF.</p>

@@ -5,15 +5,15 @@ import type { ParsedSpeedZone } from '@/lib/offline-db';
 
 // Speed limit colors
 const SPEED_COLORS: Record<number, string> = {
-  40: '#ef4444',   // red
-  50: '#f97316',   // orange
-  60: '#eab308',   // yellow
-  70: '#84cc16',   // lime
-  80: '#22c55e',   // green
-  90: '#14b8a6',   // teal
-  100: '#0ea5e9',  // cyan
-  110: '#3b82f6',  // blue
-  130: '#8b5cf6',  // purple
+  40: '#ef4444', // red
+  50: '#f97316', // orange
+  60: '#eab308', // yellow
+  70: '#84cc16', // lime
+  80: '#22c55e', // green
+  90: '#14b8a6', // teal
+  100: '#0ea5e9', // cyan
+  110: '#3b82f6', // blue
+  130: '#8b5cf6', // purple
 };
 
 // Intersection colors - distinct colors for each intersection
@@ -63,6 +63,7 @@ interface SpeedZoneLayoutProps {
   speedZones?: ParsedSpeedZone[]; // Actual zone data with extents
   intersections?: Intersection[]; // Intersecting roads to show as vertical lines
   corridorMargin?: number; // in km, default 0.85 (850m) to show ±800m signage
+  sourceNote?: string | null; // where the speed zones came from (or why there are none)
 }
 
 interface ZoneSegment {
@@ -80,42 +81,41 @@ export default function SpeedZoneLayout({
   signageCorridor,
   speedZones = [],
   intersections = [],
-  corridorMargin = 0.85
+  corridorMargin = 0.85,
+  sourceNote = null,
 }: SpeedZoneLayoutProps) {
-  
   // Calculate corridor bounds
   const corridorStart = workZoneStart - corridorMargin;
   const corridorEnd = (workZoneEnd || workZoneStart) + corridorMargin;
-  
+
   // Filter speed signs to corridor
   const speedSigns = useMemo(() => {
-    return signageCorridor
-      .filter(s => s.category === 'speed')
-      .sort((a, b) => a.slk - b.slk);
+    return signageCorridor.filter((s) => s.category === 'speed').sort((a, b) => a.slk - b.slk);
   }, [signageCorridor]);
 
   // Build complete zone segments using actual zone data
   const zoneSegments = useMemo((): ZoneSegment[] => {
     const segments: ZoneSegment[] = [];
-    
+
     if (speedZones.length > 0) {
       // Use actual speed zone data
       // Filter zones that overlap with corridor
-      const relevantZones = speedZones.filter(zone => 
-        zone.end_slk > corridorStart && zone.start_slk < corridorEnd
-      ).sort((a, b) => a.start_slk - b.start_slk);
-      
+      const relevantZones = speedZones
+        .filter((zone) => zone.end_slk > corridorStart && zone.start_slk < corridorEnd)
+        .sort((a, b) => a.start_slk - b.start_slk);
+
       // Track covered areas to find gaps
       let lastEnd = corridorStart;
-      
+
       for (const zone of relevantZones) {
         const zoneStart = Math.max(zone.start_slk, corridorStart);
         const zoneEnd = Math.min(zone.end_slk, corridorEnd);
-        
+
         // Check for gap before this zone
-        if (zoneStart > lastEnd + 0.01) { // 10m tolerance
+        if (zoneStart > lastEnd + 0.01) {
+          // 10m tolerance
           // Find the speed for the gap (use previous zone or default)
-          const prevZone = relevantZones.find(z => z.end_slk <= zoneStart);
+          const prevZone = relevantZones.find((z) => z.end_slk <= zoneStart);
           const gapSpeed = prevZone?.speed_limit || zone.speed_limit;
           segments.push({
             startSlk: lastEnd,
@@ -123,10 +123,10 @@ export default function SpeedZoneLayout({
             speed: gapSpeed,
             source: 'gap',
             zone: null,
-            sign: null
+            sign: null,
           });
         }
-        
+
         // Add the zone
         const source = zone.is_override ? 'community' : 'mrwa';
         segments.push({
@@ -135,12 +135,12 @@ export default function SpeedZoneLayout({
           speed: zone.speed_limit,
           source,
           zone,
-          sign: speedSigns.find(s => Math.abs(s.slk - zone.start_slk) < 0.02) || null
+          sign: speedSigns.find((s) => Math.abs(s.slk - zone.start_slk) < 0.02) || null,
         });
-        
+
         lastEnd = zoneEnd;
       }
-      
+
       // Check for gap after last zone
       if (lastEnd < corridorEnd - 0.01) {
         const lastZone = relevantZones[relevantZones.length - 1];
@@ -151,30 +151,30 @@ export default function SpeedZoneLayout({
           speed: gapSpeed,
           source: 'gap',
           zone: null,
-          sign: null
+          sign: null,
         });
       }
     } else {
       // Fall back to sign-based estimation when no zone data available
-      const corridorSigns = speedSigns.filter(s => 
-        s.slk >= corridorStart && s.slk <= corridorEnd
+      const corridorSigns = speedSigns.filter(
+        (s) => s.slk >= corridorStart && s.slk <= corridorEnd
       );
-      
+
       for (const sign of corridorSigns) {
         const speed = sign.speedLimit || sign.sign_face_increasing || 100;
-        const nextSign = corridorSigns.find(s => s.slk > sign.slk);
+        const nextSign = corridorSigns.find((s) => s.slk > sign.slk);
         const endSlk = nextSign ? nextSign.slk : corridorEnd;
-        
+
         segments.push({
           startSlk: sign.slk,
           endSlk,
           speed,
           source: sign.override_id ? 'community' : 'mrwa',
           zone: null,
-          sign
+          sign,
         });
       }
-      
+
       // If no signs at all, show a default zone for the whole corridor
       if (corridorSigns.length === 0) {
         segments.push({
@@ -183,11 +183,11 @@ export default function SpeedZoneLayout({
           speed: 110,
           source: 'gap',
           zone: null,
-          sign: null
+          sign: null,
         });
       }
     }
-    
+
     return segments;
   }, [speedZones, speedSigns, corridorStart, corridorEnd]);
 
@@ -196,16 +196,16 @@ export default function SpeedZoneLayout({
     const totalRange = corridorEnd - corridorStart;
     return {
       scale: 100 / totalRange,
-      offset: corridorStart
+      offset: corridorStart,
     };
   }, [corridorStart, corridorEnd]);
 
   const slkToPercent = (slk: number): number => {
-    return ((slk - scale.offset) * scale.scale);
+    return (slk - scale.offset) * scale.scale;
   };
 
   // Check if we have any real data
-  const hasData = zoneSegments.some(s => s.source !== 'gap') || speedSigns.length > 0;
+  const hasData = zoneSegments.some((s) => s.source !== 'gap') || speedSigns.length > 0;
 
   return (
     <div className="space-y-3">
@@ -222,13 +222,14 @@ export default function SpeedZoneLayout({
         const rnst2Slk = (workZoneEnd || workZoneStart) + 0.5;
         const rwa1Slk = workZoneStart - 0.8;
         const rwa2Slk = (workZoneEnd || workZoneStart) + 0.8;
-        
+
         // Get approach and exit speeds for conditional display
         const approachSpeed = zoneSegments.length > 0 ? zoneSegments[0].speed : 110;
-        const exitSpeed = zoneSegments.length > 0 ? zoneSegments[zoneSegments.length - 1].speed : 110;
+        const exitSpeed =
+          zoneSegments.length > 0 ? zoneSegments[zoneSegments.length - 1].speed : 110;
         const isHighSpeed = approachSpeed >= 80;
         const isExitHighSpeed = exitSpeed >= 80;
-        
+
         // Sign position markers with colors
         const signMarkers = [
           { slk: rwa1Slk, color: 'bg-yellow-500' },
@@ -242,25 +243,27 @@ export default function SpeedZoneLayout({
           { slk: rnst2Slk, color: 'bg-white border border-red-500' },
           { slk: rwa2Slk, color: 'bg-yellow-500' },
         ];
-        
+
         return (
           <div className="relative h-6 bg-gray-700 rounded overflow-hidden">
             {/* Scale markers */}
-            {Array.from({ length: Math.ceil(corridorEnd) - Math.floor(corridorStart) + 1 }).map((_, i) => {
-              const slk = Math.floor(corridorStart) + i;
-              if (slk < corridorStart || slk > corridorEnd) return null;
-              const percent = slkToPercent(slk);
-              return (
-                <div
-                  key={slk}
-                  className="absolute top-0 h-full flex flex-col items-center"
-                  style={{ left: `${percent}%` }}
-                >
-                  <div className="h-full w-px bg-gray-500"></div>
-                </div>
-              );
-            })}
-            
+            {Array.from({ length: Math.ceil(corridorEnd) - Math.floor(corridorStart) + 1 }).map(
+              (_, i) => {
+                const slk = Math.floor(corridorStart) + i;
+                if (slk < corridorStart || slk > corridorEnd) return null;
+                const percent = slkToPercent(slk);
+                return (
+                  <div
+                    key={slk}
+                    className="absolute top-0 h-full flex flex-col items-center"
+                    style={{ left: `${percent}%` }}
+                  >
+                    <div className="h-full w-px bg-gray-500"></div>
+                  </div>
+                );
+              }
+            )}
+
             {/* Intersection vertical lines - each with different color */}
             {intersections.map((intersection, idx) => {
               if (intersection.slk < corridorStart || intersection.slk > corridorEnd) return null;
@@ -275,7 +278,7 @@ export default function SpeedZoneLayout({
                 />
               );
             })}
-            
+
             {/* Sign position markers */}
             {signMarkers.map((marker, idx) => {
               if (marker.slk < corridorStart || marker.slk > corridorEnd) return null;
@@ -288,26 +291,40 @@ export default function SpeedZoneLayout({
                 />
               );
             })}
-            
+
             {/* Work zone highlight */}
             <div
               className="absolute top-0 h-full bg-blue-500/20 border-l-2 border-r-2 border-blue-400"
               style={{
                 left: `${slkToPercent(workZoneStart)}%`,
-                width: `${slkToPercent(workZoneEnd || workZoneStart) - slkToPercent(workZoneStart)}%`
+                width: `${slkToPercent(workZoneEnd || workZoneStart) - slkToPercent(workZoneStart)}%`,
               }}
             />
           </div>
         );
       })()}
-      
+
       {/* SLK Labels */}
       <div className="relative h-4 text-xs text-gray-500">
         <span style={{ position: 'absolute', left: '0%' }}>{corridorStart.toFixed(1)}</span>
-        <span style={{ position: 'absolute', left: `${slkToPercent(workZoneStart)}%`, transform: 'translateX(-50%)', color: '#60a5fa' }}>
+        <span
+          style={{
+            position: 'absolute',
+            left: `${slkToPercent(workZoneStart)}%`,
+            transform: 'translateX(-50%)',
+            color: '#60a5fa',
+          }}
+        >
           {workZoneStart.toFixed(2)}
         </span>
-        <span style={{ position: 'absolute', left: `${slkToPercent(workZoneEnd || workZoneStart)}%`, transform: 'translateX(-50%)', color: '#60a5fa' }}>
+        <span
+          style={{
+            position: 'absolute',
+            left: `${slkToPercent(workZoneEnd || workZoneStart)}%`,
+            transform: 'translateX(-50%)',
+            color: '#60a5fa',
+          }}
+        >
           {(workZoneEnd || workZoneStart).toFixed(2)}
         </span>
         <span style={{ position: 'absolute', right: '0%' }}>{corridorEnd.toFixed(1)}</span>
@@ -320,15 +337,15 @@ export default function SpeedZoneLayout({
           className="absolute top-0 h-full bg-blue-900/30 border-l-2 border-r-2 border-blue-500"
           style={{
             left: `${slkToPercent(workZoneStart)}%`,
-            width: `${slkToPercent(workZoneEnd || workZoneStart) - slkToPercent(workZoneStart)}%`
+            width: `${slkToPercent(workZoneEnd || workZoneStart) - slkToPercent(workZoneStart)}%`,
           }}
         />
-        
+
         {/* Zone segments */}
         {zoneSegments.map((segment, idx) => {
           const isGap = segment.source === 'gap';
           const width = slkToPercent(segment.endSlk) - slkToPercent(segment.startSlk);
-          
+
           return (
             <div
               key={idx}
@@ -338,7 +355,7 @@ export default function SpeedZoneLayout({
               style={{
                 left: `${slkToPercent(segment.startSlk)}%`,
                 width: `${Math.max(width, 1)}%`,
-                backgroundColor: isGap ? 'transparent' : getSpeedColor(segment.speed)
+                backgroundColor: isGap ? 'transparent' : getSpeedColor(segment.speed),
               }}
               title={`${segment.speed} km/h: SLK ${segment.startSlk.toFixed(2)} - ${segment.endSlk.toFixed(2)} (${segment.source})`}
             >
@@ -347,7 +364,7 @@ export default function SpeedZoneLayout({
               ) : (
                 <span className="font-bold text-white text-sm drop-shadow-lg">{segment.speed}</span>
               )}
-              
+
               {/* Source indicator tooltip */}
               <div className="absolute bottom-full mb-1 bg-gray-800 rounded px-2 py-1 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20 border border-gray-600">
                 <div className="font-semibold" style={{ color: getSpeedColor(segment.speed) }}>
@@ -359,10 +376,14 @@ export default function SpeedZoneLayout({
                 <div className="text-gray-400">
                   Length: {((segment.endSlk - segment.startSlk) * 1000).toFixed(0)}m
                 </div>
-                <div className={`text-xs ${segment.source === 'community' ? 'text-green-400' : segment.source === 'mrwa' ? 'text-blue-400' : 'text-orange-400'}`}>
-                  {segment.source === 'community' ? '✓ Community verified' : 
-                   segment.source === 'mrwa' ? 'MRWA data' : 
-                   '⚠ Inferred (no zone data)'}
+                <div
+                  className={`text-xs ${segment.source === 'community' ? 'text-green-400' : segment.source === 'mrwa' ? 'text-blue-400' : 'text-orange-400'}`}
+                >
+                  {segment.source === 'community'
+                    ? '✓ Community verified'
+                    : segment.source === 'mrwa'
+                      ? 'MRWA data'
+                      : '⚠ Inferred (no zone data)'}
                 </div>
                 {segment.zone?.override_id && (
                   <div className="text-yellow-400 font-mono text-xs">
@@ -382,43 +403,46 @@ export default function SpeedZoneLayout({
           className="absolute top-0 h-full bg-blue-900/20"
           style={{
             left: `${slkToPercent(workZoneStart)}%`,
-            width: `${slkToPercent(workZoneEnd || workZoneStart) - slkToPercent(workZoneStart)}%`
+            width: `${slkToPercent(workZoneEnd || workZoneStart) - slkToPercent(workZoneStart)}%`,
           }}
         />
-        
+
         {/* Sign markers */}
         {speedSigns.map((sign, idx) => {
           const isBoundary = sign.replicated;
-          const isWorkZoneSign = sign.slk >= workZoneStart && sign.slk <= (workZoneEnd || workZoneStart);
+          const isWorkZoneSign =
+            sign.slk >= workZoneStart && sign.slk <= (workZoneEnd || workZoneStart);
           const isInCorridor = sign.slk >= corridorStart && sign.slk <= corridorEnd;
-          
+
           if (!isInCorridor) return null;
-          
+
           return (
             <div
               key={idx}
               className="absolute top-1 flex flex-col items-center cursor-pointer group z-10"
-              style={{ 
-                left: `${Math.min(Math.max(slkToPercent(sign.slk), 2), 98)}%`, 
-                transform: 'translateX(-50%)' 
+              style={{
+                left: `${Math.min(Math.max(slkToPercent(sign.slk), 2), 98)}%`,
+                transform: 'translateX(-50%)',
               }}
             >
-              <div 
+              <div
                 className={`flex items-center justify-center text-xs font-bold ${
-                  isBoundary 
-                    ? 'w-5 h-5 rounded-full border-2 border-white' 
+                  isBoundary
+                    ? 'w-5 h-5 rounded-full border-2 border-white'
                     : 'w-4 h-4 rounded-full border border-gray-300'
                 }`}
-                style={{ 
-                  backgroundColor: getSpeedColor(sign.speedLimit || 100)
+                style={{
+                  backgroundColor: getSpeedColor(sign.speedLimit || 100),
                 }}
               >
                 {isBoundary ? '◆' : '●'}
               </div>
-              
+
               {/* Tooltip on hover */}
               <div className="absolute top-6 bg-gray-800 rounded px-2 py-1 text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20 border border-gray-600">
-                <div className="font-mono text-yellow-400">{sign.override_id || sign.sign_type}</div>
+                <div className="font-mono text-yellow-400">
+                  {sign.override_id || sign.sign_type}
+                </div>
                 <div className="text-gray-300">SLK {sign.slk.toFixed(2)}</div>
                 <div className="text-gray-400">{sign.description}</div>
                 {sign.sign_face_increasing && sign.sign_face_decreasing && (
@@ -430,9 +454,11 @@ export default function SpeedZoneLayout({
                   <div className="text-green-400 text-xs">Community verified</div>
                 )}
               </div>
-              
+
               {/* SLK label */}
-              <span className={`text-xs mt-1 ${isWorkZoneSign ? 'text-blue-300' : 'text-gray-400'}`}>
+              <span
+                className={`text-xs mt-1 ${isWorkZoneSign ? 'text-blue-300' : 'text-gray-400'}`}
+              >
                 {sign.slk.toFixed(2)}
               </span>
             </div>
@@ -444,10 +470,11 @@ export default function SpeedZoneLayout({
       {(() => {
         // Get approach and exit speeds from zone segments
         const approachSpeed = zoneSegments.length > 0 ? zoneSegments[0].speed : 110;
-        const exitSpeed = zoneSegments.length > 0 ? zoneSegments[zoneSegments.length - 1].speed : 110;
+        const exitSpeed =
+          zoneSegments.length > 0 ? zoneSegments[zoneSegments.length - 1].speed : 110;
         const isHighSpeed = approachSpeed >= 80;
         const isExitHighSpeed = exitSpeed >= 80;
-        
+
         // Calculate SLK positions
         const tc1Slk = workZoneStart - 0.1;
         const tc2Slk = (workZoneEnd || workZoneStart) + 0.1;
@@ -459,23 +486,23 @@ export default function SpeedZoneLayout({
         const rnst2Slk = (workZoneEnd || workZoneStart) + 0.5;
         const rwa1Slk = workZoneStart - 0.8;
         const rwa2Slk = (workZoneEnd || workZoneStart) + 0.8;
-        
+
         // Get zone speeds at sign positions
         const getSpeedAtSlk = (slk: number): number => {
-          const segment = zoneSegments.find(s => slk >= s.startSlk && slk < s.endSlk);
+          const segment = zoneSegments.find((s) => slk >= s.startSlk && slk < s.endSlk);
           return segment?.speed || approachSpeed;
         };
-        
+
         const rwa1Speed = getSpeedAtSlk(rwa1Slk);
         const rwa2Speed = getSpeedAtSlk(rwa2Slk);
         const sr1ZoneSpeed = getSpeedAtSlk(sr1Slk);
         const rnstZoneSpeed = getSpeedAtSlk(rnst2Slk);
-        
+
         // Format RWA display: (80) if zone >= 80, (RWA) if zone < 80
         const formatRwa = (speed: number): string => {
           return speed >= 80 ? '(80)' : '(RWA)';
         };
-        
+
         return (
           <div className="bg-gray-700/50 rounded p-3 text-sm">
             <table className="w-full">
@@ -551,12 +578,16 @@ export default function SpeedZoneLayout({
       {!hasData && (
         <div className="text-xs text-orange-400 bg-orange-900/20 rounded p-2">
           ⚠ No speed zone data available. Speed zones shown are inferred.
-          {speedZones.length === 0 && ' No MRWA speed zones loaded for this road.'}
+          {speedZones.length === 0 &&
+            (sourceNote ? ` ${sourceNote}` : ' No MRWA speed zones loaded for this road.')}
         </div>
       )}
-      
+
+      {/* Where the speed zones came from */}
+      {hasData && sourceNote && <div className="text-xs text-gray-400">{sourceNote}</div>}
+
       {/* Gap warning */}
-      {zoneSegments.some(s => s.source === 'gap') && (
+      {zoneSegments.some((s) => s.source === 'gap') && (
         <div className="text-xs text-yellow-400 bg-yellow-900/20 rounded p-2">
           ⚠ Some speed zone data is missing in this corridor. Gaps are shown with inferred speeds.
           Please verify with site inspection or MRWA records.

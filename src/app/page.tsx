@@ -770,6 +770,7 @@ export default function Home() {
 
             {/* Speed Zone Layout Diagram */}
             <SpeedZoneLayoutSection
+              roadId={result.road_id}
               workZoneStart={result.work_zone.start_slk}
               workZoneEnd={result.work_zone.end_slk || result.work_zone.start_slk}
               signageCorridor={signageCorridor}

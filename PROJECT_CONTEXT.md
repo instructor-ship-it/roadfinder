@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.52.0
+> **Current Version:** 1.53.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,13 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.52.0 (Current) - Report shows what the screen shows
+### 1.53.0 (Current) - Speed zones fetched when the phone has none
+
+- Speed Zone Layout showed '?110' and 'No MRWA speed zones loaded' on phones without downloaded offline data – the phone now fetches that road's speed zones (Main Roads, or the app's copy while Main Roads is down) and saves them for offline use
+- note under the Speed Zone Layout saying where the speeds came from, or why there are none (no zones for the road, or no signal)
+- Technical: new `GET /api/roads?action=speedzones&road_id=` (Main Roads layer 8 for the whole road, `resultRecordCount` 2000; falls back to `public/data/speed-zones.json` with the date from `public/data/metadata.json`). `getSpeedZones()` in `src/lib/offline-db/speed-zones.ts` calls it when IndexedDB has no zones for the road, runs `correctDefaultZones`, stores via `storeSpeedZones`, and records the origin (`getSpeedZoneSource`). A road the server has no zones for is not asked again that session; a failed fetch (no signal) retries after 2 minutes. Speed text parsing and the note wording are in `src/lib/mrwa-speed.ts`. The unused `OfflineDataSection.tsx` (its download POSTs to `/api/sync-data`, which only accepts GET) was left as is; Settings uses `useOfflineData.handleDownloadOfflineData`, which loads the app's static copy.
+
+### 1.52.0 - Report shows what the screen shows
 
 - the work zone report left out Sign Spacing, the Pre-start plan and the AI TGS suggestion, ignored the choices made on the Pre-start card, used the count being viewed instead of the on-site count in use, and dropped intersections when there was no signage data
 - report sections Sign Spacing, Pre-start Plan (choices, worksite speed, drawings, checks, be prepared for, load-out, AI suggestion if run for those choices) and Intersections (between the TCs and in the corridor, 'None found' when empty) – built from the same code as the screen

@@ -15,6 +15,7 @@ import type {
   SpeedZoneData,
   SpeedSignsFile,
 } from './types';
+import type { SpeedZoneOrigin } from '../mrwa-speed';
 
 // Storage key
 const STORAGE_KEY = 'speed-sign-overrides';
@@ -302,6 +303,59 @@ function parseSpeedLimit(speedLimit: number | string): number {
   return 100; // Default
 }
 
+// ============================================================================
+// Fetching a road's zones when the phone has none saved
+// ============================================================================
+
+const zoneOrigin = new Map<string, { origin: SpeedZoneOrigin; dataDate: string | null }>();
+// Roads already asked for: server had none (don't ask again), or a failed try (retry later)
+const fetchTried = new Map<string, { at: number; final: boolean }>();
+const FETCH_RETRY_MS = 2 * 60 * 1000;
+const FETCH_TIMEOUT_MS = 8000;
+
+/** Where this road's speed zones came from (for the note under the Speed Zone Layout). */
+export function getSpeedZoneSource(
+  roadId: string
+): { origin: SpeedZoneOrigin; dataDate: string | null } | null {
+  return zoneOrigin.get(roadId) ?? null;
+}
+
+/**
+ * Fetch one road's speed zones from the app's server (Main Roads, or the app's
+ * own copy when Main Roads is down) and save them on the phone, so the Speed
+ * Zone Layout, GPS speed and Drive work for that road from then on, offline too.
+ */
+async function fetchAndStoreRoadZones(roadId: string): Promise<boolean> {
+  if (typeof window === 'undefined' || typeof fetch === 'undefined') return false;
+  const tried = fetchTried.get(roadId);
+  if (tried && (tried.final || Date.now() - tried.at < FETCH_RETRY_MS)) return false;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch(`/api/roads?action=speedzones&road_id=${encodeURIComponent(roadId)}`, {
+      signal: controller.signal,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data: { source: 'mrwa' | 'app-copy'; data_date: string | null; zones: SpeedZoneData[] } =
+      await res.json();
+    fetchTried.set(roadId, { at: Date.now(), final: true });
+    if (!data.zones?.length) {
+      zoneOrigin.set(roadId, { origin: 'none', dataDate: data.data_date });
+      return false;
+    }
+    await storeSpeedZones(correctDefaultZones(data.zones));
+    zoneOrigin.set(roadId, { origin: data.source, dataDate: data.data_date });
+    return true;
+  } catch {
+    fetchTried.set(roadId, { at: Date.now(), final: false });
+    zoneOrigin.set(roadId, { origin: 'unreachable', dataDate: null });
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Get speed zones for a road, with sign-based overrides applied
  *
@@ -322,29 +376,36 @@ export async function getSpeedZones(roadId: string): Promise<ParsedSpeedZone[]> 
     const signs = await getSpeedSignOverrides(roadId);
     const overrideZones = signsToSpeedZones(signs);
 
-    // Get MRWA data from IndexedDB
+    // Get MRWA data from IndexedDB; if the phone has none for this road, fetch them
     const db = await initDB();
-    const mrwaZones = await new Promise<ParsedSpeedZone[]>((resolve) => {
-      const tx = db.transaction('speedZones', 'readonly');
-      const store = tx.objectStore('speedZones');
-      const request = store.get(roadId);
+    const readStored = () =>
+      new Promise<ParsedSpeedZone[]>((resolve) => {
+        const tx = db.transaction('speedZones', 'readonly');
+        const store = tx.objectStore('speedZones');
+        const request = store.get(roadId);
 
-      request.onsuccess = () => {
-        const zones = request.result?.zones || [];
-        // Parse speed limits to numbers
-        const parsedZones: ParsedSpeedZone[] = zones.map((zone: SpeedZoneData) => ({
-          road_id: zone.road_id,
-          road_name: zone.road_name,
-          start_slk: zone.start_slk,
-          end_slk: zone.end_slk,
-          speed_limit: parseSpeedLimit(zone.speed_limit),
-          carriageway: zone.carriageway,
-        }));
-        resolve(parsedZones);
-      };
+        request.onsuccess = () => {
+          const zones = request.result?.zones || [];
+          // Parse speed limits to numbers
+          const parsedZones: ParsedSpeedZone[] = zones.map((zone: SpeedZoneData) => ({
+            road_id: zone.road_id,
+            road_name: zone.road_name,
+            start_slk: zone.start_slk,
+            end_slk: zone.end_slk,
+            speed_limit: parseSpeedLimit(zone.speed_limit),
+            carriageway: zone.carriageway,
+          }));
+          resolve(parsedZones);
+        };
 
-      request.onerror = () => resolve([]);
-    });
+        request.onerror = () => resolve([]);
+      });
+    let mrwaZones = await readStored();
+    if (mrwaZones.length > 0) {
+      if (!zoneOrigin.has(roadId)) zoneOrigin.set(roadId, { origin: 'phone', dataDate: null });
+    } else if (await fetchAndStoreRoadZones(roadId)) {
+      mrwaZones = await readStored();
+    }
 
     // If no overrides, just return MRWA data
     if (overrideZones.length === 0) {
