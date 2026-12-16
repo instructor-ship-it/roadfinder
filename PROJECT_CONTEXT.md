@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.53.0
+> **Current Version:** 1.54.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.53.0 (Current) - Speed zones fetched when the phone has none
+### 1.54.0 (Current) - Connection status under About
+
+- Settings → About → Connection status: phone online and Wi-Fi/mobile data, app server, Main Roads map server (roads & SLKs, intersections, speed zones), Main Roads' online copy, weather, BOM warnings, Claude, and what is saved on the phone – green/amber/red with response times and what the app uses instead when Main Roads is down
+- Technical: `GET /api/status` (`src/app/api/status/route.ts`, no-store, not cached by `sw.js`) runs `runAllChecks()` from `src/lib/connection-status.ts`: one-row ArcGIS queries of Main Roads layers 17/6/8 and the two ArcGIS Online copies (an ArcGIS `error` reply counts as down), Open-Meteo, the BOM WA warnings feed, and `api.anthropic.com/v1/models` without a key (any reply under 500 = up). 8 s limit each, slow above 3 s. `src/components/ConnectionStatus.tsx` (in SettingsDrawer → About) adds the phone's own state (`navigator.onLine`, `navigator.connection` type/effectiveType) and saved data (`getDetailedStats`).
+
+### 1.53.0 - Speed zones fetched when the phone has none
 
 - Speed Zone Layout showed '?110' and 'No MRWA speed zones loaded' on phones without downloaded offline data – the phone now fetches that road's speed zones (Main Roads, or the app's copy while Main Roads is down) and saves them for offline use
 - note under the Speed Zone Layout saying where the speeds came from, or why there are none (no zones for the road, or no signal)

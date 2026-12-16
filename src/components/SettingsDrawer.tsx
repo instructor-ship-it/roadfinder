@@ -1,5 +1,6 @@
 'use client';
 
+import { ConnectionStatus } from '@/components/ConnectionStatus';
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -21,7 +22,7 @@ import {
 } from '@/components/ui/select';
 
 // App version constant - single source of truth
-export const APP_VERSION = '1.53.0';
+export const APP_VERSION = '1.54.0';
 
 // Offline toggles type - shared with page.tsx
 export interface OfflineToggles {
@@ -753,6 +754,7 @@ export function SettingsDrawer({
                     📖 User Manual
                   </Button>
                 </Link>
+                <ConnectionStatus />
               </div>
             )}
           </div>
