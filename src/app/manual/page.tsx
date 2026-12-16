@@ -114,7 +114,7 @@ export default function UserManualPage() {
         <h4 class="font-semibold text-white mt-4 mb-2">What Requires Internet:</h4>
         <ul class="list-disc list-inside space-y-1 mb-3">
           <li>Weather Data (Open-Meteo API)</li>
-          <li>BOM Weather Warnings (RSS Feed)</li>
+          <li>BOM Weather Warnings (BOM's WA warnings RSS feed). If BOM can't be checked, the Weather section and the work zone report say so – they never show "no warnings" in that case. Check bom.gov.au or the BOM Weather app.</li>
           <li>Nearby Amenities (Overpass API)</li>
           <li>Traffic Volume (MRWA API)</li>
           <li>Street View Images (Google Maps)</li>

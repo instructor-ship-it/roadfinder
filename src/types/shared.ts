@@ -65,6 +65,8 @@ export interface WarningData {
   count: number;
   lastUpdated: string;
   source: string;
+  /** Set when BOM couldn't be checked: show that, never "no warnings" */
+  error?: string;
 }
 
 // ─── Traffic Types ───────────────────────────────────────────────────────

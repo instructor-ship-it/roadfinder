@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isRssFeed } from '@/lib/bom-feed';
 
 // BOM RSS Feed URLs by state
 const BOM_RSS_FEEDS: Record<string, string> = {
@@ -32,7 +33,7 @@ export interface BomWarning {
   fireDangerRating?: string;
 }
 
-type WarningType = 
+type WarningType =
   | 'severe_thunderstorm'
   | 'severe_weather'
   | 'tropical_cyclone'
@@ -52,7 +53,7 @@ type WarningStatus = 'current' | 'updated' | 'cancelled' | 'expired';
 // Parse warning type from title and category
 function determineWarningType(title: string, category: string): WarningType {
   const text = (title + ' ' + category).toLowerCase();
-  
+
   if (text.includes('thunderstorm')) return 'severe_thunderstorm';
   if (text.includes('tropical cyclone') || text.includes('cyclone')) return 'tropical_cyclone';
   if (text.includes('tsunami')) return 'tsunami';
@@ -64,40 +65,42 @@ function determineWarningType(title: string, category: string): WarningType {
   if (text.includes('heatwave')) return 'heatwave';
   if (text.includes('frost')) return 'frost';
   if (text.includes('fog')) return 'fog';
-  
+
   return 'other';
 }
 
 // Determine severity from title and description
 function determineSeverity(title: string, description: string): WarningSeverity {
   const text = (title + ' ' + description).toLowerCase();
-  
+
   // Emergency indicators
-  if (text.includes('emergency') || 
-      text.includes('catastrophic') ||
-      text.includes('code red') ||
-      text.includes('tsunami warning')) {
+  if (
+    text.includes('emergency') ||
+    text.includes('catastrophic') ||
+    text.includes('code red') ||
+    text.includes('tsunami warning')
+  ) {
     return 'emergency';
   }
-  
+
   // Watch indicators - check before warning since "warning" might appear in both
-  if (text.includes('watch') || 
-      text.includes('alert') ||
-      text.includes('advice') && text.includes('watch')) {
+  if (
+    text.includes('watch') ||
+    text.includes('alert') ||
+    (text.includes('advice') && text.includes('watch'))
+  ) {
     // But if it also says "warning", treat as warning
     if (text.includes('warning') && !text.includes('watch and act')) {
       return 'warning';
     }
     return 'watch';
   }
-  
+
   // Warning indicators
-  if (text.includes('warning') || 
-      text.includes('severe') ||
-      text.includes('extreme')) {
+  if (text.includes('warning') || text.includes('severe') || text.includes('extreme')) {
     return 'warning';
   }
-  
+
   return 'advice';
 }
 
@@ -110,28 +113,28 @@ function extractRegions(description: string): string[] {
     /affecting (?:parts of )?([^\.]+)/i,
     /in the ([^\.]+) (?:district|region)/i,
   ];
-  
+
   for (const pattern of patterns) {
     const match = description.match(pattern);
     if (match) {
       const regions = match[1]
         .split(/,|and/)
-        .map(r => r.trim())
-        .filter(r => r.length > 2 && r.length < 50)
-        .map(r => {
+        .map((r) => r.trim())
+        .filter((r) => r.length > 2 && r.length < 50)
+        .map((r) => {
           // Clean up common prefixes
           return r
             .replace(/^(the|parts of|areas of)\s+/i, '')
             .replace(/\s+(district|region|area)$/i, '')
             .trim();
         });
-      
+
       if (regions.length > 0) {
-        return regions.filter(r => r.length > 2);
+        return regions.filter((r) => r.length > 2);
       }
     }
   }
-  
+
   return [];
 }
 
@@ -143,14 +146,14 @@ function extractWindGusts(description: string): number | undefined {
     /(\d+)\s*km\/h (?:wind )?gusts?/i,
     /damaging winds (?:of|to) (\d+)\s*km\/h/i,
   ];
-  
+
   for (const pattern of patterns) {
     const match = description.match(pattern);
     if (match) {
       return parseInt(match[1]);
     }
   }
-  
+
   return undefined;
 }
 
@@ -161,27 +164,27 @@ function extractRainfall(description: string): number | undefined {
     /rainfall (?:of|around|up to) (\d+)\s*mm/i,
     /heavy rain (?:of|around|up to) (\d+)\s*mm/i,
   ];
-  
+
   for (const pattern of patterns) {
     const match = description.match(pattern);
     if (match) {
       return parseInt(match[1]);
     }
   }
-  
+
   return undefined;
 }
 
 // Extract fire danger rating
 function extractFireDangerRating(description: string): string | undefined {
   const text = description.toLowerCase();
-  
+
   if (text.includes('catastrophic')) return 'Catastrophic';
   if (text.includes('extreme')) return 'Extreme';
   if (text.includes('severe')) return 'Severe';
   if (text.includes('very high')) return 'Very High';
   if (text.includes('high')) return 'High';
-  
+
   return undefined;
 }
 
@@ -192,25 +195,25 @@ function parseRssItem(item: any, state: string): BomWarning {
   const pubDate = item.pubDate || new Date().toISOString();
   const link = item.link || '';
   const category = item.category || '';
-  
+
   // Determine warning type from title/category
   const type = determineWarningType(title, category);
-  
+
   // Determine severity
   const severity = determineSeverity(title, description);
-  
+
   // Extract affected regions from description
   const regions = extractRegions(description);
-  
+
   // Parse wind gusts if mentioned
   const windGusts = extractWindGusts(description);
-  
+
   // Parse rainfall if mentioned
   const rainfall = extractRainfall(description);
-  
+
   // Parse fire danger rating
   const fireDangerRating = extractFireDangerRating(description);
-  
+
   // Determine status
   let status: WarningStatus = 'current';
   if (title.toLowerCase().includes('cancel') || title.toLowerCase().includes('cancelled')) {
@@ -218,10 +221,12 @@ function parseRssItem(item: any, state: string): BomWarning {
   } else if (title.toLowerCase().includes('update')) {
     status = 'updated';
   }
-  
+
   // Generate unique ID from URL
-  const id = Buffer.from(link || title).toString('base64').slice(0, 16);
-  
+  const id = Buffer.from(link || title)
+    .toString('base64')
+    .slice(0, 16);
+
   return {
     id,
     title: title.trim(),
@@ -244,33 +249,37 @@ function parseRssItem(item: any, state: string): BomWarning {
 // Simple XML parser for RSS feeds
 function parseRssFeed(xmlText: string, state: string): BomWarning[] {
   const warnings: BomWarning[] = [];
-  
+
   // Extract items using regex (BOM RSS uses CDATA sections)
   const itemRegex = /<item>([\s\S]*?)<\/item>/gi;
   let match;
-  
+
   while ((match = itemRegex.exec(xmlText)) !== null) {
     const itemXml = match[1];
-    
+
     // Extract title
-    const titleMatch = itemXml.match(/<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/i) || 
-                       itemXml.match(/<title>([\s\S]*?)<\/title>/i);
-    
+    const titleMatch =
+      itemXml.match(/<title><!\[CDATA\[([\s\S]*?)\]\]><\/title>/i) ||
+      itemXml.match(/<title>([\s\S]*?)<\/title>/i);
+
     // Extract description
-    const descMatch = itemXml.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/i) ||
-                      itemXml.match(/<description>([\s\S]*?)<\/description>/i);
-    
+    const descMatch =
+      itemXml.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/i) ||
+      itemXml.match(/<description>([\s\S]*?)<\/description>/i);
+
     // Extract publication date
     const dateMatch = itemXml.match(/<pubDate>(.*?)<\/pubDate>/i);
-    
+
     // Extract link
-    const linkMatch = itemXml.match(/<link>(.*?)<\/link>/i) ||
-                      itemXml.match(/<link><!\[CDATA\[(.*?)\]\]><\/link>/i);
-    
+    const linkMatch =
+      itemXml.match(/<link>(.*?)<\/link>/i) ||
+      itemXml.match(/<link><!\[CDATA\[(.*?)\]\]><\/link>/i);
+
     // Extract category
-    const categoryMatch = itemXml.match(/<category><!\[CDATA\[(.*?)\]\]><\/category>/i) ||
-                          itemXml.match(/<category>(.*?)<\/category>/i);
-    
+    const categoryMatch =
+      itemXml.match(/<category><!\[CDATA\[(.*?)\]\]><\/category>/i) ||
+      itemXml.match(/<category>(.*?)<\/category>/i);
+
     const item = {
       title: titleMatch?.[1]?.trim() || '',
       description: descMatch?.[1]?.trim() || '',
@@ -278,13 +287,13 @@ function parseRssFeed(xmlText: string, state: string): BomWarning[] {
       link: linkMatch?.[1]?.trim() || '',
       category: categoryMatch?.[1]?.trim() || '',
     };
-    
+
     // Skip cancelled warnings or items without valid data
     if (item.title && !item.title.toLowerCase().includes('cancel')) {
       warnings.push(parseRssItem(item, state));
     }
   }
-  
+
   return warnings;
 }
 
@@ -292,65 +301,74 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const action = searchParams.get('action') || 'all';
   const state = searchParams.get('state')?.toUpperCase() || 'WA';
-  const regions = searchParams.get('regions')?.split(',').map(r => r.trim().toLowerCase());
-  
+  const regions = searchParams
+    .get('regions')
+    ?.split(',')
+    .map((r) => r.trim().toLowerCase());
+
   try {
     if (action === 'all') {
       // Fetch warnings for specified state
       const feedUrl = BOM_RSS_FEEDS[state];
-      
+
       if (!feedUrl) {
-        return NextResponse.json({
-          success: false,
-          error: `Invalid state: ${state}. Valid states: ${Object.keys(BOM_RSS_FEEDS).join(', ')}`
-        }, { status: 400 });
+        return NextResponse.json(
+          {
+            success: false,
+            error: `Invalid state: ${state}. Valid states: ${Object.keys(BOM_RSS_FEEDS).join(', ')}`,
+          },
+          { status: 400 }
+        );
       }
-      
+
       const response = await fetch(feedUrl, {
         headers: {
           'User-Agent': 'TCWorkZoneLocator/1.6 (WA Traffic Control Application)',
-          'Accept': 'application/rss+xml, application/xml, text/xml'
+          Accept: 'application/rss+xml, application/xml, text/xml',
         },
         // Cache for 5 minutes at fetch level
-        next: { revalidate: 300 }
+        next: { revalidate: 300 },
       });
-      
+
       if (!response.ok) {
         throw new Error(`BOM RSS feed returned ${response.status}`);
       }
-      
+
       const xmlText = await response.text();
+      if (!isRssFeed(xmlText)) {
+        throw new Error('BOM did not return a warnings feed');
+      }
       let warnings = parseRssFeed(xmlText, state);
-      
+
       // Filter by regions if specified
       if (regions && regions.length > 0) {
-        warnings = warnings.filter(w => 
-          w.regions.some(r => 
-            regions.some(filter => 
-              r.toLowerCase().includes(filter) || filter.includes(r.toLowerCase())
+        warnings = warnings.filter((w) =>
+          w.regions.some((r) =>
+            regions.some(
+              (filter) => r.toLowerCase().includes(filter) || filter.includes(r.toLowerCase())
             )
           )
         );
       }
-      
+
       // Filter out cancelled warnings
-      warnings = warnings.filter(w => w.status !== 'cancelled');
-      
+      warnings = warnings.filter((w) => w.status !== 'cancelled');
+
       // Group by severity
       const bySeverity = {
-        emergency: warnings.filter(w => w.severity === 'emergency'),
-        warning: warnings.filter(w => w.severity === 'warning'),
-        watch: warnings.filter(w => w.severity === 'watch'),
-        advice: warnings.filter(w => w.severity === 'advice'),
+        emergency: warnings.filter((w) => w.severity === 'emergency'),
+        warning: warnings.filter((w) => w.severity === 'warning'),
+        watch: warnings.filter((w) => w.severity === 'watch'),
+        advice: warnings.filter((w) => w.severity === 'advice'),
       };
-      
+
       // Group by type
       const byType: Record<string, BomWarning[]> = {};
-      warnings.forEach(w => {
+      warnings.forEach((w) => {
         if (!byType[w.type]) byType[w.type] = [];
         byType[w.type].push(w);
       });
-      
+
       return NextResponse.json({
         success: true,
         state,
@@ -359,18 +377,18 @@ export async function GET(request: NextRequest) {
         bySeverity,
         byType,
         lastUpdated: new Date().toISOString(),
-        source: 'Bureau of Meteorology'
+        source: 'Bureau of Meteorology',
       });
     }
-    
+
     if (action === 'states') {
       return NextResponse.json({
         success: true,
         states: Object.keys(BOM_RSS_FEEDS),
-        feeds: BOM_RSS_FEEDS
+        feeds: BOM_RSS_FEEDS,
       });
     }
-    
+
     if (action === 'all-states') {
       // Fetch warnings from all states in parallel
       const results = await Promise.allSettled(
@@ -378,11 +396,13 @@ export async function GET(request: NextRequest) {
           try {
             const response = await fetch(feedUrl, {
               headers: {
-                'User-Agent': 'TCWorkZoneLocator/1.6 (WA Traffic Control Application)'
+                'User-Agent': 'TCWorkZoneLocator/1.6 (WA Traffic Control Application)',
               },
-              next: { revalidate: 300 }
+              next: { revalidate: 300 },
             });
+            if (!response.ok) throw new Error(`BOM RSS feed returned ${response.status}`);
             const xmlText = await response.text();
+            if (!isRssFeed(xmlText)) throw new Error('BOM did not return a warnings feed');
             const warnings = parseRssFeed(xmlText, stateCode);
             return { state: stateCode, warnings, success: true };
           } catch (e) {
@@ -390,42 +410,47 @@ export async function GET(request: NextRequest) {
           }
         })
       );
-      
-      const allWarnings: Record<string, { warnings: BomWarning[], success: boolean }> = {};
-      
+
+      const allWarnings: Record<string, { warnings: BomWarning[]; success: boolean }> = {};
+
       results.forEach((result, index) => {
         const stateCode = Object.keys(BOM_RSS_FEEDS)[index];
         if (result.status === 'fulfilled') {
           allWarnings[stateCode] = {
             warnings: result.value.warnings,
-            success: result.value.success
+            success: result.value.success,
           };
         } else {
           allWarnings[stateCode] = {
             warnings: [],
-            success: false
+            success: false,
           };
         }
       });
-      
+
       return NextResponse.json({
         success: true,
         warningsByState: allWarnings,
-        lastUpdated: new Date().toISOString()
+        lastUpdated: new Date().toISOString(),
       });
     }
-    
-    return NextResponse.json({
-      success: false,
-      error: 'Invalid action. Use: all, states, or all-states'
-    }, { status: 400 });
-    
+
+    return NextResponse.json(
+      {
+        success: false,
+        error: 'Invalid action. Use: all, states, or all-states',
+      },
+      { status: 400 }
+    );
   } catch (error) {
     console.error('BOM Warnings API error:', error);
-    return NextResponse.json({
-      success: false,
-      error: 'Failed to fetch BOM warnings',
-      details: error instanceof Error ? error.message : 'Unknown error'
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        success: false,
+        error: 'Failed to fetch BOM warnings',
+        details: error instanceof Error ? error.message : 'Unknown error',
+      },
+      { status: 500 }
+    );
   }
 }

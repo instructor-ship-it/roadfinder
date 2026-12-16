@@ -11,6 +11,7 @@ import {
   ROAD_NETWORK_COPY_URL,
   INTERSECTIONS_COPY_URL,
 } from './mrwa-arcgis';
+import { BOM_WA_WARNINGS_URL, isRssFeed } from './bom-feed';
 
 export type ServiceState = 'ok' | 'slow' | 'down';
 
@@ -94,8 +95,8 @@ export const SERVICE_CHECKS: ServiceCheck[] = [
   {
     id: 'bom',
     label: 'BOM weather warnings',
-    url: 'https://www.bom.gov.au/fwo/IDZ00067.warnings_wa.xml',
-    works: (status) => status === 200,
+    url: BOM_WA_WARNINGS_URL,
+    works: (status, body) => status === 200 && isRssFeed(body),
   },
   {
     // No key is sent: any answer (normally 401) means the service is up. Costs nothing.
@@ -110,10 +111,18 @@ export function describeResult(
   check: Pick<ServiceCheck, 'fallback'>,
   works: boolean,
   ms: number | null,
-  error?: string
+  error?: string,
+  httpStatus?: number
 ): { state: ServiceState; detail: string } {
   if (!works) {
-    const why = error === 'timeout' ? `no answer in ${CHECK_TIMEOUT_MS / 1000} s` : 'not working';
+    const why =
+      error === 'timeout'
+        ? `no answer in ${CHECK_TIMEOUT_MS / 1000} s`
+        : httpStatus && httpStatus !== 200
+          ? `not working (error ${httpStatus})`
+          : httpStatus === 200
+            ? 'not working (unexpected reply)'
+            : 'not working';
     return { state: 'down', detail: check.fallback ? `${why} – ${check.fallback}` : why };
   }
   if (ms !== null && ms > SLOW_MS) {
@@ -141,7 +150,7 @@ export async function runCheck(
       id: check.id,
       label: check.label,
       ms,
-      ...describeResult(check, check.works(res.status, body), ms),
+      ...describeResult(check, check.works(res.status, body), ms, undefined, res.status),
     };
   } catch (err) {
     const timedOut = controller.signal.aborted || (err as Error)?.name === 'AbortError';

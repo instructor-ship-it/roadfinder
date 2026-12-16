@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.54.0
+> **Current Version:** 1.54.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,14 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.54.0 (Current) - Connection status under About
+### 1.54.1 (Current) - BOM warnings: working feed, never a silent 'no warnings'
+
+- work zone report's weather warnings used an old BOM feed that refuses the app's server, so warnings could be missed – now uses BOM's WA warnings RSS feed like the Weather section
+- when BOM can't be checked (refused, or a web page instead of the feed), the report and Weather section say 'Couldn't check BOM weather warnings' instead of showing no warnings; the report now also says when there are no warnings
+- Connection status tests the same BOM feed and shows BOM's error code when it fails
+- Technical: `src/lib/bom-feed.ts` holds `BOM_WA_WARNINGS_URL` (http://www.bom.gov.au/wa/warnings/rss.xml), `isRssFeed()` and `BOM_UNCHECKED_TEXT`. `/api/warnings` (report) dropped IDZ00067 (live server got a fast non-200 from it); both warning routes now throw when the reply isn't an RSS feed. `WarningData.error` is set by the route or by `useWorkZoneFetch.fetchWarnings` on failure; WorkZoneReport text/HTML show the unchecked text when warnings are null or errored, otherwise 'No BOM weather warnings for WA at <time>'. `describeResult` takes the HTTP status for the detail.
+
+### 1.54.0 - Connection status under About
 
 - Settings → About → Connection status: phone online and Wi-Fi/mobile data, app server, Main Roads map server (roads & SLKs, intersections, speed zones), Main Roads' online copy, weather, BOM warnings, Claude, and what is saved on the phone – green/amber/red with response times and what the app uses instead when Main Roads is down
 - Technical: `GET /api/status` (`src/app/api/status/route.ts`, no-store, not cached by `sw.js`) runs `runAllChecks()` from `src/lib/connection-status.ts`: one-row ArcGIS queries of Main Roads layers 17/6/8 and the two ArcGIS Online copies (an ArcGIS `error` reply counts as down), Open-Meteo, the BOM WA warnings feed, and `api.anthropic.com/v1/models` without a key (any reply under 500 = up). 8 s limit each, slow above 3 s. `src/components/ConnectionStatus.tsx` (in SettingsDrawer → About) adds the phone's own state (`navigator.onLine`, `navigator.connection` type/effectiveType) and saved data (`getDetailedStats`).

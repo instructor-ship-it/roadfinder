@@ -1,5 +1,6 @@
 'use client';
 
+import { BOM_UNCHECKED_TEXT } from '@/lib/bom-feed';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -89,10 +90,10 @@ export function WarningsSection({ state = 'WA', regions, enabled = true }: Warni
         setWarnings(data.warnings);
         setLastUpdated(data.lastUpdated);
       } else {
-        setError('Failed to load weather warnings');
+        setError(BOM_UNCHECKED_TEXT);
       }
     } catch (err) {
-      setError('Network error - unable to fetch warnings');
+      setError(BOM_UNCHECKED_TEXT);
       console.error('Failed to fetch BOM warnings:', err);
     } finally {
       setLoading(false);
