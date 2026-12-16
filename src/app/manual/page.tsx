@@ -274,6 +274,9 @@ export default function UserManualPage() {
           <li>◈ Cyan diamond = Predicted (GPS outage)</li>
         </ul>
 
+        <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">Connection Status</h3>
+        <p class="mb-3">Settings → About shows a <strong>Connection status</strong> check when you open it (tap <strong>Check now</strong> to run it again): whether the phone is online and on Wi-Fi or mobile data (if the phone reports it), whether it can reach the app's server, whether Main Roads' map server (roads & SLKs, intersections, speed zones), Main Roads' online copy, the weather services and Claude are answering, and what is saved on the phone for use without signal. Green = working, amber = slow or nothing saved, red = down – for Main Roads the line says what the app uses instead. The Main Roads checks are run by the app's server, the same way the app gets its data. The Claude check sends no key and costs nothing.</p>
+
         <h3 class="text-lg font-semibold text-blue-400 mt-4 mb-2">Speed Zone Lookahead</h3>
         <p class="mb-3">The app warns you before reaching speed zone changes. Amber border appears when approaching a speed decrease. Shows upcoming speed limit with distance countdown.</p>
         <p class="mb-3"><strong>Where the speeds come from:</strong> the Speed Zone Layout, GPS speed and Drive use speed zones saved on the phone. If the phone has none for a road (offline data not downloaded), the app fetches that road's zones once – from Main Roads, or from the app's own copy of the Main Roads data when Main Roads is down – and saves them, so the road works offline afterwards. A note under the Speed Zone Layout says where the speeds came from, or why there are none (e.g. no signal). The app's copy can be older than recent Main Roads changes: check the signs on site.</p>
