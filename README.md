@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.54.1-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.54.2-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -586,7 +586,11 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.54.1 (Current) - BOM warnings: working feed, never a silent 'no warnings'
+### 1.54.2 (Current) - BOM warnings from the IDZ00060 feed
+
+- BOM weather warnings now come from BOM's WA warnings feed IDZ00060 – the old /wa/warnings/rss.xml address has returned a web page since BOM's new website, so warnings were never shown
+
+### 1.54.1 - BOM warnings: working feed, never a silent 'no warnings'
 
 - work zone report's weather warnings used an old BOM feed that refuses the app's server, so warnings could be missed – now uses BOM's WA warnings RSS feed like the Weather section
 - when BOM can't be checked (refused, or a web page instead of the feed), the report and Weather section say 'Couldn't check BOM weather warnings' instead of showing no warnings; the report now also says when there are no warnings

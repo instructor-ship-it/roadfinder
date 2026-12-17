@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.54.1
+> **Current Version:** 1.54.2
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.54.1 (Current) - BOM warnings: working feed, never a silent 'no warnings'
+### 1.54.2 (Current) - BOM warnings from the IDZ00060 feed
+
+- BOM weather warnings now come from BOM's WA warnings feed IDZ00060 – the old /wa/warnings/rss.xml address has returned a web page since BOM's new website, so warnings were never shown
+
+### 1.54.1 - BOM warnings: working feed, never a silent 'no warnings'
 
 - work zone report's weather warnings used an old BOM feed that refuses the app's server, so warnings could be missed – now uses BOM's WA warnings RSS feed like the Weather section
 - when BOM can't be checked (refused, or a web page instead of the feed), the report and Weather section say 'Couldn't check BOM weather warnings' instead of showing no warnings; the report now also says when there are no warnings

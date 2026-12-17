@@ -1,9 +1,10 @@
 /**
- * BOM's WA warnings RSS feed – the one feed the app uses for weather warnings
- * (home-screen banner, Warnings section, work zone report and the status check).
- * The old IDZ00067 feed (www.bom.gov.au/fwo/IDZ00067.warnings_wa.xml) refuses the app's server.
+ * BOM's WA warnings RSS feed (IDZ00060) – the one feed the app uses for weather
+ * warnings (home-screen banner, Warnings section, work zone report and the status check).
+ * Not these: IDZ00067 refuses the app's server, and /wa/warnings/rss.xml has
+ * returned a web page since BOM's new website (October 2025).
  */
-export const BOM_WA_WARNINGS_URL = 'http://www.bom.gov.au/wa/warnings/rss.xml';
+export const BOM_WA_WARNINGS_URL = 'http://www.bom.gov.au/fwo/IDZ00060.warnings_wa.xml';
 
 /** Shown instead of "no warnings" when BOM couldn't be checked */
 export const BOM_UNCHECKED_TEXT =

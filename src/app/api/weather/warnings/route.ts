@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isRssFeed } from '@/lib/bom-feed';
+import { BOM_WA_WARNINGS_URL, isRssFeed } from '@/lib/bom-feed';
 
 // BOM RSS Feed URLs by state
 const BOM_RSS_FEEDS: Record<string, string> = {
-  WA: 'http://www.bom.gov.au/wa/warnings/rss.xml',
+  WA: BOM_WA_WARNINGS_URL,
   NSW: 'http://www.bom.gov.au/nsw/warnings/rss.xml',
   VIC: 'http://www.bom.gov.au/vic/warnings/rss.xml',
   QLD: 'http://www.bom.gov.au/qld/warnings/rss.xml',

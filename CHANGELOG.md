@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.54.2] - 2026-12-17
+
+### Fixed
+
+- BOM weather warnings now come from BOM's WA warnings feed IDZ00060 – the old /wa/warnings/rss.xml address has returned a web page since BOM's new website, so warnings were never shown
+
+---
+
 ## [1.54.1] - 2026-12-17
 
 ### Fixed
