@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.54.1] - 2026-12-17
+
+### Fixed
+
+- work zone report's weather warnings used an old BOM feed that refuses the app's server, so warnings could be missed – now uses BOM's WA warnings RSS feed like the Weather section
+- when BOM can't be checked (refused, or a web page instead of the feed), the report and Weather section say 'Couldn't check BOM weather warnings' instead of showing no warnings; the report now also says when there are no warnings
+- Connection status tests the same BOM feed and shows BOM's error code when it fails
+
+---
+
 ## [1.54.0] - 2026-12-16
 
 ### Added

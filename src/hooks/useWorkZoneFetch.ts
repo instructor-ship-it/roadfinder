@@ -526,9 +526,17 @@ export function useWorkZoneFetch({
     try {
       const response = await fetch('/api/warnings');
       const data = await response.json();
-      if (response.ok) setWarnings(data);
-    } catch {
-      // Graceful degradation - warnings not critical
+      if (response.ok && Array.isArray(data.warnings)) setWarnings(data);
+      else throw new Error(data?.error || `HTTP ${response.status}`);
+    } catch (err) {
+      // Record that BOM couldn't be checked, so nothing reads as "no warnings"
+      setWarnings({
+        warnings: [],
+        count: 0,
+        lastUpdated: new Date().toISOString(),
+        source: 'BOM',
+        error: err instanceof Error ? err.message : 'Failed to fetch warnings',
+      });
     }
   }, [setWarnings]);
 

@@ -1,5 +1,6 @@
 'use client';
 
+import { BOM_UNCHECKED_TEXT } from '@/lib/bom-feed';
 import { HEAVY_VEHICLE_TYPES, heavyTypeFor, longVehicleRoute } from '@/lib/heavy-vehicles';
 import { describeCountSite } from '@/lib/count-site';
 import {
@@ -527,6 +528,14 @@ export function WorkZoneReport({
         lines.push(`   Link: ${w.link}`);
         lines.push('');
       });
+    } else if (!warnings || warnings.error) {
+      lines.push(`⚠️ ${BOM_UNCHECKED_TEXT}`);
+      lines.push('');
+    } else {
+      lines.push(
+        `No BOM weather warnings for WA at ${new Date(warnings.lastUpdated).toLocaleString('en-AU')}.`
+      );
+      lines.push('');
     }
 
     // === TRAFFIC VOLUME ===
@@ -1568,7 +1577,9 @@ export function WorkZoneReport({
         </ul>
       </div>
       `
-          : ''
+          : !warnings || warnings.error
+            ? `<div class="alert alert-warning"><strong>⚠️ ${BOM_UNCHECKED_TEXT}</strong></div>`
+            : `<p style="font-size: 11px;">No BOM weather warnings for WA at ${new Date(warnings.lastUpdated).toLocaleString('en-AU')}.</p>`
       }
       
       ${

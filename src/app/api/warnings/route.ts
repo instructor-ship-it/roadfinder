@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { BOM_WA_WARNINGS_URL, isRssFeed } from '@/lib/bom-feed';
 
-// BOM Weather Warnings RSS Feed for WA Land Areas
-// Feed ID: IDZ00067
-const BOM_RSS_URL = 'https://www.bom.gov.au/fwo/IDZ00067.warnings_wa.xml';
+// BOM WA warnings RSS feed (same feed as /api/weather/warnings)
+const BOM_RSS_URL = BOM_WA_WARNINGS_URL;
+const SOURCE = 'BOM WA warnings RSS';
 
 interface WarningItem {
   title: string;
@@ -19,39 +20,44 @@ interface WarningData {
   count: number;
   lastUpdated: string;
   source: string;
+  error?: string;
 }
 
 // Parse RSS XML to extract warning items
 function parseRssXml(xml: string): WarningItem[] {
   const warnings: WarningItem[] = [];
-  
+
   // Match all <item> blocks
   const itemRegex = /<item>([\s\S]*?)<\/item>/g;
   let match;
-  
+
   while ((match = itemRegex.exec(xml)) !== null) {
     const itemContent = match[1];
-    
+
     // Extract fields from item
-    const titleMatch = itemContent.match(/<title><!\[CDATA\[(.*?)\]\]><\/title>/) ||
-                       itemContent.match(/<title>(.*?)<\/title>/);
-    const descMatch = itemContent.match(/<description><!\[CDATA\[(.*?)\]\]><\/description>/) ||
-                      itemContent.match(/<description>(.*?)<\/description>/);
+    const titleMatch =
+      itemContent.match(/<title><!\[CDATA\[(.*?)\]\]><\/title>/) ||
+      itemContent.match(/<title>(.*?)<\/title>/);
+    const descMatch =
+      itemContent.match(/<description><!\[CDATA\[(.*?)\]\]><\/description>/) ||
+      itemContent.match(/<description>(.*?)<\/description>/);
     const linkMatch = itemContent.match(/<link>(.*?)<\/link>/);
     const pubDateMatch = itemContent.match(/<pubDate>(.*?)<\/pubDate>/);
     const categoryMatch = itemContent.match(/<category>(.*?)<\/category>/);
     const urgencyMatch = itemContent.match(/<urgency>(.*?)<\/urgency>/);
     const severityMatch = itemContent.match(/<severity>(.*?)<\/severity>/);
-    
+
     const title = titleMatch ? titleMatch[1].trim() : '';
-    
+
     // Filter out nil notices and cancellations that are old
-    if (title.toLowerCase().includes('nil') || 
-        title.toLowerCase().includes('no warnings') ||
-        title.toLowerCase().includes('no current warnings')) {
+    if (
+      title.toLowerCase().includes('nil') ||
+      title.toLowerCase().includes('no warnings') ||
+      title.toLowerCase().includes('no current warnings')
+    ) {
       continue;
     }
-    
+
     warnings.push({
       title: title,
       description: descMatch ? descMatch[1].trim() : '',
@@ -62,7 +68,7 @@ function parseRssXml(xml: string): WarningItem[] {
       severity: severityMatch ? severityMatch[1].trim() : 'Minor',
     });
   }
-  
+
   return warnings;
 }
 
@@ -73,36 +79,39 @@ export async function GET() {
       headers: {
         // BOM requires a User-Agent header to avoid blocking
         'User-Agent': 'TCWorkZoneLocator/5.3 (WA Traffic Control Application)',
-        'Accept': 'application/xml, text/xml, */*',
+        Accept: 'application/xml, text/xml, */*',
       },
       // Cache for 5 minutes
       next: { revalidate: 300 },
     });
-    
+
     if (!response.ok) {
       throw new Error(`BOM RSS fetch failed: ${response.status}`);
     }
-    
+
     const xmlText = await response.text();
+    if (!isRssFeed(xmlText)) {
+      throw new Error('BOM did not return a warnings feed');
+    }
     const warnings = parseRssXml(xmlText);
-    
+
     const data: WarningData = {
       warnings,
       count: warnings.length,
       lastUpdated: new Date().toISOString(),
-      source: 'BOM RSS IDZ00067',
+      source: SOURCE,
     };
-    
+
     return NextResponse.json(data);
   } catch (error) {
     console.error('Failed to fetch BOM warnings:', error);
-    
+
     // Return empty warnings on error (graceful degradation)
     return NextResponse.json({
       warnings: [],
       count: 0,
       lastUpdated: new Date().toISOString(),
-      source: 'BOM RSS IDZ00067',
+      source: SOURCE,
       error: 'Failed to fetch warnings',
     });
   }
