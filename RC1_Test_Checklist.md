@@ -1,4 +1,4 @@
-# TC Work Zone Locator - 1.54.3 Test Checklist
+# TC Work Zone Locator - 1.55.0 Test Checklist
 
 ## Pre-Test Setup
 
@@ -501,13 +501,10 @@
 - [ ] Threshold buttons (40/50/60/80 km/h)
 - [ ] Selection persists
 
-### Admin Data Sync
+### Admin Data
 
-- [ ] MRWA Server Status shows record counts
-- [ ] Local Data Status shows synced datasets
-- [ ] Individual sync buttons for each dataset
-- [ ] "Sync All from MRWA" button works
-- [ ] Progress shown during sync
+- [ ] Shows how Main Roads data is refreshed (GitHub → Actions → "Refresh Main Roads data")
+- [ ] Dataset counts shown; Debug button works
 
 ---
 

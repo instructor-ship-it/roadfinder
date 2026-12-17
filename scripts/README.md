@@ -19,15 +19,16 @@ Python scripts need `pdftotext` (poppler-utils). Node scripts need `bun install`
 
 ## Data downloads (run when MRWA or OpenStreetMap data needs refreshing)
 
-| Script                        | What it does                                                  |
-| ----------------------------- | ------------------------------------------------------------- |
-| `download-roads.js`           | All roads from MRWA Layer 17, by region                       |
-| `fix-multi-region-roads.js`   | Adds roads that cross region boundaries to each region's file |
-| `download-signage.mjs`        | Signage from the MRWA ArcGIS service                          |
-| `download-additional-data.js` | Other MRWA layers (rail crossings, regulatory signs, etc.)    |
-| `download-amenities.js`       | Amenities from OpenStreetMap (Overpass API)                   |
-| `download-whs-docs.js`        | WHS library documents                                         |
-| `update-tgs-titles.js`        | Fills in TGS diagram titles in the TMP index                  |
+| Script                        | What it does                                                                                                                         |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `check-data-refresh.mjs`      | Checks downloaded data against the committed copy (counts, size, points in WA); used by GitHub → Actions → "Refresh Main Roads data" |
+| `download-roads.js`           | All roads from MRWA Layer 17, by region                                                                                              |
+| `fix-multi-region-roads.js`   | Adds roads that cross region boundaries to each region's file                                                                        |
+| `download-signage.mjs`        | Signage from the MRWA ArcGIS service                                                                                                 |
+| `download-additional-data.js` | Other MRWA layers (rail crossings, regulatory signs, etc.)                                                                           |
+| `download-amenities.js`       | Amenities from OpenStreetMap (Overpass API)                                                                                          |
+| `download-whs-docs.js`        | WHS library documents                                                                                                                |
+| `update-tgs-titles.js`        | Fills in TGS diagram titles in the TMP index                                                                                         |
 
 ## Library processing
 

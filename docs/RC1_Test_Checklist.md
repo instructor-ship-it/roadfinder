@@ -1,4 +1,4 @@
-# TC Work Zone Locator - v1.54.3 Test Checklist
+# TC Work Zone Locator - v1.55.0 Test Checklist
 
 ## Pre-Test Setup
 
@@ -673,7 +673,7 @@
 ### Settings Sections
 
 - [ ] About section shows app info
-- [ ] Admin Data Sync section shows sync options
+- [ ] Admin Data section explains the GitHub data refresh
 - [ ] GPS & Tracking section shows GPS settings
 - [ ] Offline Data section shows download options
 - [ ] Preferences section shows user preferences
@@ -706,13 +706,10 @@
 - [ ] Show WA Fines toggle
 - [ ] Alert Threshold slider
 
-### Admin Data Sync
+### Admin Data
 
-- [ ] MRWA Server Status shows record counts
-- [ ] Local Data Status shows synced datasets
-- [ ] Individual sync buttons for each dataset
-- [ ] "Sync All from MRWA" button works
-- [ ] Progress shown during sync
+- [ ] Shows how Main Roads data is refreshed (GitHub → Actions → "Refresh Main Roads data")
+- [ ] Dataset counts shown; Debug button works
 
 ---
 

@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/select';
 
 // App version constant - single source of truth
-export const APP_VERSION = '1.54.3';
+export const APP_VERSION = '1.55.0';
 
 // Offline toggles type - shared with page.tsx
 export interface OfflineToggles {
@@ -273,8 +273,6 @@ export function SettingsDrawer({
   datasetStats,
   syncProgress = {},
   syncingDatasets = new Set(),
-  onSyncAll,
-  onSyncDataset,
   onGenerateDebug,
   offlineToggles,
   onUpdateOfflineToggle,
@@ -663,33 +661,28 @@ export function SettingsDrawer({
             )}
           </div>
 
-          {/* ADMIN DATA SYNC Section */}
-          {onSyncAll && (
+          {/* ADMIN DATA Section (Main Roads data is refreshed on GitHub, not from the phone) */}
+          {onGenerateDebug && (
             <div className="border-b border-gray-800">
               <SectionHeader
                 icon="🔄"
-                title="Admin Data Sync"
+                title="Admin Data"
                 expanded={expanded === 'admin'}
                 onClick={() => toggleSection('admin')}
               />
               {expanded === 'admin' && (
                 <div className="px-3 pb-3 space-y-2">
-                  <div className="flex gap-2">
-                    <Button
-                      onClick={onSyncAll}
-                      className="flex-1 bg-purple-600 hover:bg-purple-700 h-9"
-                    >
-                      Sync All
-                    </Button>
-                    {onGenerateDebug && (
-                      <Button
-                        onClick={onGenerateDebug}
-                        className="bg-gray-700 hover:bg-gray-600 h-9"
-                      >
-                        Debug
-                      </Button>
-                    )}
-                  </div>
+                  <p className="text-xs text-gray-400">
+                    Main Roads data is refreshed on GitHub: Actions → &quot;Refresh Main Roads
+                    data&quot; → Run workflow, then merge its pull request. Phones then get it from
+                    Offline Data → Update Data.
+                  </p>
+                  <Button
+                    onClick={onGenerateDebug}
+                    className="w-full bg-gray-700 hover:bg-gray-600 h-9"
+                  >
+                    Debug
+                  </Button>
 
                   {datasetStats && (
                     <div className="text-xs space-y-1">

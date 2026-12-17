@@ -536,7 +536,7 @@ Accessed via hamburger menu (☰) in header. Opens as bottom sheet drawer.
 | Section              | Contents                                 |
 | -------------------- | ---------------------------------------- |
 | About                | App info, contact, user manual link      |
-| Admin Data Sync      | MRWA sync options, data status           |
+| Admin Data           | Data refresh note, data status, Debug    |
 | GPS & Tracking       | EKF settings, speed display, calibration |
 | Offline Data         | Download/clear data, offline toggles     |
 | Preferences          | Default region, wind gust threshold      |

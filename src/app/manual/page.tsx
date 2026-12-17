@@ -77,6 +77,7 @@ export default function UserManualPage() {
 
         <p class="mb-2"><strong>Step 1: Download Offline Data</strong></p>
         <p class="mb-3">Before using the app offline, download the road data: Tap the hamburger menu (☰) in the top-right corner. A bottom sheet drawer will slide up from the bottom. Expand the Offline Data section, tap "Download Data" and wait for completion (~69,000 roads). The menu button turns green when ready. Swipe down or tap outside the drawer to close it.</p>
+        <p class="mb-3"><strong>Where the data comes from:</strong> the app's own copy of the Main Roads data, kept with the app. It is refreshed from Main Roads on GitHub (Actions → "Refresh Main Roads data" → Run workflow, then merge the pull request it opens). After a refresh, tap "Update Data" (on Wi-Fi if you can – all of WA is about 230 MB) to get the new data on your phone. The date under Offline Data is when your phone last downloaded it.</p>
 
         <p class="mb-2"><strong>Step 2: Set Default Region</strong></p>
         <p class="mb-3">In Settings, expand Preferences and find Default Region. Select your region (e.g., Wheatbelt). This region will be pre-selected each time you open the app.</p>
@@ -589,7 +590,7 @@ export default function UserManualPage() {
           <li><strong>📍 GPS & Calibration</strong> - Lag compensation, calibration tool link</li>
           <li><strong>📦 Offline Data</strong> - Download/clear road data, data source toggles</li>
           <li><strong>🔧 Speed Zone Overrides</strong> - Community corrections</li>
-          <li><strong>🔄 Admin Data Sync</strong> - Advanced MRWA sync options</li>
+          <li><strong>🔄 Admin Data</strong> - How Main Roads data is refreshed, dataset counts and Debug</li>
           <li><strong>🤖 AI Assistant</strong> - API key configuration</li>
           <li><strong>ℹ️ About</strong> - App info, contact, user manual link</li>
         </ul>
