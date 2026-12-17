@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.55.0] - 2026-12-18
+
+### Added
+
+- GitHub → Actions → 'Refresh Main Roads data' downloads the latest Main Roads data, checks it against the current copy and opens a pull request; after merging, phones get it from Offline Data → Update Data
+
+### Fixed
+
+- removed the Admin 'Sync All' button, which never worked (the server rejected its request and the phone didn't save the data); the section now explains how data is refreshed
+- road downloads ask Main Roads for GPS coordinates and stop on a Main Roads error instead of saving part of the data
+
+---
+
 ## [1.54.3] - 2026-12-17
 
 ### Changed

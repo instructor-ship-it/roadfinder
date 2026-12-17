@@ -2,7 +2,7 @@
 
 [![Build Status](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/ci.yml?branch=main&label=build)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/instructor-ship-it/roadfinder/codeql.yml?branch=main&label=security)](https://github.com/instructor-ship-it/roadfinder/actions/workflows/codeql.yml)
-[![Version](https://img.shields.io/badge/version-1.54.3-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
+[![Version](https://img.shields.io/badge/version-1.55.0-blue.svg)](https://github.com/instructor-ship-it/roadfinder)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20PWA-orange.svg)](https://roadfinder.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
@@ -586,7 +586,13 @@ API keys (e.g., for AI Assistant) are stored in **localStorage** on your device:
 
 ## Version History
 
-### 1.54.3 (Current) - Marine-only BOM warnings hidden
+### 1.55.0 (Current) - Refresh Main Roads data on GitHub
+
+- GitHub → Actions → 'Refresh Main Roads data' downloads the latest Main Roads data, checks it against the current copy and opens a pull request; after merging, phones get it from Offline Data → Update Data
+- removed the Admin 'Sync All' button, which never worked (the server rejected its request and the phone didn't save the data); the section now explains how data is refreshed
+- road downloads ask Main Roads for GPS coordinates and stop on a Main Roads error instead of saving part of the data
+
+### 1.54.3 - Marine-only BOM warnings hidden
 
 - marine-only BOM warnings (Marine Wind, Coastal Waters, Ocean Wind, Hazardous Surf) are left out of the Weather section, home-screen banner and work zone report, with a line saying how many were not shown; tsunami warnings are always kept
 

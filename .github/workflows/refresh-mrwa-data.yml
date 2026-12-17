@@ -1,0 +1,105 @@
+name: Refresh Main Roads data
+
+# Run by hand: GitHub → Actions → "Refresh Main Roads data" → Run workflow.
+# Downloads the latest roads, speed zones, signs, rail crossings, pavement and traffic
+# counts from Main Roads (and amenities from OpenStreetMap) into public/data/, checks them
+# against the current copy (scripts/check-data-refresh.mjs), rebuilds the road region and
+# road list files, and opens a pull request. Nothing changes in the app until that pull
+# request is merged. After merging, phones get the new data from
+# Settings → Offline Data → Update Data.
+#
+# Needs: Settings → Actions → General → Workflow permissions →
+# "Allow GitHub Actions to create and approve pull requests". Without it the job still
+# pushes the branch and the run summary gives a link to open the pull request by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-mrwa-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Is Main Roads answering?
+        run: |
+          curl -sf -m 30 "https://gisservices.mainroads.wa.gov.au/arcgis/rest/services/OpenData/RoadAssets_DataPortal/MapServer/17/query?where=1%3D1&returnCountOnly=true&f=json" \
+            | grep -q '"count"' || { echo "::error::Main Roads' map server isn't answering – try again later."; exit 1; }
+
+      - name: Download roads and speed zones
+        run: bun run download:roads
+
+      - name: Download signs and rail crossings
+        run: bun run download:signage
+
+      - name: Download pavement and traffic counts
+        run: bun run download:additional
+
+      - name: Download amenities (OpenStreetMap)
+        # OpenStreetMap is sometimes busy; keep the old amenities if it fails
+        continue-on-error: true
+        run: bun run download:amenities || git checkout -- public/data/amenities.json
+
+      - name: Check the new data
+        id: check
+        run: |
+          node scripts/check-data-refresh.mjs | tee /tmp/check.md
+          echo "Exit ${PIPESTATUS[0]}"
+          exit ${PIPESTATUS[0]}
+
+      - name: Rebuild road regions and road list
+        run: |
+          node scripts/build-road-regions.mjs
+          node scripts/build-road-list.mjs
+
+      - name: Unit tests
+        run: bun run test
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "Main Roads data is unchanged – nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          day=$(TZ=Australia/Perth date +%Y-%m-%d)
+          branch="mrwa-data-$day-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A public/data data
+          git commit -q -m "Main Roads data refresh $day"
+          git push -q origin "$branch"
+          {
+            echo "Main Roads data downloaded $day (Perth) by the **Refresh Main Roads data** job."
+            echo
+            cat /tmp/check.md
+            echo
+            echo "After merging, phones get this data from **Settings → Offline Data → Update Data**."
+            echo
+            echo "_GitHub doesn't run the usual checks on pull requests opened by a job. The job ran the unit tests itself, and the checks run on main after merging._"
+          } > /tmp/pr.md
+          if gh pr create --base main --head "$branch" --title "Main Roads data refresh $day" --body-file /tmp/pr.md; then
+            echo "Pull request opened." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Couldn't open the pull request automatically. Open it here: https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"

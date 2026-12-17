@@ -181,8 +181,6 @@ export default function Home() {
     handleClearOfflineData,
     loadDatasetStats,
     fetchMrwaStatus,
-    syncDatasetFromMrwa,
-    syncAllDatasets,
     setDownloadProgress,
   } = useOfflineData();
 
@@ -656,8 +654,6 @@ export default function Home() {
             datasetStats,
             syncProgress,
             syncingDatasets,
-            onSyncAll: syncAllDatasets,
-            onSyncDataset: syncDatasetFromMrwa,
             onGenerateDebug: generateDebugInfo,
             offlineToggles,
             onUpdateOfflineToggle: updateOfflineToggle,

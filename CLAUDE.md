@@ -66,9 +66,13 @@ changes in plain language, and say clearly when something needs his decision.
   `tc_relevance` (direct/indirect + subcategory + reasoning) by reading it, then
   `python3 scripts/build-library-text.py --alerts` so the AI Q&A sees the update. Details:
   `.ai-context/banner-alert-workflow.md`.
-- **MRWA / OpenStreetMap data:** `bun run download:all` (see `scripts/README.md`), then
-  `node scripts/build-road-regions.mjs` and `node scripts/build-road-list.mjs` (the road list
-  used when Main Roads' map server is down).
+- **MRWA / OpenStreetMap data:** GitHub → Actions → "Refresh Main Roads data" → Run workflow
+  (`.github/workflows/refresh-mrwa-data.yml`): downloads everything (`download:*`), checks it
+  with `scripts/check-data-refresh.mjs` (record counts against the committed copy, file size,
+  points in WA), rebuilds the road regions and road list, runs the unit tests and opens a pull
+  request. Locally: `bun run download:all`, `node scripts/check-data-refresh.mjs`, then
+  `node scripts/build-road-regions.mjs` and `node scripts/build-road-list.mjs`. Phones get the
+  data from Settings → Offline Data → Update Data (served from `public/data/`).
 - **Main Roads map server:** server routes call it through `src/lib/mrwa-arcgis.ts` (time limits,
   skip-after-failure, fallback to Main Roads' ArcGIS Online copy of the road network and its
   online intersections layer (`intersections-copy.ts`), offline files for speed zones/pavement/traffic). Use that module for any new Main Roads query.

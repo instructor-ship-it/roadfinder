@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.54.3
+> **Current Version:** 1.55.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,14 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.54.3 (Current) - Marine-only BOM warnings hidden
+### 1.55.0 (Current) - Refresh Main Roads data on GitHub
+
+- GitHub → Actions → 'Refresh Main Roads data' downloads the latest Main Roads data, checks it against the current copy and opens a pull request; after merging, phones get it from Offline Data → Update Data
+- removed the Admin 'Sync All' button, which never worked (the server rejected its request and the phone didn't save the data); the section now explains how data is refreshed
+- road downloads ask Main Roads for GPS coordinates and stop on a Main Roads error instead of saving part of the data
+- Technical: `.github/workflows/refresh-mrwa-data.yml` (workflow_dispatch; contents/pull-requests write) runs `download:roads`, `download:signage`, `download:additional`, `download:amenities` (continue-on-error, keeps old amenities), `scripts/check-data-refresh.mjs` (fails on >5% record drop vs `git show HEAD:`, empty/missing/invalid file, >95 MB, road points outside WA incl. Christmas/Cocos; road geometry is saved [lat, lon]), `build-road-regions.mjs`, `build-road-list.mjs`, `bun run test`, then commits to `mrwa-data-<date>-<run>` and `gh pr create` (falls back to a compare link if Actions can't open PRs). PRs opened with GITHUB_TOKEN don't trigger ci.yml. `download-roads.js` now sends `outSR=4326` and throws on an ArcGIS error; the three download scripts exit 1 on failure. The Admin section shows when `onGenerateDebug` is set; `onSyncAll`/`onSyncDataset` are no longer passed (`/api/admin-sync` GET only handles status/progress, and the phone never stored streamed records). `useOfflineData.syncDatasetFromMrwa` and `/api/admin-sync` are left in place, unused.
+
+### 1.54.3 - Marine-only BOM warnings hidden
 
 - marine-only BOM warnings (Marine Wind, Coastal Waters, Ocean Wind, Hazardous Surf) are left out of the Weather section, home-screen banner and work zone report, with a line saying how many were not shown; tsunami warnings are always kept
 
