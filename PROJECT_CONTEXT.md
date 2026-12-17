@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.55.0
+> **Current Version:** 1.55.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.55.0 (Current) - Refresh Main Roads data on GitHub
+### 1.55.1 (Current) - Default speed zones read correctly
+
+- Main Roads default speed zones ('50 in built-up areas or 110 outside') were read as 50 km/h – about 120,000 km of mostly rural local roads. They are now worked out from the signed zones either side (110 when there are none) and marked 'default zone – check signs' in the work zone summary, report and Speed Zone Layout. The app's offline copy is corrected at the next Main Roads data refresh
+- Technical: `correctDefaultZones` moved to `src/lib/default-speed-zones.ts` (generic, no browser/Node APIs; re-exported from `offline-db/speed-zones.ts`) with `DEFAULT_ZONE_NOTE` and `DEFAULT_ZONES_IN_VIEW`. `download-roads.js` flags two-number speed texts `is_default` (110); `download:roads` then runs `bun scripts/correct-default-speed-zones.ts` to correct public/data/speed-zones.json in place. `/api/roads` `getSpeedLimit`: a live default text → `defaultZoneSpeed()` (road's zones via `roadSpeedZones`, corrected, cached 10 min) → "NNkm/h (default zone – check signs)"; `offlineSpeedLimit` and the speedzones endpoint carry `is_default`. The phone keeps `is_default` when reading IndexedDB; SpeedZoneLayoutSection adds the note when any zone in view is default. The current committed speed-zones.json predates this (defaults stored as 50, unflagged) until the next refresh.
+
+### 1.55.0 - Refresh Main Roads data on GitHub
 
 - GitHub → Actions → 'Refresh Main Roads data' downloads the latest Main Roads data, checks it against the current copy and opens a pull request; after merging, phones get it from Offline Data → Update Data
 - removed the Admin 'Sync All' button, which never worked (the server rejected its request and the phone didn't save the data); the section now explains how data is refreshed

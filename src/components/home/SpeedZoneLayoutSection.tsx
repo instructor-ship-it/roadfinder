@@ -5,6 +5,7 @@ import SpeedZoneLayout from '@/components/SpeedZoneLayout';
 import { getSpeedZoneSource } from '@/lib/offline-db';
 import type { SignageItem, ParsedSpeedZone } from '@/lib/offline-db';
 import { speedZoneSourceNote } from '@/lib/mrwa-speed';
+import { DEFAULT_ZONES_IN_VIEW } from '@/lib/default-speed-zones';
 
 interface SpeedZoneLayoutSectionProps {
   roadId?: string;
@@ -31,9 +32,9 @@ export function SpeedZoneLayoutSection({
   // Where the speed zones came from (set by the lookup that produced speedZones)
   const sourceNote = useMemo(() => {
     const source = roadId ? getSpeedZoneSource(roadId) : null;
-    return source ? speedZoneSourceNote(source.origin, source.dataDate) : null;
-    // speedZones changes after each lookup, which is when the source is set
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const note = source ? speedZoneSourceNote(source.origin, source.dataDate) : null;
+    const hasDefault = speedZones.some((z) => z.is_default);
+    return [note, hasDefault ? DEFAULT_ZONES_IN_VIEW : null].filter(Boolean).join(' ') || null;
   }, [roadId, speedZones]);
 
   return (
