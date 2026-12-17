@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.54.3] - 2026-12-17
+
+### Changed
+
+- marine-only BOM warnings (Marine Wind, Coastal Waters, Ocean Wind, Hazardous Surf) are left out of the Weather section, home-screen banner and work zone report, with a line saying how many were not shown; tsunami warnings are always kept
+
+---
+
 ## [1.54.2] - 2026-12-17
 
 ### Fixed

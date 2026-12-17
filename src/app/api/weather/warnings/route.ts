@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { BOM_WA_WARNINGS_URL, isRssFeed } from '@/lib/bom-feed';
+import { BOM_WA_WARNINGS_URL, isMarineWarning, isRssFeed } from '@/lib/bom-feed';
 
 // BOM RSS Feed URLs by state
 const BOM_RSS_FEEDS: Record<string, string> = {
@@ -351,8 +351,11 @@ export async function GET(request: NextRequest) {
         );
       }
 
-      // Filter out cancelled warnings
+      // Filter out cancelled warnings, then marine-only ones (counted)
       warnings = warnings.filter((w) => w.status !== 'cancelled');
+      const beforeMarine = warnings.length;
+      warnings = warnings.filter((w) => !isMarineWarning(w.title));
+      const marineHidden = beforeMarine - warnings.length;
 
       // Group by severity
       const bySeverity = {
@@ -373,6 +376,7 @@ export async function GET(request: NextRequest) {
         success: true,
         state,
         count: warnings.length,
+        marineHidden,
         warnings,
         bySeverity,
         byType,

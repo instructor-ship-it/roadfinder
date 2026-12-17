@@ -32,3 +32,27 @@ describe('BOM warnings feed', () => {
     expect(r.detail).toContain('unexpected reply');
   });
 });
+
+import { isMarineWarning, marineHiddenText } from '../bom-feed';
+
+describe('marine warnings', () => {
+  it('hides marine-only warnings', () => {
+    expect(isMarineWarning('17/07:55 WST Marine Wind Warning Summary for Western Australia')).toBe(
+      true
+    );
+    expect(isMarineWarning('Gale Warning for Perth Local Waters and Coastal Waters')).toBe(true);
+    expect(isMarineWarning('Hazardous Surf Warning for Lower West coast')).toBe(true);
+    expect(isMarineWarning('Ocean Wind Warning')).toBe(true);
+  });
+  it('keeps land warnings and tsunami warnings', () => {
+    expect(isMarineWarning('16/13:55 WST Heatwave Warning (WA)')).toBe(false);
+    expect(isMarineWarning('Severe Weather Warning for damaging winds')).toBe(false);
+    expect(isMarineWarning('Tsunami Warning - Marine and Immediate Foreshore Threat')).toBe(false);
+  });
+  it('says how many were hidden', () => {
+    expect(marineHiddenText(1)).toBe(
+      '1 marine warning not shown (wind and sea on the water only).'
+    );
+    expect(marineHiddenText(2)).toContain('2 marine warnings');
+  });
+});

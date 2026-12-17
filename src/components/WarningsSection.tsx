@@ -1,6 +1,6 @@
 'use client';
 
-import { BOM_UNCHECKED_TEXT } from '@/lib/bom-feed';
+import { BOM_UNCHECKED_TEXT, marineHiddenText } from '@/lib/bom-feed';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -38,6 +38,7 @@ interface WarningsData {
   warnings: BomWarning[];
   lastUpdated: string;
   source: string;
+  marineHidden?: number;
 }
 
 interface WarningsSectionProps {
@@ -52,6 +53,7 @@ export function WarningsSection({ state = 'WA', regions, enabled = true }: Warni
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
+  const [marineHidden, setMarineHidden] = useState(0);
 
   // Fetch warnings — fetchWarnings is unstable; state/regions/enabled are correct triggers
   useEffect(() => {
@@ -89,6 +91,7 @@ export function WarningsSection({ state = 'WA', regions, enabled = true }: Warni
       if (data.success) {
         setWarnings(data.warnings);
         setLastUpdated(data.lastUpdated);
+        setMarineHidden(data.marineHidden || 0);
       } else {
         setError(BOM_UNCHECKED_TEXT);
       }
@@ -365,6 +368,9 @@ export function WarningsSection({ state = 'WA', regions, enabled = true }: Warni
               Updated: {new Date(lastUpdated).toLocaleTimeString()}
               {' • '}
               Source: Bureau of Meteorology
+              {!error && marineHidden > 0 && (
+                <div className="mt-1">{marineHiddenText(marineHidden)}</div>
+              )}
             </div>
           )}
         </div>
