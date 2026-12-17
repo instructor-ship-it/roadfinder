@@ -56,14 +56,26 @@ describe('Common Schemas', () => {
       expect(roadIdSchema.safeParse('MP001').success).toBe(true);
     });
 
+    it('accepts every Main Roads ID format, local roads included', () => {
+      for (const id of ['H1016', '3060001', '311Z003', 'P015-R042', 'PROP.H005']) {
+        expect(roadIdSchema.safeParse(id).success).toBe(true);
+      }
+    });
+
+    it('rejects anything that could change a query', () => {
+      for (const id of ["H005' OR 1=1", 'H005;DROP', 'H005--', '../etc', 'H 005', 'A'.repeat(30)]) {
+        expect(roadIdSchema.safeParse(id).success).toBe(false);
+      }
+    });
+
     it('rejects empty road ID', () => {
       const result = roadIdSchema.safeParse('');
       expect(result.success).toBe(false);
     });
 
     it('rejects invalid format', () => {
-      expect(roadIdSchema.safeParse('123').success).toBe(false);
       expect(roadIdSchema.safeParse('ROAD').success).toBe(false);
+      expect(roadIdSchema.safeParse('H005-').success).toBe(false);
     });
   });
 

@@ -16,7 +16,14 @@ export function parseMrwaSpeed(text: unknown): { speed: number; isDefault: boole
 }
 
 /** Where a road's speed zones came from, for the note under the Speed Zone Layout. */
-export type SpeedZoneOrigin = 'phone' | 'mrwa' | 'app-copy' | 'none' | 'unreachable';
+export type SpeedZoneOrigin =
+  | 'phone'
+  | 'mrwa'
+  | 'app-copy'
+  | 'none'
+  | 'unreachable' // no answer at all (no signal)
+  | 'refused' // the server turned the request down
+  | 'server-error'; // the server answered with an error
 
 export function speedZoneSourceNote(
   origin: SpeedZoneOrigin | null,
@@ -34,6 +41,10 @@ export function speedZoneSourceNote(
       return `Speed zones: from the app's copy of the Main Roads data${month ? ` (${month})` : ''}, saved on this phone. Main Roads may have changed a zone since – check the signs on site.`;
     case 'none':
       return `No speed zones for this road in Main Roads' data${month ? ` (${month} copy)` : ''}. Check the posted speed on site.`;
+    case 'refused':
+      return "The app couldn't look up this road's speed zones (the request was turned down). Check the posted speed on site.";
+    case 'server-error':
+      return "The app's server had a problem fetching this road's speed zones – try again shortly. Check the posted speed on site.";
     case 'unreachable':
       return 'No speed zones saved on this phone for this road, and the app could not reach its server to fetch them (no signal?). Try again with signal, or download offline data in Settings.';
     default:

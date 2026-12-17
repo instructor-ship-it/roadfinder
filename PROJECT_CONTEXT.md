@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.55.1
+> **Current Version:** 1.55.2
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,13 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.55.1 (Current) - Default speed zones read correctly
+### 1.55.2 (Current) - Local road IDs accepted
+
+- the app refused Main Roads road IDs other than state-road style (e.g. H005) – local roads like 3060001 or 311Z003, paths and proposed roads, 68,718 of 69,496 roads – so work zone lookups and speed zones failed on them. Every Main Roads ID format is now accepted; anything else is still refused
+- when the server turns a speed zone request down, or has an error, the Speed Zone Layout says so instead of 'no signal'
+- Technical: `roadIdSchema` (`src/lib/validation.ts`) is now `/^(?=.*\d)[A-Z0-9]{1,8}(?:[.-][A-Z0-9]{1,5})?$/i`, which accepts all 69,496 IDs in public/data/roads-*.json (formats 9999999, 999Z999, A999, A9999, A999-A999, PROP.A999) and still refuses quotes, ';', '--', spaces and long strings (`sanitizeArcGISValue` still escapes). Used by /api/roads speedzones, segments, geometry and work-zone POST. `SpeedZoneOrigin` adds 'refused' (4xx, not retried) and 'server-error' (5xx); 'unreachable' is now only for no answer.
+
+### 1.55.1 - Default speed zones read correctly
 
 - Main Roads default speed zones ('50 in built-up areas or 110 outside') were read as 50 km/h – about 120,000 km of mostly rural local roads. They are now worked out from the signed zones either side (110 when there are none) and marked 'default zone – check signs' in the work zone summary, report and Speed Zone Layout. The app's offline copy is corrected at the next Main Roads data refresh
 - Technical: `correctDefaultZones` moved to `src/lib/default-speed-zones.ts` (generic, no browser/Node APIs; re-exported from `offline-db/speed-zones.ts`) with `DEFAULT_ZONE_NOTE` and `DEFAULT_ZONES_IN_VIEW`. `download-roads.js` flags two-number speed texts `is_default` (110); `download:roads` then runs `bun scripts/correct-default-speed-zones.ts` to correct public/data/speed-zones.json in place. `/api/roads` `getSpeedLimit`: a live default text → `defaultZoneSpeed()` (road's zones via `roadSpeedZones`, corrected, cached 10 min) → "NNkm/h (default zone – check signs)"; `offlineSpeedLimit` and the speedzones endpoint carry `is_default`. The phone keeps `is_default` when reading IndexedDB; SpeedZoneLayoutSection adds the note when any zone in view is default. The current committed speed-zones.json predates this (defaults stored as 50, unflagged) until the next refresh.

@@ -29,7 +29,10 @@ export const roadIdSchema = z
   .string()
   .min(1, 'Road ID is required')
   .max(20, 'Road ID too long')
-  .regex(/^[A-Z]{1,3}\d{1,4}[A-Z]?$/i, 'Invalid road ID format');
+  // Every Main Roads road ID: state roads (H005, M032, H1016), local roads (3060001,
+  // 311Z003), paths (P015-R042) and proposed roads (PROP.H005). Letters and digits only,
+  // at least one digit, with at most one '.' or '-' – nothing that could change a query.
+  .regex(/^(?=.*\d)[A-Z0-9]{1,8}(?:[.-][A-Z0-9]{1,5})?$/i, 'Invalid road ID format');
 
 /**
  * Road name validation
