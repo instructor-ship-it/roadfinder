@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.55.1] - 2026-12-18
+
+### Fixed
+
+- Main Roads default speed zones ('50 in built-up areas or 110 outside') were read as 50 km/h – about 120,000 km of mostly rural local roads. They are now worked out from the signed zones either side (110 when there are none) and marked 'default zone – check signs' in the work zone summary, report and Speed Zone Layout. The app's offline copy is corrected at the next Main Roads data refresh
+
+---
+
 ## [1.55.0] - 2026-12-18
 
 ### Added

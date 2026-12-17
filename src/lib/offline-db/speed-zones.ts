@@ -394,6 +394,7 @@ export async function getSpeedZones(roadId: string): Promise<ParsedSpeedZone[]> 
             end_slk: zone.end_slk,
             speed_limit: parseSpeedLimit(zone.speed_limit),
             carriageway: zone.carriageway,
+            ...(zone.is_default ? { is_default: true } : {}),
           }));
           resolve(parsedZones);
         };
@@ -759,134 +760,9 @@ export async function storeSpeedZones(zones: SpeedZoneData[]): Promise<void> {
   });
 }
 
-/**
- * Correct default speed zones based on adjacent zones
- * Default zones have text like "50km/h applies in built up areas or 110km/h outside built up areas"
- * Logic:
- *   - If adjacent zones are ≤80 km/h → built-up area → 50 km/h
- *   - If adjacent zones are ≥90 km/h → rural area → 110 km/h
- *   - Validate: no more than 30 km/h speed drop in one step (Australian standard)
- */
-export function correctDefaultZones(zones: SpeedZoneData[]): SpeedZoneData[] {
-  // Group zones by road for adjacency analysis
-  const byRoad = new Map<string, SpeedZoneData[]>();
-  for (const zone of zones) {
-    if (!byRoad.has(zone.road_id)) {
-      byRoad.set(zone.road_id, []);
-    }
-    byRoad.get(zone.road_id)!.push(zone);
-  }
-
-  // Sort each road's zones by SLK
-  for (const [_, roadZones] of byRoad) {
-    roadZones.sort((a, b) => a.start_slk - b.start_slk);
-  }
-
-  const corrected: SpeedZoneData[] = [];
-
-  for (const zone of zones) {
-    // Only correct default zones
-    if (!zone.is_default) {
-      corrected.push(zone);
-      continue;
-    }
-
-    const roadZones = byRoad.get(zone.road_id) || [];
-
-    // Find adjacent zones (overlapping or nearby SLK ranges)
-    const adjacentZones = roadZones.filter(
-      (z) =>
-        z.road_id === zone.road_id &&
-        z.carriageway === zone.carriageway &&
-        !z.is_default && // Only use non-default zones for context
-        // Zone starts within or adjacent to this zone
-        ((z.start_slk >= zone.start_slk - 1 && z.start_slk <= zone.end_slk + 1) ||
-          // Zone ends within or adjacent to this zone
-          (z.end_slk >= zone.start_slk - 1 && z.end_slk <= zone.end_slk + 1) ||
-          // Zone encompasses this zone
-          (z.start_slk <= zone.start_slk && z.end_slk >= zone.end_slk))
-    );
-
-    if (adjacentZones.length === 0) {
-      // No adjacent zones to determine context - keep as 110
-      corrected.push({
-        ...zone,
-        speed_limit: 110,
-        correction_note: 'No adjacent zones found - using rural default',
-      });
-      continue;
-    }
-
-    // Count low-speed vs high-speed adjacent zones
-    const lowSpeedAdjacents = adjacentZones.filter((z) => {
-      const speed = typeof z.speed_limit === 'number' ? z.speed_limit : 110;
-      return speed <= 80;
-    });
-    const highSpeedAdjacents = adjacentZones.filter((z) => {
-      const speed = typeof z.speed_limit === 'number' ? z.speed_limit : 110;
-      return speed >= 90;
-    });
-
-    const avgAdjacentSpeed =
-      adjacentZones.reduce((sum, z) => {
-        const speed = typeof z.speed_limit === 'number' ? z.speed_limit : 110;
-        return sum + speed;
-      }, 0) / adjacentZones.length;
-
-    // Determine correct speed
-    let correctedSpeed = 110;
-    let reason = '';
-
-    if (lowSpeedAdjacents.length > highSpeedAdjacents.length) {
-      correctedSpeed = 50;
-      reason = `Built-up area: ${lowSpeedAdjacents.length} low-speed (≤80) vs ${highSpeedAdjacents.length} high-speed (≥90) adjacent zones`;
-    } else if (highSpeedAdjacents.length > lowSpeedAdjacents.length) {
-      correctedSpeed = 110;
-      reason = `Rural area: ${highSpeedAdjacents.length} high-speed (≥90) vs ${lowSpeedAdjacents.length} low-speed (≤80) adjacent zones`;
-    } else if (avgAdjacentSpeed <= 80) {
-      correctedSpeed = 50;
-      reason = `Built-up area: avg adjacent speed ${Math.round(avgAdjacentSpeed)} km/h`;
-    } else {
-      correctedSpeed = 110;
-      reason = `Rural area: avg adjacent speed ${Math.round(avgAdjacentSpeed)} km/h`;
-    }
-
-    // Validate speed transition (max 30 km/h drop)
-    // Check if setting this to 50 would cause an invalid transition
-    const prevZone = roadZones.find(
-      (z) =>
-        z.carriageway === zone.carriageway &&
-        z.end_slk <= zone.start_slk + 0.1 &&
-        z.end_slk >= zone.start_slk - 0.1
-    );
-    const nextZone = roadZones.find(
-      (z) =>
-        z.carriageway === zone.carriageway &&
-        z.start_slk <= zone.end_slk + 0.1 &&
-        z.start_slk >= zone.end_slk - 0.1
-    );
-
-    if (correctedSpeed === 50) {
-      // Check if previous zone is high speed (would cause >30 km/h drop)
-      const prevSpeed = prevZone?.speed_limit;
-      if (prevSpeed && typeof prevSpeed === 'number' && prevSpeed >= 90) {
-        // Invalid transition: 90→50 would be 40 km/h drop
-        correctedSpeed = 110;
-        reason = `Override: prevented invalid ${prevSpeed}→50 transition (max 30 km/h drop)`;
-      }
-    }
-
-    corrected.push({
-      ...zone,
-      speed_limit: correctedSpeed,
-      speed_corrected: true,
-      correction_reason: reason,
-      correction_confidence: adjacentZones.length >= 2 ? 'high' : 'medium',
-    });
-  }
-
-  return corrected;
-}
+// correctDefaultZones lives in ../default-speed-zones (also used by the server and the data download)
+export { correctDefaultZones } from '../default-speed-zones';
+import { correctDefaultZones } from '../default-speed-zones';
 
 /**
  * Store speed zones data (for MRWA sync)

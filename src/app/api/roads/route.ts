@@ -15,6 +15,7 @@ import fs from 'fs';
 import path from 'path';
 import { roadIdSchema, regionSchema, slkSchema } from '@/lib/validation';
 import { parseMrwaSpeed } from '@/lib/mrwa-speed';
+import { correctDefaultZones, DEFAULT_ZONE_NOTE } from '@/lib/default-speed-zones';
 import {
   STATE_ROAD_URL,
   ALL_ROADS_URL,
@@ -158,7 +159,13 @@ function interpolateGpsFromGeometry(
 // Offline speed zones (public/data/speed-zones.json), used when Main Roads' server fails
 let offlineSpeedZones: Map<
   string,
-  { start_slk: number; end_slk: number; speed_limit: number; carriageway: string }[]
+  {
+    start_slk: number;
+    end_slk: number;
+    speed_limit: number;
+    carriageway: string;
+    is_default?: boolean;
+  }[]
 > | null = null;
 
 function loadOfflineSpeedZones() {
@@ -184,7 +191,11 @@ function offlineSpeedLimit(roadId: string, slk: number): { speed: string; cwy: s
     zones.find((z) => slk >= z.start_slk && slk <= z.end_slk && z.carriageway !== 'Right') ||
     zones.find((z) => slk >= z.start_slk && slk <= z.end_slk);
   return zone
-    ? { speed: `${zone.speed_limit}km/h`, cwy: zone.carriageway || 'Unknown' } // same form as Main Roads ("110km/h")
+    ? {
+        // same form as Main Roads ("110km/h"); default zones say so
+        speed: `${zone.speed_limit}km/h${zone.is_default ? ` (${DEFAULT_ZONE_NOTE})` : ''}`,
+        cwy: zone.carriageway || 'Unknown',
+      }
     : { speed: 'Unknown', cwy: 'Unknown' };
 }
 
@@ -256,6 +267,7 @@ async function roadSpeedZones(roadId: string): Promise<{
     end_slk: z.end_slk,
     speed_limit: z.speed_limit,
     carriageway: z.carriageway || 'Single',
+    ...(z.is_default ? { is_default: true } : {}),
   }));
   return { road_id: roadId, source: 'app-copy', data_date: loadOfflineDataDate(), zones };
 }
@@ -274,6 +286,10 @@ async function getSpeedLimit(roadId: string, slk: number): Promise<{ speed: stri
 
     if (result.features && result.features.length > 0) {
       const attrs = result.features[0].attributes;
+      if (parseMrwaSpeed(attrs.SPEED_LIMIT)?.isDefault) {
+        // "50 in built-up areas or 110 outside": work out which from the road's other zones
+        return defaultZoneSpeed(roadId, slk, attrs.CWY || 'Unknown');
+      }
       return {
         speed: attrs.SPEED_LIMIT || 'Unknown',
         cwy: attrs.CWY || 'Unknown',
@@ -283,6 +299,30 @@ async function getSpeedLimit(roadId: string, slk: number): Promise<{ speed: stri
   } catch {
     return offlineSpeedLimit(roadId, slk);
   }
+}
+
+// A work zone lookup asks for the speed at up to six points: fetch each road once
+const correctedZoneCache = new Map<string, { at: number; zones: RoadSpeedZone[] }>();
+const CORRECTED_ZONE_TTL_MS = 10 * 60 * 1000;
+
+/** Speed for a Main Roads default zone, worked out from the road's signed zones */
+async function defaultZoneSpeed(
+  roadId: string,
+  slk: number,
+  cwy: string
+): Promise<{ speed: string; cwy: string }> {
+  let cached = correctedZoneCache.get(roadId);
+  if (!cached || Date.now() - cached.at > CORRECTED_ZONE_TTL_MS) {
+    const { zones } = await roadSpeedZones(roadId);
+    cached = { at: Date.now(), zones: correctDefaultZones(zones) };
+    correctedZoneCache.set(roadId, cached);
+  }
+  const corrected = cached.zones;
+  const zone =
+    corrected.find((z) => slk >= z.start_slk && slk <= z.end_slk && z.carriageway === cwy) ||
+    corrected.find((z) => slk >= z.start_slk && slk <= z.end_slk);
+  const speed = zone?.speed_limit ?? 110;
+  return { speed: `${speed}km/h (${DEFAULT_ZONE_NOTE})`, cwy };
 }
 
 // Get pavement data (lanes, width) for a specific road and SLK

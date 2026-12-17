@@ -127,3 +127,7 @@ Also used by `src/lib/traffic-sites.ts`: the offline traffic counts (`public/dat
 have no coordinates, only descriptions like "East of Berry Brow Rd"; each site is placed at the
 intersection of the counted road with that cross road (ROAD = road name, REGION_NAME = region),
 so `/api/traffic` can pick the count closest to the work zone.
+
+## Speed zones (Layer 8) – default zones
+
+`SPEED_LIMIT` is text ("110km/h"). Where no sign applies it reads "50km/h applies in built up areas or 110km/h outside built up areas". Never take the first number: flag the zone `is_default` and use `correctDefaultZones()` in `src/lib/default-speed-zones.ts` (50 or 110 from the signed zones either side; 110 when there are none; never a 90+→50 drop). The data download runs `scripts/correct-default-speed-zones.ts` after `download-roads.js`. Speeds shown for default zones carry "default zone – check signs".
