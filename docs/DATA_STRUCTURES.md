@@ -737,35 +737,35 @@ Traffic counting site data:
 
 Manual traffic count record stored in localStorage:
 
-| **Field**         | **Type**            | **Required** | **Description**                              |
-| ----------------- | ------------------- | ------------ | -------------------------------------------- |
-| id                | string              | Yes          | Unique record identifier (UUID)              |
-| road_id           | string              | Yes          | Road identifier (e.g., "H001")               |
-| road_name         | string              | Yes          | Road name (e.g., "Albany Highway")           |
-| slk               | number \| null      | No           | Location SLK (Straight Line Kilometre)       |
-| lat               | number \| null      | No           | GPS latitude                                 |
-| lon               | number \| null      | No           | GPS longitude                                |
-| region            | string              | Yes          | MRWA region                                  |
-| duration_minutes  | number              | Yes          | Actual count duration in minutes             |
-| direction_mode    | CountDirection      | Yes          | "one-way" or "both-ways"                     |
-| true_left_light   | number              | Yes          | Light vehicles - True Left (increasing SLK)  |
-| true_left_heavy   | number              | Yes          | Heavy vehicles - True Left                   |
-| true_right_light  | number              | Yes          | Light vehicles - True Right (decreasing SLK) |
-| true_right_heavy  | number              | Yes          | Heavy vehicles - True Right                  |
-| total_light       | number              | Yes          | Total light vehicles counted                 |
-| total_heavy       | number              | Yes          | Total heavy vehicles counted                 |
-| total_vehicles    | number              | Yes          | Sum of all vehicles                          |
-| heavy_percentage  | number              | Yes          | Heavy vehicle percentage (0-100)             |
-| vph_true_left     | number              | Yes          | Vehicles per hour - True Left direction      |
-| vph_true_right    | number              | Yes          | Vehicles per hour - True Right direction     |
-| vph_combined      | number              | Yes          | Combined VPH (both directions)               |
-| vph_one_direction | number              | Yes          | Single direction VPH (max of left/right)     |
-| queue_length      | number \| undefined | No           | Estimated queue length in meters             |
-| date              | string              | Yes          | ISO date (YYYY-MM-DD)                        |
-| start_time        | string              | Yes          | Start time (HH:MM format)                    |
-| end_time          | string              | Yes          | End time (HH:MM format)                      |
-| notes             | string              | Yes          | User notes (may be empty string)             |
-| created_at        | string              | Yes          | ISO timestamp when record created            |
+| **Field**         | **Type**            | **Required** | **Description**                                                     |
+| ----------------- | ------------------- | ------------ | ------------------------------------------------------------------- |
+| id                | string              | Yes          | Unique record identifier (UUID)                                     |
+| road_id           | string              | Yes          | Main Roads road ID (e.g. "H001", "3060001", "311Z003", "P015-R042") |
+| road_name         | string              | Yes          | Road name (e.g., "Albany Highway")                                  |
+| slk               | number \| null      | No           | Location SLK (Straight Line Kilometre)                              |
+| lat               | number \| null      | No           | GPS latitude                                                        |
+| lon               | number \| null      | No           | GPS longitude                                                       |
+| region            | string              | Yes          | MRWA region                                                         |
+| duration_minutes  | number              | Yes          | Actual count duration in minutes                                    |
+| direction_mode    | CountDirection      | Yes          | "one-way" or "both-ways"                                            |
+| true_left_light   | number              | Yes          | Light vehicles - True Left (increasing SLK)                         |
+| true_left_heavy   | number              | Yes          | Heavy vehicles - True Left                                          |
+| true_right_light  | number              | Yes          | Light vehicles - True Right (decreasing SLK)                        |
+| true_right_heavy  | number              | Yes          | Heavy vehicles - True Right                                         |
+| total_light       | number              | Yes          | Total light vehicles counted                                        |
+| total_heavy       | number              | Yes          | Total heavy vehicles counted                                        |
+| total_vehicles    | number              | Yes          | Sum of all vehicles                                                 |
+| heavy_percentage  | number              | Yes          | Heavy vehicle percentage (0-100)                                    |
+| vph_true_left     | number              | Yes          | Vehicles per hour - True Left direction                             |
+| vph_true_right    | number              | Yes          | Vehicles per hour - True Right direction                            |
+| vph_combined      | number              | Yes          | Combined VPH (both directions)                                      |
+| vph_one_direction | number              | Yes          | Single direction VPH (max of left/right)                            |
+| queue_length      | number \| undefined | No           | Estimated queue length in meters                                    |
+| date              | string              | Yes          | ISO date (YYYY-MM-DD)                                               |
+| start_time        | string              | Yes          | Start time (HH:MM format)                                           |
+| end_time          | string              | Yes          | End time (HH:MM format)                                             |
+| notes             | string              | Yes          | User notes (may be empty string)                                    |
+| created_at        | string              | Yes          | ISO timestamp when record created                                   |
 
 **Notes:**
 
@@ -1081,22 +1081,12 @@ type SignType = 'Single' | 'Double';
 type SignCategory = 'surface' | 'speed' | 'hazard';
 
 type RetrievalType =
-  | 'standard'
-  | 'scheduled'
-  | 'tba'
-  | 'maintain-daily'
-  | 'maintain-weekly'
-  | 'maintain-monthly';
+  'standard' | 'scheduled' | 'tba' | 'maintain-daily' | 'maintain-weekly' | 'maintain-monthly';
 
 type SignStatus = 'placed' | 'due-retrieval' | 'due-maintenance' | 'maintained' | 'retrieved';
 
 type ComputedJobStatus =
-  | 'due-retrieval'
-  | 'due-maintenance'
-  | 'tba'
-  | 'active'
-  | 'retrieved'
-  | 'archived';
+  'due-retrieval' | 'due-maintenance' | 'tba' | 'active' | 'retrieved' | 'archived';
 
 type Carriageway = 'Left' | 'Right' | 'Single';
 

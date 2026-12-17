@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.55.2] - 2026-12-18
+
+### Fixed
+
+- the app refused Main Roads road IDs other than state-road style (e.g. H005) – local roads like 3060001 or 311Z003, paths and proposed roads, 68,718 of 69,496 roads – so work zone lookups and speed zones failed on them. Every Main Roads ID format is now accepted; anything else is still refused
+- when the server turns a speed zone request down, or has an error, the Speed Zone Layout says so instead of 'no signal'
+
+---
+
 ## [1.55.1] - 2026-12-18
 
 ### Fixed

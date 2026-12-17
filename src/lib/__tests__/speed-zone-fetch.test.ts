@@ -128,3 +128,32 @@ describe('getSpeedZones fetches a road the phone has no zones for', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('when the server turns the request down', () => {
+  beforeEach(() => {
+    store.clear();
+    clearSpeedZoneCache();
+  });
+
+  it('says the request was turned down, not "no signal", and does not ask again', async () => {
+    const fetchMock = vi.fn(async () => ({ ok: false, status: 400, json: async () => ({}) }));
+    vi.stubGlobal('fetch', fetchMock);
+    expect(await getSpeedZones('X400')).toEqual([]);
+    expect(getSpeedZoneSource('X400')?.origin).toBe('refused');
+    expect(speedZoneSourceNote('refused', null)).toContain('turned down');
+    clearSpeedZoneCache();
+    await getSpeedZones('X400');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+
+  it('a server error is reported as such', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({ ok: false, status: 503, json: async () => ({}) }))
+    );
+    await getSpeedZones('X503');
+    expect(getSpeedZoneSource('X503')?.origin).toBe('server-error');
+    vi.unstubAllGlobals();
+  });
+});

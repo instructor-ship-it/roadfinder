@@ -336,7 +336,13 @@ async function fetchAndStoreRoadZones(roadId: string): Promise<boolean> {
     const res = await fetch(`/api/roads?action=speedzones&road_id=${encodeURIComponent(roadId)}`, {
       signal: controller.signal,
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      // The server answered: say so, rather than "no signal"
+      const refused = res.status >= 400 && res.status < 500;
+      fetchTried.set(roadId, { at: Date.now(), final: refused });
+      zoneOrigin.set(roadId, { origin: refused ? 'refused' : 'server-error', dataDate: null });
+      return false;
+    }
     const data: { source: 'mrwa' | 'app-copy'; data_date: string | null; zones: SpeedZoneData[] } =
       await res.json();
     fetchTried.set(roadId, { at: Date.now(), final: true });
