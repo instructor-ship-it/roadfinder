@@ -65,6 +65,8 @@ export interface WarningData {
   count: number;
   lastUpdated: string;
   source: string;
+  /** Marine-only warnings left out (wind and sea on the water) */
+  marineHidden?: number;
   /** Set when BOM couldn't be checked: show that, never "no warnings" */
   error?: string;
 }

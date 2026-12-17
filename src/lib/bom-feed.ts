@@ -17,3 +17,18 @@ export const BOM_UNCHECKED_TEXT =
 export function isRssFeed(text: string): boolean {
   return /<rss[\s>]/i.test(text) && /<channel[\s>]/i.test(text);
 }
+
+/**
+ * Marine-only warnings (wind and sea on the water) don't apply to road work and
+ * are hidden; the app shows how many were hidden. Land wind comes as its own
+ * warning (e.g. Severe Weather Warning), and tsunami warnings are always kept.
+ */
+export function isMarineWarning(title: string): boolean {
+  const t = title.toLowerCase();
+  if (t.includes('tsunami')) return false;
+  return /marine|coastal waters|ocean wind|hazardous surf/.test(t);
+}
+
+export function marineHiddenText(count: number): string {
+  return `${count} marine warning${count === 1 ? '' : 's'} not shown (wind and sea on the water only).`;
+}

@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/select';
 
 // App version constant - single source of truth
-export const APP_VERSION = '1.54.2';
+export const APP_VERSION = '1.54.3';
 
 // Offline toggles type - shared with page.tsx
 export interface OfflineToggles {

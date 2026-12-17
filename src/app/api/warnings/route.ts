@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { BOM_WA_WARNINGS_URL, isRssFeed } from '@/lib/bom-feed';
+import { BOM_WA_WARNINGS_URL, isMarineWarning, isRssFeed } from '@/lib/bom-feed';
 
 // BOM WA warnings RSS feed (same feed as /api/weather/warnings)
 const BOM_RSS_URL = BOM_WA_WARNINGS_URL;
@@ -20,6 +20,7 @@ interface WarningData {
   count: number;
   lastUpdated: string;
   source: string;
+  marineHidden?: number;
   error?: string;
 }
 
@@ -93,11 +94,13 @@ export async function GET() {
     if (!isRssFeed(xmlText)) {
       throw new Error('BOM did not return a warnings feed');
     }
-    const warnings = parseRssXml(xmlText);
+    const all = parseRssXml(xmlText);
+    const warnings = all.filter((w) => !isMarineWarning(w.title));
 
     const data: WarningData = {
       warnings,
       count: warnings.length,
+      marineHidden: all.length - warnings.length,
       lastUpdated: new Date().toISOString(),
       source: SOURCE,
     };
