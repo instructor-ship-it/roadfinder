@@ -1,0 +1,83 @@
+{
+  "built": "2026-12-18T01:08:43.981Z",
+  "files": {
+    "amenities.json": 27176,
+    "metadata.json": 325,
+    "osm-speed-limits.json": 4243747,
+    "pavement-data.json": 20269532,
+    "rail-crossings.json": 242395,
+    "regulatory-signs.json": 6133510,
+    "roads-great-southern.json": 13677516,
+    "roads-kimberley.json": 6247998,
+    "roads-metropolitan.json": 67518981,
+    "roads-mid-west-gascoyne.json": 15803865,
+    "roads-pilbara.json": 11166100,
+    "roads-south-west.json": 31533344,
+    "roads-unknown.json": 13657911,
+    "roads-wheatbelt.json": 25184224,
+    "speed-overrides.json": 3037,
+    "speed-zones.json": 12193391,
+    "swms-data.json": 29033,
+    "traffic-data.json": 1460479,
+    "wa_police_stations.json": 38105,
+    "warning-signs.json": 2778489
+  },
+  "regions": [
+    {
+      "key": "great-southern",
+      "region": "Great Southern",
+      "label": "Great Southern",
+      "bytes": 13677516,
+      "roads": 3766
+    },
+    {
+      "key": "kimberley",
+      "region": "Kimberley",
+      "label": "Kimberley",
+      "bytes": 6247998,
+      "roads": 1133
+    },
+    {
+      "key": "metropolitan",
+      "region": "Metropolitan",
+      "label": "Metropolitan",
+      "bytes": 67518981,
+      "roads": 37996
+    },
+    {
+      "key": "mid-west-gascoyne",
+      "region": "Mid West-Gascoyne",
+      "label": "Mid West-Gascoyne",
+      "bytes": 15803865,
+      "roads": 3714
+    },
+    {
+      "key": "pilbara",
+      "region": "Pilbara",
+      "label": "Pilbara",
+      "bytes": 11166100,
+      "roads": 1795
+    },
+    {
+      "key": "south-west",
+      "region": "South West",
+      "label": "South West",
+      "bytes": 31533344,
+      "roads": 10980
+    },
+    {
+      "key": "wheatbelt",
+      "region": "Wheatbelt",
+      "label": "Wheatbelt",
+      "bytes": 25184224,
+      "roads": 7908
+    },
+    {
+      "key": "unknown",
+      "region": "Unknown",
+      "label": "Goldfields-Esperance & other",
+      "bytes": 13657911,
+      "roads": 2242
+    }
+  ]
+}

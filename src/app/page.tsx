@@ -182,6 +182,10 @@ export default function Home() {
     loadDatasetStats,
     fetchMrwaStatus,
     setDownloadProgress,
+    dataManifest,
+    loadDataManifest,
+    offlineRegionKeys,
+    setOfflineRegionKeys,
   } = useOfflineData();
 
   // Roads hook - must be after useOfflineData since it needs offlineToggles
@@ -635,6 +639,10 @@ export default function Home() {
             downloadProgress,
             onDownloadData: handleDownloadOfflineData,
             onClearData: handleClearOfflineData,
+            dataManifest,
+            onLoadDataManifest: loadDataManifest,
+            offlineRegionKeys,
+            onChangeOfflineRegions: setOfflineRegionKeys,
             gpsSettings,
             onUpdateGpsSetting: updateGpsSetting,
             defaultRegion,

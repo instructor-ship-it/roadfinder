@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.56.0] - 2026-12-18
+
+### Added
+
+- choose which regions to keep on the phone in Settings → Offline Data, with the size of each (all of WA is about 217 MB; Metropolitan alone 64 MB)
+- progress shows the step and MB downloaded
+
+### Fixed
+
+- the download looked stuck on Metropolitan – matching speed zones and signs to each region compared every zone with every road (about 4 billion checks for Metro); now grouped by road, so it takes moments
+- the download no longer clears the phone's offline data first – a failed download keeps the old data; old regions are removed only after a download finishes
+- the service worker gave back an old cached copy of each data file and downloaded it again in the background (twice the data, and the first Update Data after a refresh got old data); data files now come straight from the network, and app updates no longer download the 11.6 MB speed zone file
+
+---
+
 ## [1.55.2] - 2026-12-18
 
 ### Fixed

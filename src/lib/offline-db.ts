@@ -58,6 +58,7 @@ export {
   isOfflineDataAvailable,
   getOfflineMetadata,
   clearOfflineData,
+  pruneOfflineData,
   getOfflineDataStats,
 } from './offline-db/db-core';
 

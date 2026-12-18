@@ -1,6 +1,6 @@
 {
   "name": "tc-work-zone-locator",
-  "version": "1.55.2",
+  "version": "1.56.0",
   "license": "MIT",
   "private": true,
   "scripts": {

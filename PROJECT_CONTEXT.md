@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.55.2
+> **Current Version:** 1.56.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,16 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.55.2 (Current) - Local road IDs accepted
+### 1.56.0 (Current) - Offline download: choose regions, real progress, keeps old data
+
+- choose which regions to keep on the phone in Settings → Offline Data, with the size of each (all of WA is about 217 MB; Metropolitan alone 64 MB)
+- progress shows the step and MB downloaded
+- the download looked stuck on Metropolitan – matching speed zones and signs to each region compared every zone with every road (about 4 billion checks for Metro); now grouped by road, so it takes moments
+- the download no longer clears the phone's offline data first – a failed download keeps the old data; old regions are removed only after a download finishes
+- the service worker gave back an old cached copy of each data file and downloaded it again in the background (twice the data, and the first Update Data after a refresh got old data); data files now come straight from the network, and app updates no longer download the 11.6 MB speed zone file
+- Technical: `src/lib/download-roads.ts` rewritten: `getDataManifest()` reads `public/data/manifest.json` (built by `scripts/build-data-manifest.mjs`; fallback region list if missing), `downloadSize()`, `fetchJsonWithProgress()` (streams the body, reports bytes; sizes from the manifest), `groupByRoad()`/`recordsForRoads()` (replaces the per-region `filter(... roads.some(...))`, O(zones×roads)). `loadStaticData(..., regionKeys)` fetches the shared files first (speed zones and signs required; pavement/traffic/amenities optional), then each region in turn, storing it over the old copy; any required failure throws. `useOfflineData.handleDownloadOfflineData` no longer calls `clearOfflineData()`; after success it calls `pruneOfflineData(regions, roadIds)` (db-core: deletes region keys not downloaded and road-keyed speedZones/railCrossings/regulatorySigns/warningSigns not in them). Region choice: localStorage `offline_regions` (null = all), `OfflineRegionPicker` in SettingsDrawer → Offline Data. `public/sw.js`: `/data/*` network-first with no new caching (old STATIC_CACHE entries used only offline); `STATIC_ASSETS` emptied (stopped fetching speed-zones.json on every install). The refresh workflow runs `build-data-manifest.mjs`.
+
+### 1.55.2 - Local road IDs accepted
 
 - the app refused Main Roads road IDs other than state-road style (e.g. H005) – local roads like 3060001 or 311Z003, paths and proposed roads, 68,718 of 69,496 roads – so work zone lookups and speed zones failed on them. Every Main Roads ID format is now accepted; anything else is still refused
 - when the server turns a speed zone request down, or has an error, the Speed Zone Layout says so instead of 'no signal'
