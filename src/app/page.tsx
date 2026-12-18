@@ -1,5 +1,7 @@
 'use client';
 
+import { dataVersionText } from '@/lib/data-version';
+import { LAST_DOWNLOAD_KEY } from '@/hooks/useOfflineData';
 import { useRouter } from 'next/navigation';
 
 import { useState, useEffect, useRef } from 'react';
@@ -186,6 +188,8 @@ export default function Home() {
     loadDataManifest,
     offlineRegionKeys,
     setOfflineRegionKeys,
+    dataVersion,
+    checkDataVersion,
   } = useOfflineData();
 
   // Roads hook - must be after useOfflineData since it needs offlineToggles
@@ -344,14 +348,59 @@ export default function Home() {
     const lines: string[] = [];
     lines.push('=== TC Work Zone Locator Debug Info ===');
     lines.push(`Generated: ${new Date().toISOString()}`);
-    lines.push(`Version: 4.0`);
+    lines.push(`App version: ${APP_VERSION}`);
     lines.push('');
     lines.push('=== Offline Data Status ===');
     lines.push(`Offline Ready: ${offlineReady}`);
     lines.push(`Offline Stats: ${JSON.stringify(offlineStats)}`);
+    const version = await checkDataVersion();
+    lines.push(`Main Roads data: ${dataVersionText(version)}`);
+    lines.push(
+      `Regions chosen to download: ${offlineRegionKeys ? offlineRegionKeys.join(', ') || 'none' : 'all (not chosen)'}`
+    );
+    try {
+      const last = JSON.parse(localStorage.getItem(LAST_DOWNLOAD_KEY) || 'null');
+      lines.push(
+        last
+          ? `Last download: ${new Date(last.at).toLocaleString('en-AU')} – ${last.message}`
+          : 'Last download: none recorded'
+      );
+    } catch {
+      lines.push('Last download: unreadable');
+    }
+    if (downloadProgress) lines.push(`Download message now: ${downloadProgress}`);
+    lines.push(
+      `Data source toggles: ${Object.entries(offlineToggles)
+        .map(([k, v]) => `${k} ${v ? 'offline' : 'online'}`)
+        .join(', ')}`
+    );
+    lines.push('');
+    lines.push('=== Connection ===');
+    const conn = (
+      navigator as Navigator & { connection?: { type?: string; effectiveType?: string } }
+    ).connection;
+    lines.push(
+      `Phone: ${navigator.onLine ? 'online' : 'offline'}${conn?.type ? `, ${conn.type}` : ''}${conn?.effectiveType ? ` (${conn.effectiveType})` : ''}`
+    );
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      const res = await fetch('/api/status', { cache: 'no-store', signal: controller.signal });
+      clearTimeout(timer);
+      const data = await res.json();
+      lines.push('App server: reached');
+      for (const s of (data.services || []) as { label: string; state: string; detail: string }[]) {
+        lines.push(`${s.label}: ${s.state} – ${s.detail}`);
+      }
+    } catch {
+      lines.push("App server: couldn't reach it");
+    }
     lines.push('');
     lines.push('=== Current Selection ===');
     lines.push(`Region: ${selectedRegion}`);
+    lines.push(
+      `Road ID list: ${loadingRoads ? 'loading…' : `${roads.length} roads`}${roadsError ? ` – error: ${roadsError}` : ''}`
+    );
     lines.push(`Road ID: ${selectedRoad}`);
     lines.push(`Road Info: ${JSON.stringify(roadInfo)}`);
     lines.push(`Start SLK: ${startSlk}`);
@@ -639,6 +688,7 @@ export default function Home() {
             downloadProgress,
             onDownloadData: handleDownloadOfflineData,
             onClearData: handleClearOfflineData,
+            dataVersion,
             dataManifest,
             onLoadDataManifest: loadDataManifest,
             offlineRegionKeys,

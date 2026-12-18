@@ -19,6 +19,8 @@ export async function storeMetadata(data: {
   download_date: string;
   total_roads: number;
   regions: string[];
+  /** When the app's copy was fetched from Main Roads (public/data/metadata.json) */
+  data_date?: string | null;
 }): Promise<void> {
   const db = await initDB();
   return new Promise((resolve, reject) => {
@@ -28,6 +30,7 @@ export async function storeMetadata(data: {
     store.put({ key: 'download_date', value: data.download_date });
     store.put({ key: 'total_roads', value: data.total_roads });
     store.put({ key: 'regions', value: data.regions });
+    store.put({ key: 'data_date', value: data.data_date ?? null });
 
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);

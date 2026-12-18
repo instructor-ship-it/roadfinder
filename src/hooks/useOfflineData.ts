@@ -31,8 +31,23 @@ import {
   type DataManifest,
 } from '@/lib/download-roads';
 
+import { compareDataVersions, fetchAppDataDate, type DataVersion } from '@/lib/data-version';
+
 /** localStorage key for the regions chosen for the offline download */
 const OFFLINE_REGIONS_KEY = 'offline_regions';
+/** localStorage key for the result of the last offline download (shown in the debug info) */
+export const LAST_DOWNLOAD_KEY = 'offline_last_download';
+
+function rememberDownload(ok: boolean, message: string) {
+  try {
+    localStorage.setItem(
+      LAST_DOWNLOAD_KEY,
+      JSON.stringify({ at: new Date().toISOString(), ok, message })
+    );
+  } catch {
+    // storage unavailable
+  }
+}
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -180,6 +195,18 @@ export function useOfflineData() {
     localStorage.setItem('defaultRegion', region);
   }, []);
 
+  // Main Roads data date: the app's copy against this phone's
+  const [dataVersion, setDataVersion] = useState<DataVersion | null>(null);
+  const checkDataVersion = useCallback(async () => {
+    const [phone, appDate] = await Promise.all([getOfflineMetadata(), fetchAppDataDate()]);
+    const v = compareDataVersions(appDate, phone?.data_date ?? null, phone?.download_date ?? null);
+    setDataVersion(v);
+    return v;
+  }, []);
+  useEffect(() => {
+    void checkDataVersion();
+  }, [checkDataVersion]);
+
   // Regions chosen for the offline download (all of WA is about 230 MB)
   const [dataManifest, setDataManifest] = useState<DataManifest | null>(null);
   const [offlineRegionKeys, setOfflineRegionKeysState] = useState<string[] | null>(() => {
@@ -215,7 +242,9 @@ export function useOfflineData() {
       const { available, metadata } = await checkStaticData();
 
       if (!available) {
-        setDownloadProgress("Couldn't reach the app's data – check your signal and try again.");
+        const msg = "Couldn't reach the app's data – check your signal and try again.";
+        setDownloadProgress(msg);
+        rememberDownload(false, msg);
         return { success: false, error: 'No static data available' };
       }
 
@@ -276,6 +305,7 @@ export function useOfflineData() {
         download_date: downloadDate,
         total_roads: result.totalRoads,
         regions: result.regions,
+        data_date: metadata.download_date ?? null,
       });
 
       setOfflineReady(true);
@@ -296,9 +326,10 @@ export function useOfflineData() {
         parts.push(`${result.totalRegulatorySigns} regulatory signs`);
       if (result.totalWarningSigns > 0) parts.push(`${result.totalWarningSigns} warning signs`);
 
-      setDownloadProgress(
-        `✓ Loaded ${parts.join(', ')} for ${result.regions.length} region${result.regions.length === 1 ? '' : 's'}`
-      );
+      const done = `✓ Loaded ${parts.join(', ')} for ${result.regions.length} region${result.regions.length === 1 ? '' : 's'}`;
+      setDownloadProgress(done);
+      rememberDownload(true, done);
+      void checkDataVersion();
 
       setTimeout(() => {
         setDownloadProgress('');
@@ -307,14 +338,14 @@ export function useOfflineData() {
       return { success: true, result };
     } catch (e: unknown) {
       const message = e instanceof Error ? e.message : 'Unknown error';
-      setDownloadProgress(
-        `Download stopped: ${message}. Your phone's existing offline data has been kept – try again with better signal (Wi-Fi if you can).`
-      );
+      const stopped = `Download stopped: ${message}. Your phone's existing offline data has been kept – try again with better signal (Wi-Fi if you can).`;
+      setDownloadProgress(stopped);
+      rememberDownload(false, stopped);
       return { success: false, error: message };
     } finally {
       setDownloading(false);
     }
-  }, [offlineRegionKeys, loadDataManifest]);
+  }, [offlineRegionKeys, loadDataManifest, checkDataVersion]);
 
   // Clear offline data
   const handleClearOfflineData = useCallback(async () => {
@@ -324,13 +355,14 @@ export function useOfflineData() {
       setOfflineStats(null);
       setDatasetStats(null);
       setDownloadProgress('Offline data cleared');
+      void checkDataVersion();
       setTimeout(() => setDownloadProgress(''), 2000);
       return { success: true };
     } catch (e) {
       setDownloadProgress('Failed to clear data');
       return { success: false, error: 'Failed to clear data' };
     }
-  }, []);
+  }, [checkDataVersion]);
 
   // Load dataset stats
   const loadDatasetStats = useCallback(async () => {
@@ -448,6 +480,9 @@ export function useOfflineData() {
     fetchMrwaStatus,
     syncDatasetFromMrwa,
     syncAllDatasets,
+    // Main Roads data date (app's copy against this phone's)
+    dataVersion,
+    checkDataVersion,
     // Region choice for the offline download
     dataManifest,
     loadDataManifest,

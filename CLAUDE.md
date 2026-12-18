@@ -67,9 +67,9 @@ changes in plain language, and say clearly when something needs his decision.
   `python3 scripts/build-library-text.py --alerts` so the AI Q&A sees the update. Details:
   `.ai-context/banner-alert-workflow.md`.
 - **MRWA / OpenStreetMap data:** GitHub → Actions → "Refresh Main Roads data" → Run workflow
-  (`.github/workflows/refresh-mrwa-data.yml`): downloads everything (`download:*`), checks it
+  (`.github/workflows/refresh-mrwa-data.yml`): runs by hand or on its own monthly (2nd, 04:17 Perth); downloads everything (`download:*`), checks it
   with `scripts/check-data-refresh.mjs` (record counts against the committed copy, file size,
-  points in WA), rebuilds the road regions, road list and `public/data/manifest.json` (regions and file
+  points in WA, and whether the records changed – a PR is opened only if they did), rebuilds the road regions, road list and `public/data/manifest.json` (regions and file
   sizes for the phone's download), runs the unit tests and opens a pull request. Locally: `bun run download:all`, `node scripts/check-data-refresh.mjs`, then
   `node scripts/build-road-regions.mjs`, `node scripts/build-road-list.mjs` and
   `node scripts/build-data-manifest.mjs`. Phones get the data from Settings → Offline Data

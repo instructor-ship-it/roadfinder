@@ -23,6 +23,8 @@ export interface ServiceCheck {
   url: string;
   /** Decide from the response whether the service is working */
   works: (status: number, body: string) => boolean;
+  /** ArcGIS layer description (?f=json): read when the data was last changed, if given */
+  layerInfoUrl?: string;
 }
 
 export interface ServiceResult {
@@ -31,6 +33,8 @@ export interface ServiceResult {
   state: ServiceState;
   ms: number | null;
   detail: string;
+  /** When Main Roads last changed this layer's data, if their server says */
+  lastEdited?: string | null;
 }
 
 /** Slower than this counts as slow (amber) */
@@ -58,6 +62,7 @@ export const SERVICE_CHECKS: ServiceCheck[] = [
     label: 'Main Roads – roads & SLKs',
     fallback: "using Main Roads' online copy",
     url: arcgisQuery(ALL_ROADS_URL, "ROAD = 'H005'"),
+    layerInfoUrl: `${MRWA_LAYERS}/17?f=json`,
     works: arcgisWorks,
   },
   {
@@ -65,6 +70,7 @@ export const SERVICE_CHECKS: ServiceCheck[] = [
     label: 'Main Roads – intersections',
     fallback: "using Main Roads' online intersections layer",
     url: arcgisQuery(`${MRWA_LAYERS}/6/query`),
+    layerInfoUrl: `${MRWA_LAYERS}/6?f=json`,
     works: arcgisWorks,
   },
   {
@@ -72,6 +78,7 @@ export const SERVICE_CHECKS: ServiceCheck[] = [
     label: 'Main Roads – speed zones',
     fallback: "using the app's copy of the speed zones",
     url: arcgisQuery(`${MRWA_LAYERS}/8/query`),
+    layerInfoUrl: `${MRWA_LAYERS}/8?f=json`,
     works: arcgisWorks,
   },
   {
@@ -131,6 +138,33 @@ export function describeResult(
   return { state: 'ok', detail: ms !== null ? `${ms} ms` : 'working' };
 }
 
+/**
+ * When an ArcGIS layer's data was last changed: editingInfo.dataLastEditDate or
+ * lastEditDate (milliseconds) in the layer description, if the server gives one.
+ */
+export function layerLastEdited(body: string): string | null {
+  try {
+    const info = JSON.parse(body)?.editingInfo;
+    const ms = info?.dataLastEditDate ?? info?.lastEditDate;
+    return typeof ms === 'number' && ms > 0 ? new Date(ms).toISOString() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLastEdited(url: string, fetchFn: typeof fetch): Promise<string | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CHECK_TIMEOUT_MS);
+  try {
+    const res = await fetchFn(url, { signal: controller.signal, cache: 'no-store' });
+    return res.status === 200 ? layerLastEdited(await res.text()) : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function runCheck(
   check: ServiceCheck,
   fetchFn: typeof fetch = fetch
@@ -146,12 +180,22 @@ export async function runCheck(
     });
     const body = await res.text();
     const ms = Date.now() - started;
-    return {
-      id: check.id,
-      label: check.label,
-      ms,
-      ...describeResult(check, check.works(res.status, body), ms, undefined, res.status),
-    };
+    const works = check.works(res.status, body);
+    const result = describeResult(check, works, ms, undefined, res.status);
+    let lastEdited: string | null = null;
+    if (works && check.layerInfoUrl) {
+      lastEdited = await fetchLastEdited(check.layerInfoUrl, fetchFn);
+      if (lastEdited) {
+        const when = new Date(lastEdited).toLocaleDateString('en-AU', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'Australia/Perth',
+        });
+        result.detail += ` · data last changed ${when}`;
+      }
+    }
+    return { id: check.id, label: check.label, ms, ...result, lastEdited };
   } catch (err) {
     const timedOut = controller.signal.aborted || (err as Error)?.name === 'AbortError';
     return {

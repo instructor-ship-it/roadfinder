@@ -1,6 +1,8 @@
 name: Refresh Main Roads data
 
-# Run by hand: GitHub → Actions → "Refresh Main Roads data" → Run workflow.
+# Runs on its own early on the 2nd of each month (Perth time), and by hand:
+# GitHub → Actions → "Refresh Main Roads data" → Run workflow.
+# A pull request is opened only when Main Roads' data has actually changed.
 # Downloads the latest roads, speed zones, signs, rail crossings, pavement and traffic
 # counts from Main Roads (and amenities from OpenStreetMap) into public/data/, checks them
 # against the current copy (scripts/check-data-refresh.mjs), rebuilds the road region and
@@ -13,6 +15,9 @@ name: Refresh Main Roads data
 # pushes the branch and the run summary gives a link to open the pull request by hand.
 on:
   workflow_dispatch:
+  schedule:
+    # 20:17 UTC on the 1st = 04:17 on the 2nd in Perth
+    - cron: '17 20 1 * *'
 
 permissions:
   contents: write
@@ -57,30 +62,35 @@ jobs:
         continue-on-error: true
         run: bun run download:amenities || git checkout -- public/data/amenities.json
 
-      - name: Check the new data
+      - name: Check the new data (and whether it changed)
         id: check
         run: |
           node scripts/check-data-refresh.mjs | tee /tmp/check.md
           echo "Exit ${PIPESTATUS[0]}"
           exit ${PIPESTATUS[0]}
 
+      - name: Nothing changed
+        if: steps.check.outputs.changed != 'true'
+        run: |
+          echo "Main Roads' data is the same as the app's copy – no pull request needed." | tee -a "$GITHUB_STEP_SUMMARY"
+          cat /tmp/check.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Rebuild road regions, road list and file list
+        if: steps.check.outputs.changed == 'true'
         run: |
           node scripts/build-road-regions.mjs
           node scripts/build-road-list.mjs
           node scripts/build-data-manifest.mjs
 
       - name: Unit tests
+        if: steps.check.outputs.changed == 'true'
         run: bun run test
 
       - name: Open pull request
+        if: steps.check.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet; then
-            echo "Main Roads data is unchanged – nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
           day=$(TZ=Australia/Perth date +%Y-%m-%d)
           branch="mrwa-data-$day-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
@@ -94,7 +104,7 @@ jobs:
             echo
             cat /tmp/check.md
             echo
-            echo "After merging, phones get this data from **Settings → Offline Data → Update Data**."
+            echo "After merging, phones show **Newer data available** under Settings → Offline Data; **Update Data** gets it."
             echo
             echo "_GitHub doesn't run the usual checks on pull requests opened by a job. The job ran the unit tests itself, and the checks run on main after merging._"
           } > /tmp/pr.md

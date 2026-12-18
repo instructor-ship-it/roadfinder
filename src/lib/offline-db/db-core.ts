@@ -118,6 +118,8 @@ export async function getOfflineMetadata(): Promise<{
   download_date: string;
   total_roads: number;
   regions: string[];
+  /** Date of the Main Roads data downloaded (null for downloads before v1.57.0) */
+  data_date: string | null;
 } | null> {
   try {
     const db = await initDB();
@@ -128,17 +130,19 @@ export async function getOfflineMetadata(): Promise<{
       const dateRequest = store.get('download_date');
       const roadsRequest = store.get('total_roads');
       const regionsRequest = store.get('regions');
+      const dataDateRequest = store.get('data_date');
 
       let download_date = '';
       let total_roads = 0;
       let regions: string[] = [];
+      let data_date: string | null = null;
 
       let completed = 0;
       const checkComplete = () => {
         completed++;
-        if (completed === 3) {
+        if (completed === 4) {
           if (download_date) {
-            resolve({ download_date, total_roads, regions });
+            resolve({ download_date, total_roads, regions, data_date });
           } else {
             resolve(null);
           }
@@ -157,6 +161,11 @@ export async function getOfflineMetadata(): Promise<{
         regions = regionsRequest.result?.value || [];
         checkComplete();
       };
+      dataDateRequest.onsuccess = () => {
+        data_date = dataDateRequest.result?.value || null;
+        checkComplete();
+      };
+      dataDateRequest.onerror = () => checkComplete();
 
       dateRequest.onerror = () => checkComplete();
       roadsRequest.onerror = () => checkComplete();
