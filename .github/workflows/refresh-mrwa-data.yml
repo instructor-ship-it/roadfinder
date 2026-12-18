@@ -64,10 +64,11 @@ jobs:
           echo "Exit ${PIPESTATUS[0]}"
           exit ${PIPESTATUS[0]}
 
-      - name: Rebuild road regions and road list
+      - name: Rebuild road regions, road list and file list
         run: |
           node scripts/build-road-regions.mjs
           node scripts/build-road-list.mjs
+          node scripts/build-data-manifest.mjs
 
       - name: Unit tests
         run: bun run test

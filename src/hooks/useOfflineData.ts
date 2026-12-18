@@ -22,8 +22,17 @@ import {
   storeTrafficData,
   storeAllAmenitiesData,
   storeMetadata,
+  pruneOfflineData,
 } from '@/lib/offline-db';
-import { loadStaticData, checkStaticData } from '@/lib/download-roads';
+import {
+  loadStaticData,
+  checkStaticData,
+  getDataManifest,
+  type DataManifest,
+} from '@/lib/download-roads';
+
+/** localStorage key for the regions chosen for the offline download */
+const OFFLINE_REGIONS_KEY = 'offline_regions';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -171,29 +180,56 @@ export function useOfflineData() {
     localStorage.setItem('defaultRegion', region);
   }, []);
 
-  // Download offline data (full implementation)
+  // Regions chosen for the offline download (all of WA is about 230 MB)
+  const [dataManifest, setDataManifest] = useState<DataManifest | null>(null);
+  const [offlineRegionKeys, setOfflineRegionKeysState] = useState<string[] | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      const saved = localStorage.getItem(OFFLINE_REGIONS_KEY);
+      return saved ? (JSON.parse(saved) as string[]) : null;
+    } catch {
+      return null;
+    }
+  });
+  const setOfflineRegionKeys = useCallback((keys: string[]) => {
+    setOfflineRegionKeysState(keys);
+    try {
+      localStorage.setItem(OFFLINE_REGIONS_KEY, JSON.stringify(keys));
+    } catch {
+      // storage unavailable: the choice lasts until the app closes
+    }
+  }, []);
+  const loadDataManifest = useCallback(async () => {
+    const manifest = await getDataManifest();
+    setDataManifest(manifest);
+    return manifest;
+  }, []);
+
+  // Download offline data. Nothing is cleared first: regions are saved over the old copy
+  // as they arrive, and leftovers are removed only after the whole download succeeds.
   const handleDownloadOfflineData = useCallback(async () => {
     setDownloading(true);
-    setDownloadProgress('Clearing old data...');
+    setDownloadProgress("Checking the app's data…");
 
     try {
-      // Always clear old data before downloading new data to prevent corruption
-      await clearOfflineData();
-
-      // Check if static data is available
-      setDownloadProgress('Checking for static data...');
       const { available, metadata } = await checkStaticData();
 
       if (!available) {
-        setDownloadProgress(
-          'No static data available. Please run: node scripts/download-roads.js locally and commit the data files.'
-        );
-        setTimeout(() => setDownloading(false), 5000);
+        setDownloadProgress("Couldn't reach the app's data – check your signal and try again.");
         return { success: false, error: 'No static data available' };
       }
 
+      const manifest = await loadDataManifest();
+      const chosen = (offlineRegionKeys ?? manifest.regions.map((r) => r.key)).filter((k) =>
+        manifest.regions.some((r) => r.key === k)
+      );
+      if (chosen.length === 0) {
+        setDownloadProgress('Choose at least one region to download.');
+        return { success: false, error: 'No regions chosen' };
+      }
+
       setDownloadProgress(
-        `Found data from ${metadata.download_date ? new Date(metadata.download_date).toLocaleDateString() : 'unknown date'}. Loading...`
+        `Data from ${metadata.download_date ? new Date(metadata.download_date).toLocaleDateString('en-AU') : 'unknown date'} – starting…`
       );
 
       const downloadDate = new Date().toISOString();
@@ -227,8 +263,13 @@ export function useOfflineData() {
         // Store amenities data
         async (amenitiesData) => {
           await storeAllAmenitiesData(amenitiesData);
-        }
+        },
+        chosen
       );
+
+      // Only now remove what the new download didn't replace
+      setDownloadProgress('Tidying up old data…');
+      await pruneOfflineData(result.regions, result.roadIds);
 
       // Save metadata
       await storeMetadata({
@@ -255,7 +296,9 @@ export function useOfflineData() {
         parts.push(`${result.totalRegulatorySigns} regulatory signs`);
       if (result.totalWarningSigns > 0) parts.push(`${result.totalWarningSigns} warning signs`);
 
-      setDownloadProgress(`✓ Loaded ${parts.join(', ')} from ${result.regions.length} regions`);
+      setDownloadProgress(
+        `✓ Loaded ${parts.join(', ')} for ${result.regions.length} region${result.regions.length === 1 ? '' : 's'}`
+      );
 
       setTimeout(() => {
         setDownloadProgress('');
@@ -264,12 +307,14 @@ export function useOfflineData() {
       return { success: true, result };
     } catch (e: unknown) {
       const message = e instanceof Error ? e.message : 'Unknown error';
-      setDownloadProgress(`Error: ${message}`);
+      setDownloadProgress(
+        `Download stopped: ${message}. Your phone's existing offline data has been kept – try again with better signal (Wi-Fi if you can).`
+      );
       return { success: false, error: message };
     } finally {
       setDownloading(false);
     }
-  }, []);
+  }, [offlineRegionKeys, loadDataManifest]);
 
   // Clear offline data
   const handleClearOfflineData = useCallback(async () => {
@@ -403,6 +448,11 @@ export function useOfflineData() {
     fetchMrwaStatus,
     syncDatasetFromMrwa,
     syncAllDatasets,
+    // Region choice for the offline download
+    dataManifest,
+    loadDataManifest,
+    offlineRegionKeys,
+    setOfflineRegionKeys,
     setDownloadProgress,
     setSyncProgress,
     setMrwaStatus,

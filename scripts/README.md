@@ -21,6 +21,7 @@ Python scripts need `pdftotext` (poppler-utils). Node scripts need `bun install`
 
 | Script                        | What it does                                                                                                                         |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `build-data-manifest.mjs`     | Writes `public/data/manifest.json` (regions with road counts and file sizes) for the phone's region choice and download progress     |
 | `check-data-refresh.mjs`      | Checks downloaded data against the committed copy (counts, size, points in WA); used by GitHub → Actions → "Refresh Main Roads data" |
 | `download-roads.js`           | All roads from MRWA Layer 17, by region                                                                                              |
 | `fix-multi-region-roads.js`   | Adds roads that cross region boundaries to each region's file                                                                        |

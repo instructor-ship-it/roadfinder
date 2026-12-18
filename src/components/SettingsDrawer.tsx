@@ -1,5 +1,7 @@
 'use client';
 
+import { OfflineRegionPicker } from '@/components/OfflineRegionPicker';
+import type { DataManifest } from '@/lib/download-roads';
 import { ConnectionStatus } from '@/components/ConnectionStatus';
 import { useState } from 'react';
 import Link from 'next/link';
@@ -22,7 +24,7 @@ import {
 } from '@/components/ui/select';
 
 // App version constant - single source of truth
-export const APP_VERSION = '1.55.2';
+export const APP_VERSION = '1.56.0';
 
 // Offline toggles type - shared with page.tsx
 export interface OfflineToggles {
@@ -51,6 +53,11 @@ interface SettingsDrawerProps {
   downloadProgress?: string;
   onDownloadData?: () => void;
   onClearData?: () => void;
+  // Regions chosen for the offline download
+  dataManifest?: DataManifest | null;
+  onLoadDataManifest?: () => void;
+  offlineRegionKeys?: string[] | null;
+  onChangeOfflineRegions?: (keys: string[]) => void;
 
   // GPS settings props
   gpsSettings?: {
@@ -250,6 +257,10 @@ export function SettingsDrawer({
   downloadProgress,
   onDownloadData,
   onClearData,
+  dataManifest = null,
+  onLoadDataManifest,
+  offlineRegionKeys = null,
+  onChangeOfflineRegions,
   gpsSettings,
   onUpdateGpsSetting,
   defaultRegion = '',
@@ -531,6 +542,15 @@ export function SettingsDrawer({
               />
               {expanded === 'offline' && (
                 <div className="px-3 pb-3 space-y-3">
+                  {onLoadDataManifest && onChangeOfflineRegions && (
+                    <OfflineRegionPicker
+                      manifest={dataManifest}
+                      onLoadManifest={onLoadDataManifest}
+                      selected={offlineRegionKeys}
+                      onChange={onChangeOfflineRegions}
+                      disabled={downloading}
+                    />
+                  )}
                   {offlineStats ? (
                     <>
                       <div className="text-sm">

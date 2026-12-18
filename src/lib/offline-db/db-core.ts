@@ -206,6 +206,49 @@ export async function clearOfflineData(): Promise<void> {
 }
 
 /**
+ * After a successful offline download: remove what the new download didn't replace –
+ * regions no longer chosen, and roads' speed zones and signs that aren't in them.
+ * (The download saves over old data instead of clearing it first, so a failed
+ * download never leaves the phone empty.)
+ */
+export async function pruneOfflineData(
+  keepRegions: string[],
+  keepRoadIds: Set<string>
+): Promise<{ regions: number; roads: number }> {
+  const db = await initDB();
+  const keep = new Set(keepRegions);
+  const roadStores = ['speedZones', 'railCrossings', 'regulatorySigns', 'warningSigns'] as const;
+  const removed = { regions: 0, roads: 0 };
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(['regions', ...roadStores], 'readwrite');
+    const regions = tx.objectStore('regions');
+    const keysReq = regions.getAllKeys();
+    keysReq.onsuccess = () => {
+      for (const key of keysReq.result) {
+        if (!keep.has(String(key))) {
+          regions.delete(key);
+          removed.regions++;
+        }
+      }
+    };
+    for (const name of roadStores) {
+      const store = tx.objectStore(name);
+      const req = store.getAllKeys();
+      req.onsuccess = () => {
+        for (const key of req.result) {
+          if (!keepRoadIds.has(String(key))) {
+            store.delete(key);
+            if (name === 'speedZones') removed.roads++;
+          }
+        }
+      };
+    }
+    tx.oncomplete = () => resolve(removed);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/**
  * Get all offline data stats
  */
 export async function getOfflineDataStats(): Promise<{

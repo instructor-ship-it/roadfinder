@@ -17,7 +17,10 @@ const APP_SHELL = [
 ];
 
 // Static assets to cache on install
-const STATIC_ASSETS = ['/data/roads.json', '/data/speed-zones.json', '/data/regions.json'];
+// None: the offline data is downloaded into IndexedDB from Settings → Offline Data.
+// (This used to fetch the 11.6 MB speed-zones.json on every app update; roads.json and
+// regions.json no longer exist.)
+const STATIC_ASSETS = [];
 
 // Install - cache app shell and static assets
 self.addEventListener('install', (event) => {
@@ -227,24 +230,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // For data files - stale-while-revalidate strategy
+  // For data files (public/data): straight from the network, so "Update Data" gets the
+  // current copy and each file is downloaded once. The phone keeps the data in IndexedDB,
+  // so these files aren't cached here any more; a copy cached by an older version is
+  // only used when there's no network.
   if (url.pathname.startsWith('/data/')) {
     event.respondWith(
-      caches.open(STATIC_CACHE).then((cache) => {
-        return cache.match(request).then((cachedResponse) => {
-          const fetchPromise = fetch(request)
-            .then((networkResponse) => {
-              if (networkResponse.ok) {
-                cache.put(request, networkResponse.clone());
-              }
-              return networkResponse;
-            })
-            .catch(() => cachedResponse);
-
-          // Return cached version immediately, update in background
-          return cachedResponse || fetchPromise;
-        });
-      })
+      fetch(request).catch(() =>
+        caches
+          .open(STATIC_CACHE)
+          .then((cache) => cache.match(request))
+          .then((cached) => cached || new Response('Offline', { status: 503 }))
+      )
     );
     return;
   }
