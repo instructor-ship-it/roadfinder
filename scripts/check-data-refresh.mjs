@@ -9,8 +9,14 @@
  * or has lost more than MAX_DROP of its records (a sign that Main Roads only
  * answered part of the download). Road points must lie in Western Australia.
  * Prints a summary table (Markdown) for the pull request.
+ *
+ * Also works out whether Main Roads' data actually changed: each file's records are
+ * compared regardless of order or download date. Under GitHub Actions it writes
+ * changed=true|false to $GITHUB_OUTPUT, so the job opens a pull request only for real
+ * changes. (Amenities come from OpenStreetMap and don't count.)
  */
-import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, readdirSync, appendFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 
@@ -37,15 +43,37 @@ function count(json, key) {
   return Array.isArray(json?.[key]) ? json[key].length : null;
 }
 
-function committed(file, key) {
+function committedJson(file) {
   try {
     const text = execFileSync('git', ['show', `HEAD:${DATA}/${file}`], {
       maxBuffer: 200 * 1024 * 1024,
     }).toString();
-    return count(JSON.parse(text), key);
+    return JSON.parse(text);
   } catch {
     return null; // new file
   }
+}
+
+/** Sort object keys so the same record always prints the same way */
+function canonical(value) {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.keys(value)
+        .sort()
+        .map((k) => [k, canonical(value[k])])
+    );
+  }
+  return value;
+}
+
+/** Fingerprint of a file's records, ignoring their order */
+export function fingerprint(json, key) {
+  const records = Array.isArray(json?.[key]) ? json[key] : [];
+  const lines = records.map((r) => JSON.stringify(canonical(r))).sort();
+  const hash = createHash('sha256');
+  for (const line of lines) hash.update(line + '\n');
+  return hash.digest('hex');
 }
 
 function roadPointsInWa(json) {
@@ -66,6 +94,7 @@ function roadPointsInWa(json) {
 
 const problems = [];
 const rows = [];
+const changedFiles = [];
 for (const [file, key] of FILES) {
   const path = join(DATA, file);
   if (!existsSync(path)) {
@@ -81,7 +110,10 @@ for (const [file, key] of FILES) {
     continue;
   }
   const now = count(json, key);
-  const before = committed(file, key);
+  const old = committedJson(file);
+  const before = count(old, key);
+  const same = old !== null && fingerprint(old, key) === fingerprint(json, key);
+  if (!same) changedFiles.push(file);
   let note = '';
   if (!now) problems.push(`${file}: no records`);
   if (bytes > MAX_BYTES) problems.push(`${file}: ${(bytes / 1048576).toFixed(0)} MB – too big for GitHub`);
@@ -94,7 +126,7 @@ for (const [file, key] of FILES) {
   }
   if (before !== null && now !== null) {
     const diff = now - before;
-    note = diff === 0 ? 'same' : `${diff > 0 ? '+' : ''}${diff}`;
+    note = same ? 'unchanged' : diff === 0 ? 'records changed' : `${diff > 0 ? '+' : ''}${diff}`;
   } else note = 'new';
   rows.push(`| ${file} | ${before ?? '–'} | ${now ?? '–'} | ${note} | ${(bytes / 1048576).toFixed(1)} MB |`);
 }
@@ -108,3 +140,11 @@ if (problems.length) {
   process.exit(1);
 }
 console.log('\nAll checks passed.');
+console.log(
+  changedFiles.length
+    ? `\nChanged since the app's copy: ${changedFiles.join(', ')}`
+    : "\nMain Roads' data is unchanged since the app's copy."
+);
+if (process.env.GITHUB_OUTPUT) {
+  appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changedFiles.length > 0}\n`);
+}

@@ -1,5 +1,6 @@
 'use client';
 
+import { dataVersionText, type DataVersion } from '@/lib/data-version';
 import { OfflineRegionPicker } from '@/components/OfflineRegionPicker';
 import type { DataManifest } from '@/lib/download-roads';
 import { ConnectionStatus } from '@/components/ConnectionStatus';
@@ -24,7 +25,7 @@ import {
 } from '@/components/ui/select';
 
 // App version constant - single source of truth
-export const APP_VERSION = '1.56.0';
+export const APP_VERSION = '1.57.0';
 
 // Offline toggles type - shared with page.tsx
 export interface OfflineToggles {
@@ -53,6 +54,8 @@ interface SettingsDrawerProps {
   downloadProgress?: string;
   onDownloadData?: () => void;
   onClearData?: () => void;
+  // Main Roads data date: app's copy against this phone's
+  dataVersion?: DataVersion | null;
   // Regions chosen for the offline download
   dataManifest?: DataManifest | null;
   onLoadDataManifest?: () => void;
@@ -257,6 +260,7 @@ export function SettingsDrawer({
   downloadProgress,
   onDownloadData,
   onClearData,
+  dataVersion = null,
   dataManifest = null,
   onLoadDataManifest,
   offlineRegionKeys = null,
@@ -542,6 +546,19 @@ export function SettingsDrawer({
               />
               {expanded === 'offline' && (
                 <div className="px-3 pb-3 space-y-3">
+                  {dataVersion && (
+                    <p
+                      className={`text-xs ${
+                        dataVersion.status === 'current'
+                          ? 'text-green-400'
+                          : dataVersion.status === 'none'
+                            ? 'text-gray-400'
+                            : 'text-amber-400'
+                      }`}
+                    >
+                      {dataVersionText(dataVersion)}
+                    </p>
+                  )}
                   {onLoadDataManifest && onChangeOfflineRegions && (
                     <OfflineRegionPicker
                       manifest={dataManifest}

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { getDetailedStats } from '@/lib/offline-db';
+import { getDetailedStats, getOfflineMetadata } from '@/lib/offline-db';
+import { compareDataVersions, dataVersionText, fetchAppDataDate } from '@/lib/data-version';
 import type { ServiceResult, ServiceState } from '@/lib/connection-status';
 
 type Row = { label: string; state: ServiceState | 'unknown'; detail: string };
@@ -53,10 +54,21 @@ function ageText(iso: string | null): string {
   return days <= 0 ? `saved today` : `saved ${date} (${days} day${days === 1 ? '' : 's'} ago)`;
 }
 
+async function dataVersionRow(): Promise<Row> {
+  const [phone, appDate] = await Promise.all([getOfflineMetadata(), fetchAppDataDate()]);
+  const v = compareDataVersions(appDate, phone?.data_date ?? null, phone?.download_date ?? null);
+  return {
+    label: 'Main Roads data',
+    state: v.status === 'current' ? 'ok' : 'slow',
+    detail: dataVersionText(v),
+  };
+}
+
 async function savedRows(): Promise<Row[]> {
   try {
     const stats = await getDetailedStats();
     return [
+      await dataVersionRow(),
       {
         label: 'Saved on phone – roads',
         state: stats.roads.count > 0 ? 'ok' : 'slow',

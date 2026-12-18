@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.57.0] - 2026-12-18
+
+### Added
+
+- Settings → Offline Data and Connection status show the date of the Main Roads data in the app and on the phone – 'Up to date' or 'Newer data available – tap Update Data'
+- Connection status shows when Main Roads last changed roads, intersections and speed zones, where their server gives it
+- the Main Roads data refresh runs on its own monthly and opens a pull request only when the data actually changed
+
+### Fixed
+
+- debug info showed 'Version: 4.0'; it now shows the app version, the Road ID list count, the Main Roads data date, the regions chosen, the last download result, data source toggles and a connection summary
+
+---
+
 ## [1.56.0] - 2026-12-18
 
 ### Added

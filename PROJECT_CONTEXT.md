@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.56.0
+> **Current Version:** 1.57.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,15 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.56.0 (Current) - Offline download: choose regions, real progress, keeps old data
+### 1.57.0 (Current) - Data dates, monthly refresh, better debug info
+
+- Settings → Offline Data and Connection status show the date of the Main Roads data in the app and on the phone – 'Up to date' or 'Newer data available – tap Update Data'
+- Connection status shows when Main Roads last changed roads, intersections and speed zones, where their server gives it
+- the Main Roads data refresh runs on its own monthly and opens a pull request only when the data actually changed
+- debug info showed 'Version: 4.0'; it now shows the app version, the Road ID list count, the Main Roads data date, the regions chosen, the last download result, data source toggles and a connection summary
+- Technical: `src/lib/data-version.ts` (`compareDataVersions`, `dataVersionText`, `fetchAppDataDate` from `/data/metadata.json` `download_date`). The phone stores `data_date` in the IndexedDB metadata store (`storeMetadata`/`getOfflineMetadata`); `useOfflineData` exposes `dataVersion`/`checkDataVersion` and saves the last download result in localStorage `offline_last_download` (`LAST_DOWNLOAD_KEY`). `connection-status.ts`: `layerInfoUrl` on the Main Roads layers 17/6/8, `layerLastEdited()` reads `editingInfo.dataLastEditDate`/`lastEditDate`; results carry `lastEdited`. `check-data-refresh.mjs` fingerprints each file's records (keys sorted, records sorted, sha256) against HEAD and writes `changed=true|false` to `$GITHUB_OUTPUT`; the workflow (now also `schedule: '17 20 1 * *'`) skips rebuild/tests/PR when unchanged. Debug info (`generateDebugInfo` in page.tsx) is async and calls `/api/status`.
+
+### 1.56.0 - Offline download: choose regions, real progress, keeps old data
 
 - choose which regions to keep on the phone in Settings → Offline Data, with the size of each (all of WA is about 217 MB; Metropolitan alone 64 MB)
 - progress shows the step and MB downloaded
