@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.57.0
+> **Current Version:** 1.57.1
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.57.0 (Current) - Data dates, monthly refresh, better debug info
+### 1.57.1 (Current) - Automatic updates fixed
+
+- Dependabot's automatic update pull requests failed every check because they updated npm's lock file, not bun's – Dependabot now uses bun, npm's unused package-lock.json is removed, and major versions (such as TypeScript 7) are left out of the routine updates
+- GitHub's check steps moved to versions that run on Node.js 24 (Node.js 20 is being retired)
+
+### 1.57.0 - Data dates, monthly refresh, better debug info
 
 - Settings → Offline Data and Connection status show the date of the Main Roads data in the app and on the phone – 'Up to date' or 'Newer data available – tap Update Data'
 - Connection status shows when Main Roads last changed roads, intersections and speed zones, where their server gives it
