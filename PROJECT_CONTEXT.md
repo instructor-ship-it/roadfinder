@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.57.2
+> **Current Version:** 1.57.3
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.57.2 (Current) - 24 new banner alerts
+### 1.57.3 (Current) - Link two more alert pairs
+
+- two Red alerts and their Grey finals were not linked (57872 with INC-0003, 39234 with 39231), so the same incident showed twice as open
+
+### 1.57.2 - 24 new banner alerts
 
 - 24 MRWA banner alerts from Main Roads' email of 1 December 2026 (17 Red, 7 Grey; incidents April–November 2026), read and tagged for TC relevance – 4 direct: Traffic Controller's finger crushed loading cones onto a ute (INC-0752), Traffic Escort Warden neck injury (INC-0234), Incident Response worker's back lifting cones (INC-0616), member of public on the wrong side approaching a sidetrack (INC-0766). Each alert's details now show where it was received
 - Grey notices INC-0002 and INC-0056 linked to their Red notices 57935 and 57937 (numbering changed mid-investigation); titles that start on the line above their label are read in full

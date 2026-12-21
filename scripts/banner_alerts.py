@@ -433,7 +433,9 @@ def incident_id(d: dict):
 # Red/Amber (EQSafe number) -> Grey (INC number) pairs confirmed by a person, for cases the
 # automatic description match misses. 57445: the Red notice says 16 March 2025, the Grey
 # says 16 March 2026 for the same arc flash during Western Power asset removal.
-MANUAL_PAIRS = {57445: "INC-0094", 57935: "INC-0002", 57937: "INC-0056"}
+# 57872/INC-0003: TC shoulder injury on a roadside batter, 11 April 2026.
+# 39234/39231: core tester within 1.2 m of 110 km/h traffic, 28 March 2024 (the Grey has its own EQSafe number).
+MANUAL_PAIRS = {57445: "INC-0094", 57935: "INC-0002", 57937: "INC-0056", 57872: "INC-0003", 39234: 39231}
 
 
 def cross_system_pairs(docs: list[dict]) -> dict:

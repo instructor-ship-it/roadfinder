@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.57.3] - 2026-12-22
+
+### Fixed
+
+- two Red alerts and their Grey finals were not linked (57872 with INC-0003, 39234 with 39231), so the same incident showed twice as open
+
+---
+
 ## [1.57.2] - 2026-12-22
 
 ### Added
