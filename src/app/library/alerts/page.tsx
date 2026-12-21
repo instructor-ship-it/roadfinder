@@ -36,6 +36,8 @@ interface BannerAlert {
   folder: string;
   original_filename: string;
   upload_date: string;
+  /** Where the alert came from, e.g. "MRWA email, 1 December 2026" */
+  received?: string;
   alert: {
     banner_colour: string;
     notice_type: string;
@@ -1506,6 +1508,15 @@ export default function AlertsPage() {
                     </span>
                   </div>
                 )}
+                <div className="flex justify-between mt-1">
+                  <span className="text-gray-400">Received</span>
+                  <span className="text-gray-300 text-right">
+                    {selectedAlert.received ||
+                      (selectedAlert.upload_date
+                        ? `Added ${new Date(selectedAlert.upload_date).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                        : 'Unknown')}
+                  </span>
+                </div>
               </div>
 
               {/* Open PDF button */}

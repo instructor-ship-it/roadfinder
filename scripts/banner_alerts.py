@@ -121,7 +121,7 @@ def parse_date(s: str | None) -> str | None:
     if not s:
         return None
     s = re.sub(r"(\d)([A-Za-z])", r"\1 \2", re.sub(r"([A-Za-z])(\d)", r"\1 \2", s.strip()))
-    m = re.search(r"(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})", s)
+    m = re.search(r"(\d{1,2})\s*(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})", s)
     if m and m.group(2).lower() in MONTHS:
         try:
             return date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1))).isoformat()
@@ -219,7 +219,9 @@ def parse_table(text: str) -> dict:
         before = re.sub(r"[ \t]*$", "", text[: m.start()]).rstrip("\n").split("\n")
         prev = before[-1] if before else ""
         starts_mid_sentence = (clean(re.sub(r"\bDescription:?\b", " ", parts)) or "A")[:1].islower()
-        if starts_mid_sentence and re.match(r"^\s{12,}\S", prev) and not re.search(r"(?i)consequence|eqsafe|number|contractor|region|directorate|time of|date of", prev):
+        # or the line above stops mid-sentence ("..., resulting in" / "LTI" on the label line)
+        prev_unfinished = bool(re.search(r"\b(in|of|to|and|with|while|whilst|from|on|at|after|by|for|a|an|the),?$", prev.strip()))
+        if (starts_mid_sentence or prev_unfinished) and re.match(r"^\s{12,}\S", prev) and not re.search(r"(?i)consequence|eqsafe|number|contractor|region|directorate|time of|date of", prev):
             parts = prev + " " + parts
         out["short_description"] = clean(re.sub(r"\bDescription:?\b", " ", parts))
     return out
@@ -413,6 +415,8 @@ def build_entry(pdf: Path, original_name: str, existing: dict | None = None) -> 
         "folder": folder,
         "original_filename": (existing or {}).get("original_filename") or original_name,
         "upload_date": (existing or {}).get("upload_date") or date.today().isoformat(),
+        # Where the alert came from, e.g. "MRWA email, 1 December 2026" (set by hand, kept on re-read)
+        **({"received": existing["received"]} if (existing or {}).get("received") else {}),
         "alert": alert,
         "linked_grey_banner": None,
         "linked_red_banner": None,
@@ -429,7 +433,7 @@ def incident_id(d: dict):
 # Red/Amber (EQSafe number) -> Grey (INC number) pairs confirmed by a person, for cases the
 # automatic description match misses. 57445: the Red notice says 16 March 2025, the Grey
 # says 16 March 2026 for the same arc flash during Western Power asset removal.
-MANUAL_PAIRS = {57445: "INC-0094"}
+MANUAL_PAIRS = {57445: "INC-0094", 57935: "INC-0002", 57937: "INC-0056"}
 
 
 def cross_system_pairs(docs: list[dict]) -> dict:
