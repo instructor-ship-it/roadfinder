@@ -84,7 +84,7 @@ changes in plain language, and say clearly when something needs his decision.
   (GitHub → Actions → "Q&A accuracy check", which needs the repository secret `CLAUDE_API_KEY`,
   or `CLAUDE_API_KEY=… node scripts/qa-accuracy.mjs`; about US$1 with Opus). The app has no
   server key in Vercel – each phone sends its user's own key. Add a case whenever a wrong answer is found – check the fact against the page first.
-- **Package updates:** after updating `react-pdf`/`pdfjs-dist`, copy
+- **Package updates:** Dependabot opens grouped update pull requests every Monday (`.github/dependabot.yml`, ecosystem `bun`, so `bun.lock` is updated; major versions are left out – try those on their own branch). Use bun, not npm: there is no `package-lock.json`. After updating `react-pdf`/`pdfjs-dist`, copy
   `node_modules/pdfjs-dist/build/pdf.worker.min.mjs` to `public/pdfjs/` (a unit test checks).
 - **Claude prices** for the cost estimates are in `CLAUDE_PRICES_USD` in `src/lib/claude.ts`.
 

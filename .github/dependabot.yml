@@ -1,7 +1,9 @@
 version: 2
 updates:
-  # Enable version updates for npm/bun
-  - package-ecosystem: "npm"
+  # Package updates. "bun" so Dependabot updates bun.lock, which GitHub's checks and
+  # Vercel install from (with "npm" it only updated package-lock.json, so every update
+  # failed the checks).
+  - package-ecosystem: "bun"
     directory: "/"
     schedule:
       interval: "weekly"
@@ -13,6 +15,11 @@ updates:
       include: "scope"
     labels:
       - "dependencies"
+    # Major versions (e.g. TypeScript 5 → 7) can break the build: they are left out of
+    # these routine updates and tried on their own when wanted.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       production-dependencies:
         dependency-type: "production"

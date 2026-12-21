@@ -69,3 +69,6 @@ playwright-report/
 # Python cache
 __pycache__/
 *.pyc
+
+# The app uses bun (bun.lock); npm's lock file is not used
+package-lock.json

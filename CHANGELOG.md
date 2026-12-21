@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.57.1] - 2026-12-22
+
+### Fixed
+
+- Dependabot's automatic update pull requests failed every check because they updated npm's lock file, not bun's – Dependabot now uses bun, npm's unused package-lock.json is removed, and major versions (such as TypeScript 7) are left out of the routine updates
+- GitHub's check steps moved to versions that run on Node.js 24 (Node.js 20 is being retired)
+
+---
+
 ## [1.57.0] - 2026-12-18
 
 ### Added
