@@ -77,7 +77,7 @@ in the text, and marks it `date_estimated: true`.
 
 ## Library at a glance (Dec 2026)
 
-225 incident alerts (152 Red, 73 Grey; 63 direct, 162 indirect), 2 advice notices, 39
+225 incident alerts (152 Red, 73 Grey; 63 direct, 162 indirect), 2 advice notices, 41
 Red ↔ Grey pairs. Incidents from March 2022 to November 2026.
 
 One notice can cover more than one incident (INC-0648 also covers INC-0666, same
