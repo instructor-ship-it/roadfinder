@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.57.2] - 2026-12-22
+
+### Added
+
+- 20 MRWA banner alerts (13 Red, 7 Grey) from April to November 2026, read and tagged for TC relevance – 3 direct: Traffic Escort Warden neck injury (INC-0234), Incident Response worker's back lifting cones (INC-0616), member of public on the wrong side approaching a sidetrack (INC-0766)
+
+### Fixed
+
+- Grey notices INC-0002 and INC-0056 linked to their Red notices 57935 and 57937 (numbering changed mid-investigation); titles that start on the line above their label are read in full
+
+---
+
 ## [1.57.1] - 2026-12-22
 
 ### Fixed

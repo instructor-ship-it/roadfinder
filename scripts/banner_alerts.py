@@ -219,7 +219,9 @@ def parse_table(text: str) -> dict:
         before = re.sub(r"[ \t]*$", "", text[: m.start()]).rstrip("\n").split("\n")
         prev = before[-1] if before else ""
         starts_mid_sentence = (clean(re.sub(r"\bDescription:?\b", " ", parts)) or "A")[:1].islower()
-        if starts_mid_sentence and re.match(r"^\s{12,}\S", prev) and not re.search(r"(?i)consequence|eqsafe|number|contractor|region|directorate|time of|date of", prev):
+        # or the line above stops mid-sentence ("..., resulting in" / "LTI" on the label line)
+        prev_unfinished = bool(re.search(r"\b(in|of|to|and|with|while|whilst|from|on|at|after|by|for|a|an|the),?$", prev.strip()))
+        if (starts_mid_sentence or prev_unfinished) and re.match(r"^\s{12,}\S", prev) and not re.search(r"(?i)consequence|eqsafe|number|contractor|region|directorate|time of|date of", prev):
             parts = prev + " " + parts
         out["short_description"] = clean(re.sub(r"\bDescription:?\b", " ", parts))
     return out
@@ -429,7 +431,7 @@ def incident_id(d: dict):
 # Red/Amber (EQSafe number) -> Grey (INC number) pairs confirmed by a person, for cases the
 # automatic description match misses. 57445: the Red notice says 16 March 2025, the Grey
 # says 16 March 2026 for the same arc flash during Western Power asset removal.
-MANUAL_PAIRS = {57445: "INC-0094"}
+MANUAL_PAIRS = {57445: "INC-0094", 57935: "INC-0002", 57937: "INC-0056"}
 
 
 def cross_system_pairs(docs: list[dict]) -> dict:

@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.57.1
+> **Current Version:** 1.57.2
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,12 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.57.1 (Current) - Automatic updates fixed
+### 1.57.2 (Current) - 20 new banner alerts
+
+- 20 MRWA banner alerts (13 Red, 7 Grey) from April to November 2026, read and tagged for TC relevance – 3 direct: Traffic Escort Warden neck injury (INC-0234), Incident Response worker's back lifting cones (INC-0616), member of public on the wrong side approaching a sidetrack (INC-0766)
+- Grey notices INC-0002 and INC-0056 linked to their Red notices 57935 and 57937 (numbering changed mid-investigation); titles that start on the line above their label are read in full
+
+### 1.57.1 - Automatic updates fixed
 
 - Dependabot's automatic update pull requests failed every check because they updated npm's lock file, not bun's – Dependabot now uses bun, npm's unused package-lock.json is removed, and major versions (such as TypeScript 7) are left out of the routine updates
 - GitHub's check steps moved to versions that run on Node.js 24 (Node.js 20 is being retired)

@@ -1,7 +1,7 @@
 {
   "version": "2.0.0",
   "description": "MRWA Banner Alert PDF Library — Workplace Safety Incident Alerts",
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-22",
   "alert_types": {
     "red": "Red Banner Alert — Serious incident / LTI / Near miss with high potential (preliminary notice)",
     "amber": "Amber Banner Alert — Significant incident / Near miss (preliminary notice)",
@@ -15,6 +15,597 @@
     "step_4": "Red/Amber entry is marked closed and linked to its Grey final notice (same EQSafe number)"
   },
   "documents": [
+    {
+      "filename": "2026-11-11_INC-0977_Red-Preliminary_Worker-sustains-laceration-to-head-after-fall-while-dismount.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice - INC-0000977 - Worker sustains laceration to head after fall while dismounting truck - 11 November 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0977",
+        "date_of_incident": "2026-11-11",
+        "time_of_incident": "16:30",
+        "directorates": "Wheatbelt",
+        "main_roads_or_contractor": "Contractor",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Worker sustains laceration to head after fall while dismounting truck",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "On 11 November at approximately 4:30 pm, the IP was exiting the Flocon truck after returning to the Narrogin Depot at the end of the day. As the IP stepped down from the vehicle, they slipped on the step and fell backwards onto the concrete floor, striking the back of their head and sustaining a laceration.",
+          "The IP was checked for consciousness and first aid was administered before they were transported to the local hospital emergency department for further assessment. Following examination, the IP required stitches/staples to treat the laceration and was issued a medical certificate deeming them unfit for work for two days due to potential concussion.",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1264074",
+        "distribution_date": "2026-11-11",
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "slip_trip",
+          "reasoning": "Slipped stepping down from a truck at the depot, head laceration"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 0
+      }
+    },
+    {
+      "filename": "2026-10-25_INC-0888_Red-Preliminary_Contractor-slips-down-embankment-during-watercart-activities.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice - INC-0000888 - Contractor slips down embankment during watercart activities - 25 October 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0888",
+        "date_of_incident": "2026-10-25",
+        "time_of_incident": "8:30 AM",
+        "directorates": "Main Roads",
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Contractor slips down embankment during watercart activities",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "At approximately 8:30 am, a Contract Worker engaged on a Direct Managed Works Project was walking down the turkey nest embankment after switching off a transfer pump when their right foot slipped, causing them to fall and land on their buttocks.",
+          "Following the incident, the Contract Worker reported minor soreness but advised they were otherwise uninjured and able to continue with their normal duties and activities. The Contract Worker reported the incident to the Main Roads Project Supervisor, who subsequently notified the Delivery Manager and A/Safety Manager in accordance with the incident reporting process.",
+          "The following day, the Contract Worker notified the Photo 1: Photo of embankment at turkey’s nest Project Supervisor that their pain had increased. The Project Supervisor transported the worker to Meekatharra Hospital for medical assessment. The attending Medical Practitioner requested that the worker undergo a CT scan, which showed damage to vertebrae, requiring further medical treatment in Perth.",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1215988",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "slip_trip",
+          "reasoning": "Contractor slipped down a turkey nest embankment after switching off a water-cart pump"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 1
+      }
+    },
+    {
+      "filename": "2026-10-18_INC-0848_Red-Preliminary_Worker-hits-cow-resulting-in-significant-damage-to-light-veh.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice - INC0848 - Worker hits cow  resulting in significant damage to LV- 18 Oct 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0848",
+        "date_of_incident": "2026-10-18",
+        "time_of_incident": "06:00 am",
+        "directorates": "RMO – Kimberley",
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Major",
+        "short_description": "Worker hits cow, resulting in significant damage to light vehicle",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": false,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "At approximately 6:00 am on commencement of the off swing drive out day, a Works Supervisor (IP) was travelling south from Halls Creek to Broome when he struck a cow, resulting in significant damage to the hire light vehicle.",
+          "Following the incident, the IP contacted their supervisor to confirm that they were safe and that no injuries had been sustained. The IP was transported from the incident location back to Broome by a co- worker and subsequently returned home to their base in Perth.",
+          "As a precautionary measure, the IP attended their local hospital for medical assessment, where it was confirmed that there were no concerning injuries or underlying medical issues. The IP advised that they will also attend a follow-up appointment with their local GP on Wednesday morning for a secondary medical review.",
+          "The hire vehicle was recovered from the scene using a tilt-tray truck and arrangements have been made for its transport to Perth for further assessment. Preliminary indications suggest that the vehicle may be a total loss (write-off).",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1162741",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "journey",
+          "reasoning": "Light vehicle hit a cow on the drive out from Halls Creek at dawn"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 1
+      }
+    },
+    {
+      "filename": "2026-10-18_INC-0847_Red-Preliminary_Electrical-Pole-Fell-Onto-Against-Worker.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice  - INC 0847 - Electrical Pole Fell onto against Worker - 18 Oct 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0847",
+        "date_of_incident": "2026-10-18",
+        "time_of_incident": "22:00",
+        "directorates": "OMTID",
+        "main_roads_or_contractor": "Contractor",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Major",
+        "short_description": "Electrical Pole Fell Onto / Against Worker",
+        "road": "Reid Highway",
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": false,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "An electrical team were installing poles working from Reid Highway eastbound lane under TMA protection when a pole rolled and fell from the truck, striking the worker. The Worker self-extracted from the location and was attended to by nearby workers who contacted emergency services.",
+          "Truck and Pole Location",
+          "Emergency services (Police and Paramedics) attended the scene and transferred IP to hospital. RNOC notified, Police cleared the scene but retained undisturbed pending WorkSafe instruction. through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1169546",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "construction",
+          "reasoning": "Power pole rolled off a truck onto a worker installing poles in a closed lane on Reid Hwy under TMA protection"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 0
+      }
+    },
+    {
+      "filename": "2026-10-14_INC-0837_Red-Preliminary_Lower-leg-injury-due-to-slip-on-tree-nuts-debris.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice-INC-0837-Lower leg injury due to slip on tree nuts debris-14 Oct 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0837",
+        "date_of_incident": "2026-10-14",
+        "time_of_incident": "17:05",
+        "directorates": "Metro",
+        "main_roads_or_contractor": "Contractor",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Lower leg injury due to slip on tree nuts debris",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": false,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "At approximately 5:05 pm on 14th October, the injured person (IP) exited his vehicle and walked towards the heavy vehicle entry/exit gate to close and lock it. After taking approximately five steps, he slipped on tree debris that had accumulated on the ground near the gate and fell onto his left side and sustained an injury to his lower leg.",
+          "The IP drove and informed site personnel that he believed he had injured his ankle. Site Personnel attended to the injured person and assessed his condition. IP deemed the injury minor and drove self to hospital, where he as assessed and diagnosed with a fractured fibula and certified unfit for 2 days.",
+          "Floor of area of task litter with tree nut debris.",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1189768",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "slip_trip",
+          "reasoning": "Slipped on tree-nut debris at a depot gate, fractured fibula"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 0
+      }
+    },
+    {
+      "filename": "2026-10-09_INC-0801_Red-Preliminary_Unplanned-movement-of-reinforcement-cage-during-unloading-an.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice - INC-0000801 - Unplanned movement of reinforcement cage during unloading and exclusion zone breach - 9 Octo.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0801",
+        "date_of_incident": "2026-10-09",
+        "time_of_incident": "10:45",
+        "directorates": "Wheatbelt",
+        "main_roads_or_contractor": "Contractor",
+        "event_type": null,
+        "actual_consequence": "Insignificant",
+        "potential_consequence": "Major",
+        "short_description": "Unplanned movement of reinforcement cage during unloading and exclusion zone breach.",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "Workers were unloading two steel reinforcement cages from a truck at site. As the lifting of the second cage was underway, it was identified that a load restraint remained connected when initial lifting commenced, and the lift was stopped.",
+          "After the restraint was released, a worker moved alongside the truck to retrieve the tie-down strap. The crane subsequently commenced lifting the reinforcement cage without a confirmed direction to lift.",
+          "As lifting commenced, the worker moved adjacent to the load and the worker’s head was positioned beneath/within the path of the rear section of the reinforcement cage. As the cage was raised clear of the truck deck, the cage contacted the worker’s hard hat. No injuries were sustained.",
+          "Lifting activities were ceased following the event and a discussion was held with the worker regarding the requirement to remain clear of the exclusion zone while lifting activities are underway. A separate discussion was held with the crane operator regarding following the dogman’s directions and ensuring a clear direction to lift has been received before commencing any load movement.",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1150650",
+        "distribution_date": "2026-10-09",
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "construction",
+          "reasoning": "Crane lifted a reinforcement cage without confirmation while a worker was in the exclusion zone – cage hit his hard hat"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": true,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 1
+      }
+    },
+    {
+      "filename": "2026-10-08_INC-0795_Red-Preliminary_Dehydration.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert-Preliminary Notice- INC-0795 - Dehydration incident - 08 10 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0795",
+        "date_of_incident": "2026-10-08",
+        "time_of_incident": "14:00",
+        "directorates": "ROD - Pilbara",
+        "main_roads_or_contractor": "Contractor",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Dehydration",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": true,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "The Event: IP had been assisting with maintenance activities IP began feeling dizzy Crew mate noticed IP staggering and grabbed to support and prevent fall",
+          "The Event Response: IP was moved into air-con and monitored Further assistance was called for Crew had discussion and determined IP needed to be medically assessed IP was transported to local Health Service IP was diagnosed as dehydrated and treated prior to discharge IP was deemed unfit for work for the remainder of 08/10/26 and 09/10/26 resulting in an LTI",
+          "Safety Checkpoints: Check weather for the day and plan work accordingly including rest breaks in a cool zone Keep yourself hydrated and keep a check on your workmates Utilise “Thermal Risk” App to better inform your level of risk",
+          "a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D17#652671",
+        "distribution_date": "2026-10-22",
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "environmental",
+          "reasoning": "Worker dehydrated during maintenance work in the Pilbara heat – LTI"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": true,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 1
+      }
+    },
+    {
+      "filename": "2026-10-05_INC-0773_Red-Preliminary_Worker-experienced-back-injury-whilst-conducting-load-restra.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice - INC-0000773 - Worker experienced back injury resulting in LTI - 05 October 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0773",
+        "date_of_incident": "2026-10-05",
+        "time_of_incident": "12:10pm",
+        "directorates": "South West Region",
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Worker experienced back injury whilst conducting load restraint, resulting in LTI",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": true,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "At approximately 11:40 am, the IP and another Road Worker returned to the Donnybrook depot to collect a bulk bag of cement using a machine. After the cement was loaded onto the trailer, the IP commenced securing the load with a ratchet strap.",
+          "While tightening the ratchet strap, the IP experienced a sudden sharp pain in their back, followed by numbness in their left arm. The IP immediately ceased the task, assessed the injury and contacted the Crew Leader to advise them of the incident, who then advised the Supervisor.",
+          "The IP then returned to the worksite in Capel. The IP was directed to cease work by the crew leader and remain in the vehicle until further direction. The IP attended a medical practitioner and was assessed as unfit for normal duties for 7 days. An incident report was subsequently completed, and the injury was recorded.",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D17#652671",
+        "distribution_date": "2026-10-07",
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "manual_handling",
+          "reasoning": "Back injury tightening a ratchet strap on a bulk bag of cement"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": true,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 2
+      }
+    },
+    {
+      "filename": "2026-10-02_INC-0766_Red-Preliminary_Near-head-on-collision-with-vehicle-travelling-on-the-wrong.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice - INC-0000766 - Near head-on collision with vehicle travelling on the wrong side of the road - 2 October 202.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0766",
+        "date_of_incident": "2026-10-02",
+        "time_of_incident": "14:30 PM",
+        "directorates": null,
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": null,
+        "potential_consequence": "Major",
+        "short_description": "Near head-on collision with vehicle travelling on the wrong side of the road",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "At approximately 2:30 pm, a Main Roads worker was travelling westbound towards the sidetrack that had been opened to live traffic. Shortly after negotiating the bend at SLK 397.7, the worker observed a member of the public (MOP) driving a utility vehicle eastbound in the westbound lane (right-hand side of the roadway). The vehicle was travelling alongside two other eastbound vehicles.",
+          "Initially, the Main Roads worker believed the MOP driver was undertaking an overtaking manoeuvre and had misjudged the available distance. However, as the vehicle remained in the westbound lane, the worker recognised a developing traffic conflict and applied the brakes to reduce speed and create additional separation. The MOP driver subsequently braked and returned to the correct eastbound lane (left-hand side) at the last moment, avoiding a potential head-on collision.",
+          "Neither vehicle stopped following the incident, and both parties continued their respective journeys.",
+          "MOPs view while travelling eastbound",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D17#652671",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "direct",
+          "subcategory": "mop_breach",
+          "reasoning": "Member of public drove on the wrong side approaching a works sidetrack open to traffic – near head-on with a Main Roads vehicle"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 0
+      }
+    },
+    {
+      "filename": "2026-09-05_INC-0648_Red-Preliminary_Two-vehicle-related-incidents-occurred-at-the-same-intersect.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice - INC-0000648 - Two vehicle incidents at same intersection - 05 09 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0648",
+        "date_of_incident": "2026-09-05",
+        "time_of_incident": null,
+        "directorates": null,
+        "main_roads_or_contractor": "Contractor",
+        "event_type": null,
+        "actual_consequence": "Minor",
+        "potential_consequence": "Major",
+        "short_description": "Two vehicle-related incidents occurred at the same intersection within four days: a light vehicle rollover after contact with a road train and a near miss involving a triple road train.",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "On 5 September 2026 at approximately 5:40 pm, a worker was returning to accommodation after shift in a westbound light vehicle. The driver reported sun glare and did not identify a road train in time to avoid impact after the road train had turned left from a side road. The light vehicle contacted the rear of the road train and rolled onto its passenger side. The worker exited the vehicle and was taken to hospital for assessment. No injuries were confirmed and drug and alcohol testing was negative.",
+          "On 8 September 2026 at approximately 8:15 am, a second worker approached the same intersection in a westbound light vehicle when a triple road train turned left from the side road into its path, resulting in a near miss. Dash camera footage supports this account.",
+          "Dash Cam from vehicle following Damage to Light Vehicle Near Miss at same intersection",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1044835",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "journey",
+          "reasoning": "Two incidents at one intersection: worker's LV hit a turning road train in sun glare and rolled; days later a triple road train turned into another worker's path"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": true,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": true,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 2
+      }
+    },
     {
       "filename": "2026-09-01_INC-0629_Red-Preliminary_Vehicle-Enters-Active-Rail-Crossing.pdf",
       "folder": "red",
@@ -120,9 +711,9 @@
           "reasoning": "Loader reversed over culvert edge during clean-up – mobile plant"
         }
       },
-      "linked_grey_banner": null,
+      "linked_grey_banner": "2026-08-30_INC-0619_Grey-Final_Worker-suffers-fractured-clavicle-after-reversing-loader-ove.pdf",
       "linked_red_banner": null,
-      "status": "active",
+      "status": "closed",
       "three_pillars_assessment": {
         "pillars": {
           "conditions_changed_mid_job": false,
@@ -132,6 +723,192 @@
           "paperwork_vs_reality_gap": true
         },
         "relevance_score": 1
+      }
+    },
+    {
+      "filename": "2026-08-30_INC-0619_Grey-Final_Worker-suffers-fractured-clavicle-after-reversing-loader-ove.pdf",
+      "folder": "grey",
+      "original_filename": "Grey Banner Alert - Final Notice - INC 0000619- Worker suffers fractured clavicle after reversing loader over culvert edge- 09112026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Grey",
+        "notice_type": "Final Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0619",
+        "date_of_incident": "2026-08-30",
+        "time_of_incident": "16:30",
+        "directorates": null,
+        "main_roads_or_contractor": "Contractor",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Major",
+        "short_description": "Worker suffers fractured clavicle after reversing loader over culvert edge.",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": null,
+        "investigation_status": "Completed",
+        "key_details": [
+          "A loader operator (Injured Person – IP) sustained serious injuries, including a fractured clavicle, after reversing a loader over the edge of a culvert excavation while undertaking end-of-shift clean up.",
+          "The loader dropped approximately 0.6-0.7m into the excavation, causing the IP to be thrown around the cab and strike both the door and instrument panel. Realising what happened, the IP drove out of the culvert and parked up nearby. The IP then radioed his supervisor for assistance.",
+          "When the supervisor arrived at location, he observed the IP trying to manoeuvre down the loader steps whilst supporting his arm and observed blood on the side of the IP’s head. The Supervisor provided immediate first aid by applying absorbent material over the head laceration. At this time, another worker arrived at the incident site, and he and the supervisor assisted the IP down from the machine into a light vehicle.",
+          "The IP was transferred to hospital for assessment where it was confirmed that the IP had suffered a fractured clavicle, and that there were concerns of head trauma and further chest injuries. The IP was then transferred by RFDS to Broome Hospital where the IP was diagnosed with two breaks to the clavicle and a break to the humeral head (shoulder ball). IP was transported to a Perth hospital for surgery and further treatment before being released home."
+        ],
+        "contributing_factors": [
+          "Inadequate delineation of the rock protection excavation – the excavation was accessible to vehicles/mobile plant and there were no cones, barricades, signage, or other physical controls in place to clearly identify the excavation or prevent access.",
+          "The IP relied on direct observation of the work area rather than an addition reversing control. Due to excavation’s location, continuous observation of the complete reverse travel path was limited.",
+          "Reduced invisibility due to airborne dust- increased end-of-shift traffic generated significant airborne dust around the work area. The sun was also low in the sky and glare reportedly reflected from the loader mirror into the IP’s eyes.",
+          "The IP reported being distracted while operating the loader, which significantly contributed to the incident."
+        ],
+        "corrective_actions": [
+          "Review how shallow excavations are managed across the project. Consider immediate backfilling of excavations or constructing earth wedges to eliminate live edges and drop-offs.",
+          "Road Construction and Culvert Installation SWMS were revised to specifically address shallow excavation hazards and associated controls.",
+          "Dust suppression arrangements were reviewed, with additional end-of-shift watering implemented to reduce dust generated during peak traffic periods.",
+          "Blue bollards were introduced as an engineering control to provide early visual warning of culvert locations."
+        ],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1240686",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "construction",
+          "reasoning": "Loader reversed over a culvert edge during clean-up – mobile plant"
+        },
+        "date_estimated": true
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": "2026-08-30_INC-0619_Red-Preliminary_Worker-suffers-fractured-clavicle-after-reversing-loader-ove.pdf",
+      "status": "closed",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": true,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": true,
+          "equipment_issues": true,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 4
+      }
+    },
+    {
+      "filename": "2026-08-29_INC-0616_Red-Preliminary_Back-pain-following-manual-handling-of-Traffic-Cones.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert-Preliminary Notice - INC-0000616- Worker felt back pain from lifting cones - LTI- 29 08 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0616",
+        "date_of_incident": "2026-08-29",
+        "time_of_incident": "12:36 PM",
+        "directorates": null,
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Back pain following manual handling of Traffic Cones",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": true,
+        "is_mti": false,
+        "worksafe_notified": false,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "While responding to a road incident, a worker entered the rear cargo area of the response vehicle and attempted to lift five traffic cones at once. The cones were held to one side of the worker’s body during the lift, and the worker experienced immediate discomfort in their back.",
+          "Following medical assessment, the injury was classified as a lost time injury.",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1034448",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "direct",
+          "subcategory": "tm_setup",
+          "reasoning": "Incident Response worker hurt back lifting five traffic cones at once from the response vehicle to set up at a road incident"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 0
+      }
+    },
+    {
+      "filename": "2026-08-25_INC-0598_Red-Preliminary_Worker-sustained-wrist-injury-from-slipping-off-vehicle-step.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert-Preliminary Notice -INC-0000598-Worker sustained wrist injury from slipping off vehicle step LTI- 25 08 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0598",
+        "date_of_incident": "2026-08-25",
+        "time_of_incident": "18:50",
+        "directorates": null,
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Worker sustained wrist injury from slipping off vehicle step",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": false,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "Following the cleaning of the inside of a van prior to handover, the injured person (IP) exited the vehicle. The IP later returned to retrieve used cleaning wipes that had been left inside. While exiting the vehicle for a second time, the IP was descending the vehicle steps and holding the grab handle when their foot appears to have slipped from the lower step, resulting in a fall to the ground.",
+          "The IP attempted to break the fall with their right hand, sustaining an injury to their wrist and reporting soreness to their right hip and lower back.",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1034479",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "slip_trip",
+          "reasoning": "Foot slipped off a van step while getting out, wrist injury"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 0
       }
     },
     {
@@ -251,6 +1028,75 @@
       }
     },
     {
+      "filename": "2026-08-03_INC-0492_Grey-Final_Twin-Drum-Roller-has-fallen-off-ramp-during-loading-resultin.pdf",
+      "folder": "grey",
+      "original_filename": "Grey Banner Alert - Final Notice - INC-0000492 - Twin drum loader fell off ramp during loading  resulting in LTI - 03.08.2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Grey",
+        "notice_type": "Final Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0492",
+        "date_of_incident": "2026-08-03",
+        "time_of_incident": "08:13",
+        "directorates": "RMO / GSR",
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Major",
+        "short_description": "Twin Drum Roller has fallen off ramp during loading, resulting in LTI",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": true,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": null,
+        "investigation_status": "Completed",
+        "key_details": [
+          "On the 3rd August 2026, a road worker sustained a lost time injury while loading a hired 2.4 tonne twin drum articulated roller onto a Main Roads plant trailer at a hire company yard in Albany. The roller was being driven slowly up a single trailer ramp when it became stuck at the transition point between the ramp and trailer deck. After several attempts to continue loading, the front drum lost traction and began sliding sideways across the trailer surface. As the roller slewed to the left, it became unstable and rolled off the side of the trailer, coming to rest on its left side. The operator remained restrained by the seatbelt during the rollover and subsequently suffered injuries to their left shoulder and elbow.",
+          "The operator was able to activate the emergency stop, exit the machine and notify their supervisor. Staff from the hire company responded immediately and assisted at the scene. The injured worker was transported to hospital for medical assessment, where soft tissue injuries to the shoulder and elbow were diagnosed."
+        ],
+        "contributing_factors": [
+          "The trailer was on a slight side slope and the ground and ramp surface was damp.",
+          "The single ramp width was less than the width of the plant roller, so the edges of the rollers were unsupported when it tipped to one side.",
+          "The trailer provided by the hire company would have been more suited to the job, but the truck required to tow the hire trailer was unavailable.",
+          "The operator was experienced in other plant and other trailers, however, had not loaded this type of roller onto this type of trailer before. Operator had not completed a VOC for this type of roller.",
+          "No spotter was utilised.",
+          "A Take 5 was not completed, the consideration of the task was not done prior to loading."
+        ],
+        "corrective_actions": [
+          "Cease using this trailer for any task where the plant is not supported by both ramps.",
+          "Discuss the incident with the working group and apply their considerations when loading plant.",
+          "Revise the Mobile Plant SWMS in consultation with plant operators to ensure loading plant hazards are adequately considered and that there are suitable controls for the risk.",
+          "A plan has been developed to complete VOC or CTO for each plant operator by end of December 2026."
+        ],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1068377",
+        "distribution_date": "2026-08-03",
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "construction",
+          "reasoning": "Twin drum roller slid off a single loading ramp and rolled while being loaded – mobile plant"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "closed",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": true,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": true,
+          "equipment_issues": true,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 4
+      }
+    },
+    {
       "filename": "2026-07-31_INC-0498_Red-Preliminary_Worker-has-injured-back-moving-roll-of-geotextile-fabric.pdf",
       "folder": "red",
       "original_filename": "Red Banner Alert - Preliminary Notice - INC-0000498 - Worker has injured back moving roll of geotextile fabric - 31 July 2026.pdf",
@@ -296,9 +1142,9 @@
           "reasoning": "Back injury moving a roll of geotextile fabric"
         }
       },
-      "linked_grey_banner": null,
+      "linked_grey_banner": "2026-07-31_INC-0498_Grey-Final_Worker-has-injured-back-moving-roll-of-geotextile-fabric.pdf",
       "linked_red_banner": null,
-      "status": "active",
+      "status": "closed",
       "three_pillars_assessment": {
         "pillars": {
           "conditions_changed_mid_job": false,
@@ -308,6 +1154,133 @@
           "paperwork_vs_reality_gap": true
         },
         "relevance_score": 1
+      }
+    },
+    {
+      "filename": "2026-07-31_INC-0498_Grey-Final_Worker-has-injured-back-moving-roll-of-geotextile-fabric.pdf",
+      "folder": "grey",
+      "original_filename": "Grey Banner - Final Notice - INC-0000498 - Worker has Injured back moving Geotextile Roll 31.07.2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Grey",
+        "notice_type": "Final Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0498",
+        "date_of_incident": "2026-07-31",
+        "time_of_incident": "12:15pm",
+        "directorates": "South West Region",
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Worker has injured back moving roll of geotextile fabric",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": true,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": null,
+        "investigation_status": "Completed",
+        "key_details": [
+          "At approximately 12:15pm on Friday the 31st of July 2026, a Main Roads employee (IP) was in the process of installing geotextile fabric in a benched-out section of the road when the roll became stuck against the embankment of the trench.",
+          "The IP leaned over the roll and attempted to reposition it by pulling it with one arm. During this activity, they felt a twinge in the lower middle section of their back. The IP finished out the remainder of the day, while experiencing mild pain and discomfort in their back, and subsequently reported the injury to their direct supervisor later that afternoon when they attended site.",
+          "The back injury worsened over the weekend period. The IP returned to work on Monday and completed the day, however, the pain had not improved. On Tuesday, the IP reported the continued pain and sought medical assessment.",
+          "The IP attended a medical assessment with a GP on that day and was initially placed on restricted duties. A follow-up medical assessment on Tuesday 11th of August, supported by scans, determined that the worker was unfit for work for 2 weeks, resulting in a Lost Time Injury (LTI)."
+        ],
+        "contributing_factors": [
+          "The task was not adequately planned to ensure the geotextile fabric roll could be safely repositioned using either two-person handling techniques or appropriate mechanical assistance.",
+          "The worker attempted to reposition the geotextile fabric roll using one arm while leaning over the roll and bending at the waist. This awkward posture and manual handling method increased the load on the lower back and contributed to the injury.",
+          "The injury was not reported within the required 24-hour timeframe, delaying assessment and appropriate treatment.",
+          "While the SWMS references safe lifting and the use of mechanical assistance, it does not provide clear guidance on the safe positioning and movement of geotextile fabric rolls."
+        ],
+        "corrective_actions": [
+          "Review and update the relevant SWMS/SWI to provide clear guidance on the safe handling and positioning of geotextile fabric rolls.",
+          "Conduct a toolbox talk to reinforce safe manual handling principles, including correct body positioning, hazard awareness, applying team lifting techniques, and mechanical aids.",
+          "Reinforce the requirement for all injuries and discomforts to be reported immediately and within the required reporting timeframe to ensure timely assessment and treatment.",
+          "Supervisors to verify that appropriate handling methods and resources are identified and available before similar work activities commence."
+        ],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1068220",
+        "distribution_date": "2026-07-31",
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "manual_handling",
+          "reasoning": "Back injury pulling a stuck roll of geotextile fabric with one arm"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": "2026-07-31_INC-0498_Red-Preliminary_Worker-has-injured-back-moving-roll-of-geotextile-fabric.pdf",
+      "status": "closed",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": true,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 2
+      }
+    },
+    {
+      "filename": "2026-07-28_INC-0477_Red-Preliminary_Worker-strained-right-wrist-throwing-litter-bags-into-litter.pdf",
+      "folder": "red",
+      "original_filename": "Red Banner Alert - Preliminary Notice - INC-0477 - Worker strained right wrist throwing litter bags into litter truck - 28 07 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Red",
+        "notice_type": "Preliminary Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0477",
+        "date_of_incident": "2026-07-28",
+        "time_of_incident": "11:30",
+        "directorates": null,
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Worker strained right wrist throwing litter bags into litter truck",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": false,
+        "critical_risk_profile": null,
+        "investigation_type": "ICAM",
+        "investigation_status": "Commenced",
+        "key_details": [
+          "Two maintenance workers were undertaking litter collection at a rest area. One worker was using the washing equipment to clean the rest area facilities when they heard their coworker call out in pain. The coworker (IP) had been throwing litter bags onto the back of the truck at the time and was using extra effort to flick the bags high enough to reach the top of the rubbish pile.",
+          "During this activity the IP felt a severe pain in their right wrist whilst throwing a bag that weighed roughly 17kg. The IP stopped for a short while to gain composure and then continued to work for the rest of the shift using only their left hand. Once the pair returned to the depot that afternoon, the IP reported the injury to their supervisor. They were sent to the regional hospital for assessment and were referred for scans and certified unfit for work.",
+          "through a Grey Banner Alert as soon as practicable."
+        ],
+        "contributing_factors": [],
+        "corrective_actions": [],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1097840",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "manual_handling",
+          "reasoning": "Wrist strain throwing 17 kg litter bags up onto a litter truck"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": null,
+      "status": "active",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": true,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 2
       }
     },
     {
@@ -412,9 +1385,9 @@
           "reasoning": "Skid steer reversed into a tree while filling potholes – plant/spotter focus"
         }
       },
-      "linked_grey_banner": null,
+      "linked_grey_banner": "2026-07-20_INC-0446_Grey-Final_Skid-steer-operator-reversed-into-a-tree-impact-causes-injur.pdf",
       "linked_red_banner": null,
-      "status": "active",
+      "status": "closed",
       "three_pillars_assessment": {
         "pillars": {
           "conditions_changed_mid_job": false,
@@ -424,6 +1397,79 @@
           "paperwork_vs_reality_gap": false
         },
         "relevance_score": 1
+      }
+    },
+    {
+      "filename": "2026-07-20_INC-0446_Grey-Final_Skid-steer-operator-reversed-into-a-tree-impact-causes-injur.pdf",
+      "folder": "grey",
+      "original_filename": "Grey Banner Alert - Final Notice - INC-0000446 - Skid steer operator reversed into a tree - 20.07.2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Grey",
+        "notice_type": "Final Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0446",
+        "date_of_incident": "2026-07-20",
+        "time_of_incident": "15:35",
+        "directorates": "RMO GSR",
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Skid steer operator reversed into a tree, impact causes injury to the operator and damage to the rear of the skid steer.",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": true,
+        "critical_risk_profile": null,
+        "investigation_type": null,
+        "investigation_status": "Completed",
+        "key_details": [
+          "On 20 July 2026 at approximately 3:35 pm, a skid steer operator was undertaking maintenance works to repair a depression in a car park. Gravel had been delivered to site and was being spread and levelled within the depression using the skid steer. During the work, the gravel mixed with the wet ground conditions, creating a soft and boggy area. At the time of the incident, the operator was concentrating on managing the skid steer through the soft ground conditions while reversing and back-blading.",
+          "While back-blading along the edge of the boggy section, the operator was travelling in reverse parallel to the boundary of the work area. During this manoeuvre, the skid steer reversed into a tree located on the edge of the car park. The collision caused damage to the rear of the skid steer, including bending of the rear panel.",
+          "The impact also jolted the operator, resulting in injuries to their back and neck. The incident was reported to the supervisor that afternoon. Although the operator initially continued working, they sought medical treatment two days later due to increasing soreness, upper back pain and stiffness. Medical assessment identified reduced movement in the thoracic spine and neck. The operator subsequently required approximately five weeks away from work to recover.",
+          "The works were being undertaken at the second car park maintenance site attended by the two-person crew that day. Prior to commencing work, the crew completed a pre-start and the operator had signed the relevant Safe Work Method Statement (SWMS) for movement of mobile plant. The operator held a current Verification of Competency (VOC) for operating the skid steer. A labour hire worker was present and acting as a traffic spotter for the work area; however, they were primarily focused on managing interactions with live traffic around the coned-off work zone.",
+          "Rear of the skid steer bent rear panel. Tree impacted by the machine"
+        ],
+        "contributing_factors": [
+          "The operator was looking out the left side of the machine and at the bog hole while back blading and travelling at a speed to prevent being bogged in the wet gravel material.",
+          "The travelling speed impacted on the operator’s ability to look at the reversing camera while back blading.",
+          "The IP did not maintain awareness of their surroundings using reverse camera, mirrors or communicating with the spotter before or while reversing.",
+          "IP was aware of the tree location from previous passes. The IP was operating the mobile plant too quickly within the exclusion zone of the car park to also manage the safe work aspects of the task.",
+          "The second worker was a recently employed Labor hire worker who was tasked with acting as a traffic spotter. The Spotter was not tasked specifically to lookout for the skid steer working within the exclusion zone.",
+          "While the SWMS was signed by all workers the hazards and controls were not fully understood and implemented.",
+          "No Take 5 was completed for this worksite."
+        ],
+        "corrective_actions": [
+          "Mobile plant should be operated at a rate or speed sufficient to manage the task but not at a rate that compromises safety. This operator awareness message will be raised as a Safety Moment at a Pre-Start meeting, so to communicate and discuss the incident with the workforce operators and spotters (all workers).",
+          "A Verification of Competency review for skid steer operators has been undertaken. Previous VOCs were in 2024/25. Between now and December 2026 all skid steer operators will renew their VOC.",
+          "As works continue to occur, specific emphasis will be placed on the Mobile Plant SWMS focusing on the hazard and controls identified for reversing and monitoring quality of Spotters for mobile plant reversing.",
+          "A Take 5 is now mandatory for GSR mobile plant works."
+        ],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1068351",
+        "distribution_date": "2026-07-21",
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "construction",
+          "reasoning": "Skid steer reversed into a tree while back-blading in soft ground – mobile plant"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": "2026-07-20_INC-0446_Red-Preliminary_Skid-steer-loader-reversed-into-tree-resulting-in-LTI.pdf",
+      "status": "closed",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": true,
+          "plan_adequacy_failures": true,
+          "equipment_issues": true,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 4
       }
     },
     {
@@ -1142,9 +2188,75 @@
           "reasoning": "Traffic Escort Warden (traffic control role for escorted loads) injured during escort duties – long-distance driving"
         }
       },
-      "linked_grey_banner": null,
+      "linked_grey_banner": "2026-05-28_INC-0234_Grey-Final_Sore-neck-after-traffic-escorting-resulting-in-an-LTI.pdf",
       "linked_red_banner": null,
-      "status": "active",
+      "status": "closed",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": false,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": false,
+          "equipment_issues": false,
+          "paperwork_vs_reality_gap": false
+        },
+        "relevance_score": 0
+      }
+    },
+    {
+      "filename": "2026-05-28_INC-0234_Grey-Final_Sore-neck-after-traffic-escorting-resulting-in-an-LTI.pdf",
+      "folder": "grey",
+      "original_filename": "Grey Banner Alert - Final Notice - INC-0234 - Sore neck after traffic escorting - 28 05 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Grey",
+        "notice_type": "Final Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0234",
+        "date_of_incident": "2026-05-28",
+        "time_of_incident": "12:00",
+        "directorates": "HVS",
+        "main_roads_or_contractor": "Contractor",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Sore neck after traffic-escorting, resulting in an LTI",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": true,
+        "is_mti": false,
+        "worksafe_notified": false,
+        "critical_risk_profile": null,
+        "investigation_type": null,
+        "investigation_status": "Completed",
+        "key_details": [
+          "On 28th May 2026 a Traffic Escort Warden developed right-sided neck pain following several consecutive days of traffic escort duties involving extended periods of driving. The discomfort was identified following six consecutive working days and was subsequently diagnosed as a muscle spasm.",
+          "While required driving breaks had been taken in accordance with procedure, the investigation identified that prolonged periods of driving, limited opportunity for movement and stretching, and the ergonomic configuration of the vehicle may have contributed to the development of the discomfort."
+        ],
+        "contributing_factors": [
+          "Extended periods of driving: The worker completed several days involving substantial driving time, including approximately 9 hours 50 minutes of driving on the day prior to the reported onset of neck pain.",
+          "Limited movement and stretching during breaks: Although required breaks were taken in accordance with procedure, additional comfort breaks incorporating movement and stretching may be beneficial during extended driving periods.",
+          "Vehicle ergonomics: An ergonomic assessment identified that equipment positioned behind the front seats restricted the driver's seat back from reclining, potentially limiting the worker's ability to adjust their seating position and maintain a comfortable driving posture."
+        ],
+        "corrective_actions": [
+          "Encourage comfort breaks during extended driving: Reinforce with Traffic Escort Wardens that additional comfort breaks can be taken as required, particularly during days involving long periods of driving, and encourage workers to use these breaks for movement and stretching.",
+          "Provide stretching guidance in vehicles: Develop and provide a simple stretching guide that can be printed/laminated and kept in Traffic Escort Warden vehicles for reference during driving breaks.",
+          "Provide additional lumbar support: An adjustable aftermarket lumbar support has been purchased to provide greater flexibility in adjusting lumbar support and driving posture.",
+          "Monitor effectiveness: Seek feedback following use of the lumbar support during extended escort duties to determine whether it improves seating comfort and whether any further ergonomic modifications are required."
+        ],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1264340",
+        "distribution_date": "2026-05-28",
+        "tc_relevance": {
+          "classification": "direct",
+          "subcategory": "tc_injured",
+          "reasoning": "Traffic Escort Warden (traffic control role for escorted loads) developed neck spasm after six days of long escort driving"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": "2026-05-28_INC-0234_Red-Preliminary_Traffic-Escort-Warden-experienced-muscle-spasm-while-driving.pdf",
+      "status": "closed",
       "three_pillars_assessment": {
         "pillars": {
           "conditions_changed_mid_job": false,
@@ -1643,6 +2755,148 @@
       }
     },
     {
+      "filename": "2026-04-15_INC-0056_Grey-Final_Truck-rollover.pdf",
+      "folder": "grey",
+      "original_filename": "Grey Banner Alert - Final Notice - INC-0000056  - Truck rollover - 15 April 2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Grey",
+        "notice_type": "Final Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0056",
+        "date_of_incident": "2026-04-15",
+        "time_of_incident": "7:55 AM",
+        "directorates": null,
+        "main_roads_or_contractor": "Contractor",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Major",
+        "short_description": "Truck rollover",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": false,
+        "critical_risk_profile": null,
+        "investigation_type": null,
+        "investigation_status": "Completed",
+        "key_details": [
+          "A rigid tipper truck towing an equipment trailer and multi-tyre roller rolled over. The vehicle was travelling to a sealing worksite carrying approximately nine tonnes of sealing aggregate when the driver lost control negotiating a bend in wet conditions. The truck rolled onto its side and slid into the roadside drain, and the trailer flipped onto its side and came to rest across both lanes. The multi-tyre roller was found detached from its restraints.",
+          "Traffic management and the supervisor arrived 10 minutes after the incident and traffic control was established. A heavy vehicle recovery specialist arrived and commenced recovery. Drug and alcohol testing was completed (negative). The driver was taken for health check and confirmed as having no injuries.",
+          "The investigation could not establish if the driver was or was not driving to road conditions. This was due to the absence of an in-vehicle monitoring system limiting the ability to verify through vehicle operating data such as vehicle speed, braking inputs, distraction indicators and pre-incident vehicle behaviour."
+        ],
+        "contributing_factors": [
+          "Rainfall created wet roadway conditions which reduced available tyre traction, increasing the likelihood of aquaplaning and reducing the vehicle’s ability to maintain stability and directional control while travelling through the bend",
+          "Inadequate hazard recognition of changing road conditions presented an increased risk of loss of vehicle control",
+          "Restrained load movement during transport due to failed chains or tie-down",
+          "Road geometry and conditions (e.g., being on a bend and in wet conditions) may reduce tyre traction"
+        ],
+        "corrective_actions": [
+          "Conduct formal toolbox talks and safety communications covering aquaplaning risks, wet weather driving expectations, hazard recognition, and driving to road conditions",
+          "Review and update the project risk register, ensure roadway conditions and wet weather driving risks are adequately identified and controlled",
+          "Review and strengthen load restraint inspection, verification and maintenance processes to ensure restraint equipment condition and compliance requirements are documented and monitored",
+          "As part of asset management processes, Main Roads to review road geometry and surface, and consider for future treatments if required"
+        ],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1039862",
+        "distribution_date": null,
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "vehicle_incident",
+          "reasoning": "Tipper truck towing a roller trailer rolled on a wet bend on the way to a sealing site; TC set up afterwards"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": "2026-04-15_57937_Red-Preliminary_Truck-rollover-wet-surface.pdf",
+      "status": "closed",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": true,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": true,
+          "equipment_issues": true,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 4
+      }
+    },
+    {
+      "filename": "2026-04-15_INC-0002_Grey-Final_Maintenance-worker-struck-their-shin-with-a-sledge-hammer.pdf",
+      "folder": "grey",
+      "original_filename": "Grey Banner Alert - Final Notice - INC-0000002 - Maintenance worker struck their shin with a sledge hammer - 15.04.2026.pdf",
+      "upload_date": "2026-12-22",
+      "alert": {
+        "banner_colour": "Grey",
+        "notice_type": "Final Notice",
+        "eqsafe_number": null,
+        "incident_number": "INC-0002",
+        "date_of_incident": "2026-04-15",
+        "time_of_incident": "10:30",
+        "directorates": "RMO / GSR",
+        "main_roads_or_contractor": "Main Roads",
+        "event_type": null,
+        "actual_consequence": "Moderate",
+        "potential_consequence": "Moderate",
+        "short_description": "Maintenance worker struck their shin with a sledge hammer",
+        "road": null,
+        "slk": null,
+        "work_activity": null,
+        "injury_type": null,
+        "is_lti": false,
+        "is_mti": false,
+        "worksafe_notified": false,
+        "critical_risk_profile": null,
+        "investigation_type": null,
+        "investigation_status": "Completed",
+        "key_details": [
+          "The work crew had been tasked with removing a large fallen tree branch from a drainage line in front of a culvert where it had the potential to obstruct water flow. Following a pre-start meeting, tasks were allocated to crew members and a trained chainsaw operator commenced cutting the branch. The operator completed the top and bottom cuts, leaving a holding strap in place to prevent the cut section from rolling and creating a hazard. However, due to the uneven slope of the drain and the compression forces within the timber, the cut began closing on the chainsaw blade and could not be safely completed using the saw alone.",
+          "To maintain the cut opening and prevent the saw from becoming trapped, the crew used a plastic wedge. A worker positioned the wedge in the saw cut and used a sledgehammer to drive it into place. After several strikes, the hammer slipped off the smooth surface of the wedge and continued through its swing arc, striking the worker in the shin. Uneven ground and the worker's body position while using the hammer were contributing factors, along with the force applied when striking the wedge.",
+          "Images 1. Tree pre-treatment and 2. Post-treatment, with culvert in the picture.",
+          "The incident was immediately reported to the supervisor and the injured worker was transported to hospital for medical evaluation. The investigation found that the decision to use a wedge was appropriate",
+          "given the circumstances; however, the incident highlighted the importance of stable footing, body positioning and using controlled force when striking wedges, particularly where smooth metal tools are being used on hard plastic surfaces in uneven terrain."
+        ],
+        "contributing_factors": [
+          "The tree branch was located within a drain on uneven ground, making it difficult to achieve an ideal working position and cutting angle with the chainsaw.",
+          "The uneven terrain affected the balance and body position of the worker using the sledgehammer.",
+          "Compression forces within the branch caused the saw cut to close on the chainsaw bar, preventing the cut from being safely completed using the chainsaw alone.",
+          "The plastic wedge and smooth steel hammer provided limited friction at the point of contact, increasing the likelihood of the hammer slipping during use.",
+          "Excessive striking force contributed to the hammer glancing off the wedge and striking the worker's leg."
+        ],
+        "corrective_actions": [
+          "Reinforce the requirement for workers to assess the task and available options before commencing work, supported by the use of Take 5 risk assessments and pre-start discussions.",
+          "Promote a shared understanding that wedges are intended to keep a saw cut open and prevent compression on the chainsaw bar, rather than being used as a splitting tool.",
+          "Reinforce the limitations of wedges and hammers, including the potential for slips when striking hard plastic wedges with smooth-faced steel hammers.",
+          "Provide guidance on maintaining a stable stance, good balance and controlled force when driving wedges, particularly on uneven ground.",
+          "Encourage the use of supports, such as branches or cut sections, to better support logs and reduce compression forces during cutting where practicable.",
+          "Share learnings from experienced operators regarding techniques for supporting timber and distributing weight to minimise pinch points and improve chainsaw safety.",
+          "Reinforce the preferred method of maintaining an open saw cut so the chainsaw can safely complete the cut without the bar becoming pinched."
+        ],
+        "additional_learnings": [],
+        "distribution_reference": "D26#1042116",
+        "distribution_date": "2026-04-15",
+        "tc_relevance": {
+          "classification": "indirect",
+          "subcategory": "equipment_tool",
+          "reasoning": "Sledgehammer slipped off a wedge while freeing a chainsaw cut, striking a worker's shin"
+        }
+      },
+      "linked_grey_banner": null,
+      "linked_red_banner": "2026-04-15_57935_Red-Preliminary_Worker-struck-shin-sledgehammer-LTI.pdf",
+      "status": "closed",
+      "three_pillars_assessment": {
+        "pillars": {
+          "conditions_changed_mid_job": true,
+          "crew_competency_gaps": false,
+          "plan_adequacy_failures": true,
+          "equipment_issues": true,
+          "paperwork_vs_reality_gap": true
+        },
+        "relevance_score": 4
+      }
+    },
+    {
       "filename": "2026-04-15_57937_Red-Preliminary_Truck-rollover-wet-surface.pdf",
       "folder": "red",
       "original_filename": "Red Banner Alert - Preliminary Notice - 57937 - Truck rollover - 15 April 2026.pdf",
@@ -1687,9 +2941,9 @@
           "reasoning": "Truck rollover wet surface - vehicle incident"
         }
       },
-      "linked_grey_banner": null,
+      "linked_grey_banner": "2026-04-15_INC-0056_Grey-Final_Truck-rollover.pdf",
       "linked_red_banner": null,
-      "status": "active",
+      "status": "closed",
       "three_pillars_assessment": {
         "pillars": {
           "conditions_changed_mid_job": true,
@@ -1747,9 +3001,9 @@
           "reasoning": "Worker struck shin with sledgehammer - tool injury"
         }
       },
-      "linked_grey_banner": null,
+      "linked_grey_banner": "2026-04-15_INC-0002_Grey-Final_Maintenance-worker-struck-their-shin-with-a-sledge-hammer.pdf",
       "linked_red_banner": null,
-      "status": "active",
+      "status": "closed",
       "three_pillars_assessment": {
         "pillars": {
           "conditions_changed_mid_job": true,
