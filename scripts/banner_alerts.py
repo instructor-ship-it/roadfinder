@@ -121,7 +121,7 @@ def parse_date(s: str | None) -> str | None:
     if not s:
         return None
     s = re.sub(r"(\d)([A-Za-z])", r"\1 \2", re.sub(r"([A-Za-z])(\d)", r"\1 \2", s.strip()))
-    m = re.search(r"(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})", s)
+    m = re.search(r"(\d{1,2})\s*(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})", s)
     if m and m.group(2).lower() in MONTHS:
         try:
             return date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1))).isoformat()
@@ -415,6 +415,8 @@ def build_entry(pdf: Path, original_name: str, existing: dict | None = None) -> 
         "folder": folder,
         "original_filename": (existing or {}).get("original_filename") or original_name,
         "upload_date": (existing or {}).get("upload_date") or date.today().isoformat(),
+        # Where the alert came from, e.g. "MRWA email, 1 December 2026" (set by hand, kept on re-read)
+        **({"received": existing["received"]} if (existing or {}).get("received") else {}),
         "alert": alert,
         "linked_grey_banner": None,
         "linked_red_banner": None,

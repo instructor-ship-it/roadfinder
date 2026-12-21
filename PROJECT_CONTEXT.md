@@ -496,10 +496,11 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.57.2 (Current) - 20 new banner alerts
+### 1.57.2 (Current) - 24 new banner alerts
 
-- 20 MRWA banner alerts (13 Red, 7 Grey) from April to November 2026, read and tagged for TC relevance – 3 direct: Traffic Escort Warden neck injury (INC-0234), Incident Response worker's back lifting cones (INC-0616), member of public on the wrong side approaching a sidetrack (INC-0766)
+- 24 MRWA banner alerts from Main Roads' email of 1 December 2026 (17 Red, 7 Grey; incidents April–November 2026), read and tagged for TC relevance – 4 direct: Traffic Controller's finger crushed loading cones onto a ute (INC-0752), Traffic Escort Warden neck injury (INC-0234), Incident Response worker's back lifting cones (INC-0616), member of public on the wrong side approaching a sidetrack (INC-0766). Each alert's details now show where it was received
 - Grey notices INC-0002 and INC-0056 linked to their Red notices 57935 and 57937 (numbering changed mid-investigation); titles that start on the line above their label are read in full
+- Fixed: incident dates written like "30th September" were misread: INC-0752 and three older alerts (INC-0001, 39933, 26235) now have the dates on their notices
 
 ### 1.57.1 - Automatic updates fixed
 

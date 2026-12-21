@@ -77,9 +77,11 @@ in the text, and marks it `date_estimated: true`.
 
 ## Library at a glance (Dec 2026)
 
-221 incident alerts (148 Red, 73 Grey; 62 direct, 159 indirect), 2 advice notices, 39
+225 incident alerts (152 Red, 73 Grey; 63 direct, 162 indirect), 2 advice notices, 39
 Red ↔ Grey pairs. Incidents from March 2022 to November 2026.
 
 One notice can cover more than one incident (INC-0648 also covers INC-0666, same
 intersection): it is filed under the first number. Filenames from phone uploads may have
 underscores in place of spaces – put the spaces back before running `add`.
+An entry's optional `received` (e.g. "MRWA email, 1 December 2026") records where it came
+from; it is set by hand, kept by `reparse`, and shown in the alert's details in the app.
