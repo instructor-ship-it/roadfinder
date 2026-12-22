@@ -32,7 +32,7 @@ export interface AlertMatchRules {
   alertHazardTypes?: string[];
   /** For a hazard type listed here, only alerts whose text mentions one of these words apply. */
   alertMentions?: Record<string, string[]>;
-  /** Old word matching, used only when an activity has no alertHazardTypes. */
+  /** Old word matching, used only when an activity has no alertHazardTypes list at all. */
   alertActivityMatches?: string[];
   keywords?: string[];
 }
@@ -102,8 +102,9 @@ export function incidentsForActivity(
   rules: AlertMatchRules,
   incidents: SwmsIncident[]
 ): SwmsIncident[] {
-  const types = rules.alertHazardTypes ?? [];
-  if (types.length > 0) {
+  // An empty list means "no alert in the library fits"; only a missing list falls back to words
+  const types = rules.alertHazardTypes;
+  if (types) {
     return incidents.filter((inc) => {
       if (!inc.hazardType || !types.includes(inc.hazardType)) return false;
       const words = rules.alertMentions?.[inc.hazardType];

@@ -61,6 +61,9 @@ changes in plain language, and say clearly when something needs his decision.
   under 100 MB (qpdf), update the two `mrwa-tmp-wheatbelt-0922-part*` registry entries (file, pages,
   `firstPage`, version), check TMP page numbers in `MMS_Frame_Layouts.json` and run
   `python3 scripts/build-library-text.py`.
+  Then run `python3 scripts/check-swms-register.py` (needs `pip install pdfplumber`): it lists
+  risk register items that changed, so `tmp_risk_register` in `public/data/swms-data.json` (the
+  SWMS builder) can be updated.
 - **Banner alerts:** put PDFs in `data/banner_alerts/inbox/`, run
   `python3 scripts/banner_alerts.py add`, then `review` and set each new alert's
   `tc_relevance` (direct/indirect + subcategory + reasoning) by reading it, then

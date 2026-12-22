@@ -8,7 +8,18 @@
       "label": "Sign Installation & Removal",
       "description": "Installing and removing temporary traffic management signs and devices on roadways",
       "keywords": ["sign", "installation", "removal", "dismantling", "temporary", "devices"],
-      "tmpRiskRefs": ["3.2.9", "3.2.1.3"],
+      "tmpRiskRefs": [
+        "3.2.9",
+        "3.2.1.3",
+        "3.2.6",
+        "3.2.20.6",
+        "3.2.2.1",
+        "3.2.2.5",
+        "3.2.2.6",
+        "3.2.2.7",
+        "3.2.2.8",
+        "3.2.2.9"
+      ],
       "alertActivityMatches": ["Traffic Management", "Sign Installation", "TM Setup"],
       "alertHazardTypes": ["tm_setup", "tm_breach", "road_furniture", "tc_equipment"]
     },
@@ -17,7 +28,20 @@
       "label": "Lane Closure Setup",
       "description": "Closing traffic lanes and implementing lane closure TGS for work zones",
       "keywords": ["lane closure", "lane", "closure", "traffic", "lane capacity"],
-      "tmpRiskRefs": ["3.2.10", "3.2.9", "3.2.3.3"],
+      "tmpRiskRefs": [
+        "3.2.10",
+        "3.2.9",
+        "3.2.3.3",
+        "3.2.20",
+        "3.2.2.1",
+        "3.2.2.7",
+        "3.2.2.8",
+        "3.2.2.9",
+        "3.2.2.13",
+        "3.2.2.14",
+        "3.2.2.15",
+        "3.2.24.3"
+      ],
       "alertActivityMatches": ["Lane Closure", "Road Closure", "Traffic Management"],
       "alertHazardTypes": ["tm_setup", "tm_breach", "mop_breach"]
     },
@@ -26,7 +50,7 @@
       "label": "Mobile Convoy Operations",
       "description": "Class 2 and Class 3 mobile convoy operations for moving work zones",
       "keywords": ["mobile", "convoy", "class 2", "class 3", "moving work"],
-      "tmpRiskRefs": [],
+      "tmpRiskRefs": ["3.2.16", "3.2.21"],
       "alertActivityMatches": ["Mobile Works", "Mobile Convoy"],
       "alertHazardTypes": ["tc_equipment", "mop_breach", "tm_breach"]
     },
@@ -35,7 +59,7 @@
       "label": "Traffic Control (Stop/Slow)",
       "description": "Directing traffic using stop/slow bats at traffic control points",
       "keywords": ["traffic control", "stop slow", "controller", "TC", "directing traffic"],
-      "tmpRiskRefs": ["3.2.2", "3.2.3"],
+      "tmpRiskRefs": ["3.2.14", "3.2.2.2", "3.2.2.3", "3.2.2.5", "3.2.3.1", "3.2.12.7", "3.2.12.8"],
       "alertActivityMatches": ["Traffic Control", "TC Operations"],
       "alertHazardTypes": ["tc_injured", "mop_breach", "tm_breach"]
     },
@@ -44,7 +68,7 @@
       "label": "Night Works",
       "description": "All traffic management activities conducted during night time hours with artificial illumination",
       "keywords": ["night", "night works", "illumination", "artificial lighting", "after dark"],
-      "tmpRiskRefs": ["3.2.2", "3.2.3", "3.2.4"],
+      "tmpRiskRefs": ["3.2.2.2", "3.2.2.3", "3.2.2.4", "3.2.2.10", "3.2.2.12"],
       "alertActivityMatches": ["Night Works", "Night Operations"],
       "alertHazardTypes": ["mop_breach", "fitness_for_duty"]
     },
@@ -53,7 +77,7 @@
       "label": "Road Maintenance (General)",
       "description": "General road maintenance activities including patching, grading, drainage, shoulder repairs",
       "keywords": ["maintenance", "road", "patching", "grading", "drainage", "shoulder", "repair"],
-      "tmpRiskRefs": ["3.2.5", "3.2.7", "3.2.8"],
+      "tmpRiskRefs": ["3.2.15", "3.2.24.5", "3.2.7", "3.2.8", "3.2.2.11", "3.2.24.4"],
       "alertActivityMatches": ["Road Maintenance", "Patching", "Drainage", "Shoulder Repair"],
       "alertHazardTypes": [
         "manual_handling",
@@ -77,7 +101,7 @@
       "label": "Excavation Near Live Traffic",
       "description": "Trenching, potholing, or excavation works adjacent to live traffic lanes",
       "keywords": ["excavation", "trench", "pothole", "dig", "underground", "above ground hazard"],
-      "tmpRiskRefs": ["3.2.7"],
+      "tmpRiskRefs": ["3.2.7", "3.2.3.1"],
       "alertActivityMatches": ["Excavation", "Trenching", "Underground Works"],
       "alertHazardTypes": ["utility_strike", "construction"],
       "alertMentions": {
@@ -98,7 +122,7 @@
       "label": "Aftercare Arrangements",
       "description": "Ongoing traffic management after works completion including signage maintenance and monitoring",
       "keywords": ["aftercare", "post-work", "monitoring", "ongoing", "signage maintenance"],
-      "tmpRiskRefs": ["3.2.8"],
+      "tmpRiskRefs": ["3.2.8", "3.2.6.2"],
       "alertActivityMatches": ["Aftercare", "Post-Work Monitoring"],
       "alertHazardTypes": ["road_furniture", "tc_equipment"]
     },
@@ -107,7 +131,7 @@
       "label": "Lateral Shift / Road Realignment",
       "description": "Shifting traffic laterally to create a work zone, including crossover setups",
       "keywords": ["lateral shift", "crossover", "realignment", "shift traffic"],
-      "tmpRiskRefs": ["3.2.2"],
+      "tmpRiskRefs": ["3.2.11", "3.2.19.2", "3.2.20", "3.2.2.7"],
       "alertActivityMatches": ["Lateral Shift", "Crossover"],
       "alertHazardTypes": ["mop_breach", "tm_breach"]
     },
@@ -116,9 +140,47 @@
       "label": "Vehicle & Personnel Ingress/Egress",
       "description": "Entry and exit of work vehicles, plant, and personnel to/from the worksite from live traffic",
       "keywords": ["ingress", "egress", "entry", "exit", "access", "work vehicle"],
-      "tmpRiskRefs": ["3.2.3"],
+      "tmpRiskRefs": ["3.2.3.2"],
       "alertActivityMatches": ["Vehicle Access", "Site Entry"],
       "alertHazardTypes": ["vehicle_incident", "slip_trip", "tc_equipment"]
+    },
+    {
+      "id": "rail-crossing",
+      "label": "Works near Rail Level Crossings",
+      "description": "Traffic management at or near a rail level crossing, including queues that could reach the tracks",
+      "keywords": ["rail", "level crossing", "railway", "train"],
+      "tmpRiskRefs": ["3.2.13"],
+      "alertActivityMatches": [],
+      "alertHazardTypes": ["vehicle_incident", "journey", "mop_breach", "tm_breach"],
+      "alertMentions": {
+        "vehicle_incident": ["level crossing", "rail crossing", "railway", "oncoming train"],
+        "journey": ["level crossing", "rail crossing", "railway", "oncoming train"],
+        "mop_breach": ["level crossing", "rail crossing", "railway", "oncoming train"],
+        "tm_breach": ["level crossing", "rail crossing", "railway", "oncoming train"]
+      }
+    },
+    {
+      "id": "pedestrians",
+      "label": "Pedestrian and Cyclist Management",
+      "description": "Keeping footpaths, shared paths, crossings and cycle lanes safe through or around the work zone",
+      "keywords": ["pedestrian", "cyclist", "footpath", "shared path", "crossing"],
+      "tmpRiskRefs": ["3.2.12"],
+      "alertActivityMatches": [],
+      "alertHazardTypes": []
+    },
+    {
+      "id": "detours",
+      "label": "Detours, Turning Restrictions and Events",
+      "description": "Detours, closures and turning restrictions, and works near events, bus routes or the heavy and wide vehicle network",
+      "keywords": ["detour", "closure", "turning", "event", "bus", "heavy vehicle"],
+      "tmpRiskRefs": ["3.2.4", "3.2.17", "3.2.18", "3.2.19.1", "3.2.19.3", "3.2.19.4"],
+      "alertActivityMatches": [],
+      "alertHazardTypes": ["mop_breach", "tm_setup", "tm_breach"],
+      "alertMentions": {
+        "mop_breach": ["detour", "road closure", "closed road", "control point", "event"],
+        "tm_setup": ["detour", "road closure", "closed road"],
+        "tm_breach": ["detour", "road closure"]
+      }
     },
     {
       "id": "travel",
@@ -193,6 +255,16 @@
       "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 3"
     },
     {
+      "id": "3.2.2.4",
+      "category": "Environmental Conditions and Impacts",
+      "hazard": "Insufficient illumination of temporary cross over points or lateral shift locations causing road users to crash through the proposed Temporary Traffic Management setups resulting in property damage.",
+      "consequence": "Property damage to Traffic Management devices and road user vehicles.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Signs and devices to be installed through temporary shifts which must be retroreflective. Temporary lighting towers should also be utilised at locations where the existing lighting is insufficient. Drive throughs must be completed periodically during the works to ensure the setups are safe.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 4"
+    },
+    {
       "id": "3.2.2.5",
       "category": "Environmental Conditions and Impacts",
       "hazard": "Sun glare at dawn or dusk on East/West facing road alignments causing poor visibility to advanced warning signs and other devices resulting in serious injury or fatality to personnel and property damage.",
@@ -203,14 +275,54 @@
       "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 5"
     },
     {
+      "id": "3.2.2.6",
+      "category": "Environmental Conditions and Impacts",
+      "hazard": "Sun glare at dawn or dusk on East/West facing road alignments causing poor visibility to advanced warning signs and other devices resulting in serious injury or fatality to personnel and property damage.",
+      "consequence": "Property damage to Traffic Management devices and road user vehicles.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Immediately after setup is complete a site visit must be conducted to determine the eligibility of signs and devices on approach to worksite. Signs may be angled or positioned/adjusted as per the tolerances to accommodate for poor visibility due to sun glare. Where the signs and devices cannot be adjusted, the works may be postponed to a time not affected by sun glare.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 6"
+    },
+    {
       "id": "3.2.2.7",
       "category": "Environmental Conditions and Impacts",
       "hazard": "Crests and curves causing reduced visibility of the worksite and implemented traffic control resulting in serious injury or fatality to personnel and property damage.",
-      "consequence": "Serious injury or fatality to personnel. Property damage to Traffic Management devices and road user vehicles.",
+      "consequence": "Serious injury or fatality to personnel.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "Traffic Management Assessor or Delivery Supervisor must provide details where on-site geometry or furniture may impact on signage positions. Sign locations can be staggered to assist driver's visibility, in accordance with the tolerances provided. To accommodate reduced sight distances from curves and crests, Site Supervisor can move or angle signage. Site Supervisor to record changes in the daily diary as required.",
+      "controls": "Traffic Management Assessor or Delivery Supervisor must provide details where on-site geometry or furniture may impact on signage positions. Sign locations can be staggered to assist driver’s visibility, in accordance with the tolerances provided. To accommodate reduced sight distances from curves and crests, Site Supervisor can move or angle signage. Site Supervisor to record changes in the daily diary as required.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
       "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 7"
+    },
+    {
+      "id": "3.2.2.8",
+      "category": "Environmental Conditions and Impacts",
+      "hazard": "Crests and curves causing reduced visibility of the worksite and implemented traffic control resulting in serious injury or fatality to personnel and property damage.",
+      "consequence": "Property damage to Traffic Management devices and road user vehicles.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Traffic Management Assessor or Delivery Supervisor must provide details where on-site geometry or furniture may impact on signage positions. Sign locations can be staggered to assist driver’s visibility, in accordance with the tolerances provided. To accommodate reduced sight distances from curves and crests, Site Supervisor can move or angle signage. Site Supervisor to record changes in the daily diary as required.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 8"
+    },
+    {
+      "id": "3.2.2.9",
+      "category": "Environmental Conditions and Impacts",
+      "hazard": "Vegetation causing reduced visibility of the worksite and implemented traffic control resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "To accommodate reduced sight distances from vegetation, Traffic Management Supervisor can extend dimensions by 25% or reduce dimensions by 10% to ensure sign visibility. Traffic Management Supervisor to record changes in the daily diary as required. Vegetation pruning can increase sight distances however, requires approval from the LGA prior to clearing.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 9"
+    },
+    {
+      "id": "3.2.2.10",
+      "category": "Environmental Conditions and Impacts",
+      "hazard": "Temporary lighting installed adjacent to residential properties causing adverse environmental impacts for locals resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Illumination from temporary lighting should not adversely affect residents and motorists. Risk assessment to determine the requirement and benefits of temporary lighting. Site Supervisor to record changes in the daily diary as required. Temporary lighting must be angled to ensure no glare is provided to road users.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 10"
     },
     {
       "id": "3.2.2.11",
@@ -231,6 +343,36 @@
       "controls": "All lighting tower locations must be checked prior to installation and consideration given to overhead hazards. Lighting tower underneath overhead powerlines should be avoided where possible. Exclusions zones depending on the voltage of the line should be as per the following: (see the voltage table in TMP item 3.2.2.12).",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
       "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 12"
+    },
+    {
+      "id": "3.2.2.13",
+      "category": "Environmental Conditions and Impacts",
+      "hazard": "The placement of speed feedback signage may lead to an increase of speed in some scenarios where traffic is naturally slowing.",
+      "consequence": "Serious injury or fatality to Traffic Management Personnel or workers.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Speed feedback signage will be ommited where its placement is not practical, such as roundabouts or giveways/stops where traffic may exceed the expected natuaral travel speed of the road",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 13"
+    },
+    {
+      "id": "3.2.2.14",
+      "category": "Environmental Conditions and Impacts",
+      "hazard": "Speed feedback signage may be placed in works where it is not required causing undue distractions to members of the public where traffic is coming to a natural stop or diversion, increasing the risk of incidents",
+      "consequence": "Serious injury or fatality. Property damage to Traffic Management devices and road user vehicles.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Speed feed back signage will be omitted in scenarios where traffic is moving ‘around’ the worksite as per the definitions in AGTTM. The requirement for speed feedback signage to be used where traffic is moving ‘around’ the worksite will be removed in a future update to the MRWA CoP",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 14"
+    },
+    {
+      "id": "3.2.2.15",
+      "category": "Environmental Conditions and Impacts",
+      "hazard": "The distance from the works and temporary speed zone may exceed L3 as per MRWA CoP Table 6 increasing the risk that drivers will exceed the speed limit through the works",
+      "consequence": "Serious injury or fatality",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Where speeds are reduced on roads with a posted speed of 70km/h or less, the speed reduction shall be switched with intermediate signage to ensure the lowest reduction of the speed is placed at L3 from the hazard",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 15"
     },
     {
       "id": "3.2.3.1",
@@ -263,8 +405,28 @@
       "source": "TMP 0922-01531 Rev.7 Section 3.2.3 Item 3"
     },
     {
+      "id": "3.2.4.1",
+      "category": "Special Events / Other Works / Other Notification and Approvals",
+      "hazard": "Temporary Traffic Management setups during events and/or other projects causing unexpected impacts on the road network resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Prior notification including details of each work stage, dates and times must be provided to the Local Government Authority or Road Infrastructure Manager prior to the commencement of works. Details should be entered into the Road Space Booking System and those responsible for the delivery of the works must check for conflicts. Where significant issues are identified in the planning phase, the Traffic Management Assessor or Delivery Supervisor must detail these impacts and mitigating procedures as part of the Traffic Management Advice.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.4 Item 1"
+    },
+    {
+      "id": "3.2.4.2",
+      "category": "Special Events / Other Works / Other Notification and Approvals",
+      "hazard": "Works scheduled during event and/or other projects causing conflicts with proposed Traffic Management setups resulting in minor delays to business activities.",
+      "consequence": "Minor delays to business activities. 5% to 10% Variation in KPI or objective.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 2, "rating": "L6" },
+      "controls": "Prior notification including details of each work stage, dates and times must be provided to the Local Government Authority or Road Infrastructure Manager prior to the commencement of works. Details should be entered into the Road Space Booking System and those responsible for the delivery of the works must check for conflicts. Where significant issues are identified in the planning phase, the Traffic Management Assessor or Delivery Supervisor must detail these impacts and mitigating procedures as part of the Traffic Management Advice.",
+      "residualRisk": { "likelihood": "D", "consequence": 2, "rating": "L4" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.4 Item 2"
+    },
+    {
       "id": "3.2.5.1",
-      "category": "Emergency Services / Emergency Arrangements",
+      "category": "Emergency Services / Emergency Arrangements / Contingencies",
       "hazard": "Lack of Temporary Traffic Management setups to manage hazards or risks at an Emergency causing unnecessary exposure for workers and road users resulting in serious injury or fatality.",
       "consequence": "Serious injury or fatality.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
@@ -274,7 +436,7 @@
     },
     {
       "id": "3.2.5.2",
-      "category": "Emergency Services / Emergency Arrangements",
+      "category": "Emergency Services / Emergency Arrangements / Contingencies",
       "hazard": "Timely selection and organisation of Temporary Traffic Management signs and devices in an emergency scenario causing unnecessary exposure for road users resulting in serious injury or fatality.",
       "consequence": "Serious injury or fatality.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
@@ -283,14 +445,64 @@
       "source": "TMP 0922-01531 Rev.7 Section 3.2.5 Item 2"
     },
     {
+      "id": "3.2.5.3",
+      "category": "Emergency Services / Emergency Arrangements / Contingencies",
+      "hazard": "Restrictions and delays associated with the traffic control causing a failure to respond for emergency services resulting in an increase severity in emergencies.",
+      "consequence": "Failure to respond to emergencies.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Pre-communication for all emergency services prior to the implementation of any works via the Notification of Roadworks. This will include, any proposed detours and predicted increases in congestion. Where safe, workers and Traffic Control to respond to emergency services to facilitate an unhindered passage through or around the worksite.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.5 Item 3"
+    },
+    {
+      "id": "3.2.5.4",
+      "category": "Emergency Services / Emergency Arrangements / Contingencies",
+      "hazard": "Dangerous goods, damage to services or failure of services causing restricted access through the worksite resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "B", "consequence": 3, "rating": "H12" },
+      "controls": "Should any incident arise involving vehicles transporting dangerous goods, damage or failure of services; all work shall cease immediately, machinery and vehicles turned off and the area cleared of personnel as soon as possible. Traffic Management Personnel (and other personnel if necessary) to ensure no vehicles or pedestrians enter the hazardous area. All personnel will understand safety briefs on evacuation and control procedures before entering the site.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.5 Item 4"
+    },
+    {
+      "id": "3.2.6.1",
+      "category": "Existing Temporary and Permanent Signage & Permanent Structures",
+      "hazard": "Existing signage and structures causing reduced visibility of the worksite and temporary traffic control resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Opaque material is required to cover contradictory signage during the temporary traffic management setup. Site supervisor and Traffic Management Personnel will ensure all contradictory signage is covered. Where signs cannot be covered and conflict with temporary signage, they will be removed. To accommodate structures on the road, Traffic Management Supervisor can extend/shorten up to 25% of specified dimensions. Site Supervisor to record changes in the daily diary.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.6 Item 1"
+    },
+    {
+      "id": "3.2.6.2",
+      "category": "Existing Temporary and Permanent Signage & Permanent Structures",
+      "hazard": "Defective temporary signage causing inadequate advanced warning of proposed works resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Site supervisor and Traffic Management Personnel will ensure sign integrity with periodic site inspections. Retro-reflective signage is required during night works.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.6 Item 2"
+    },
+    {
       "id": "3.2.7.1",
       "category": "Excavations Adjacent to Live Traffic",
-      "hazard": "Excavations or above ground hazards associated with the works being inadequately protected causing an increase of property damage resulting in adverse public reaction and medical treatment or Lost Time Injury.",
-      "consequence": "Adverse public reaction and medical treatment or Lost Time Injury.",
+      "hazard": "Excavations or above ground hazards associated with the works being inadequately protected causing an increase of property damage resulting in adverse public reaction and medical treatment or Lost Time Injury",
+      "consequence": "Adverse public reaction and medical treatment or Lost Time Injury",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
       "controls": "The Traffic Management Assessor or Delivery Supervisor must consider the impact of longitudinal depressions and above ground road hazards adjacent to live traffic lanes during the work and where left unattended prior to the installation of any devices. Refer to Section 4.1.9 and Table 16 of this TMP for more details.",
       "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
       "source": "TMP 0922-01531 Rev.7 Section 3.2.7 Item 1"
+    },
+    {
+      "id": "3.2.8.1",
+      "category": "Aftercare Arrangements",
+      "hazard": "Workers, Traffic Management Personnel or Supervisors require extended work times than what is specified in the Traffic Management advice causing excessive delays and congestion to the road network resulting in adverse public reaction, serious injuries or fatalities.",
+      "consequence": "Adverse public reaction causing reputational damages to Main Roads.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "On-site Traffic Management Personnel must implement the required Traffic Management between the specified times on the Traffic Management Advice. Traffic Management setups must not be implemented earlier without prior approval and a documented risk assessment. Where lower than expected vehicles occur on site, Traffic Management Supervisor may conduct site vehicle count over a 10 minute period. Should the values fall within a permissible level as per the appropriate standard, the works may proceed subject to a risk assessment, approved by an AWTM/WTM and details logged in the daily diary.",
+      "residualRisk": { "likelihood": "E", "consequence": 3, "rating": "L3" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.8 Item 1"
     },
     {
       "id": "3.2.8.2",
@@ -298,13 +510,33 @@
       "hazard": "Workers, Traffic Management Personnel or Supervisors require extended work times than what is specified in the Traffic Management advice causing excessive delays and congestion to the road network resulting in adverse public reaction, serious injuries or fatalities.",
       "consequence": "Serious injury or fatalities.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "On-site Traffic Management Personnel must implement the required Traffic Management between the specified times on the Traffic Management Advice. Traffic Management setups must not be implemented earlier without prior approval and a documented risk assessment. Where lower than expected vehicles occur on site, Traffic Management Supervisor may conduct site vehicle count over a 10 minute period. Should the values fall within a permissible level as per the appropriate standard, the works may proceed subject to a risk assessment, approved by an AWTM/WTM and details logged in the daily diary. Site must be left clear and free of any debris and a suitable aftercare arrangement implemented. Where this cannot be achieved, additional approvals and notification may be required to the Road Infrastructure Manager. Delivery Supervisor must be advised prior to completion of shift where additional arrangements are required.",
+      "controls": "On-site Traffic Management Personnel must implement the required Traffic Management between the specified times on the Traffic Management Advice. Traffic Management setups must not be implemented earlier without prior approval and a documented risk assessment. Where lower than expected vehicles occur on site, Traffic Management Supervisor may conduct site vehicle count over a 10 minute period. Should the values fall within a permissible level as per the appropriate standard, the works may proceed subject to a risk assessment, approved by an AWTM/WTM and details logged in the daily diary.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
       "source": "TMP 0922-01531 Rev.7 Section 3.2.8 Item 2"
     },
     {
+      "id": "3.2.8.3",
+      "category": "Aftercare Arrangements",
+      "hazard": "Insufficient time to complete the proposed works in a single shift causing unsafe exposure to hazards for road users resulting in property damage, serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Site must be left clear and free of any debris and a suitable aftercare arrangement implemented. Where this cannot be achieved, additional approvals and notification may be required to the Road Infrastructure Manager. Delivery Supervisor must be advised prior to completion of shift where additional arrangements are required.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.8 Item 3"
+    },
+    {
+      "id": "3.2.8.4",
+      "category": "Aftercare Arrangements",
+      "hazard": "Insufficient time to complete the proposed works in a single shift causing unsafe exposure to hazards for road users resulting in property damage, serious injury or fatality.",
+      "consequence": "Property damage.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Site must be left clear and free of any debris and a suitable aftercare arrangement implemented. Where this cannot be achieved, additional approvals and notification may be required to the Road Infrastructure Manager. Delivery Supervisor must be advised prior to completion of shift where additional arrangements are required.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.8 Item 4"
+    },
+    {
       "id": "3.2.9.1",
-      "category": "Implementation Compliance",
+      "category": "Implementation Compliance / Traffic Management Design",
       "hazard": "Traffic Management Personnel or workers injured during installation and/or dismantling of temporary road work signs and devices resulting in serious injury or fatalities.",
       "consequence": "Serious injury or fatality to Traffic Management Personnel or workers.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
@@ -313,14 +545,624 @@
       "source": "TMP 0922-01531 Rev.7 Section 3.2.9 Item 1"
     },
     {
+      "id": "3.2.9.2",
+      "category": "Implementation Compliance / Traffic Management Design",
+      "hazard": "Traffic Management Personnel or workers reduce the advanced warning spacing, particularly speed reduction signage, due to unplanned hazards or obstructions causing insufficient warning of works for road users resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality to workers or Traffic Control as a result of insufficient advanced warning of approaching hazards.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Traffic Management Personnel must risk assess the placement of signs and devices If the recommendations of the TGS are unsuitable. Adjustments to sign spacing must be as per the tolerances, where further adjustments are required prior approval must be sought. All adjustments must be recorded within the daily diary.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.9 Item 2"
+    },
+    {
+      "id": "3.2.9.3",
+      "category": "Implementation Compliance / Traffic Management Design",
+      "hazard": "Delivery Supervisor or Traffic Management specifier do not have the required qualifications to select correct Traffic Guidance Scheme causing unnecessary risks to Traffic Management Personnel and Workers resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "The Traffic Guidance Schemes in this suite are categorised by the recommended level of qualification and experience. Delivery Supervisor must ensure that they have appropriate qualification or experience or seek additional advice from a suitably qualified individual.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.9 Item 3"
+    },
+    {
+      "id": "3.2.9.4",
+      "category": "Implementation Compliance / Traffic Management Design",
+      "hazard": "Traffic Management Personnel do not have the required qualifications or experience to implement the proposed Traffic Guidance Scheme causing unnecessary risks to Traffic Management Personnel and Workers resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Delivery Supervisor or Site Supervisor to ensure that suitably trained and experience Traffic Management Personnel are used to setup the site. Where this cannot be achieved, works may need to be postponed to a later date. Refer to section 7 for the minimum qualifications for each TGS.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.9 Item 4"
+    },
+    {
+      "id": "3.2.9.5",
+      "category": "Implementation Compliance / Traffic Management Design",
+      "hazard": "Individual Works Crews or non-dedicated Traffic Management Crews lacking required qualification or experience to implement static setups causing unnecessary risks to Workers resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Delivery Supervisor or Site Supervisor to ensure that where Individual Works Crews are used that they select the appropriate drawings outlined in Section 7. Where additional static setups are required, dedicated Traffic Management Personnel must be used.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.9 Item 5"
+    },
+    {
       "id": "3.2.10.1",
       "category": "Lane Closure Impacts",
       "hazard": "Restrictions placed on lane capacities could cause an increase in congestion and delays resulting in adverse public reaction.",
       "consequence": "Adverse public reaction.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
-      "controls": "Detailed traffic analysis to be undertaken prior to the implementation of any works. Site supervisor and Traffic Management Personnel to monitor onsite congestion for the duration of the works. Delivery Supervisor to undertake Precommunication plan developed to distribute traffic to surrounding roads during works as required. Works to be undertaken when volumes are within allowable limits.",
+      "controls": "Detailed traffic analysis to be undertaken prior to the implementation of any works. Site supervisor and Traffic Management Personnel to monitor on-site congestion for the duration of the works. Delivery Supervisor to undertake Pre-communication plan developed to distribute traffic to surrounding roads during works as required. Works to be undertaken when volumes are within allowable limits.",
       "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
       "source": "TMP 0922-01531 Rev.7 Section 3.2.10 Item 1"
+    },
+    {
+      "id": "3.2.10.2",
+      "category": "Lane Closure Impacts",
+      "hazard": "Vehicle breakdown and crashes during lane restrictions causing obstruction to traffic and an increase in congestion resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Workers and Traffic Management Personnel to clear broken or damaged vehicles to assist with maintaining traffic flow through the worksite. Traffic control on-site will be equipped with mobile communications to liaise with emergency services as required. Accredited first aid personnel may be on-site to assist as necessary.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.10 Item 2"
+    },
+    {
+      "id": "3.2.10.3",
+      "category": "Lane Closure Impacts",
+      "hazard": "Temporary traffic management setups at start or end of overtaking lanes exposing overtaking vehicles to unnecessary risks resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Signs and devices to be installed as per the proposed Traffic Guidance Schemes, AGTTM and the MRWA Code of Practice. Length of overtaking lane may be closed to avoid exposure at start and end where safe to do so.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.10 Item 3"
+    },
+    {
+      "id": "3.2.10.4",
+      "category": "Lane Closure Impacts",
+      "hazard": "Lane closure scenarios causing right turning traffic to block through lanes at signalised and non-signalised intersections resulting in an increase of rear end collisions.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Dedicated right turning lanes to be maintained where possible or additional provisions provided including; turning restrictions or intersection control. Temporary speed reductions to be installed on the approach to reduce the severity of the crash should it occur. Where installed at signalised intersection and high speed midblock section, RTM approval to be sought prior to implementation.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.10 Item 4"
+    },
+    {
+      "id": "3.2.10.5",
+      "category": "Lane Closure Impacts",
+      "hazard": "Tapers installed within 50m of an intersection on the un-controlled leg resulting in traffic merging within 50m of the side road/controlled leg",
+      "consequence": "Damage to property",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "An assessment is to be undertaken to determine the suitability of placing the taper within 50m of the uncontrolled leg, this should only be done when on-site constraints restrict the placement of the taper.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.10 Item 5"
+    },
+    {
+      "id": "3.2.10.6",
+      "category": "Lane Closure Impacts",
+      "hazard": "Tapers installed within 50m of the controlled leg of an intersection resulting in traffic merging within 50m of the intersection",
+      "consequence": "Damage to property",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "An assessment is to be undertaken to determine the suitability of placing the taper within 50m of the controlled leg, this must only be done when absolutely necessary",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.10 Item 6"
+    },
+    {
+      "id": "3.2.11.1",
+      "category": "Lateral Shift Impacts",
+      "hazard": "Unable to maintain minimum lane width during lateral shift setup exposing motorists to head on collisions on two-way roads and side swipes on multilane roads resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Traffic Management Assessor or Delivery Supervisor to ensure that minimum lane widths can be provided for all lanes prior to the works commencing. Where minimum lane widths cannot be maintained, lane closure or reversible flow setups to be used instead.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.11 Item 1"
+    },
+    {
+      "id": "3.2.12.1",
+      "category": "Pedestrian and Cyclists Impacts",
+      "hazard": "The interaction of cyclists and pedestrians with traffic causing an increased potential for conflict resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "All pedestrian access to work sites will be from behind lane closures or under direction of Traffic Management Personnel. Traffic Management Personnel will be onsite to guide pedestrians and cyclists around the works as and when necessary.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.12 Item 1"
+    },
+    {
+      "id": "3.2.12.2",
+      "category": "Pedestrian and Cyclists Impacts",
+      "hazard": "Construction work and plant causing trip hazards for pedestrians and cyclists resulting in serious injuries.",
+      "consequence": "Serious injuries.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "The worksite and its immediate surroundings must be suitably protected and free of hazards, which could result in tripping by non-motorised road users. Protection for all pedestrians must be provided, including those with sight impairment, from potential hazards within the worksite. Where works extend beyond daylight hours and adjacent lighting is insufficient to illuminate hazards to non-motorised road users, appropriate temporary lighting will be provided Workers on site will maintain a clear and safe worksite, free of trip hazards and potential hazards.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.12 Item 2"
+    },
+    {
+      "id": "3.2.12.3",
+      "category": "Pedestrian and Cyclists Impacts",
+      "hazard": "Unwary pedestrians may enter into the work area or be harmed whilst crossing roadway.",
+      "consequence": "Serious injuries.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Placement of pedestrian advance warning signs must be at each approach. Personnel on-site to provide pedestrian assistance if/when pedestrians require it and to escort pedestrians out of the closed area as safety permits.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.12 Item 3"
+    },
+    {
+      "id": "3.2.12.4",
+      "category": "Pedestrian and Cyclists Impacts",
+      "hazard": "Pedestrians and cyclists travelling too close to the work site and/or disobeying the signage.",
+      "consequence": "Serious injuries.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Pedestrian and cyclist signage details to be provided as part of the Traffic Management advice. If required, an additional Traffic Management Person is to be used to provided pedestrian and/or cyclist assistance around the work area.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.12 Item 4"
+    },
+    {
+      "id": "3.2.12.5",
+      "category": "Pedestrian and Cyclists Impacts",
+      "hazard": "Detours provided for footpath facilities not adequately catering for all vulnerable road users exposing vision and movement impaired pedestrians to unnecessary risks.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Vulnerable Road user detour details to be provided as part of the Traffic Management advice and must ensure that all users have been catered for. Where there are no suitable existing facilities, additional temporary facilities may be provided to render assistance to pedestrians. Traffic Management Personnel must be on site to provide assistance to vulnerable road users.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.12 Item 5"
+    },
+    {
+      "id": "3.2.12.6",
+      "category": "Pedestrian and Cyclists Impacts",
+      "hazard": "The implementation of Temporary Traffic Management devices within pedestrian and/or cycling facilities causing unnecessary risks to pedestrians and cyclists resulting in serious injuries.",
+      "consequence": "Serious injuries.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "All signs and devices must be installed clear of any pedestrian or cyclists facilities where possible. Where on-road cyclists facilities are closed, 'Cyclists in lane' signs must be installed on all affected approaches. Where sign positions are moved due to pedestrian facilities, the adjustments must adhere to the tolerances provided. Where absolutely necessary, signs may be placed on the footpath as long as minimum clearances as specified in Section 4.2.1",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.12 Item 6"
+    },
+    {
+      "id": "3.2.12.7",
+      "category": "Pedestrian and Cyclists Impacts",
+      "hazard": "Removal of pedestrian phasing at signalised intersection during flashing amber operations causing unprotect pedestrian movements resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Additional Traffic Control personnel to be provided at pedestrian facilities to render assistance to all vulnerable road users. TC's may need to hold all approaches to allow pedestrians to cross the road way safely.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.12 Item 7"
+    },
+    {
+      "id": "3.2.12.8",
+      "category": "Pedestrian and Cyclists Impacts",
+      "hazard": "Pedestrians approaching temporary traffic management and not expecting vehicles in non-designated lanes causing an increase in conflicts between pedestrians and vehicles resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Additional Traffic Control personnel may be provided at pedestrian facilities to render assistance to all vulnerable road users. 'Two way traffic - Look both ways' signs to be installed at pedestrian crossing locations in contra-flow arrangements. 'Pedestrian watch your step' signs should be used in all other scenarios.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.12 Item 8"
+    },
+    {
+      "id": "3.2.13.1",
+      "category": "Rail Level Crossing Impacts",
+      "hazard": "Works occur at or near a rail corridor causing road users in Traffic Management setups to be exposed to unnecessary risks, like queuing across the rail corridor, resulting in serious injuries or fatality.",
+      "consequence": "Serious injury or fatality to road users.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Detailed traffic analysis to be undertaken prior to the implementation of any works to determine the potential queue lengths. Mitigating Traffic Management procedures may be required to prevent road users from queueing across the rail corridor. Traffic Controllers may need to hold traffic upstream, with the 'slow' side of the bat covered, in advance of the rail corridor as required. Relevant notification and approval must be provided to the Rail Infrastructure Manager and a rail flagman may be appointed. Traffic Controllers must be on hand at all times to assist traffic and must ensure they are not directing traffic in a way Contradictory to the rail level crossing. No delineation or signage is to be installed within the rail corridor. All personnel operating within the rail corridor must wear orange vests as per the safe working rules on all rail networks.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.13 Item 1"
+    },
+    {
+      "id": "3.2.13.2",
+      "category": "Rail Level Crossing Impacts",
+      "hazard": "Works in close proximity to rail way line and rail crossing causing unsafe environments for workers and Traffic Management Personnel resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality to Traffic Management Personnel or workers.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Approval with Rail Authority prior to the implementation must be conducted prior to implementation. A Rail Safety Management Plan may be required as determined by the Rail Authority. An accredited flag person will be positioned on site with a two-way radio to warn workers of incoming trains. Workers shall vacate the worksite and all plant left clear to allow access for the train.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.13 Item 2"
+    },
+    {
+      "id": "3.2.14.1",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Traffic Controllers operating stop/slow arrangements and outside of voice audibility of other Traffic Controllers causing traffic to be released into an opposing traffic stream resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality to road users.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "All Traffic Controllers operating stop/slow have a duty to operate hand held radios and deliver clear and concise messages to ensure that the correct release procedures occur on site. Traffic Controllers operating stop/slow must have adequate breaks/rotations to maintain vigilance when at a traffic control point.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 1"
+    },
+    {
+      "id": "3.2.14.2",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Traffic controllers conducting stop/slow in lieu of portable traffic control device causing exposure to vehicles and unnecessary risk resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality to Traffic Controllers operating under stop/slow.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 5, "rating": "H15" },
+      "controls": "Refer to section 4.1.7 of this TMP for the use of Portable Traffic Control Devices on the Main Roads network. Where traffic controllers are used they must ensure the following: - That an adequate escape route is available at all times. - 'Prepare to stop' and Symbolic Traffic Controller signs are installed in advanced of Traffic Control position. - The Traffic Controller must not face away from the traffic approaching the Traffic Control point. - Traffic Controllers must follow the policies and procedures outlined in AGTTM Part 7. - Provide cone delineation on both sides of a single lane approach to a Traffic Control point. - Traffic Controllers must be sufficiently illuminated at night when in low light conditions. - Traffic Controllers operating between sunset and sunrise must use night wands to direct traffic.",
+      "residualRisk": { "likelihood": "E", "consequence": 5, "rating": "M7" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 2"
+    },
+    {
+      "id": "3.2.14.3",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Use of Portable Traffic Control Devices as a safety precaution deemed unsuitable because of site constraints and duration of works causing increased exposure for Traffic Management personnel to live traffic resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Refer to section 4.1.7 of this TMP for the use of Portable Traffic Control Devices on Main Roads and Local Government networks. It is recommended that PTCD's are considered for all scenarios (where PTCD is not mandatory) however, it is acknowledged that it is not feasible for all traffic management setups. Where Traffic Controllers are used in the excepted scenarios provided in section 4.1.7 they must be accompanied with a site-specific risk assessment. A variation to the standards form, signed by an RTM and approved by the Road Authority is required where PTCDs are removed due to roadside features. Refer to the above Traffic Controller considerations when operating under manual traffic control.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 3"
+    },
+    {
+      "id": "3.2.14.4",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Roadside features and insufficient space preventing the use or requiring the relocation of Portable Traffic Control Devices on the Main Roads network. Motorists may have little advanced warning of Traffic Control Devices and break excessively causing an increase in rear end crashes resulting serious injuries or fatality.",
+      "consequence": "Serious injuries or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Traffic Management Personnel to risk assess the placement of signs and devices where not suitable to apply as per the Traffic Management advice. Signs and devices may be adjusted as per the tolerances. All changes to the proposed Traffic Management setups must be risk assessed and recorded within the daily diary. Where PTCD's need to be removed and replaced with manual traffic control it must be a risk assessment variation to the standards and approved by an accredited RTM.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 4"
+    },
+    {
+      "id": "3.2.14.5",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "The failure of implemented Portable Traffic Control Device during Temporary Traffic Management setup causing unsafe environments for motorists and a potential for increased head on collisions resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Regular inspections of PTCDs must be conducted to ensure that the device is suitable for operation. In the event of failure of the device during works, backup Traffic Controllers must be present on site to take control of traffic until the device can be fixed or replaced. All Traffic Controllers on site shall be made aware of contingency plans in the event of the PTCD failure prior to any Temporary Traffic Management implementation. Where a new device cannot be provided, the works must cease until a new device is acquired.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 5"
+    },
+    {
+      "id": "3.2.14.6",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Implementation of a shuttle flow scenario on roads with posted speeds greater than 70km/h and traffic queuing beyond the 'Prepare to stop' signage causing approaching traffic to be unaware of traffic queues and increasing the potential for rear end crashes resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "The Traffic Management Assessor or Delivery Supervisor must provide adequate details for end of queue protection where excessive queuing may occur on site. Additional 'Prepare to stop' repeaters should be implemented on site to advise traffic of traffic queuing. End of queue treatments are shown on 0922-01531-RF-022 & 023.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 6"
+    },
+    {
+      "id": "3.2.14.7",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Heavy vehicles unable to negotiate Temporary Traffic Management setups causing them to collide with the worksite resulting in damages to devices, vehicles and serious injuries or fatality to personnel.",
+      "consequence": "Damages to devices and vehicles.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "TC tapers and openings may be increased as per the tolerances provided to allow heavy vehicle access through the setup. Setups must consider heavy vehicle swept paths and additional provisions provided as required. Temporary lane widths must accommodate for heavy vehicles. TC's to monitor channel 40 for duration of works. If required; works are to cease, workers to exit the road way to a safe distance and all traffic to be held until the vehicles have passed the TM setups.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 7"
+    },
+    {
+      "id": "3.2.14.8",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Heavy vehicles unable to negotiate Temporary Traffic Management setups causing them to collide with the worksite resulting in damages to devices, vehicles and serious injuries or fatality to personnel.",
+      "consequence": "Serious injury or fatality to personnel.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "TC tapers and openings may be increased as per the tolerances provided to allow heavy vehicle access through the setup. Setups must consider heavy vehicle swept paths and additional provisions provided as required. Temporary lane widths must accommodate for heavy vehicles. TC's to monitor channel 40 for duration of works. If required; works are to cease, workers to exit the road way to a safe distance and all traffic to be held until the vehicles have passed the TM setups.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 8"
+    },
+    {
+      "id": "3.2.14.9",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Pilot vehicle turning around at end of convoy and motorists following convoy causing conflicts between other motorists resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Pilot vehicle to find suitable location to pull off road and let vehicles in convoy to pass, once all vehicles are clear pilot vehicle to perform U-turn and join the front of the queue in the opposite direction. Pilot vehicle driver must have the required qualifications to perform pilot vehicle operation.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 9"
+    },
+    {
+      "id": "3.2.14.10",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Vehicles overtaking large trucks or other vehicles (unaware of pilot vehicle) during convoy operations and colliding with the worksite resulting in serious injury or fatalities to personnel.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Pilot vehicle to have flashing beacons and required signage to make obvious the convoy arrangements. ‘DO NOT OVERTAKE’ signage to be installed prior to reversible flow operation and where overtaking is observed, periodically through the setup as a repeater. Delineation of the worksite to be provided where possible to provide some advance warning of the worksite. Pilot vehicle driver to monitor vehicles in convoy and radio workers where a breach may occur. Workers to ensure they always have adequate escape routes.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14 Item 10"
+    },
+    {
+      "id": "3.2.14.11",
+      "category": "Reversible Flow / Traffic Control Procedures / Portable Traffic Control Devices / Traffic Holds",
+      "hazard": "Speed feedback signage may have a counterproductive impact when installed as per the wording of MRWA CoP 6.16, potentially increasing the speed of motorists in areas where they would be coming to a natural stop, such as give ways, stop lines or roundabouts",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Speed feedback signage will be omitted where its placement is not practical, such as roundabouts or giveways/stops where traffic may exceed the expected natuaral travel speed of the road",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.14, p. 36 (printed as 3.2.24.3)"
+    },
+    {
+      "id": "3.2.15.1",
+      "category": "Short Term Low Impact Setups",
+      "hazard": "Short Term Low Impact setups varying from acceptable levels of worksite protections, based on well documented and understood static worksite practices causing unnecessary risks to workers resulting in serious injury or fatality.",
+      "consequence": "Serious injury fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Measures required to implement a static setup, particularly at works that are short term in nature may expose staff implementing Temporary Traffic Management to a higher level of risk exposure. All personnel prior to the commencement of works are to ensure that a detailed risk assessment, outlining potential hazards and mitigation is completed in line with AGTTM Part 5 - Short Term Low Impact procedures. The risk assessment must determine if the works can be completed safely under the proposed Short Term Low Impact setups. Where the risk assessment determines unsafe practices, a static setup must be implemented.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.15 Item 1"
+    },
+    {
+      "id": "3.2.15.2",
+      "category": "Short Term Low Impact Setups",
+      "hazard": "Implementation of Short term Low Impact setups in live traffic lanes reducing the capacity of the road causing excessive congestion and delays resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Due to the 'short term' and 'low impact' nature of the works the congestion and delays are expected to be minimal. Detailed Traffic Management analysis outlining the predicted impacts on the surrounding road network must be completed prior to implementation. Where congestion is observed on site, the works should be postponed to maintain traffic flow on the network.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.15 Item 2"
+    },
+    {
+      "id": "3.2.15.3",
+      "category": "Short Term Low Impact Setups",
+      "hazard": "Works requiring additional time or extending beyond a single shift causing unsafe conditions for workers and increased congestion and delays resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "controls": "The works must adhere to the times specified on the drawings and within AGTTM Part 5 Short Term Low Impact Table 3.1: Types of Short Term Low Impact Works. A risk assessment must be undertaken prior to works commencing to determine if the works can be done within the times allocated. Where the works may extend beyond the time, a static worksite must be implemented.",
+      "residualRisk": { "likelihood": "E", "consequence": 4, "rating": "L4" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.15 Item 3"
+    },
+    {
+      "id": "3.2.16.1",
+      "category": "Mobile Works Impacts",
+      "hazard": "Mobile work convoys within live traffic lanes reducing the capacity of the road causing excessive congestion and delays resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Detailed Traffic Management analysis outlining the predicted impacts on the surrounding road network must be completed prior to implementation. Where congestion is observed on site, the works convoy may pull off the road in a safe location to allow vehicles to pass and then the works resumed. Where major impacts occur consideration should be given to postponing the works to a time where volumes are reduced.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.16 Item 1"
+    },
+    {
+      "id": "3.2.16.2",
+      "category": "Mobile Works Impacts",
+      "hazard": "Motorists not expecting work vehicle in live lane causing an increase of rear end crashes at the worksite resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Advanced warning vehicle, shadow vehicle and lead vehicle to be utilised as required to form a mobile works convoy to protect the works vehicle. Works vehicle to maintain the worksite clearances provided on the Traffic Guidance Scheme.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.16 Item 2"
+    },
+    {
+      "id": "3.2.16.3",
+      "category": "Mobile Works Impacts",
+      "hazard": "Workers on foot within mobile convoy having minimal protection from approaching traffic causing unnecessary risks to workers resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Where workers are on foot and within the mobile convoy they must comply with the worksite clearances provided on the Traffic Guidance Schemes. Temporary 40km/h speed reductions should be implemented where there is high risk of workers coming in contact with road users. Workers on site must be suitably qualified, experience and equipped to perform the works under a mobile works convoy. Where this cannot be achieved, a static worksite should be provided.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.16 Item 3"
+    },
+    {
+      "id": "3.2.16.4",
+      "category": "Mobile Works Impacts",
+      "hazard": "Insufficient room on verge or within emergency lane for advanced warning vehicle due to existing barrier or other roadside furniture causing vehicles to be unaware of mobile convoy resulting in serious injuries or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "0922-01531-MS2-007 and MS3-007 to be utilised where there is insufficient room for advanced warning vehicle. Where the advanced warning vehicle must enter the live lane on high speed/volume roads it must be a TMA or be shadowed by a TMA.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.16 Item 4"
+    },
+    {
+      "id": "3.2.16.5",
+      "category": "Mobile Works Impacts",
+      "hazard": "Existing posted speed signs not covered during mobile works convoy causing an increase of speed through the worksite resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Mobile works convoy will be constantly moving and may only be in the vicinity of an existing posted speed sign for a short duration. Covering the existing posted speed sign may expose Traffic Management Personnel to unnecessary risk. Vehicles within the mobile convoy must display the proposed temporary speed zones at all times.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.16 Item 5"
+    },
+    {
+      "id": "3.2.16.6",
+      "category": "Mobile Works Impacts",
+      "hazard": "Insufficient sight distance to start of convoy causing road users inadequate time to perceive and react to a hazardous situation resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Sight distance to the start of the convoy is best when as long as practicable, but is often restricted by numerous site constraints. Sight distance requirements, where possible should meet the distance requirements for vehicle mounted warning devices of: - 150m for traffic speed 60km/h or less - 250m for traffic speeds greater than 60km/h.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.16 Item 6"
+    },
+    {
+      "id": "3.2.16.7",
+      "category": "Mobile Works Impacts",
+      "hazard": "Traffic may approach at a higher rate of speed during 80km/h scenarios due to the lack of advanced warning buffer",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Advanced warning devices are to be used in all scenarios where the speed is reduced below 80km/h, however a speed buffer cannot be provided where the speed is 80km/h past the works as a temporary speed zone above 80km/h cannot be provided as per MRWA CoP",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.16, p. 39 (printed as 3.2.17.7)"
+    },
+    {
+      "id": "3.2.17.1",
+      "category": "Turning Restriction Impacts",
+      "hazard": "Traffic distribution from proposed turning restriction causing an increase of traffic flow in adjacent local network resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "B", "consequence": 3, "rating": "H12" },
+      "controls": "Notification is required to affected roads and local residents prior to works commencement. Details of potential detours and impacts on road network are required. Pre-communication may include; VMS boards, letter drops and radio advertising. Significant congestion and delays will require the removal of proposed temporary traffic management until the congestion has cleared.",
+      "residualRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.17 Item 1"
+    },
+    {
+      "id": "3.2.17.2",
+      "category": "Turning Restriction Impacts",
+      "hazard": "Proposed turning restrictions causing restricted access for local business, residents and schools resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Local detours must be provided for the turning restrictions. Works may be restricted to night works where traffic volumes are reduced as required.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.17 Item 2"
+    },
+    {
+      "id": "3.2.17.3",
+      "category": "Turning Restriction Impacts",
+      "hazard": "Motorists on detour route becoming lost or confused at intersecting roads resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "All required detour signs to be installed along the detour route as required. Local letter drops and pre-communication may be implemented prior to the implementation of any turning restrictions to notify of potential changes.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.17 Item 3"
+    },
+    {
+      "id": "3.2.17.4",
+      "category": "Turning Restriction Impacts",
+      "hazard": "Traffic volumes unavailable for affected side roads causing unknown impacts to surrounding road network during proposed turning restrictions resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Traffic congestion and delays to be monitored for the duration of the works. Where excessive congestion occurs, the TM is to be removed and traffic allowed to clear.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.17 Item 4"
+    },
+    {
+      "id": "3.2.18.1",
+      "category": "Public Transport Authority Network Impacts",
+      "hazard": "Temporary lane alignments and closures may restrict access for public transport vehicles resulting in adverse public reaction.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Bus stops in the vicinity of the works will be assessed for impacts. Liaison with Transperth to determine potential impacts and solutions must be conducted prior to implementation. Where possible, all bus stop locations are to be maintained however, if relocation or removal is required prior approval from Transperth is required.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.18 Item 1"
+    },
+    {
+      "id": "3.2.19.1",
+      "category": "Heavy and Wide Vehicle Network Impacts",
+      "hazard": "Restrictions placed on traffic lane widths and corner geometries by temporary traffic management impacting heavy haulage traffic routes resulting in adverse public reaction and property damage.",
+      "consequence": "Adverse public reaction and property damage to road infrastructure or trucks.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Notification is required to Heavy Vehicle Services prior to works commencement. Details of temporary lane widths are required. Where corner geometry or lane widths cannot accommodate heavy vehicles, detours or provisions to escort trucks are required. Where large or oversized trucks are moving through the site, accredited Traffic Management Personnel are required to ensure there is sufficient carriageway width. Workers and plant will be required to clear the worksite during heavy vehicle escorts. Temporary alignment swept paths may be provided to assess if a heavy vehicle network is affected by the works. Traffic Management Personnel on site must manage UHF Chanel 40 and communicate with heavy vehicle operators and pilots as required.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.19 Item 1"
+    },
+    {
+      "id": "3.2.19.2",
+      "category": "Heavy and Wide Vehicle Network Impacts",
+      "hazard": "Restrictions on lane widths causing wide loads approaching the site to not be able to pass TM setups resulting in damaged equipment, serious injuries, or fatality.",
+      "consequence": "Damage equipment.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "controls": "Traffic Management Personnel to allow oversize vehicles passage at the earliest suitable time. Traffic Management Personnel and Heavy Vehicle truck drivers will remain in constant communication over UHF channel 40. Traffic Management Personnel to act as a spotter for workers close to the trafficable lane to stand down until the vehicle has past and to move any signs or delineation to allow the oversized vehicle to pass safely.",
+      "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.19 Item 2"
+    },
+    {
+      "id": "3.2.19.3",
+      "category": "Heavy and Wide Vehicle Network Impacts",
+      "hazard": "Restrictions on lane widths causing wide loads approaching the site to not be able to pass TM setups resulting in damaged equipment, serious injuries, or fatality.",
+      "consequence": "Serious injuries, or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Traffic Management Personnel to allow oversize vehicles passage at the earliest suitable time. Traffic Management Personnel and Heavy Vehicle truck drivers will remain in constant communication over UHF channel 40. Traffic Management Personnel to act as a spotter for workers close to the trafficable lane to stand down until the vehicle has past and to move any signs or delineation to allow the oversized vehicle to pass safely.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.19 Item 3"
+    },
+    {
+      "id": "3.2.19.4",
+      "category": "Heavy and Wide Vehicle Network Impacts",
+      "hazard": "Heavy vehicles unable / failing to slow or stop as per the proposed Temporary Traffic Management setups causing them to collide with worksite resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "End of queue protection to be applied as per the advice in this Traffic Management Plan and MRWA CoP. Sign spacing may be increased on-site as per the tolerances provided to accommodate vehicle stopping distances. Traffic Controllers to have suitable escape routes and must face the approaching traffic at all times.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.19 Item 4"
+    },
+    {
+      "id": "3.2.20.1",
+      "category": "Works on High Speed & Volume Roads / Proposed Temporary Speed Zones / Works off Road Setups",
+      "hazard": "Traffic management light vehicle used as shadow vehicle on high speed / volume highway or freeway in the metropolitan area causing unsafe work environments for TCs and workers resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "A TMA shall be used where meeting the requirements listed within this document, Main Roads Code of Practice and in the Requirements for use of Truck Mounted Attenuators document. TMA to be deployed and positioned to protect workers or TCs when operating with the live lane or when works occur on the Freeway.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.20 Item 1"
+    },
+    {
+      "id": "3.2.20.2",
+      "category": "Works on High Speed & Volume Roads / Proposed Temporary Speed Zones / Works off Road Setups",
+      "hazard": "Traffic not adhering to proposed temporary speed zones causing an increased potential for conflicts between workers and motorists resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Police intervention is required to enforce implemented speed zones where excessive speeding occurs. This plan outlines the requirements for speed compliance by using speed sign repeaters, narrowing lane widths and close space delineation. Speed zones will follow the minimum and maximum lengths provided in AGTTM Part 3 Table 5.5. A site-specific variation to the AGTTM Part 3 standard is required where speed zone lengths exceed those specified in the standards.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.20 Item 2"
+    },
+    {
+      "id": "3.2.20.3",
+      "category": "Works on High Speed & Volume Roads / Proposed Temporary Speed Zones / Works off Road Setups",
+      "hazard": "Traffic speed on affected routes in traffic lanes adjacent to the worksite creating hazardous worksites and unsafe worksite access.",
+      "consequence": "Potential injury or fatality to road users, project personnel or sub-contractors.",
+      "preTreatmentRisk": { "likelihood": "B", "consequence": 4, "rating": "V16" },
+      "controls": "Temporary speeds zones will reduce risk to motorists, workers and work plant. This TMP and associated drawings outline the requirements for temporary speed zones and follow the requirements per the AGTTM and MRWA CoP standards.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.20 Item 3"
+    },
+    {
+      "id": "3.2.20.4",
+      "category": "Works on High Speed & Volume Roads / Proposed Temporary Speed Zones / Works off Road Setups",
+      "hazard": "Workers within 1.2m of live traffic lanes with an existing or temporary speed greater than 40km/h causing an increase in severity of crashes resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "B", "consequence": 4, "rating": "V16" },
+      "controls": "A temporary 40km/h speed zone shall be implemented on the approach to the worksite where workers are within 1.2m. Spotters may be used on site to warn of approaching vehicles. Worker clear zones and escape routes to be maintained at all times.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.20 Item 4"
+    },
+    {
+      "id": "3.2.20.5",
+      "category": "Works on High Speed & Volume Roads / Proposed Temporary Speed Zones / Works off Road Setups",
+      "hazard": "Workers within 3m of live traffic lanes with an existing or temporary speed greater than 60km/h causing an increase in severity of crashes resulting in serious injury or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "B", "consequence": 4, "rating": "V16" },
+      "controls": "A temporary 60km/h speed zone shall be implemented on the approach to the worksite where workers are between 1.2m and 3m. A temporary 40km/h speed zone shall be implemented on the approach to the worksite where workers are within 1.2m. Spotters may be used on site to warn of approaching vehicles. Worker clear zones and escape routes to be maintained at all times and instructed prior to the start of the shift.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.20 Item 5"
+    },
+    {
+      "id": "3.2.20.6",
+      "category": "Works on High Speed & Volume Roads / Proposed Temporary Speed Zones / Works off Road Setups",
+      "hazard": "TM implemented or removed on high speed roads causing an increased severity in crashes resulting in serious injuries or fatality.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Traffic Management vehicle to shadow workers implementing signs at all times and a TMA is required as per the MRWA CoP and Requirements for use of Truck Mounted Attenuators documents. Temporary speed zones to be implemented to reduce the speed of adjacent live traffic lanes on the shadow vehicle VMS screen. A spotter is to watch for any vehicles that may pose a threat to the workers on foot.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.20 Item 6"
+    },
+    {
+      "id": "3.2.21.1",
+      "category": "Variations to AGTTM, AS 1742.3 and Main Roads Code of Practice",
+      "hazard": "No speed reinstatement on some Mobile Works Convoys due to lack of lead vehicle causing vehicles to be unsure of end of temporary speed zone. AGTTM Part 4 Mobile Works Section 3.8.4 Mobile Temporary Speed Zone requires ‘For works where a lead vehicle is not required, the speed zone must be placed between the work vehicle and the shadow vehicle’.",
+      "consequence": "Adverse public reaction.",
+      "preTreatmentRisk": { "likelihood": "B", "consequence": 3, "rating": "H12" },
+      "controls": "There is only 20-40m between the shadow vehicle and work vehicle which is to display the temporary speed sign and termination speed sign which may cause conflicting messages to road users. Road users may increase speed between the shadow vehicle and work vehicle increasing risk to the work vehicle. In the metropolitan area the number of repeater speed signs is frequent. For rural areas, where an on-site risk assessment identifies insufficient repeaters or significant impacts to road users, an additional lead vehicle should be implemented.",
+      "residualRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.21 Item 1"
+    },
+    {
+      "id": "3.2.21.2",
+      "category": "Variations to AGTTM, AS 1742.3 and Main Roads Code of Practice",
+      "hazard": "Regulatory and lane status sign within mobile convoy alternated with another sign causing conflicting messages for motorists. AS 1742.3 Section 4.22.3 Message Screens (g) requires ‘When a variable message sign displaying regulatory, or lane status signs is used to substitute a static sign the message shall not be alternated with another message’.",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Not alternating the messaging will require additional convoy vehicles or a lack in notification to road users approaching the convoy. Adequate sight distance to the vehicles VMS Board to be maintained where possible. Speed and driver compliance to be monitored by the shadow vehicle driver within the mobile convoy.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.21 Item 2"
+    },
+    {
+      "id": "3.2.24.3",
+      "category": "Variations to AGTTM, AS 1742.3 and Main Roads Code of Practice",
+      "hazard": "Speed feedback signage being used on multilane roads where more than a single lane is operational may lead to multiple vehicles passing the detectors at the same time, If one of those cars is speeding but the SFBS Detects the Non-Speeding car it may cause the other vehicle to maintain an unsafe speed through the works",
+      "consequence": "Serious injury or fatality.",
+      "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
+      "controls": "Speed feedback signs must not be used where more than 1 lane of traffic is open past the SFBS in a single direction",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.21, item printed as 3.2.24.3"
+    },
+    {
+      "id": "3.2.24.4",
+      "category": "Variations to AGTTM, AS 1742.3 and Main Roads Code of Practice",
+      "hazard": "Not implementing a TMA for network inspectors when undertaking works not within the traffic lane, but within 3.0m from the traffic lane. A road user may enter the work area.",
+      "consequence": "Injury and property damage.",
+      "preTreatmentRisk": { "likelihood": "B", "consequence": 4, "rating": "V16" },
+      "controls": "MRWA is researching options that allows the task of the network inspector to be undertaken which does not require a TMA to be used in accordance with the CoP, however at present the technology is not able to be used. Due to the nature of the tasks at unspecified locations, no pre-planning or site visit can be undertaken to ensure the suitability of a TMA, the surface of the shoulder/non trafficable lane may not be suitable to accommodate a TMA and its weight resulting in additional hazards resulting from the use of a TMA. The network inspector shall: • Activate the vehicle’s rotating lamps when appropriate; • Activate the vehicle’s arrow board when appropriate; • Ensure a minimum sight distance of 220m exists on the approach; • Park at a location that allows the vehicle to be positioned as far from the live traffic lane as practical; The network inspector shall not: • Exit the work vehicle at any time, unless the vehicle and worker can be positioned at least 3m from the traffic lane • Remain stationary for longer than 1 minute The network inspectors are to be properly instructed on procedures and are required to undertake a risk assessment for each location. The hazard of this vehicle presents the same risk to the road user as an advanced warning vehicle used in a short term scenario. There are no known incidents or near misses from MRWA inspections from the past 10 years.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.21, item printed as 3.2.24.4"
+    },
+    {
+      "id": "3.2.24.5",
+      "category": "Variations to AGTTM, AS 1742.3 and Main Roads Code of Practice",
+      "hazard": "Not implementing a TMA for maintenance workers when undertaking works not within the traffic lane, but within 3.0m from the traffic lane. A road user may enter the work area.",
+      "consequence": "Injury and property damage.",
+      "preTreatmentRisk": { "likelihood": "B", "consequence": 4, "rating": "V16" },
+      "controls": "Works to rectify the hazard shall only undertake these works if all of the below conditions are met: • The hazard presents an unacceptable risk to road users that cannot remain in place until a TMA can be arranged; • A minimum 220m sight distance exists on the approach; • Workers on foot do not require to be within 1.2m of the live traffic lane; • Workers undertake a risk assessment and have not identified any risks which would result in injury to themselves. Due to the nature of the tasks at unspecified locations, no pre-planning or site visit can be undertaken to ensure the suitability of a TMA, the surface of the shoulder/non trafficable lane may not be suitable to accommodate a TMA and its weight resulting in additional hazards resulting from the use of a TMA. The maintenance workers are to be properly instructed on procedures and are required to undertake a risk assessment for each location.",
+      "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.21, item printed as 3.2.24.5"
     }
   ],
   "safety_plan": {
@@ -395,11 +1237,11 @@
       "E": "Rare"
     },
     "consequence_labels": {
-      "1": "Catastrophic",
-      "2": "Major",
+      "1": "Insignificant",
+      "2": "Minor",
       "3": "Moderate",
-      "4": "Minor",
-      "5": "Insignificant"
+      "4": "Major",
+      "5": "Catastrophic"
     },
     "rating_levels": {
       "V20": { "level": "Very High", "colour": "red" },
@@ -410,7 +1252,8 @@
       "M8": { "level": "Medium", "colour": "amber" },
       "L6": { "level": "Low", "colour": "green" },
       "L4": { "level": "Low", "colour": "green" },
-      "L3": { "level": "Low", "colour": "green" }
+      "L3": { "level": "Low", "colour": "green" },
+      "M7": { "level": "Medium", "colour": "amber" }
     }
   },
   "other_risk_register": [

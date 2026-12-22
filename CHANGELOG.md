@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.59.0] - 2026-12-22
+
+### Added
+
+- all 97 items of the TMP Rev 7 generic risk register (was 19), each mapped to the work activities it applies to
+- activities for rail level crossings, pedestrians and cyclists, and detours/turning restrictions/events
+
+### Fixed
+
+- 3.2.8.2 carried 3.2.8.3's controls; risk matrix consequence labels were upside down; activity cards counted TMP references, not risks
+
+---
+
 ## [1.58.0] - 2026-12-22
 
 ### Added

@@ -90,7 +90,13 @@ describe('matching activities to alerts', () => {
     expect(refs).not.toContain('INC-0368'); // loader rollover in a materials pit
   });
 
-  it('falls back to title words when an activity has no hazard types', () => {
+  it('an empty hazard type list finds nothing (no fallback to words)', () => {
+    expect(
+      incidentsForActivity({ alertHazardTypes: [], keywords: ['crossing'] }, incidents)
+    ).toEqual([]);
+  });
+
+  it('falls back to title words when an activity has no hazard type list', () => {
     const inc = incidentsForActivity({ alertActivityMatches: ['arc'] }, incidents);
     expect(inc.some((i) => i.title.toLowerCase().includes('arc'))).toBe(true);
   });
@@ -103,12 +109,14 @@ describe('matching activities to alerts', () => {
     expect(new Set(inc.map((i) => i.ref)).size).toBe(inc.length);
   });
 
-  it('every work activity has hazard types that exist and finds alerts', () => {
+  it('every work activity lists hazard types that exist, and finds alerts if it lists any', () => {
     for (const a of swms.work_activities) {
-      expect(a.alertHazardTypes?.length, a.id).toBeGreaterThan(0);
+      expect(Array.isArray(a.alertHazardTypes), a.id).toBe(true);
       for (const t of a.alertHazardTypes)
         expect(HAZARD_TYPE_LABELS[t], `${a.id}: ${t}`).toBeTruthy();
-      expect(incidentsForActivity(a, incidents).length, a.id).toBeGreaterThan(0);
+      // An empty list means no alert in the library fits yet (e.g. pedestrians and cyclists)
+      if (a.alertHazardTypes.length > 0)
+        expect(incidentsForActivity(a, incidents).length, a.id).toBeGreaterThan(0);
     }
   });
 
@@ -128,5 +136,34 @@ describe('swms-data risk registers', () => {
     const ids = new Set(swms.other_risk_register.map((r: { id: string }) => r.id));
     for (const a of swms.work_activities)
       for (const ref of a.otherRiskRefs ?? []) expect(ids.has(ref), `${a.id}: ${ref}`).toBe(true);
+  });
+
+  it('holds the whole TMP Rev 7 generic risk register (97 items), each id once', () => {
+    const ids = swms.tmp_risk_register.map((r: { id: string }) => r.id);
+    expect(ids.length).toBe(97);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('every tmpRiskRefs entry matches at least one register item', () => {
+    const ids: string[] = swms.tmp_risk_register.map((r: { id: string }) => r.id);
+    for (const a of swms.work_activities)
+      for (const ref of a.tmpRiskRefs)
+        expect(
+          ids.some((id) => id === ref || id.startsWith(`${ref}.`)),
+          `${a.id}: ${ref}`
+        ).toBe(true);
+  });
+
+  it('every risk rating is in the risk matrix', () => {
+    const levels = swms.risk_matrix.rating_levels;
+    for (const r of swms.tmp_risk_register) {
+      expect(levels[r.preTreatmentRisk.rating], `${r.id} pre`).toBeTruthy();
+      expect(levels[r.residualRisk.rating], `${r.id} residual`).toBeTruthy();
+    }
+  });
+
+  it('numbers consequences as the TMP matrix does (5 = Catastrophic)', () => {
+    expect(swms.risk_matrix.consequence_labels['5']).toBe('Catastrophic');
+    expect(swms.risk_matrix.consequence_labels['1']).toBe('Insignificant');
   });
 });

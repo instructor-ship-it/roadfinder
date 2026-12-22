@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.58.0
+> **Current Version:** 1.59.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,30 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.58.0 (Current) - SWMS builder: alerts by hazard type, toolbox talk, travel
+### 1.59.0 (Current) - SWMS builder: full TMP Rev 7 risk register
+
+- all 97 items of the TMP Rev 7 generic risk register (was 19), each mapped to the work activities it applies to
+- activities for rail level crossings, pedestrians and cyclists, and detours/turning restrictions/events
+- 3.2.8.2 carried 3.2.8.3's controls; risk matrix consequence labels were upside down; activity cards counted TMP references, not risks
+
+Technical detail:
+
+- `tmp_risk_register` rebuilt from TMP Rev 7 Table 7 (pp. 19–45) with pdfplumber table
+  extraction; every sentence checked against the page text, odd rows checked against page
+  images. Rows sharing a hazard/treatment cell take it from the item above (3.2.2.6, 3.2.2.8,
+  3.2.4.2, 3.2.8.2, 3.2.8.4, 3.2.14.8, 3.2.19.3); 3.2.2.14 has two consequence rows (merged).
+- TMP numbering slips: "3.2.24.3" on p. 36 (reversible flow) stored as 3.2.14.11 and
+  "3.2.17.7" on p. 39 (mobile works) as 3.2.16.7, sources say "printed as …"; the variations
+  section prints 3.2.21.1–2 then 3.2.24.3–5 (kept as printed).
+- `risk_matrix.consequence_labels` now 1 Insignificant … 5 Catastrophic (TMP Table 5); `M7` added.
+- Activities: new `rail-crossing` (3.2.13), `pedestrians` (3.2.12, `alertHazardTypes: []` – an
+  empty list now means no alerts rather than falling back to words), `detours` (3.2.4, 3.2.17,
+  3.2.18, 3.2.19.x). 95 of 97 items are used by an activity (3.2.1.1–2 are TGS design/planning).
+- `matchesTmpRef` in the SWMS page; cards count matched register items.
+- `scripts/check-swms-register.py`: re-reads Table 7 and lists differences from swms-data (run
+  after a new TMP revision; in CLAUDE.md).
+
+### 1.58.0 - SWMS builder: alerts by hazard type, toolbox talk, travel
 
 - SWMS builder picks banner alerts by hazard type (one per incident, newest first) instead of word matches
 - Toolbox talk card with the four most recent relevant incidents
