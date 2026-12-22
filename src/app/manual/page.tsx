@@ -443,7 +443,7 @@ export default function UserManualPage() {
           <li>Incident number shown as EQ# (older alerts) or INC-#### (2026 onwards); a Red alert with a Grey follow-up is marked Closed and linked to it</li>
           <li><strong>Direct TC</strong> filter shows incidents about traffic control itself (TC injured, TM breach, member of public in the work zone, TM setup, TC equipment)</li>
           <li>Tap an alert for full details and the original PDF</li>
-          <li>The <strong>SWMS builder</strong> lists the alerts for each work activity you tick, chosen by hazard type, one per incident; a <strong>Toolbox talk</strong> card shows the four most recent to read out at the pre-start. <strong>Travel to and from Site</strong> covers driving, fatigue and stock</li>
+          <li>The <strong>SWMS builder</strong> lists the alerts for each work activity you tick, chosen by hazard type, one per incident; a <strong>Toolbox talk</strong> card shows the four most recent to read out at the pre-start. <strong>Travel to and from Site</strong> covers driving, fatigue and stock. It holds the whole TMP Rev 7 risk register (97 items) and adds the items for each kind of work, including rail crossings, pedestrians and cyclists, and detours</li>
           <li>The <strong>AI Q&amp;A</strong> can answer questions about past incidents from the alerts – tick <strong>MRWA Safety Alerts</strong> under More options to search only the alerts</li>
         </ul>
       `,

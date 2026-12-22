@@ -97,6 +97,11 @@ function alertRating(potential: string | null, colour: string): string {
   return colour === 'red' ? 'High' : 'Medium';
 }
 
+/** A TMP item matches a reference to it, or to its section (3.2.9 matches 3.2.9.1, not 3.2.90.1) */
+function matchesTmpRef(id: string, refs: string[]): boolean {
+  return refs.some((ref) => id === ref || id.startsWith(`${ref}.`));
+}
+
 /** How many recent incidents the toolbox card shows */
 const TOOLBOX_COUNT = 4;
 
@@ -180,9 +185,7 @@ export default function SwmsBuilderPage() {
       // TMP risk register items listed for the activity (a section such as 3.2.9 or one item
       // such as 3.2.1.3). Word matching was dropped: words like "traffic" matched nearly every item.
       swmsData.tmp_risk_register.forEach((risk) => {
-        const isMatch = activity.tmpRiskRefs.some(
-          (ref) => risk.id === ref || risk.id.startsWith(`${ref}.`)
-        );
+        const isMatch = matchesTmpRef(risk.id, activity.tmpRiskRefs);
 
         if (isMatch) {
           // Avoid duplicates
@@ -510,6 +513,9 @@ export default function SwmsBuilderPage() {
               {filteredActivities.map((activity) => {
                 const isSelected = selectedActivities.includes(activity.id);
                 const alertCount = incidentsForActivity(activity, incidents).length;
+                const tmpCount = (swmsData?.tmp_risk_register ?? []).filter((risk) =>
+                  matchesTmpRef(risk.id, activity.tmpRiskRefs)
+                ).length;
 
                 return (
                   <button
@@ -538,10 +544,10 @@ export default function SwmsBuilderPage() {
                         <p className="text-xs text-gray-400 ml-7">{activity.description}</p>
                       </div>
                       <div className="flex flex-col items-end gap-1 shrink-0">
-                        {activity.tmpRiskRefs.length > 0 && (
+                        {tmpCount > 0 && (
                           <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-900/40 text-blue-400">
-                            {activity.tmpRiskRefs.length} TMP risk
-                            {activity.tmpRiskRefs.length > 1 ? 's' : ''}
+                            {tmpCount} TMP risk
+                            {tmpCount > 1 ? 's' : ''}
                           </span>
                         )}
                         {(activity.otherRiskRefs?.length ?? 0) > 0 && (
