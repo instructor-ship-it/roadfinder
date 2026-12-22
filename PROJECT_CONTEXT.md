@@ -1,7 +1,7 @@
 # TC Work Zone Locator - Project Context
 
 > **Last Updated:** 2026-12-10
-> **Current Version:** 1.57.3
+> **Current Version:** 1.58.0
 > **GitHub:** https://github.com/instructor-ship-it/roadfinder.git
 > **Branches:** main (default – Vercel deploys from main); master is older and no longer kept in sync
 > **Project Directory:** repository root (clone of github.com/instructor-ship-it/roadfinder)
@@ -496,7 +496,33 @@ See `scripts/README.md` for full documentation of available scripts.
 
 ## Recent Changes (v1.x)
 
-### 1.57.3 (Current) - Link two more alert pairs
+### 1.58.0 (Current) - SWMS builder: alerts by hazard type, toolbox talk, travel
+
+- SWMS builder picks banner alerts by hazard type (one per incident, newest first) instead of word matches
+- Toolbox talk card with the four most recent relevant incidents
+- Travel to and from Site activity with WorkSafe WA Working Hours CoP controls
+- SWMS TMP risks now quote TMP Rev 7 (were Rev 6) and come only from each activity's TMP sections
+- custom hazards and include/exclude choices are kept when activities change
+
+Technical detail:
+
+- `src/lib/swms-alerts.ts`: `toIncidents` (one entry per incident; a Red/Amber with a linked
+  Grey is folded into the Grey; notices left out; newest first), `incidentsForActivity`
+  (by `alert.tc_relevance.subcategory` against the activity's `alertHazardTypes`, optional
+  `alertMentions` words per type; old title-word match only as a fallback),
+  `incidentsForActivities`, `HAZARD_TYPE_LABELS`. Tests in `src/lib/__tests__/swms-alerts.test.ts`.
+- `public/data/swms-data.json`: `alertHazardTypes` on every activity (excavation narrows
+  `construction` with `alertMentions`); new `travel` activity with `otherRiskRefs` into the new
+  `other_risk_register` (WorkSafe WA Working Hours CoP 2006 p. 24 and risk tool items 1.1.4, 1.5,
+  source type `cop`, rated "To be assessed" as the Code gives no rating). All 19
+  `tmp_risk_register` entries re-quoted from TMP 0922-01531 Rev 7 (each sentence checked against
+  the Rev 7 page text); safety plan sources Rev 7 (section 6 text unchanged).
+- TMP risks match `tmpRiskRefs` only (exact item or `ref.` prefix, so 3.2.1 no longer matches
+  3.2.10). Sign installation adds 3.2.1.3; lane closure adds 3.2.9 and 3.2.3.3.
+- Alert entries: one per incident, rated High for Major/Catastrophic potential, Medium for
+  Moderate, Low for Minor/Insignificant (banner colour if not stated). Each step scrolls to top.
+
+### 1.57.3 - Link two more alert pairs
 
 - two Red alerts and their Grey finals were not linked (57872 with INC-0003, 39234 with 39231), so the same incident showed twice as open
 

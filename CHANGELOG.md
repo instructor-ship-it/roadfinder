@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.58.0] - 2026-12-22
+
+### Added
+
+- SWMS builder picks banner alerts by hazard type (one per incident, newest first) instead of word matches
+- Toolbox talk card with the four most recent relevant incidents
+- Travel to and from Site activity with WorkSafe WA Working Hours CoP controls
+
+### Fixed
+
+- SWMS TMP risks now quote TMP Rev 7 (were Rev 6) and come only from each activity's TMP sections
+- custom hazards and include/exclude choices are kept when activities change
+
+---
+
 ## [1.57.3] - 2026-12-22
 
 ### Fixed
