@@ -1,23 +1,25 @@
 {
   "version": "1.0",
-  "description": "SWMS Builder reference data — combined from MRWA Banner Alerts, TMP Generic Risk Register, and TMP Safety Plan",
-  "last_updated": "2026-04-24",
+  "description": "SWMS Builder reference data — combined from MRWA Banner Alerts, TMP Generic Risk Register, TMP Safety Plan and the WorkSafe WA Working Hours Code of Practice",
+  "last_updated": "2026-12-22",
   "work_activities": [
     {
       "id": "sign-install",
       "label": "Sign Installation & Removal",
       "description": "Installing and removing temporary traffic management signs and devices on roadways",
       "keywords": ["sign", "installation", "removal", "dismantling", "temporary", "devices"],
-      "tmpRiskRefs": ["3.2.9"],
-      "alertActivityMatches": ["Traffic Management", "Sign Installation", "TM Setup"]
+      "tmpRiskRefs": ["3.2.9", "3.2.1.3"],
+      "alertActivityMatches": ["Traffic Management", "Sign Installation", "TM Setup"],
+      "alertHazardTypes": ["tm_setup", "tm_breach", "road_furniture", "tc_equipment"]
     },
     {
       "id": "lane-closure",
       "label": "Lane Closure Setup",
       "description": "Closing traffic lanes and implementing lane closure TGS for work zones",
       "keywords": ["lane closure", "lane", "closure", "traffic", "lane capacity"],
-      "tmpRiskRefs": ["3.2.10"],
-      "alertActivityMatches": ["Lane Closure", "Road Closure", "Traffic Management"]
+      "tmpRiskRefs": ["3.2.10", "3.2.9", "3.2.3.3"],
+      "alertActivityMatches": ["Lane Closure", "Road Closure", "Traffic Management"],
+      "alertHazardTypes": ["tm_setup", "tm_breach", "mop_breach"]
     },
     {
       "id": "mobile-convoy",
@@ -25,7 +27,8 @@
       "description": "Class 2 and Class 3 mobile convoy operations for moving work zones",
       "keywords": ["mobile", "convoy", "class 2", "class 3", "moving work"],
       "tmpRiskRefs": [],
-      "alertActivityMatches": ["Mobile Works", "Mobile Convoy"]
+      "alertActivityMatches": ["Mobile Works", "Mobile Convoy"],
+      "alertHazardTypes": ["tc_equipment", "mop_breach", "tm_breach"]
     },
     {
       "id": "traffic-control",
@@ -33,7 +36,8 @@
       "description": "Directing traffic using stop/slow bats at traffic control points",
       "keywords": ["traffic control", "stop slow", "controller", "TC", "directing traffic"],
       "tmpRiskRefs": ["3.2.2", "3.2.3"],
-      "alertActivityMatches": ["Traffic Control", "TC Operations"]
+      "alertActivityMatches": ["Traffic Control", "TC Operations"],
+      "alertHazardTypes": ["tc_injured", "mop_breach", "tm_breach"]
     },
     {
       "id": "night-works",
@@ -41,7 +45,8 @@
       "description": "All traffic management activities conducted during night time hours with artificial illumination",
       "keywords": ["night", "night works", "illumination", "artificial lighting", "after dark"],
       "tmpRiskRefs": ["3.2.2", "3.2.3", "3.2.4"],
-      "alertActivityMatches": ["Night Works", "Night Operations"]
+      "alertActivityMatches": ["Night Works", "Night Operations"],
+      "alertHazardTypes": ["mop_breach", "fitness_for_duty"]
     },
     {
       "id": "road-maintenance",
@@ -49,7 +54,14 @@
       "description": "General road maintenance activities including patching, grading, drainage, shoulder repairs",
       "keywords": ["maintenance", "road", "patching", "grading", "drainage", "shoulder", "repair"],
       "tmpRiskRefs": ["3.2.5", "3.2.7", "3.2.8"],
-      "alertActivityMatches": ["Road Maintenance", "Patching", "Drainage", "Shoulder Repair"]
+      "alertActivityMatches": ["Road Maintenance", "Patching", "Drainage", "Shoulder Repair"],
+      "alertHazardTypes": [
+        "manual_handling",
+        "equipment_tool",
+        "slip_trip",
+        "road_furniture",
+        "environmental"
+      ]
     },
     {
       "id": "plant-operations",
@@ -57,7 +69,8 @@
       "description": "Operating plant and heavy equipment near live traffic including excavators, graders, rollers, trucks",
       "keywords": ["plant", "heavy equipment", "excavator", "grader", "roller", "truck", "machinery"],
       "tmpRiskRefs": ["3.2.3"],
-      "alertActivityMatches": ["Plant Operations", "Heavy Equipment", "Truck", "Grader"]
+      "alertActivityMatches": ["Plant Operations", "Heavy Equipment", "Truck", "Grader"],
+      "alertHazardTypes": ["construction", "mechanical"]
     },
     {
       "id": "excavation",
@@ -65,7 +78,11 @@
       "description": "Trenching, potholing, or excavation works adjacent to live traffic lanes",
       "keywords": ["excavation", "trench", "pothole", "dig", "underground", "above ground hazard"],
       "tmpRiskRefs": ["3.2.7"],
-      "alertActivityMatches": ["Excavation", "Trenching", "Underground Works"]
+      "alertActivityMatches": ["Excavation", "Trenching", "Underground Works"],
+      "alertHazardTypes": ["utility_strike", "construction"],
+      "alertMentions": {
+        "construction": ["excavat", "trench", "digging", "drainage", "pit lid"]
+      }
     },
     {
       "id": "emergency-works",
@@ -73,7 +90,8 @@
       "description": "Urgent traffic management response for incident scenes, road hazards, or infrastructure failure",
       "keywords": ["emergency", "urgent", "incident", "hazard", "response", "crash"],
       "tmpRiskRefs": ["3.2.5"],
-      "alertActivityMatches": ["Emergency", "Incident Response", "Urgent Works"]
+      "alertActivityMatches": ["Emergency", "Incident Response", "Urgent Works"],
+      "alertHazardTypes": ["tm_setup", "mop_breach", "environmental"]
     },
     {
       "id": "aftercare",
@@ -81,7 +99,8 @@
       "description": "Ongoing traffic management after works completion including signage maintenance and monitoring",
       "keywords": ["aftercare", "post-work", "monitoring", "ongoing", "signage maintenance"],
       "tmpRiskRefs": ["3.2.8"],
-      "alertActivityMatches": ["Aftercare", "Post-Work Monitoring"]
+      "alertActivityMatches": ["Aftercare", "Post-Work Monitoring"],
+      "alertHazardTypes": ["road_furniture", "tc_equipment"]
     },
     {
       "id": "lateral-shift",
@@ -89,7 +108,8 @@
       "description": "Shifting traffic laterally to create a work zone, including crossover setups",
       "keywords": ["lateral shift", "crossover", "realignment", "shift traffic"],
       "tmpRiskRefs": ["3.2.2"],
-      "alertActivityMatches": ["Lateral Shift", "Crossover"]
+      "alertActivityMatches": ["Lateral Shift", "Crossover"],
+      "alertHazardTypes": ["mop_breach", "tm_breach"]
     },
     {
       "id": "worker-ingress",
@@ -97,7 +117,18 @@
       "description": "Entry and exit of work vehicles, plant, and personnel to/from the worksite from live traffic",
       "keywords": ["ingress", "egress", "entry", "exit", "access", "work vehicle"],
       "tmpRiskRefs": ["3.2.3"],
-      "alertActivityMatches": ["Vehicle Access", "Site Entry"]
+      "alertActivityMatches": ["Vehicle Access", "Site Entry"],
+      "alertHazardTypes": ["vehicle_incident", "slip_trip", "tc_equipment"]
+    },
+    {
+      "id": "travel",
+      "label": "Travel to and from Site",
+      "description": "Driving to and from site, between sites and to accommodation, including long distances and convoys",
+      "keywords": ["travel", "driving", "journey", "fatigue", "convoy", "commute"],
+      "tmpRiskRefs": [],
+      "otherRiskRefs": ["wh-travel", "wh-hours-travel"],
+      "alertActivityMatches": [],
+      "alertHazardTypes": ["journey", "vehicle_incident", "fitness_for_duty"]
     }
   ],
   "tmp_risk_register": [
@@ -107,9 +138,9 @@
       "hazard": "Temporary Traffic Management setups specified and recommended for use by an unauthorised or not adequately qualified person causing confusion for Traffic Management Personnel resulting in an exposure to unnecessary risk environments.",
       "consequence": "Serious injury or fatality to Traffic Management Personnel.",
       "preTreatmentRisk": { "likelihood": "B", "consequence": 4, "rating": "V16" },
-      "controls": "The Traffic Management Assessor or Project Delivery Supervisor must be adequately qualified to specify the proposed drawings and training provided where necessary. Review and endorsement for the proposed Temporary Traffic Management setups must be provided at the planning stage to ensure no significant impacts will occur. Section 7 of this TMP outlines the recommended implementation qualification and experience when specifying each TGS. Refer to section 4.2.2 of the MRWA CoP for selection qualifications.",
+      "controls": "The Traffic Management Assessor or Delivery Supervisor must be adequately qualified to specify the proposed drawings and training provided where necessary. Review and endorsement for the proposed Temporary Traffic Management setups must be provided at the planning stage to ensure no significant impacts will occur. Section 7 of this Traffic Management Plan outlines the recommended implementation qualification and experience when specifying each Traffic Guidance Scheme. Refer to section 4.2.2 of the MRWA CoP for selection qualifications.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.1 Item 1"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.1 Item 1"
     },
     {
       "id": "3.2.1.2",
@@ -117,9 +148,9 @@
       "hazard": "Temporary Traffic Management setups specified not appropriate for the traffic, speed or environment conditions causing confusion for motorists resulting in an exposure to unnecessary risk environments.",
       "consequence": "Serious injury or fatality to road users.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "The Temporary Traffic Management Assessor or Project Delivery Supervisor must be adequately qualified to specify the proposed drawings and training provided where necessary. Review and endorsement for the proposed Temporary Traffic Management setups must be provided at the planning stage. Traffic Management Personnel may adjust or change the site where a significant safety hazard is identified with appropriate approval and risk assessment. Refer to section 4.2.2 of the MRWA CoP for selection qualifications.",
+      "controls": "The Temporary Traffic Management Assessor or Delivery Supervisor must be adequately qualified to specify the proposed drawings and training provided where necessary. Review and endorsement for the proposed Temporary Traffic Management setups must be provided at the planning stage to ensure no significant impacts will occur. Traffic Management Personnel may adjust or change the site where a significant safety hazard is identified with appropriate approval and risk assessment. Refer to section 4.2.2 of the MRWA CoP for selection qualifications.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.1 Item 2"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.1 Item 2"
     },
     {
       "id": "3.2.1.3",
@@ -127,9 +158,9 @@
       "hazard": "Proposed generic drawings do not provide a signs and devices list for Traffic Management Implementation causing incorrect/insufficient signs and devices on site resulting in an exposure to unnecessary risks.",
       "consequence": "Serious injury or fatality to workers or Traffic Control as a result of insufficient advanced warning of approaching hazards.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "The proposed Traffic Guidance Scheme and any further Traffic Management Advice shows all the required signs and devices necessary to implement the proposed setups. Traffic Management Personnel and/or workers must review the advice prior to leaving yard to ensure that all required signs and devices are included on vehicles. Where insufficient signs and devices are provided on site, the works may be cancelled and rescheduled.",
+      "controls": "The proposed Traffic Guidance Scheme and any further Traffic Management Advice shows all the required signs and devices necessary to implement the proposed setups. Traffic Management Personnel and/or workers must review the advice prior to leaving yard to ensure that all required signs and devices are included on vehicles. Where insufficient signs and devices are provided on site as a result of not reviewing the advice, the works may be cancelled and rescheduled for a later date or delayed until the necessary signs can be acquired.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.1 Item 3"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.1 Item 3"
     },
     {
       "id": "3.2.2.1",
@@ -137,9 +168,9 @@
       "hazard": "Poor weather conditions on site decreasing visibility for road users to the proposed Traffic Management measures causing approaching vehicles to collide with worksite and/or workers resulting in serious injury or fatality.",
       "consequence": "Serious injury or fatality to workers and Traffic Control personnel in worksite.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "Traffic Management Assessor or Project Delivery Supervisor to determine an appropriate window of clear weather to execute the proposed works. Where signs and devices are implemented during poor weather conditions periodic site checks must be conducted. Placement of additional repeater signage or 'Slippery when wet' signage if required and sign spacing may be increased by 25%. Any additional signs or changes on site must be recorded within the daily diary.",
+      "controls": "Traffic Management Assessor or Delivery Supervisor to determine an appropriate window of clear weather to execute the proposed works. Where signs and devices are implemented during poor weather conditions periodic site checks must be conducted to determine whether adjustments are required to enhance visibility. Placement of additional repeater signage or 'Slippery when wet' signage if required and sign spacing may be increased by 25%. Any additional signs or changes on site must be recorded within the daily diary.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.2 Item 1"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 1"
     },
     {
       "id": "3.2.2.2",
@@ -147,9 +178,9 @@
       "hazard": "Works conducted during night time hours causing poor visibility of Traffic Management Personnel and workers due to artificial illumination resulting in serious injury or fatality.",
       "consequence": "Serious injury or fatality to workers and Traffic Control personnel.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "Traffic Management Personnel must be adjacent to workers on site and vigilant at all times of approaching vehicles or hazards to the worksite. All Traffic Management Personnel and workers must wear high visibility clothing with retro-reflective strips to their vests/shirts and trousers. Traffic Management Personnel operating during night time hours must use a night wand to direct traffic.",
+      "controls": "Traffic Management Personnel must be adjacent to workers on site and vigilant at all times of approaching vehicles or hazards to the worksite. All Traffic Management Personnel and workers must wear high visibility clothing with retroreflective strips to their vests/shirts and trousers. Traffic Management Personnel operating during night time hours must use a night wand to direct traffic.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.2 Item 2"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 2"
     },
     {
       "id": "3.2.2.3",
@@ -159,7 +190,7 @@
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
       "controls": "All Traffic Control points during night time hours must be at existing street lighting or portable lighting towers must be installed. Traffic Controllers operating during night time hours must use night wands to direct traffic. Traffic Controllers must always be aware of their proposed escape routes and be aware of incoming vehicles and hazards.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.2 Item 3"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 3"
     },
     {
       "id": "3.2.2.5",
@@ -169,17 +200,17 @@
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
       "controls": "Immediately after setup is complete a site visit must be conducted to determine the eligibility of signs and devices on approach to worksite. Signs may be angled or positioned/adjusted as per the tolerances to accommodate for poor visibility due to sun glare. Where the signs and devices cannot be adjusted, the works may be postponed to a time not affected by sun glare.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.2 Item 5"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 5"
     },
     {
       "id": "3.2.2.7",
       "category": "Environmental Conditions and Impacts",
       "hazard": "Crests and curves causing reduced visibility of the worksite and implemented traffic control resulting in serious injury or fatality to personnel and property damage.",
-      "consequence": "Serious injury or fatality to personnel. Property damage to TM devices and road user vehicles.",
+      "consequence": "Serious injury or fatality to personnel. Property damage to Traffic Management devices and road user vehicles.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "Traffic Management Assessor or Project Delivery Supervisor must provide details where on-site geometry or furniture may impact on signage positions. Sign locations can be staggered to assist driver's visibility, in accordance with the tolerances provided. Site Supervisor can move or angle signage. Site Supervisor to record changes in the daily diary as required.",
+      "controls": "Traffic Management Assessor or Delivery Supervisor must provide details where on-site geometry or furniture may impact on signage positions. Sign locations can be staggered to assist driver's visibility, in accordance with the tolerances provided. To accommodate reduced sight distances from curves and crests, Site Supervisor can move or angle signage. Site Supervisor to record changes in the daily diary as required.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.2 Item 7"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 7"
     },
     {
       "id": "3.2.2.11",
@@ -189,7 +220,7 @@
       "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
       "controls": "Workers to monitor locations where dust may form and apply the appropriate treatment as required. Water may be applied to sections of unsealed roads to reduce the impact of dust.",
       "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.2 Item 11"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 11"
     },
     {
       "id": "3.2.2.12",
@@ -197,9 +228,9 @@
       "hazard": "Overhead powerlines and infrastructure may conflict with the installation of high mast lighting towers and other work equipment resulting in serious injury or fatality.",
       "consequence": "Serious injury or fatality.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "All lighting tower locations must be checked prior to installation and consideration given to overhead hazards. Lighting tower underneath overhead powerlines should be avoided where possible. Exclusion zones depending on the voltage of the line should be observed.",
+      "controls": "All lighting tower locations must be checked prior to installation and consideration given to overhead hazards. Lighting tower underneath overhead powerlines should be avoided where possible. Exclusions zones depending on the voltage of the line should be as per the following: (see the voltage table in TMP item 3.2.2.12).",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.2 Item 12"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.2 Item 12"
     },
     {
       "id": "3.2.3.1",
@@ -209,7 +240,7 @@
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
       "controls": "Pre-start meeting must identify risks and hazards about operating adjacent to large/heavy plant and equipment and mitigating procedures implemented to ensure no conflicts occur. Traffic Management Personnel must be adequately accredited and trained to perform the tasks required. Traffic Management Personnel and workers to maintain radio communication at all times.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.3 Item 1"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.3 Item 1"
     },
     {
       "id": "3.2.3.2",
@@ -219,7 +250,7 @@
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
       "controls": "Work vehicles, plant and personnel ingress and egress must be at the designated locations determined on site. There must be clear communication between plant operators and Traffic Management Personnel during ingress and egress of vehicles. Plant and vehicle ingress and egress must follow the procedures outlined within this Traffic Management Plan.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.3 Item 2"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.3 Item 2"
     },
     {
       "id": "3.2.3.3",
@@ -229,7 +260,7 @@
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
       "controls": "The Traffic Guidance Schemes outline the requirements and positioning for delineation and devices in accordance with the AGTTM. Table 4.1 AGTTM Part 3 details the requirements for edge clearances and protection. Site supervisor to conduct daily toolbox meetings outlining dangers of working around live traffic.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.3 Item 3"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.3 Item 3"
     },
     {
       "id": "3.2.5.1",
@@ -239,7 +270,7 @@
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
       "controls": "The Emergency Works drawings are to be used as an initial mitigation to hazards and risks. Where mitigation is required for an extended period of time the Emergency Works Scenario Temporary Traffic Management is to be replaced with suitable static setups.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.5 Item 1"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.5 Item 1"
     },
     {
       "id": "3.2.5.2",
@@ -247,9 +278,9 @@
       "hazard": "Timely selection and organisation of Temporary Traffic Management signs and devices in an emergency scenario causing unnecessary exposure for road users resulting in serious injury or fatality.",
       "consequence": "Serious injury or fatality.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "Project Delivery Supervisor with consultation with the Road Infrastructure Manager is to ensure prudent measures are implemented to cover emergency scenarios. Works and Traffic Management Crews must be briefed on the procedures and policies required in an emergency scenario prior to any works commencing. Where possible, the minimum level of traffic management devices required in an emergency scenario must be easily dispatched.",
+      "controls": "Delivery Supervisor with consultation with the Road Infrastructure Manager is to ensure prudent measures are implemented to cover emergency scenarios. Works and Traffic Management Crews must be briefed on the procedures and policies required in an emergency scenario prior to any works commencing. Where possible, the minimum level of traffic management devices required in an emergency scenario must be easily dispatched to an emergency location.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.5 Item 2"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.5 Item 2"
     },
     {
       "id": "3.2.7.1",
@@ -257,19 +288,19 @@
       "hazard": "Excavations or above ground hazards associated with the works being inadequately protected causing an increase of property damage resulting in adverse public reaction and medical treatment or Lost Time Injury.",
       "consequence": "Adverse public reaction and medical treatment or Lost Time Injury.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
-      "controls": "The Traffic Management Assessor or Project Delivery Supervisor must consider the impact of longitudinal depressions and above ground road hazards adjacent to live traffic lanes during the work and where left unattended prior to the installation of any devices. Refer to Section 4.1.9 and Table 16 of this TMP for more details.",
+      "controls": "The Traffic Management Assessor or Delivery Supervisor must consider the impact of longitudinal depressions and above ground road hazards adjacent to live traffic lanes during the work and where left unattended prior to the installation of any devices. Refer to Section 4.1.9 and Table 16 of this TMP for more details.",
       "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.7 Item 1"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.7 Item 1"
     },
     {
       "id": "3.2.8.2",
       "category": "Aftercare Arrangements",
-      "hazard": "Workers or Traffic Management Personnel require extended work times than what is specified in the Traffic Management advice causing excessive delays and congestion to the road network resulting in adverse public reaction, serious injuries or fatalities.",
+      "hazard": "Workers, Traffic Management Personnel or Supervisors require extended work times than what is specified in the Traffic Management advice causing excessive delays and congestion to the road network resulting in adverse public reaction, serious injuries or fatalities.",
       "consequence": "Serious injury or fatalities.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "On-site Traffic Management Personnel must implement the required Traffic Management between the specified times on the Traffic Management Advice. Traffic Management setups must not be implemented earlier without prior approval and a documented risk assessment. Where lower than expected vehicles occur on site, Traffic Management Supervisor may conduct site vehicle count over a 10 minute period. Should the values fall within a permissible level, the works may proceed subject to a risk assessment, approved by an AWTM/WTM and details logged in the daily diary.",
+      "controls": "On-site Traffic Management Personnel must implement the required Traffic Management between the specified times on the Traffic Management Advice. Traffic Management setups must not be implemented earlier without prior approval and a documented risk assessment. Where lower than expected vehicles occur on site, Traffic Management Supervisor may conduct site vehicle count over a 10 minute period. Should the values fall within a permissible level as per the appropriate standard, the works may proceed subject to a risk assessment, approved by an AWTM/WTM and details logged in the daily diary. Site must be left clear and free of any debris and a suitable aftercare arrangement implemented. Where this cannot be achieved, additional approvals and notification may be required to the Road Infrastructure Manager. Delivery Supervisor must be advised prior to completion of shift where additional arrangements are required.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.8 Item 2"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.8 Item 2"
     },
     {
       "id": "3.2.9.1",
@@ -277,9 +308,9 @@
       "hazard": "Traffic Management Personnel or workers injured during installation and/or dismantling of temporary road work signs and devices resulting in serious injury or fatalities.",
       "consequence": "Serious injury or fatality to Traffic Management Personnel or workers.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 4, "rating": "H12" },
-      "controls": "Where Traffic Management Personnel or workers have their backs to traffic, a spotter must be provided to alert of approaching traffic or hazards. Personnel installing signs and devices must have the appropriate Traffic Management accreditation and experience. Pre-start meetings must identify site-specific risks. A shadow vehicle must be provided to shadow the personnel installing signs and devices. Personnel must follow the policies and procedures detailed in AGTTM Part 7.",
+      "controls": "Where Traffic Management Personnel or workers have their backs to traffic, a spotter must be provided to alert of approaching traffic or hazards. Personnel installing signs and devices must have the appropriate Traffic Management accreditation and experience to complete the required tasks. Pre-start meetings must identify site-specific risks which may be encountered during the implementation of Traffic Management and mitigation provided as required. A shadow vehicle must be provided to shadow the personnel installing signs and devices. Personnel must follow the policies and procedures detailed in AGTTM Part 7: Traffic Management Personnel.",
       "residualRisk": { "likelihood": "D", "consequence": 4, "rating": "M8" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.9 Item 1"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.9 Item 1"
     },
     {
       "id": "3.2.10.1",
@@ -287,9 +318,9 @@
       "hazard": "Restrictions placed on lane capacities could cause an increase in congestion and delays resulting in adverse public reaction.",
       "consequence": "Adverse public reaction.",
       "preTreatmentRisk": { "likelihood": "C", "consequence": 3, "rating": "M9" },
-      "controls": "Detailed traffic analysis to be undertaken prior to the implementation of any works. Site supervisor and Traffic Management Personnel to monitor on-site congestion for the duration of the works. Project Delivery Supervisor to undertake Pre-communication plan developed to distribute traffic to surrounding roads during works as required. Works to be undertaken when volumes are within allowable limits.",
+      "controls": "Detailed traffic analysis to be undertaken prior to the implementation of any works. Site supervisor and Traffic Management Personnel to monitor onsite congestion for the duration of the works. Delivery Supervisor to undertake Precommunication plan developed to distribute traffic to surrounding roads during works as required. Works to be undertaken when volumes are within allowable limits.",
       "residualRisk": { "likelihood": "D", "consequence": 3, "rating": "L6" },
-      "source": "TMP 0922-01531 Rev.6 Section 3.2.10 Item 1"
+      "source": "TMP 0922-01531 Rev.7 Section 3.2.10 Item 1"
     }
   ],
   "safety_plan": {
@@ -306,7 +337,7 @@
         "Retro-reflective strips on vests and trousers (night works)",
         "Night wand (night works TC operations)"
       ],
-      "source": "TMP 0922-01531 Rev.6 Section 6.3"
+      "source": "TMP 0922-01531 Rev.7 Section 6.3"
     },
     "plant_and_equipment": {
       "section": "6.4",
@@ -317,12 +348,12 @@
         "Rotating flashing yellow lamps (AS1742.3 cl 4.14.1) on all mobile plant and vehicles",
         "Safe work practice awareness at site induction"
       ],
-      "source": "TMP 0922-01531 Rev.6 Section 6.4"
+      "source": "TMP 0922-01531 Rev.7 Section 6.4"
     },
     "trip_hazards": {
       "section": "6.5",
       "requirement": "The worksite and its immediate surroundings shall be suitably protected and free of hazards, which could result in tripping by cyclists or pedestrians. Hazards, which cannot be removed, shall be suitably protected to prevent injury to road users, including those with sight impairment. Where level differences are significant, suitable barriers, which preclude pedestrian access shall be used. Where works extend beyond daylight hours and adjacent lighting is insufficient to illuminate hazards to cyclists or pedestrians, appropriate temporary lighting shall be installed. To reduce the risk to workers the worksite will remain tidy.",
-      "source": "TMP 0922-01531 Rev.6 Section 6.5"
+      "source": "TMP 0922-01531 Rev.7 Section 6.5"
     },
     "key_roles": [
       {
@@ -381,5 +412,25 @@
       "L4": { "level": "Low", "colour": "green" },
       "L3": { "level": "Low", "colour": "green" }
     }
-  }
+  },
+  "other_risk_register": [
+    {
+      "id": "wh-travel",
+      "category": "Work-related travel",
+      "hazard": "Drivers driving when tired or fatigued due to extended working hours.",
+      "consequence": "Not rated in the Code. Banner alerts record rollovers, run-off-road crashes and micro-sleeps on drives to and from site.",
+      "riskRating": "To be assessed",
+      "controls": "When taking into account hours that will be worked, considering the travel time; developing procedures for long daily work hours and work-related travel, where there may be increased risk of injury or harm, for example requiring adequate breaks when total hours exceed a set limit; in certain circumstances, where there is the potential risk that drivers may be affected by fatigue, providing alternative transport arrangements. With other travel, consider avoiding situations where employees drive when tired or fatigued due to extended working hours.",
+      "source": "WorkSafe WA Code of Practice: Working Hours (2006), Work-related travel (p. 24)"
+    },
+    {
+      "id": "wh-hours-travel",
+      "category": "Work-related travel",
+      "hazard": "Long daily work hours plus work-related travel.",
+      "consequence": "Not rated in the Code. Fatigue increases the risk of incidents, injury or harm.",
+      "riskRating": "To be assessed",
+      "controls": "General risk indicator for daily work hours and work-related travel (item 1.1.4): the scale runs from 10 hours towards 13 hours at the higher-risk end. Breaks between work periods should allow adequate time for sleep, travel and meals (item 1.5). Where risk is medium or higher, consider control measures – see those suggested for working hours in Section 2.5.1 of the Code of practice: Working hours.",
+      "source": "WorkSafe WA Code of Practice: Working Hours – Risk management guidelines (2006), items 1.1.4 and 1.5"
+    }
+  ]
 }

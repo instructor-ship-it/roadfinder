@@ -1,7 +1,14 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
+import {
+  toIncidents,
+  incidentsForActivity,
+  incidentsForActivities,
+  HAZARD_TYPE_LABELS,
+  type SwmsAlertDoc,
+} from '@/lib/swms-alerts';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -11,7 +18,24 @@ interface WorkActivity {
   description: string;
   keywords: string[];
   tmpRiskRefs: string[];
+  /** Ids in other_risk_register (risks from sources other than the TMP) */
+  otherRiskRefs?: string[];
   alertActivityMatches: string[];
+  /** Banner alert hazard types (tc_relevance.subcategory) that apply to the activity */
+  alertHazardTypes?: string[];
+  /** For a hazard type listed here, only alerts that mention one of these words apply */
+  alertMentions?: Record<string, string[]>;
+}
+
+/** A risk from a source other than the TMP (e.g. a WorkSafe Code of Practice) */
+interface OtherRiskItem {
+  id: string;
+  category: string;
+  hazard: string;
+  consequence: string;
+  riskRating: string;
+  controls: string;
+  source: string;
 }
 
 interface TmpRiskItem {
@@ -37,27 +61,11 @@ interface SafetyPlanData {
   key_roles: { role: string; responsibility: string }[];
 }
 
-interface BannerAlert {
-  filename: string;
-  folder: string;
-  alert: {
-    eqsafe_number: number | null;
-    incident_number?: string | null;
-    banner_colour: string;
-    short_description: string;
-    work_activity?: string;
-    contributing_factors?: string[];
-    corrective_actions?: string[];
-    potential_consequence?: string;
-    actual_consequence?: string;
-    date_of_incident: string;
-  };
-}
-
 interface SwmsData {
   version: string;
   work_activities: WorkActivity[];
   tmp_risk_register: TmpRiskItem[];
+  other_risk_register?: OtherRiskItem[];
   safety_plan: SafetyPlanData;
   risk_matrix: {
     likelihood_labels: Record<string, string>;
@@ -73,10 +81,24 @@ interface SwmsEntry {
   riskRating: string;
   controls: string;
   source: string;
-  sourceType: 'tmp' | 'alert' | 'custom';
+  sourceType: SourceType;
   sourceRef?: string;
   included: boolean;
 }
+
+type SourceType = 'tmp' | 'cop' | 'alert' | 'custom';
+
+/** Alert rating from its potential consequence (Major/Catastrophic = High), else its colour */
+function alertRating(potential: string | null, colour: string): string {
+  const p = (potential || '').toLowerCase();
+  if (p.includes('catastrophic') || p.includes('major')) return 'High';
+  if (p.includes('moderate')) return 'Medium';
+  if (p.includes('minor') || p.includes('insignificant')) return 'Low';
+  return colour === 'red' ? 'High' : 'Medium';
+}
+
+/** How many recent incidents the toolbox card shows */
+const TOOLBOX_COUNT = 4;
 
 // ─── Step enum ───────────────────────────────────────────────────────────────
 
@@ -87,7 +109,9 @@ type Step = 'activity' | 'hazards' | 'ppe' | 'review';
 export default function SwmsBuilderPage() {
   // Data
   const [swmsData, setSwmsData] = useState<SwmsData | null>(null);
-  const [bannerAlerts, setBannerAlerts] = useState<BannerAlert[]>([]);
+  const [bannerAlerts, setBannerAlerts] = useState<SwmsAlertDoc[]>([]);
+  // One entry per incident (a Red preliminary folded into its Grey final), newest first
+  const incidents = useMemo(() => toIncidents(bannerAlerts), [bannerAlerts]);
   const [dataLoading, setDataLoading] = useState(true);
   const [dataError, setDataError] = useState<string | null>(null);
 
@@ -132,6 +156,16 @@ export default function SwmsBuilderPage() {
     loadData();
   }, []);
 
+  // ─── Toolbox talk: the most recent incidents for the ticked activities ──
+
+  const toolboxIncidents = useMemo(() => {
+    if (!swmsData) return [];
+    const activities = selectedActivities
+      .map((id) => swmsData.work_activities.find((a) => a.id === id))
+      .filter((a): a is WorkActivity => Boolean(a));
+    return incidentsForActivities(activities, incidents).slice(0, TOOLBOX_COUNT);
+  }, [swmsData, selectedActivities, incidents]);
+
   // ─── Generate SWMS entries from selected activities ─────────────────────
 
   const generateEntries = useCallback(() => {
@@ -143,15 +177,12 @@ export default function SwmsBuilderPage() {
       const activity = swmsData.work_activities.find((a) => a.id === activityId);
       if (!activity) return;
 
-      // Match TMP risk register items
+      // TMP risk register items listed for the activity (a section such as 3.2.9 or one item
+      // such as 3.2.1.3). Word matching was dropped: words like "traffic" matched nearly every item.
       swmsData.tmp_risk_register.forEach((risk) => {
-        const isMatch =
-          activity.tmpRiskRefs.some((ref) => risk.id.startsWith(ref)) ||
-          activity.keywords.some(
-            (kw) =>
-              risk.hazard.toLowerCase().includes(kw.toLowerCase()) ||
-              risk.category.toLowerCase().includes(kw.toLowerCase())
-          );
+        const isMatch = activity.tmpRiskRefs.some(
+          (ref) => risk.id === ref || risk.id.startsWith(`${ref}.`)
+        );
 
         if (isMatch) {
           // Avoid duplicates
@@ -173,75 +204,79 @@ export default function SwmsBuilderPage() {
         }
       });
 
-      // Match banner alerts by work activity
-      bannerAlerts.forEach((alert) => {
-        const a = alert.alert;
-        const isMatch =
-          activity.alertActivityMatches.some(
-            (m) =>
-              a.work_activity?.toLowerCase().includes(m.toLowerCase()) ||
-              a.short_description.toLowerCase().includes(m.toLowerCase())
-          ) ||
-          activity.keywords.some(
-            (kw) =>
-              a.work_activity?.toLowerCase().includes(kw.toLowerCase()) ||
-              a.short_description.toLowerCase().includes(kw.toLowerCase()) ||
-              a.contributing_factors?.some((f) => f.toLowerCase().includes(kw.toLowerCase()))
-          );
-
-        if (isMatch) {
-          // EQSafe number (older alerts) or INC number (2026 onwards)
-          const ref = a.eqsafe_number ? `EQ#${a.eqsafe_number}` : a.incident_number || 'Notice';
-          const key = `${alert.folder}-${a.eqsafe_number ?? a.incident_number ?? alert.filename}`;
-          const colour = a.banner_colour.toLowerCase();
-          // Add contributing factors as hazards
-          a.contributing_factors?.forEach((factor, i) => {
-            entries.push({
-              id: `alert-${key}-factor-${i}`,
-              hazard: factor,
-              consequence: a.potential_consequence || 'Serious injury or fatality',
-              riskRating: colour === 'red' ? 'High' : colour === 'amber' ? 'Medium' : 'Medium',
-              controls:
-                a.corrective_actions?.join('; ') || 'Refer to banner alert corrective actions',
-              source: `Banner Alert ${ref} (${a.banner_colour}) — ${new Date(a.date_of_incident).toLocaleDateString()}`,
-              sourceType: 'alert',
-              sourceRef: `alert-${key}`,
-              included: true,
-            });
-          });
-
-          // Add corrective actions as controls
-          if (a.corrective_actions && a.corrective_actions.length > 0) {
-            a.corrective_actions.forEach((action, i) => {
-              entries.push({
-                id: `alert-${key}-action-${i}`,
-                hazard: `Incident: ${a.short_description}`,
-                consequence: a.potential_consequence || 'Serious injury or fatality',
-                riskRating: colour === 'red' ? 'High' : 'Medium',
-                controls: action,
-                source: `Banner Alert ${ref} (${a.banner_colour}) — ${new Date(a.date_of_incident).toLocaleDateString()}`,
-                sourceType: 'alert',
-                sourceRef: `alert-${key}`,
-                included: true,
-              });
-            });
-          }
-        }
+      // Risks from other sources (e.g. the WorkSafe WA Working Hours Code of Practice)
+      activity.otherRiskRefs?.forEach((ref) => {
+        const risk = swmsData.other_risk_register?.find((r) => r.id === ref);
+        if (!risk || entries.some((e) => e.sourceRef === risk.id)) return;
+        entries.push({
+          id: `cop-${risk.id}`,
+          hazard: risk.hazard,
+          consequence: risk.consequence,
+          riskRating: risk.riskRating,
+          controls: risk.controls,
+          source: risk.source,
+          sourceType: 'cop',
+          sourceRef: risk.id,
+          included: true,
+        });
       });
     });
 
-    setSwmsEntries(entries);
-  }, [swmsData, bannerAlerts, selectedActivities]);
+    // Banner alerts: one entry per incident, matched by hazard type, newest first
+    const activities = selectedActivities
+      .map((id) => swmsData.work_activities.find((a) => a.id === id))
+      .filter((a): a is WorkActivity => Boolean(a));
+    incidentsForActivities(activities, incidents).forEach((inc) => {
+      const colour = inc.colour.toLowerCase();
+      const factors = inc.contributingFactors.length
+        ? ` Contributing factors: ${inc.contributingFactors.join('; ')}`
+        : '';
+      entries.push({
+        id: `alert-${inc.ref}`,
+        hazard: `${inc.title}.${factors}`.replace(/\.\./g, '.'),
+        consequence:
+          [
+            inc.potentialConsequence && `${inc.potentialConsequence} (potential)`,
+            inc.isLti && 'lost-time injury occurred',
+          ]
+            .filter(Boolean)
+            .join('; ') || 'Not stated in the alert',
+        riskRating: alertRating(inc.potentialConsequence, colour),
+        controls: inc.correctiveActions.length
+          ? inc.correctiveActions.join('; ')
+          : inc.final
+            ? 'Refer to the Grey final notice'
+            : 'No corrective actions in the preliminary notice (check for a Grey final)',
+        source: `Banner Alert ${inc.ref} (${inc.colour}${inc.final ? ' final' : ''}) — ${new Date(inc.date).toLocaleDateString('en-AU')}`,
+        sourceType: 'alert',
+        sourceRef: inc.ref,
+        included: true,
+      });
+    });
 
+    // Keep custom hazards and include/exclude choices when the activities change
+    setSwmsEntries((prev) => {
+      const included = new Map(prev.map((e) => [e.id, e.included]));
+      return [
+        ...entries.map((e) => (included.has(e.id) ? { ...e, included: included.get(e.id)! } : e)),
+        ...prev.filter((e) => e.sourceType === 'custom'),
+      ];
+    });
+  }, [swmsData, incidents, selectedActivities]);
   // Generate entries when activities change
   useEffect(() => {
     if (swmsData && selectedActivities.length > 0) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps this state in step when what it depends on changes
       generateEntries();
     } else {
-      setSwmsEntries([]);
+      setSwmsEntries((prev) => prev.filter((e) => e.sourceType === 'custom'));
     }
   }, [swmsData, selectedActivities, generateEntries]);
+
+  // Each step opens at the top of the page (the toolbox card is there)
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [step]);
 
   // ─── Toggle activity ────────────────────────────────────────────────────
 
@@ -319,9 +354,10 @@ export default function SwmsBuilderPage() {
 
   // ─── Source badge ───────────────────────────────────────────────────────
 
-  const SourceBadge = ({ type }: { type: 'tmp' | 'alert' | 'custom' }) => {
+  const SourceBadge = ({ type }: { type: SourceType }) => {
     const config = {
       tmp: { label: 'TMP', class: 'bg-blue-900/50 text-blue-400' },
+      cop: { label: 'CoP', class: 'bg-purple-900/50 text-purple-300' },
       alert: { label: 'Alert', class: 'bg-amber-900/50 text-amber-400' },
       custom: { label: 'Custom', class: 'bg-gray-700 text-gray-300' },
     };
@@ -473,19 +509,7 @@ export default function SwmsBuilderPage() {
               </p>
               {filteredActivities.map((activity) => {
                 const isSelected = selectedActivities.includes(activity.id);
-                const alertCount = bannerAlerts.filter(
-                  (a) =>
-                    activity.alertActivityMatches.some(
-                      (m) =>
-                        a.alert.work_activity?.toLowerCase().includes(m.toLowerCase()) ||
-                        a.alert.short_description.toLowerCase().includes(m.toLowerCase())
-                    ) ||
-                    activity.keywords.some(
-                      (kw) =>
-                        a.alert.work_activity?.toLowerCase().includes(kw.toLowerCase()) ||
-                        a.alert.short_description.toLowerCase().includes(kw.toLowerCase())
-                    )
-                ).length;
+                const alertCount = incidentsForActivity(activity, incidents).length;
 
                 return (
                   <button
@@ -518,6 +542,12 @@ export default function SwmsBuilderPage() {
                           <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-900/40 text-blue-400">
                             {activity.tmpRiskRefs.length} TMP risk
                             {activity.tmpRiskRefs.length > 1 ? 's' : ''}
+                          </span>
+                        )}
+                        {(activity.otherRiskRefs?.length ?? 0) > 0 && (
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-900/40 text-purple-300">
+                            {activity.otherRiskRefs!.length} CoP risk
+                            {activity.otherRiskRefs!.length > 1 ? 's' : ''}
                           </span>
                         )}
                         {alertCount > 0 && (
@@ -557,13 +587,45 @@ export default function SwmsBuilderPage() {
               ← Back to Activities
             </button>
 
+            {/* Toolbox talk */}
+            {toolboxIncidents.length > 0 && (
+              <div
+                className="bg-gray-900 border border-amber-800/60 rounded-lg p-3"
+                data-testid="swms-toolbox"
+              >
+                <h3 className="text-sm font-medium text-amber-400">
+                  Toolbox talk: recent incidents
+                </h3>
+                <p className="text-xs text-gray-500 mb-2">
+                  The latest banner alerts for the work you ticked, to read out at the pre-start.
+                </p>
+                <ul className="space-y-2">
+                  {toolboxIncidents.map((inc) => (
+                    <li key={inc.ref} className="text-xs">
+                      <p className="text-white">{inc.title}</p>
+                      <p className="text-gray-500">
+                        {new Date(inc.date).toLocaleDateString('en-AU')} · {inc.ref}
+                        {inc.hazardType && HAZARD_TYPE_LABELS[inc.hazardType]
+                          ? ` · ${HAZARD_TYPE_LABELS[inc.hazardType]}`
+                          : ''}
+                        {inc.isLti ? ' · lost-time injury' : ''}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Stats bar */}
             <div className="flex gap-3 text-xs">
               <div className="bg-gray-900 border border-gray-800 rounded px-3 py-2 flex-1 text-center">
                 <span className="text-blue-400 font-bold">
-                  {swmsEntries.filter((e) => e.sourceType === 'tmp').length}
+                  {
+                    swmsEntries.filter((e) => e.sourceType === 'tmp' || e.sourceType === 'cop')
+                      .length
+                  }
                 </span>
-                <span className="text-gray-500 ml-1">TMP</span>
+                <span className="text-gray-500 ml-1">TMP/CoP</span>
               </div>
               <div className="bg-gray-900 border border-gray-800 rounded px-3 py-2 flex-1 text-center">
                 <span className="text-amber-400 font-bold">
@@ -600,9 +662,11 @@ export default function SwmsBuilderPage() {
                       entry.included
                         ? entry.sourceType === 'tmp'
                           ? 'bg-blue-950/30 border-blue-800'
-                          : entry.sourceType === 'alert'
-                            ? 'bg-amber-950/30 border-amber-800'
-                            : 'bg-gray-900 border-gray-800'
+                          : entry.sourceType === 'cop'
+                            ? 'bg-purple-950/30 border-purple-800'
+                            : entry.sourceType === 'alert'
+                              ? 'bg-amber-950/30 border-amber-800'
+                              : 'bg-gray-900 border-gray-800'
                         : 'bg-gray-900/50 border-gray-800 opacity-50'
                     }`}
                   >
@@ -898,6 +962,11 @@ export default function SwmsBuilderPage() {
                         .filter(Boolean)
                     ),
                   ];
+                  const copSources = [
+                    ...new Set(
+                      includedEntries.filter((e) => e.sourceType === 'cop').map((e) => e.source)
+                    ),
+                  ];
                   const alertSources = [
                     ...new Set(
                       includedEntries
@@ -911,6 +980,12 @@ export default function SwmsBuilderPage() {
                         <div>
                           <span className="text-blue-400">TMP Risk Register Sections: </span>
                           <span className="text-gray-300">{tmpSources.join(', ')}</span>
+                        </div>
+                      )}
+                      {copSources.length > 0 && (
+                        <div>
+                          <span className="text-purple-300">Codes of Practice: </span>
+                          <span className="text-gray-300">{copSources.join('; ')}</span>
                         </div>
                       )}
                       {alertSources.length > 0 && (
@@ -1008,6 +1083,26 @@ export default function SwmsBuilderPage() {
                   </p>
                 </div>
               </div>
+
+              {/* Toolbox talk */}
+              {toolboxIncidents.length > 0 && (
+                <div>
+                  <h2 className="text-base font-bold text-amber-400 mb-3">
+                    Toolbox Talk: Recent Incidents
+                  </h2>
+                  <ul className="space-y-2 text-sm">
+                    {toolboxIncidents.map((inc) => (
+                      <li key={inc.ref}>
+                        <p className="text-white">{inc.title}</p>
+                        <p className="text-xs text-gray-500">
+                          {new Date(inc.date).toLocaleDateString('en-AU')} · Banner Alert {inc.ref}
+                          {inc.isLti ? ' · lost-time injury' : ''}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* Risk table */}
               <div>

@@ -1087,7 +1087,7 @@ Settings (☰) → Library → **MRWA Alerts** lists Main Roads WA safety banner
 - Each alert shows its incident number (EQSafe number, or INC number for 2026 alerts), date, consequence and region. A Red alert that has a Grey follow-up is marked **Closed** and linked to it.
 - **Direct TC / Indirect** filters show whether the incident is about traffic control itself (TC injured, TM breach, member of public in the work zone, TM setup, TC equipment) or a general road-work safety incident.
 - Tap an alert for the full details and the original PDF.
-- The **SWMS builder** uses the contributing factors and corrective actions from matching alerts as hazards and controls.
+- The **SWMS builder** lists the alerts for each work activity you tick, chosen by hazard type (for example cones and signs, manual handling, plant, driving), one entry per incident with its contributing factors and corrective actions. A **Toolbox talk** card at the top shows the four most recent ones to read out at the pre-start. **Travel to and from Site** covers driving, fatigue and stock, with controls from the WorkSafe WA Working Hours Code of Practice. TMP risks are quoted from TMP Rev 7.
 - The **AI Q&A** can answer questions about past incidents from the alerts (e.g. "Have traffic controllers been hit by vehicles?"). See 13.3.
 
 ---
